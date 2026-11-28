@@ -1454,7 +1454,7 @@ function probError(texto, extra){
 }
 window.addEventListener("error", e => { if(!e || !e.message) return; const f = String(e.filename || ""); if(f && f.indexOf(location.origin) !== 0) return;      // solo lo de la propia app
   probError(e.message, {archivo: f.split("/").pop().split("?")[0], linea: e.lineno || null, pila: e.error && e.error.stack ? String(e.error.stack).slice(0, 700) : null}); });
-window.addEventListener("unhandledrejection", e => { const r = e && e.reason; const m = r && (r.message || String(r)); if(!m || /sesión vencida|sin sesión|servicio de ingreso|Failed to fetch|NetworkError|Load failed|AbortError|network/i.test(m)) return;      // quedarse sin señal no es un error de la app
+window.addEventListener("unhandledrejection", e => { const r = e && e.reason; const m = r && (r.message || String(r)); if(!m || /sesión vencida|sin sesión|servicio de ingreso|renovar la sesión|no hubo respuesta|Failed to fetch|NetworkError|Load failed|AbortError|network/i.test(m)) return;      // quedarse sin señal no es un error de la app
   probError(m, {pila: r && r.stack ? String(r.stack).slice(0, 700) : null, promesa: true}); });
 // ---------------------------------------------------------------- datos
 // Zonas paperas de referencia (config/regions.csv del motor)
@@ -1968,7 +1968,7 @@ async function authPost(path, body, bearer){
   const ctl = typeof AbortController==="function" ? new AbortController() : null, reloj = ctl ? setTimeout(()=>ctl.abort(), AUTH_ESPERA_MS) : null;
   let r;
   try{ r = await fetch(`${NUBE.url}/auth/v1/${path}`, {method:"POST", headers:h, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined}); }
-  catch(e){ const err = new Error(ctl && ctl.signal.aborted ? "el servicio de ingreso no respondió a tiempo" : "sin conexión con el servicio de ingreso"); err.sinRespuesta = true; throw err; }
+  catch(e){ const err = new Error(ctl && ctl.signal.aborted ? `no hubo respuesta en ${Math.round(AUTH_ESPERA_MS/1000)} segundos` : "no se pudo conectar"); err.sinRespuesta = true; throw err; }
   finally{ if(reloj) clearTimeout(reloj); }
   let j = null; try{ j = await r.json(); }catch(e){}
   if(!r.ok){ const err = new Error((j && (j.msg || j.message || j.error_description || j.error)) || `auth ${r.status}`); err.status = r.status; throw err; }
@@ -1991,7 +1991,15 @@ function refrescar(){
   const suelta = ()=>{ refrescando = null; }; refrescando.then(suelta, suelta);
   return refrescando;
 }
-function errSinIngreso(st){ const e = new Error("el servicio de ingreso no responde: se sigue con lo guardado"); e.sinIngreso = true; if(st) e.status = st; return e; }
+// v62.2: un pedido sin respuesta no dice quién falló. Dos pedidos chiquitos, a la vez: al sitio de la app (HEAD: así no lo contesta la copia guardada) y a la nube (cualquier respuesta sirve).
+const SONDEO_MS = 7000;
+async function sondeo(){
+  const llega = async (url, opt)=>{ const ctl = typeof AbortController==="function" ? new AbortController() : null, reloj = ctl ? setTimeout(()=>ctl.abort(), SONDEO_MS) : null;
+    try{ await fetch(url, Object.assign({cache:"no-store", signal: ctl ? ctl.signal : undefined}, opt)); return true; }catch(e){ return false; } finally{ if(reloj) clearTimeout(reloj); } };
+  const [red, nube] = await Promise.all([llega("manifest.json?sondeo=" + Date.now(), {method:"HEAD"}), llega(`${NUBE.url}/auth/v1/health`, {mode:"no-cors"})]);
+  return {red, nube};
+}
+function errSinIngreso(st){ const e = new Error("no se pudo renovar la sesión (señal débil o nube lenta): se sigue con lo guardado"); e.sinIngreso = true; if(st) e.status = st; return e; }
 async function token(){
   if(!sesion) throw new Error("sin sesión");
   if(Date.now() > sesion.expires_at - 60000){ const r = await refrescar();
@@ -2445,14 +2453,19 @@ $("#login-enviar").addEventListener("click", async ()=>{
   const email = $("#login-email").value.trim().toLowerCase(); if(!/.+@.+\..+/.test(email)){ $("#login-msg").textContent = "Escriba un correo válido."; return; }
   $("#login-enviar").disabled = true; $("#login-msg").textContent = "Enviando…";
   try{ await pedirCodigo(email); $("#login-paso1").hidden = true; $("#login-paso2").hidden = false; $("#login-msg2").textContent = `Código enviado a ${email}. Si no llega en un minuto, revise la carpeta de no deseados.`; $("#login-code").value = ""; $("#login-code").focus(); }
-  catch(e){ const det = ` (respuesta: ${String(e.message).slice(0,90)})`; $("#login-msg").textContent = (e.sinRespuesta || (e.status >= 500 && !/smtp|sending|mail/i.test(e.message)) ? "El servicio de ingreso no está respondiendo. No es su correo ni su teléfono: pruebe de nuevo en unos minutos. Si igual le llega un código, toque «Ya tengo un código»." : e.status >= 500 ? "El correo no se pudo enviar (remitente): avise a Engram Analítica." : /signup|not allowed|not found|invalid/i.test(e.message) ? "Ese correo no está dado de alta. Pida la invitación a Engram Analítica." : /rate|limit|seconds/i.test(e.message) ? "Demasiados intentos seguidos: espere un minuto y vuelva a pedirlo." : /smtp|sending|mail/i.test(e.message) ? "El correo no se pudo enviar (remitente): avise a Engram Analítica." : "No se pudo enviar el código.") + det; }
+  catch(e){ const det = ` (respuesta: ${String(e.message).slice(0,90)})`;
+    if(e.sinRespuesta){ $("#login-msg").textContent = "No hubo respuesta. Revisando la conexión…"; const c = await sondeo();          // v62.2: ¿la señal o la nube?
+      $("#login-msg").textContent = (c.nube ? "La nube contesta, pero el pedido del código no terminó: la señal va y viene, o el correo está tardando. Espere un minuto: si le llega un código, toque «Ya tengo un código»; si no, pídalo de nuevo."
+        : c.red ? "Su conexión anda, pero desde esta red no se llega a la nube de EG Agro. Pruebe con otra red (los datos del teléfono en vez del WiFi, o al revés). Si sigue igual, avise a Engram Analítica."
+        : "Aquí no hay señal suficiente: no se llega ni a la app ni a la nube. No es su correo. Busque mejor señal o una red WiFi y vuelva a pedir el código.") + det; return; }
+    $("#login-msg").textContent = (e.status >= 500 && !/smtp|sending|mail/i.test(e.message) ? "El servicio de ingreso contestó con un error. No es su correo ni su teléfono: pruebe de nuevo en unos minutos." : e.status >= 500 ? "El correo no se pudo enviar (remitente): avise a Engram Analítica." : /signup|not allowed|not found|invalid/i.test(e.message) ? "Ese correo no está dado de alta. Pida la invitación a Engram Analítica." : /rate|limit|seconds/i.test(e.message) ? "Demasiados intentos seguidos: espere un minuto y vuelva a pedirlo." : /smtp|sending|mail/i.test(e.message) ? "El correo no se pudo enviar (remitente): avise a Engram Analítica." : "No se pudo enviar el código.") + det; }
   finally{ $("#login-enviar").disabled = false; }
 });
 $("#login-entrar").addEventListener("click", async ()=>{
   const email = $("#login-email").value.trim().toLowerCase(), code = $("#login-code").value.replace(/\D/g, ""); if(code.length < 6){ $("#login-msg2").textContent = "Escriba el código completo tal como viene en el correo (6 a 10 dígitos)."; return; }
   $("#login-entrar").disabled = true; $("#login-msg2").textContent = "Entrando…";
   try{ await verificarCodigo(email, code); await entrarModoNube(); toast(`Bienvenido${perfil && perfil.nombre ? ", " + perfil.nombre : ""}`); }
-  catch(e){ $("#login-msg2").textContent = e.sinRespuesta || e.status >= 500 ? "El servicio de ingreso no está respondiendo: pruebe de nuevo en unos minutos (el código sigue sirviendo un rato)." : /expired|invalid|token|otp/i.test(e.message) ? "Código incorrecto o vencido. Pida otro." : "No se pudo entrar: " + e.message; }
+  catch(e){ $("#login-msg2").textContent = e.sinRespuesta ? "No hubo respuesta: puede ser la señal de este lugar. Pruebe de nuevo (el código sigue sirviendo un rato)." : e.status >= 500 ? "El servicio de ingreso contestó con un error: pruebe de nuevo en unos minutos (el código sigue sirviendo un rato)." : /expired|invalid|token|otp/i.test(e.message) ? "Código incorrecto o vencido. Pida otro." : "No se pudo entrar: " + e.message; }
   finally{ $("#login-entrar").disabled = false; }
 });
 $("#login-code").addEventListener("keydown", e=>{ if(e.key==="Enter") $("#login-entrar").click(); });
@@ -2468,7 +2481,7 @@ async function entrarModoNube(){
   try{ await cargarLotes(); await cargarRegistros(); }
   catch(e){ ok = false; sinIng = !!(e && e.sinIngreso); if(!sesion) return; if(!cargarLotesCache()){ LOTES = [loteVacio()]; } }
   lotIdx = Math.min(lotIdx, LOTES.length-1); mostrarLogin(false); renderSesion(); renderAll(); renderSync(); opAplicar();
-  if(!ok) toast(sinIng ? "El servicio de ingreso no responde: se muestra lo guardado y se reconecta solo" : navigator.onLine ? "No se pudo leer la nube: se muestra lo guardado en el teléfono" : "Sin señal: se muestra lo guardado en el teléfono");
+  if(!ok) toast(sinIng ? "No se pudo renovar la sesión (señal débil o nube lenta): se muestra lo guardado y se reconecta solo" : navigator.onLine ? "No se pudo leer la nube: se muestra lo guardado en el teléfono" : "Sin señal: se muestra lo guardado en el teléfono");
   else { avisarAlertasNuevas(); const nv = TRANSCRIPCIONES.filter(t=>t.estado==="lista").length; if(nv && !ALERTAS.some(alertaNueva)) toast(`${nv} nota${nv===1?"":"s"} de voz transcrita${nv===1?"":"s"} para revisar en Recorrer`); }
   vaciarCola();
 }
@@ -2928,7 +2941,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "62.1 · 27 nov 2026";
+const APP_VERSION = "62.2 · 27 nov 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
