@@ -681,7 +681,8 @@ async function tbCargar(completo){
       db("POST", "rpc/usuarios_admin", null, {}).catch(e => { falta.usuarios_admin = e.status || 0; return null; }),
       G("perfiles", {select:"id,nombre,rol,telefono,creado_en"}),
       G("lotes", {select:"id,propietario,codigo,nombre,cultivo,lat,poligono,fecha_siembra,activo,creado_en", order:"creado_en.asc"}),
-      G("productos_alias", {select:"*", order:"producto.asc"})]) : Promise.resolve(null);
+      G("productos_alias", {select:"*", order:"producto.asc"}),
+      db("GET", "empresa_miembros", {select:"empresa_id,usuario,rol,activo"}).catch(() => null), db("GET", "empresas", {select:"id,nombre"}).catch(() => null)]) : Promise.resolve(null);
     const [problemas, registros, planillas0, trans, recon, monit, polin, libreta, wa0, rig, lentasR] = await Promise.all([
       G("problemas", {select:"*", order:"ultima_vez.desc", limit:"300"}),
       G("registros", {select:"id,lote_id,usuario,fecha,tipo,texto,fuente,archivo,creado_en", order:"creado_en.desc", limit:"200"}),
@@ -700,8 +701,8 @@ async function tbCargar(completo){
     if(!planillas && falta.planillas === 400){ delete falta.planillas; falta.subido_por = 400; planillas = await G("planillas", {select: selP, order:"creado_en.desc", limit:"200"}); }   // sin el esquema v24 no existe «subido_por»
     if(!registros && !planillas && !rig) throw new Error("la nube no respondió");
     const antes = TB || {};
-    const [usuarios, perfiles, lotes, alias] = lentasR || [antes.usuarios, antes.perfiles, antes.lotes, antes.alias];
-    TB = {usuarios: usuarios || null, perfiles: perfiles || antes.perfiles || [], lotes: lotes || antes.lotes || [], alias: alias || null, problemas: problemas || null, registros: registros || [], planillas: planillas || [], trans: trans || [],
+    const [usuarios, perfiles, lotes, alias, miembros, empresas] = lentasR || [antes.usuarios, antes.perfiles, antes.lotes, antes.alias, antes.miembros, antes.empresas];
+    TB = {usuarios: usuarios || null, perfiles: perfiles || antes.perfiles || [], lotes: lotes || antes.lotes || [], alias: alias || null, miembros: miembros || antes.miembros || [], empresas: empresas || antes.empresas || [], problemas: problemas || null, registros: registros || [], planillas: planillas || [], trans: trans || [],
           recon: recon || [], monit: monit || [], polin: polin || [], libreta: libreta || [], wa: wa || [], rig: (rig || [])[0] || null, falta: Object.assign({}, lentasR ? {} : (antes.faltaLenta || {}), falta)};
     if(lentasR){ TB.faltaLenta = {}; ["usuarios_admin","perfiles","lotes","productos_alias"].forEach(k => { if(k in falta) TB.faltaLenta[k] = falta[k]; }); tbCompleto = Date.now(); }
     else TB.faltaLenta = antes.faltaLenta || {};
@@ -714,6 +715,9 @@ function tbPersona(uid){ const p = ((TB && TB.perfiles) || []).find(x => x.id ==
   return {id: uid, nombre: p.nombre || "", correo: u.correo || "", rol: p.rol || "productor", telefono: p.telefono || "", alta: u.creado_en || p.creado_en || null, ingreso: u.ultimo_ingreso || null}; }
 function tbNombre(uid){ if(!uid) return "el motor"; const p = tbPersona(uid); return p.nombre || p.correo || `sin nombre (${String(uid).slice(0,4)})`; }
 function tbLote(id){ const l = ((TB && TB.lotes) || []).find(x => x.id === id); return l ? l.nombre : ""; }
+/* v6: el visitador y el directivo de una empresa no tienen lotes propios (trabajan sobre los de la empresa): no son «una cuenta sin lote» */
+function tbEnEmpresa(uid){ const m = ((TB && TB.miembros) || []).find(x => x.usuario === uid && x.activo !== false && (x.rol === "visitador" || x.rol === "directivo")); if(!m) return null;
+  const e = ((TB && TB.empresas) || []).find(x => x.id === m.empresa_id); return {rol: m.rol, empresa: e ? String(e.nombre || "") : ""}; }
 
 // v4 · gente de afuera: el nombre que un número sin cuenta tiene puesto en WhatsApp. Lo escribe esa persona: aquí es solo texto (se dibuja siempre con esc()).
 const tbNombreWa = de => { const m = ((TB && TB.wa) || []).find(x => x.de === de && x.nombre_wa); return m ? String(m.nombre_wa).replace(/\s+/g, " ").trim().slice(0, 60) : ""; };
@@ -764,13 +768,13 @@ function tbTrabas(verResueltos){
     pon(m.estado === "error" || insiste ? "medio" : "bajo", "WhatsApp", T[0], T[1], m.recibido_en, {persona: m.usuario || ""}); });
   if(TB.usuarios) TB.usuarios.forEach(u => { const p = tbPersona(u.id); if(p.rol === "admin") return; const lotes = TB.lotes.filter(l => l.propietario === u.id && l.activo !== false);
     if(!u.ultimo_ingreso){ if(tbEdadMin(u.creado_en) > 3*1440) pon("bajo", "Persona", `${p.nombre || p.correo} fue invitado y nunca entró`, `Cuenta creada el ${tbFecha(u.creado_en)}.`, u.creado_en, {persona: u.id}); return; }
-    if(!lotes.length && tbEdadMin(u.creado_en) > 1440) pon("bajo", "Persona", `${p.nombre || p.correo} entró y todavía no tiene ningún lote`, `Último ingreso ${tbHace(u.ultimo_ingreso)}. Sin lote no puede registrar nada ni recibir reporte.`, u.ultimo_ingreso, {persona: u.id});
+    if(!lotes.length && tbEdadMin(u.creado_en) > 1440 && !tbEnEmpresa(u.id)) pon("bajo", "Persona", `${p.nombre || p.correo} entró y todavía no tiene ningún lote`, `Último ingreso ${tbHace(u.ultimo_ingreso)}. Sin lote no puede registrar nada ni recibir reporte.`, u.ultimo_ingreso, {persona: u.id});
     const faltas = lotes.map(l => { const f = []; if(l.lat == null) f.push("sin ubicación"); else if(!l.poligono) f.push("sin el borde marcado"); if(!l.fecha_siembra) f.push("sin fecha de siembra"); return f.length ? `«${l.nombre}» ${f.join(" y ")}` : ""; }).filter(Boolean);
     if(faltas.length) pon("bajo", "Lote", `${p.nombre || p.correo}: ${faltas.slice(0, 3).join("; ")}${faltas.length > 3 ? ` y ${faltas.length - 3} más` : ""}`, "Sin ubicación el motor no calcula clima ni riesgo; sin borde no hay verdor por satélite; sin fecha de siembra no hay etapa del cultivo.", lotes[0].creado_en, {persona: u.id}); });
   (TB.problemas || []).forEach(p => { if(p.resuelto_en && !verResueltos) return; const rig2 = p.origen === "rig";
-    const gr = p.resuelto_en ? "bajo" : rig2 || p.tipo === "reporte" ? "alto" : "medio";
+    const gr = p.resuelto_en ? "bajo" : rig2 && p.tipo === "aviso" ? "medio" : rig2 || p.tipo === "reporte" ? "alto" : "medio";
     const tit = rig2 ? p.texto : p.tipo === "reporte" ? `${tbNombre(p.usuario)} avisa: ${p.texto}` : `A ${tbNombre(p.usuario)} le falló la ${p.origen === "web" ? "web" : "app"}: ${p.texto}`;
-    const det = `${p.veces > 1 ? `${p.veces} veces · la última ` : ""}${tbHace(p.ultima_vez || p.creado_en)}${p.version ? " · versión " + p.version : ""}${tbLote(p.lote_id) ? " · lote " + tbLote(p.lote_id) : ""}${p.resuelto_en ? ` · ${p.nota === "ignorar" ? "silenciado (no se vuelve a avisar)" : "resuelto"} ${tbHace(p.resuelto_en)} por ${tbNombre(p.resuelto_por)}` : ""}`;
+    const det = `${p.veces > 1 ? `${p.veces} veces · la última ` : ""}${tbHace(p.ultima_vez || p.creado_en)}${p.version ? " · versión " + p.version : ""}${tbLote(p.lote_id) ? " · lote " + tbLote(p.lote_id) : ""}${p.resuelto_en ? ` · ${p.nota === "ignorar" ? "silenciado (no se vuelve a avisar)" : rig2 && !p.resuelto_por ? "cerrado por el motor" : "resuelto"} ${tbHace(p.resuelto_en)}${p.resuelto_por || !rig2 ? " por " + tbNombre(p.resuelto_por) : ""}${p.nota && p.nota !== "ignorar" ? " · " + String(p.nota).slice(0, 300) : ""}` : ""}`;
     pon(gr, rig2 ? "Motor" : p.tipo === "reporte" ? "Avisó" : p.origen === "web" ? "Web" : "App", tit.slice(0, 260), det, p.ultima_vez || p.creado_en, {id: p.id, hecho: !!p.resuelto_en, rig: rig2, persona: p.usuario || "", crudo: p.detalle && Object.keys(p.detalle).length ? p.detalle : null}); });
   const orden = {alto: 0, medio: 1, bajo: 2}; return out.sort((a, b) => (a.hecho ? 1 : 0) - (b.hecho ? 1 : 0) || orden[a.gr] - orden[b.gr] || (a.peso || 0) - (b.peso || 0) || b.ms - a.ms);       // primero si el motor está parado; después lo más reciente
 }
@@ -808,10 +812,10 @@ function renderTablero(){
   tbConocidos = new Set(act.map(a => a.id));
   // --- personas
   const base = TB.usuarios ? TB.usuarios.map(u => u.id) : TB.perfiles.map(p => p.id); const hace7 = Date.now() - 7*TB_DIA;
-  const filas = base.map(id => { const p = tbPersona(id), suyos = act.filter(a => a.usuario === id && a.clase !== "ingreso" && a.clase !== "lote"); return {p, lotes: TB.lotes.filter(l => l.propietario === id && l.activo !== false).length, ultima: suyos[0] ? suyos[0].t : null, n7: suyos.filter(a => a.ms >= hace7).length, trabas: abiertas.filter(t => t.persona === id).length}; })
+  const filas = base.map(id => { const p = tbPersona(id), suyos = act.filter(a => a.usuario === id && a.clase !== "ingreso" && a.clase !== "lote"); return {p, emp: tbEnEmpresa(id), lotes: TB.lotes.filter(l => l.propietario === id && l.activo !== false).length, ultima: suyos[0] ? suyos[0].t : null, n7: suyos.filter(a => a.ms >= hace7).length, trabas: abiertas.filter(t => t.persona === id).length}; })
     .sort((a, b) => tbMs(b.ultima || b.p.ingreso) - tbMs(a.ultima || a.p.ingreso));
   $("#tb-personas-meta").textContent = `${filas.length} cuenta${filas.length === 1 ? "" : "s"}${TB.usuarios ? "" : " (sin correos: falta schema_v24.sql)"}`;
-  $("#tb-personas tbody").innerHTML = filas.map(f => `<tr data-persona="${esc(f.p.id)}"${tbFiltro.persona === f.p.id ? ' class="sel"' : ""}><td><b>${esc(f.p.nombre || f.p.correo || "sin nombre")}</b>${f.p.rol !== "productor" ? ` <span class="estado">${esc(f.p.rol)}</span>` : ""}${f.trabas ? ` <span class="estado warn">${f.trabas} traba${f.trabas === 1 ? "" : "s"}</span>` : ""}<span class="cor">${esc(f.p.nombre && f.p.correo ? f.p.correo : "")}</span></td><td>${f.lotes}</td><td class="small">${esc(TB.usuarios ? tbHace(f.p.ingreso) : "—")}</td><td class="small">${esc(f.ultima ? tbHace(f.ultima) : "nunca")}</td><td>${f.n7}</td></tr>`).join("") || `<tr><td colspan="5" class="vacio">Sin cuentas para mostrar.</td></tr>`;
+  $("#tb-personas tbody").innerHTML = filas.map(f => `<tr data-persona="${esc(f.p.id)}"${tbFiltro.persona === f.p.id ? ' class="sel"' : ""}><td><b>${esc(f.p.nombre || f.p.correo || "sin nombre")}</b>${f.p.rol !== "productor" ? ` <span class="estado">${esc(f.p.rol)}</span>` : ""}${f.emp ? ` <span class="estado" data-tb-emp>${esc(f.emp.rol)}${f.emp.empresa ? " · " + esc(f.emp.empresa) : ""}</span>` : ""}${f.trabas ? ` <span class="estado warn">${f.trabas} traba${f.trabas === 1 ? "" : "s"}</span>` : ""}<span class="cor">${esc(f.p.nombre && f.p.correo ? f.p.correo : "")}</span></td><td>${f.lotes}</td><td class="small">${esc(TB.usuarios ? tbHace(f.p.ingreso) : "—")}</td><td class="small">${esc(f.ultima ? tbHace(f.ultima) : "nunca")}</td><td>${f.n7}</td></tr>`).join("") || `<tr><td colspan="5" class="vacio">Sin cuentas para mostrar.</td></tr>`;
   // --- subir por un cliente
   const up = $("#tb-up-persona"), antes = up.value; up.innerHTML = `<option value="">elija la persona</option>` + filas.filter(f => f.p.rol !== "admin").map(f => `<option value="${esc(f.p.id)}">${esc(f.p.nombre || f.p.correo || "sin nombre")}${f.p.nombre && f.p.correo ? " · " + esc(f.p.correo) : ""}</option>`).join(""); up.value = filas.some(f => f.p.id === antes) ? antes : ""; tbLotesDe();
   $("#tb-subir-card").style.opacity = falta.subido_por ? ".55" : "";
@@ -866,7 +870,7 @@ document.addEventListener("click", async e => {
   const qt = e.target.closest("[data-tb-alias-quitar]"); if(qt){ qt.disabled = true; try{ await db("DELETE", "productos_alias", {alias: "eq." + qt.dataset.tbAliasQuitar}, null, "return=minimal"); toast("Equivalencia quitada"); await tbAliasRecargar(); }catch(err){ toast("No se pudo quitar: " + String(err.message || err).slice(0, 80)); qt.disabled = false; } }
 });
 
-function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 5 · 30 nov 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
+function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 6 · 30 nov 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
   const p = perfil || {}; $("#cu-wa").innerHTML = [["WhatsApp", p.whatsapp || p.telefono_whatsapp ? "configurado en la app" : "no configurado (Ajustes → WhatsApp en la app)"], ["Avisos al teléfono", "se activan desde la app, en Ajustes → Avisos"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join(""); }
 
 /* ============================== Mapa de la empresa (v5 · 30 nov 2026) ==============================
