@@ -114,6 +114,26 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
 .tb-form{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px} @media (max-width:900px){.tb-form{grid-template-columns:1fr}}
 .tb-form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)} .tb-form select,.tb-form input{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;min-width:0;width:100%}
 .tb-par{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;font-size:14px}
+/* ---------- Mapa de la empresa (v5) ---------- */
+.em-dos{display:grid;gap:14px;grid-template-columns:minmax(0,2.2fr) minmax(270px,1fr);align-items:start} @media (max-width:1000px){.em-dos{grid-template-columns:1fr}}
+.em-lotes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.em-lote{cursor:pointer;text-align:left;border:0;display:flex;flex-direction:column;gap:8px;color:var(--fg)} .em-lote:hover,.em-lote:focus-visible{outline:2px solid var(--accent)} .em-lote .n{font-size:17px;font-weight:700;color:var(--ink)}
+.em-mini{display:block;width:100%;aspect-ratio:10/7;border-radius:12px;background:var(--surface-2)}
+.em-barra{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line)} .em-barra i{display:block;height:100%}
+.em-nota.mal{color:#9C1F18} .em-nota.pend{color:#7A5200} .em-nota.sinev{color:#3F4E63} .em-nota.ok{color:#1F6B43}
+.em-campo{align-self:flex-start;font-size:12px;font-weight:600;color:#5A3A00;background:var(--ocre-bg);border-radius:8px;padding:4px 8px}
+.em-tema{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;font-size:15px}
+.em-tema[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.em-tema small{min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:99px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;background:#B3261E;color:#fff} .em-tema[aria-pressed="true"] small{background:#fff;color:#9C1F18}
+.em-modo{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;font-size:14px} .em-modo[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.em-lado{display:flex;flex-direction:column;gap:6px} .em-lado .em-tema{width:100%} .em-lado .em-modo{flex:1 1 120px;font-size:13px;padding:8px 10px}
+.em-ley{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-right:8px}
+.em-g{width:24px;height:24px;box-sizing:border-box;border-radius:50%;display:inline-grid;place-items:center;flex:none;font-size:12px;font-weight:800;line-height:1;font-style:normal}
+.em-g.ok{background:#1F7A49;border:2px solid #1F7A49;color:#fff} .em-g.pend{background:#F2C14E;border:2px solid #8A6200;color:#3D2E00} .em-g.mal{background:#B3261E;border:2px solid #B3261E;color:#fff;border-radius:24%} .em-g.falta{background:#fff;border:3px solid #B3261E;color:#B3261E} .em-g.sinev{background:#5B6B82;border:2px solid #5B6B82;color:#fff}
+.em-g.n0{background:#D7DED9;border:2px solid #8E9A93;color:#22332A} .em-g.n1{background:#9CD3AE;border:2px solid #4E9B6A;color:#143D26} .em-g.n2{background:#E0A526;border:2px solid #9A6C00;color:#3D2E00} .em-g.n3{background:#B3261E;border:2px solid #B3261E;color:#fff} .em-g.nx{background:#fff;border:2px dashed #6E7B73;color:#4E6157}
+.em-g.gr{width:30px;height:30px;font-size:14px;box-shadow:0 0 0 2px #fff,0 1px 6px rgba(0,0,0,.65);cursor:pointer} .em-g.gr.sel{box-shadow:0 0 0 3px #fff,0 0 0 7px #14241C,0 0 0 9px #fff}
+.leaflet-tooltip.em-etq{background:rgba(255,255,255,.8);border:0;box-shadow:none;padding:1px 7px;font-size:11.5px;font-weight:600;color:#22332A;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .leaflet-tooltip.em-etq::before{display:none}
+.em-fila{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);padding:10px 4px;min-height:48px} .em-fila.sel{background:var(--accent-bg)} .em-fila b{display:block;font-size:14px} .em-fila .d{display:block;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -135,6 +155,8 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
     <button data-sec="archivos"><svg viewBox="0 0 24 24"><path d="M4 7h5l2 2h9v10H4z"/><path d="M12 11v6M9 14l3-3 3 3"/></svg>Archivos</button>
     <button data-sec="reportes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg>Reportes PDF</button>
     <button data-sec="alertas"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Alertas<small id="nav-alertas" hidden></small></button>
+    <div class="grupo">Empresa</div>
+    <button data-sec="empresa" id="nav-empresa"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg><span id="nav-empresa-txt">Mapa de la empresa</span></button>
     <div class="grupo" id="grupo-equipo" hidden>Equipo</div>
     <button data-sec="tablero" id="nav-tablero" hidden><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 2 4-5"/><path d="M9 21h6"/></svg>Tablero de control<small id="nav-trabas" hidden></small></button>
     <button data-sec="panel" id="nav-panel" hidden><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg>Panel del agrónomo<small id="nav-cola" hidden></small></button>
@@ -247,6 +269,22 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
       <p class="note">Lo que el agrónomo confirma, corrige o descarta queda en una tabla aparte: es el conjunto reservado con el que el motor mide si avisó a tiempo. Nunca se usa para entrenar. Las recetas nacen como borrador del motor o del agrónomo y el productor solo ve las firmadas; dosis siempre dentro de etiqueta.</p>
     </section>
 
+    <section class="vista" id="sec-empresa">
+      <div class="cab-sec"><div><span class="eyebrow" id="em-eyebrow">Empresa</span><h1 id="em-h1">Mapa de la empresa</h1><p id="em-sub"></p></div><div class="row"><select id="em-empresa" aria-label="Empresa" hidden style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)"></select><button class="btn sec" id="em-actualizar">Actualizar</button></div></div>
+      <div class="row" id="em-barra"><div class="row" id="em-temas"></div><span style="flex:1"></span><div class="row" id="em-modos"></div></div>
+      <div class="row" id="em-plagas" hidden></div>
+      <div class="card borde"><div class="row" id="em-leyenda"></div><div class="row between" style="margin-top:10px"><span class="small" id="em-regla"></span><button class="link small" id="em-regla-btn">cambiar cada cuánto toca</button></div><div id="em-regla-ed" hidden></div><p class="note">PRELIMINAR, sin calibrar. «Validado» quiere decir que lo anotado coincide con lo que el motor (RIG) leyó en la foto, con los conteos y con el lugar donde se cargó; no reemplaza la revisión del agrónomo. Lo anotado sin foto queda «sin evidencia».</p></div>
+      <div class="em-dos" id="em-grid"><div class="em-lotes" id="em-lotes"></div><div class="card"><span class="eyebrow">Para mirar primero</span><div id="em-primero" style="margin-top:6px"></div></div></div>
+      <div class="em-dos" id="em-lote" hidden>
+        <div class="card" style="padding:10px"><div class="row between" style="padding:4px 6px 10px"><button class="btn sec sm" id="em-volver">‹ Todos los lotes</button><div><b id="em-lt-nombre" style="font-size:17px"></b> <span class="small muted" id="em-lt-sub"></span></div><button class="link small" id="em-lt-ir" data-lote="" data-ir2="lote">ver en «Lote y mapas» ›</button></div><div class="mapa" id="em-mapa"></div><p class="note" id="em-lt-nota"></p></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card"><span class="eyebrow">Qué revisar</span><div class="em-lado" id="em-temas-lado" style="margin-top:8px"></div><div class="row" id="em-modos-lado" style="margin-top:8px"></div></div>
+          <div class="card" id="em-ficha" hidden style="outline:2px solid var(--accent)"></div>
+          <div class="card"><span class="eyebrow">Lo que hay, lo peor primero</span><div id="em-filas" style="margin-top:6px"></div></div>
+        </div>
+      </div>
+    </section>
+
     <section class="vista" id="sec-cuenta">
       <div class="cab-sec"><div><span class="eyebrow">Cuenta</span><h1>Su cuenta y su teléfono</h1></div></div>
       <div class="grid g2"><div class="card"><span class="eyebrow">Sesión</span><div class="kv" id="cu-kv" style="margin-top:8px"></div><div class="row" style="margin-top:12px"><button class="btn sec" id="cu-salir">Cerrar sesión</button></div></div>
@@ -351,7 +389,7 @@ function tensioNivel(v){ if(v==null || isNaN(+v)) return null; v = +v; return v 
 
 /* ============================== sesión / arranque ============================== */
 function mostrarLogin(on){ $("#login").hidden = !on; }
-function cerrarSesion(silencio){ sesGuardar(null); perfil = null; D = {}; LOTES = []; clearInterval(tbTimer); TB = null; $("#nav-tablero").hidden = true; if(!silencio) toast("Sesión cerrada"); $("#who").textContent = ""; $("#salir").hidden = true; mostrarLogin(true); }
+function cerrarSesion(silencio){ sesGuardar(null); perfil = null; D = {}; LOTES = []; emReset(); clearInterval(tbTimer); TB = null; $("#nav-tablero").hidden = true; if(!silencio) toast("Sesión cerrada"); $("#who").textContent = ""; $("#salir").hidden = true; mostrarLogin(true); }
 $("#lg-enviar").addEventListener("click", async () => { const email = $("#lg-email").value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("#lg-msg").textContent = "Escriba el correo con el que fue invitado."; return; } $("#lg-enviar").disabled = true; $("#lg-msg").textContent = "Enviando…";
   try{ await authPost("otp", {email, create_user:false}); $("#lg-1").hidden = true; $("#lg-2").hidden = false; $("#lg-msg2").textContent = `Revise el correo de ${email} (también en spam) y escriba el código.`; $("#lg-code").focus(); }
   catch(e){ $("#lg-msg").textContent = /signups? not allowed|not found|invalid/i.test(e.message) ? "Ese correo no está invitado todavía: pídale la invitación a Engram." : "No se pudo enviar el código: " + e.message; }
@@ -369,13 +407,13 @@ async function arrancar(){
   $("#grupo-equipo").hidden = !esEquipo(); $("#nav-panel").hidden = !esEquipo(); $("#nav-tablero").hidden = !esEquipo(); tbArrancar();
   renderLoteSel(); renderTodo(); const h = (location.hash||"").replace("#","").split("/")[0]; ir(SECS.includes(h) ? h : "inicio", true);
 }
-const SECS = ["inicio","lote","bitacora","semana","memoria","archivos","reportes","alertas","tablero","panel","cuenta"];
-function ir(sec, silencio){ if(!SECS.includes(sec)) sec = "inicio"; if((sec === "panel" || sec === "tablero") && !esEquipo()) sec = "inicio"; $$(".vista").forEach(s => s.classList.toggle("on", s.id === "sec-" + sec)); $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.sec === sec)); try{ history.replaceState(null, "", "#" + sec + (loteSel ? "/" + loteSel.id : "")); }catch(e){} if(!silencio) window.scrollTo({top:0}); if(sec === "lote") setTimeout(renderMapaLote, 50); }
+const SECS = ["inicio","lote","bitacora","semana","memoria","archivos","reportes","alertas","empresa","tablero","panel","cuenta"];
+function ir(sec, silencio){ if(!SECS.includes(sec)) sec = "inicio"; if((sec === "panel" || sec === "tablero") && !esEquipo()) sec = "inicio"; $$(".vista").forEach(s => s.classList.toggle("on", s.id === "sec-" + sec)); $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.sec === sec)); try{ history.replaceState(null, "", "#" + sec + (loteSel ? "/" + loteSel.id : "")); }catch(e){} if(!silencio) window.scrollTo({top:0}); if(sec === "lote") setTimeout(renderMapaLote, 50); if(sec === "empresa") setTimeout(emAlAbrir, 50); }
 $$("#nav button").forEach(b => b.addEventListener("click", () => ir(b.dataset.sec)));
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if(b) ir(b.dataset.ir); const lt = e.target.closest("[data-lote]"); if(lt){ loteSel = loteDe(lt.dataset.lote) || loteSel; $("#lote-sel").value = loteSel ? loteSel.id : ""; renderTodo(); if(lt.dataset.ir2) ir(lt.dataset.ir2); } });
 function renderLoteSel(){ const s = $("#lote-sel"); s.hidden = !LOTES.length; s.innerHTML = LOTES.map(l => `<option value="${esc(l.id)}">${esc(l.nombre)} · ${esc(CULTIVO[l.cultivo]||l.cultivo||"")}</option>`).join(""); if(loteSel) s.value = loteSel.id; }
 $("#lote-sel").addEventListener("change", () => { loteSel = loteDe($("#lote-sel").value) || loteSel; renderTodo(); });
-function renderTodo(){ renderInicio(); renderLote(); renderBitacora(true); renderSemana(); renderMemoria(); renderArchivos(); renderReportes(); renderAlertas(); renderPanel(); renderCuenta(); renderTablero(); }
+function renderTodo(){ renderInicio(); renderLote(); renderBitacora(true); renderSemana(); renderMemoria(); renderArchivos(); renderReportes(); renderAlertas(); renderPanel(); renderCuenta(); renderTablero(); renderEmpresa(); }
 
 /* ============================== Inicio ============================== */
 function renderInicio(){
@@ -416,7 +454,7 @@ function renderLote(){
   // polinización
   const po = D.polin.filter(p => p.lote_id === l.id); const card = $("#lt-polin-card"); card.hidden = !po.length;
   if(po.length){ const porSector = {}; po.forEach(p => { const k = p.sector || p.punto_id || "lote"; if(!porSector[k] || String(p.fecha) > String(porSector[k].fecha)) porSector[k] = p; });
-    $("#lt-polin").innerHTML = `<div class="tw"><table><thead><tr><th>Sector / punto</th><th>Fecha</th><th>Flores</th><th>Con marca</th><th>%</th><th>Nivel</th></tr></thead><tbody>${Object.entries(porSector).map(([k,p]) => { const pct = p.pct!=null ? Math.round(p.pct) : (p.flores ? Math.round(100*(p.marca||0)/p.flores) : null); const niv = p.nivel || (pct==null ? "" : pct >= 80 ? "bueno" : pct >= 60 ? "regular" : "bajo"); return `<tr><td>${esc(k)}</td><td>${esc(fmtD(p.fecha))}</td><td>${p.flores ?? "—"}</td><td>${p.marca ?? "—"}</td><td><b>${pct==null ? "—" : pct + " %"}</b></td><td><span class="lvl ${esc(niv)}">${esc(niv)}</span></td></tr>`; }).join("")}</tbody></table></div><p class="note">≥ 80 % bueno · 60–80 % regular · &lt; 60 % bajo (PRELIMINAR, práctica de invernadero). Con foto, el motor cuenta con señal.</p>`; }
+    $("#lt-polin").innerHTML = `<div class="tw"><table><thead><tr><th>Sector / punto</th><th>Fecha</th><th>Flores</th><th>Con marca</th><th>%</th><th>Nivel</th></tr></thead><tbody>${Object.entries(porSector).map(([k,p]) => { const fl = p.flores_revisadas ?? p.flores, mk = p.flores_con_marca ?? p.marca, pc = p.pct_marca ?? p.pct; const pct = pc!=null ? Math.round(pc) : (fl ? Math.round(100*(mk||0)/fl) : null); const niv = p.nivel || (pct==null ? "" : pct >= 80 ? "bueno" : pct >= 60 ? "regular" : "bajo"); return `<tr><td>${esc(k)}</td><td>${esc(fmtD(p.fecha))}</td><td>${fl ?? "—"}</td><td>${mk ?? "—"}</td><td><b>${pct==null ? "—" : pct + " %"}</b></td><td><span class="lvl ${esc(niv)}">${esc(niv)}</span></td></tr>`; }).join("")}</tbody></table></div><p class="note">≥ 80 % bueno · 60–80 % regular · &lt; 60 % bajo (PRELIMINAR, práctica de invernadero). Con foto, el motor cuenta con señal.</p>`; }
   if($("#sec-lote").classList.contains("on")) renderMapaLote();
 }
 function areaHa(poly){ let a = 0; const n = poly.length; const lat0 = poly.reduce((s,p) => s + p[0], 0)/n; const kx = 111320*Math.cos(lat0*Math.PI/180), ky = 111320; for(let i=0;i<n;i++){ const [y1,x1] = poly[i], [y2,x2] = poly[(i+1)%n]; a += (x1*kx)*(y2*ky) - (x2*kx)*(y1*ky); } return Math.abs(a)/2/10000; }
@@ -426,12 +464,12 @@ function renderMapaLote(){
   capas.forEach(c => mapa.removeLayer(c)); capas = []; if(capaVerdor){ mapa.removeLayer(capaVerdor); capaVerdor = null; }
   let bounds = null; const add = c => { c.addTo(mapa); capas.push(c); return c; };
   if(l.poligono){ const pg = add(L.polygon(l.poligono, {color:"#F2B544", weight:3, fillColor:"#F2B544", fillOpacity:.12})); bounds = pg.getBounds(); }
-  if(capasOn.parcelas){ D.parcelas.filter(p => p.lote_id === l.id && p.poligono && p.poligono.length >= 3).forEach(p => { const pg = add(L.polygon(p.poligono, {color:"#fff", weight:1.5, dashArray:"5 4", fill:false})); pg.bindTooltip(p.nombre, {permanent:true, direction:"center", className:"", opacity:.9}); if(!bounds) bounds = pg.getBounds(); }); }
+  if(capasOn.parcelas){ D.parcelas.filter(p => p.lote_id === l.id && p.poligono && p.poligono.length >= 3).forEach(p => { const pg = add(L.polygon(p.poligono, {color:"#fff", weight:1.5, dashArray:"5 4", fill:false})); pg.bindTooltip(esc(p.nombre), {permanent:true, direction:"center", className:"", opacity:.9}); if(!bounds) bounds = pg.getBounds(); }); }
   if(capasOn.puntos){ const est = D.plEstado.filter(p => p.lote_id === l.id).sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)))[0]; const mons = D.monit.filter(m => m.lote_id === l.id && m.lat!=null && m.lon!=null);
     const nivelPunto = {}; mons.forEach(m => { const k = m.punto_id || `${m.lat},${m.lon}`; if(!nivelPunto[k] || String(m.fecha) > nivelPunto[k].f) nivelPunto[k] = {n:m.nivel_final||m.nivel_motor||m.nivel_productor||0, f:String(m.fecha)}; });
-    (est && est.puntos_muestreo || []).forEach(p => { const np = nivelPunto[p.id]; add(L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div class="pt ${np ? "n" + np.n : ""}">${esc(p.id)}</div>`, iconSize:[26,26], iconAnchor:[13,13]})}).bindTooltip(`${p.id}${p.clase ? " · " + p.clase : ""}${np ? ` · ${NIVEL_TXT[np.n]} (${fmtD(np.f)})` : " · sin contar"}`)); });
-    if(!(est && (est.puntos_muestreo||[]).length)) mons.slice(0, 60).forEach(m => { add(L.circleMarker([m.lat, m.lon], {radius:6, color:"#fff", weight:1.5, fillColor:["#999","#2E8B57","#D99A2B","#C8372D"][m.nivel_final||m.nivel_motor||0], fillOpacity:.95})).bindTooltip(`${m.plaga||""} · ${NIVEL_TXT[m.nivel_final||m.nivel_motor||0]} · ${fmtD(m.fecha)}`); }); }
-  if(capasOn.sensores){ D.sensores.filter(s => s.lote_id === l.id && s.lat!=null && s.lon!=null).forEach(s => { const x = D.lecturas.filter(r => r.sensor_id === s.id)[0]; add(L.marker([s.lat, s.lon], {icon: L.divIcon({className:"", html:`<div class="pt ${s.tipo==="trampa" ? "trampa" : "pin"}"><span>${s.tipo==="trampa" ? "▦" : "◎"}</span></div>`, iconSize:[26,26], iconAnchor:[13,24]})}).bindTooltip(`${s.nombre}${x ? ` · ${num(x.valor,1)} ${s.unidad||""} (${fmtDT(x.fecha)})` : ""}`)); }); }
+    (est && est.puntos_muestreo || []).forEach(p => { const np = nivelPunto[p.id]; add(L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div class="pt ${np ? "n" + np.n : ""}">${esc(p.id)}</div>`, iconSize:[26,26], iconAnchor:[13,13]})}).bindTooltip(`${esc(p.id)}${p.clase ? " · " + esc(p.clase) : ""}${np ? ` · ${NIVEL_TXT[np.n]} (${fmtD(np.f)})` : " · sin contar"}`)); });
+    if(!(est && (est.puntos_muestreo||[]).length)) mons.slice(0, 60).forEach(m => { add(L.circleMarker([m.lat, m.lon], {radius:6, color:"#fff", weight:1.5, fillColor:["#999","#2E8B57","#D99A2B","#C8372D"][m.nivel_final||m.nivel_motor||0], fillOpacity:.95})).bindTooltip(`${esc(m.plaga||"")} · ${NIVEL_TXT[m.nivel_final||m.nivel_motor||0]} · ${fmtD(m.fecha)}`); }); }
+  if(capasOn.sensores){ D.sensores.filter(s => s.lote_id === l.id && s.lat!=null && s.lon!=null).forEach(s => { const x = D.lecturas.filter(r => r.sensor_id === s.id)[0]; add(L.marker([s.lat, s.lon], {icon: L.divIcon({className:"", html:`<div class="pt ${s.tipo==="trampa" ? "trampa" : "pin"}"><span>${s.tipo==="trampa" ? "▦" : "◎"}</span></div>`, iconSize:[26,26], iconAnchor:[13,24]})}).bindTooltip(`${esc(s.nombre)}${x ? ` · ${num(x.valor,1)} ${esc(s.unidad||"")} (${fmtDT(x.fecha)})` : ""}`)); }); }
   if(capasOn.verdor && l.verdor && l.verdor.imagen && l.verdor.imagen.bounds && (l.verdor.imagen.url || l.verdor.imagen.ruta)){ const img = l.verdor.imagen; (img.url ? Promise.resolve(img.url) : urlFirmada(img.ruta)).then(u => { if(!capasOn.verdor) return; capaVerdor = L.imageOverlay(u, img.bounds, {opacity:.85, interactive:false}).addTo(mapa); }).catch(() => toast("No se pudo cargar la imagen del satélite")); }
   if(!bounds && l.lat!=null && l.lon!=null){ add(L.circleMarker([l.lat, l.lon], {radius:8, color:"#fff", fillColor:"#F2B544", fillOpacity:1})); mapa.setView([l.lat, l.lon], 15); } else if(bounds){ mapa.fitBounds(bounds, {padding:[30,30]}); } else { mapa.setView([23.6, -102.5], 5); }
   setTimeout(() => { try{ mapa.invalidateSize(); if(bounds) mapa.fitBounds(bounds, {padding:[30,30]}); }catch(e){} }, 200);
@@ -828,8 +866,378 @@ document.addEventListener("click", async e => {
   const qt = e.target.closest("[data-tb-alias-quitar]"); if(qt){ qt.disabled = true; try{ await db("DELETE", "productos_alias", {alias: "eq." + qt.dataset.tbAliasQuitar}, null, "return=minimal"); toast("Equivalencia quitada"); await tbAliasRecargar(); }catch(err){ toast("No se pudo quitar: " + String(err.message || err).slice(0, 80)); qt.disabled = false; } }
 });
 
-function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 4 · 24 nov 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
+function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 5 · 30 nov 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
   const p = perfil || {}; $("#cu-wa").innerHTML = [["WhatsApp", p.whatsapp || p.telefono_whatsapp ? "configurado en la app" : "no configurado (Ajustes → WhatsApp en la app)"], ["Avisos al teléfono", "se activan desde la app, en Ajustes → Avisos"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join(""); }
+
+/* ============================== Mapa de la empresa (v5 · 30 nov 2026) ==============================
+   SOLO LECTURA. Para cada lote y cada tema arma «puntos»: lo que se esperaba y lo que se registró, cada uno con un estado:
+     ok = validado · pend = por validar o en recorrido · mal = no coincide · falta = sin registrar · sinev = sin evidencia
+   PRELIMINAR, sin calibrar. «Validado» compara lo anotado con lo que el RIG leyó en la foto, con los conteos y con el lugar donde se cargó.
+   Las tolerancias son las mismas que usa el motor (sensores.py: 5 unidades o 30 %; flores: 10 puntos; fotos: confianza 0,7; lecturas: 0,5).
+   Todo lo que está entre las dos marcas de abajo es lógica pura (no toca la página): así se prueba sola. */
+/*EM-LOGICA-INICIO*/
+const EM_TEMAS = [
+  {id:"plagas", nombre:"Plagas", uno:"punto", varios:"puntos", dias:7, tareas:["plagas"]},
+  {id:"enfermedades", nombre:"Enfermedades", uno:"revisión", varios:"revisiones", dias:7, tareas:["cultivo"]},
+  {id:"polinizacion", nombre:"Polinización", uno:"colmena o punto", varios:"colmenas y puntos", dias:7, tareas:["polinizacion"]},
+  {id:"riego", nombre:"Riego", uno:"instrumento", varios:"instrumentos", dias:7, tareas:["riego","sensores"]},
+  {id:"cultivo", nombre:"Cultivo", uno:"revisión", varios:"revisiones", dias:14, tareas:["cultivo"]},
+  {id:"visitas", nombre:"Visitas", uno:"visita", varios:"visitas", dias:7, tareas:[]}
+];
+const EM_ORD = ["mal","falta","pend","sinev","ok"], EM_NIV = ["nada","bajo","medio","alto"];
+const EM_EST = {ok:{g:"✓", n:"Validado", v:"En regla"}, pend:{g:"…", n:"Por validar o en recorrido", v:"En curso o por empezar"}, mal:{g:"!", n:"No coincide", v:"Con observación"}, falta:{g:"–", n:"Sin registrar", v:"No hecha"}, sinev:{g:"○", n:"Sin evidencia", v:"Sin ubicación"}};
+const EM_LEJOS_M = 150, EM_CONF_FOTO = 0.7, EM_CONF_LECT = 0.5, EM_TOL_FLOR = 10, EM_TOL_ABS = 5, EM_TOL_REL = 0.3;
+const EM_TAREA_TXT = {plagas:"plagas", polinizacion:"polinización", riego:"riego", sensores:"sensores", cultivo:"cultivo"};
+const emNum = v => v != null && v !== "" && isFinite(+v);
+function emDia(x){ if(!x) return ""; const s = String(x); if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; const d = new Date(s); if(isNaN(d)) return s.slice(0, 10); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function emEdad(x, hoy){ const a = emDia(x), b = emDia(hoy); if(!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return null; const f = s => { const p = s.split("-").map(Number); return Date.UTC(p[0], p[1]-1, p[2]); }; return Math.round((f(b) - f(a))/86400000); }
+function emEnPlazo(x, C, tema){ const e = emEdad(x, C.hoy); return e != null && e >= -1 && e <= C.dias[tema]; }          // -1: lo cargado «mañana» por la diferencia de hora entre el teléfono y quien mira
+function emHora(ts){ const d = new Date(ts); return isNaN(d) ? "" : `${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`; }
+function emDist(la1, lo1, la2, lo2){ const k = Math.PI/180, x = (lo2-lo1)*k*Math.cos((la1+la2)/2*k), y = (la2-la1)*k; return Math.sqrt(x*x + y*y)*6371000; }
+function emDistTxt(m){ return m < 1000 ? `${Math.max(10, Math.round(m/10)*10)} m` : m < 10000 ? `${(m/1000).toFixed(1).replace(".", ",")} km` : `${Math.round(m/1000)} km`; }
+function emPolyOk(p){ return Array.isArray(p) && p.length >= 3 && p.every(v => Array.isArray(v) && emNum(v[0]) && emNum(v[1])); }
+function emCentro(p){ let a = 0, b = 0; p.forEach(v => { a += +v[0]; b += +v[1]; }); return [a/p.length, b/p.length]; }
+function emAdentro(p, lat, lon){ let d = false; for(let i = 0, j = p.length-1; i < p.length; j = i++){ const yi = +p[i][0], xi = +p[i][1], yj = +p[j][0], xj = +p[j][1]; if(((yi > lat) !== (yj > lat)) && (lon < (xj-xi)*(lat-yi)/(yj-yi) + xi)) d = !d; } return d; }
+function emGeo(l, C){
+  const poly = emPolyOk(l.poligono) ? l.poligono : null;
+  const parc = (C.parcelas[l.id] || []).filter(p => emPolyOk(p.poligono)).map(p => ({id:p.id, nombre:String(p.nombre || ""), poly:p.poligono, centro:emCentro(p.poligono)}));
+  const centro = poly ? emCentro(poly) : parc.length ? emCentro(parc.map(p => p.centro)) : (emNum(l.lat) && emNum(l.lon) ? [+l.lat, +l.lon] : null);
+  return {poly, parc, centro};
+}
+function emParcela(g, lat, lon){ if(!emNum(lat) || !emNum(lon)) return null; const p = g.parc.find(q => emAdentro(q.poly, +lat, +lon)); return p ? p.nombre : null; }
+// ¿quedó lejos del lote? metros si sí; 0 si no; null si no se sabe. La misma vara que usa la app con las visitas: fuera del borde y a más de 500 m (o del tamaño del lote) del centro.
+function emLejosLote(lat, lon, l, g){ if(!emNum(lat) || !emNum(lon) || !g.centro) return null; if(g.poly && emAdentro(g.poly, +lat, +lon)) return 0; const m = emDist(+lat, +lon, g.centro[0], g.centro[1]); return m > Math.max(500, Math.sqrt((+l.ha || 0)*10000)) ? m : 0; }
+function emPlagaTxt(c){ return String(c == null ? "" : c).replace(/_/g, " "); }
+function emPct(c){ return Math.round((+c || 0)*100); }
+function emConteos(c){ if(!c || typeof c !== "object") return ""; const xs = Object.keys(c).filter(k => k !== "recorrido" && emNum(c[k])).slice(0, 5).map(k => `${k.replace(/_/g, " ")} ${+c[k]}`); return xs.length ? " · " + xs.join(", ") : ""; }
+function emTensio(v){ return v < 10 ? {n:3, t:"saturado"} : v <= 30 ? {n:0, t:"bien"} : v <= 60 ? {n:2, t:"regar pronto"} : {n:3, t:"seco"}; }       // PRELIMINAR; igual que «Lote y mapas»
+function emVisitaHoy(l, tema, C){
+  const t = (EM_TEMAS.find(x => x.id === tema) || {}).tareas || [];
+  const vs = (C.visitas[l.id] || []).filter(v => emDia(v.fecha) === C.hoy && (v.estado === "en_curso" || v.estado === "pendiente") && (v.tareas || []).some(k => t.includes(k)));
+  return vs.find(v => v.estado === "en_curso") || vs[0] || null;
+}
+// algo que se esperaba y no tiene registro dentro del plazo: rojo, salvo que hoy alguien lo esté recorriendo o lo tenga asignado (amarillo)
+function emSinRegistro(l, tema, C, ultima){
+  const n = C.dias[tema], e = ultima ? emEdad(ultima, C.hoy) : null, v = emVisitaHoy(l, tema, C);
+  const antes = e == null ? "Nunca se registró" : `Último registro hace ${e} día${e === 1 ? "" : "s"}`;
+  if(v && v.estado === "en_curso") return {est:"pend", det:`En recorrido ahora: ${C.nombre(v.visitador) || "el visitador"} todavía no terminó la visita. ${antes}.`};
+  if(v) return {est:"pend", det:`Hay una visita asignada para hoy (${C.nombre(v.visitador) || "visitador"}); todavía no empezó. ${antes}.`};
+  return {est:"falta", det:`${antes} (toca cada ${n} día${n === 1 ? "" : "s"}).`};
+}
+function emValMonitoreo(m, C, l, g){
+  const niv = emNum(m.nivel_final) ? +m.nivel_final : emNum(m.nivel_motor) ? +m.nivel_motor : emNum(m.nivel_productor) ? +m.nivel_productor : null;
+  if(emNum(m.nivel_agronomo) || m.revisado_por) return {est:"ok", det:"Revisado por el agrónomo."};
+  const lejos = emLejosLote(m.lat, m.lon, l, g);
+  if(lejos) return {est:"mal", det:`Se registró a ${emDistTxt(lejos)} del lote.`};
+  if(m.acuerdo === false) return {est:"mal", det:`La persona marcó ${EM_NIV[+m.nivel_productor] || "?"}; por los conteos da ${EM_NIV[+m.nivel_motor] || "?"}.`};
+  const r = (C.reconMon[m.id] || [])[0];
+  if(r && (r.estado === "confirmado" || r.estado === "corregido")){ const pc = r.plaga_confirmada || r.plaga; return pc && m.plaga && pc !== m.plaga ? {est:"mal", det:`Se anotó ${emPlagaTxt(m.plaga)} y el agrónomo confirmó ${emPlagaTxt(pc)} en la foto.`} : {est:"ok", det:"La foto la confirmó el agrónomo."}; }
+  if(r && r.estado === "descartado") return {est:"sinev", det:"El agrónomo descartó la lectura de la foto: no sirve para validar."};
+  if(r && r.estado === "error") return {est:"sinev", det:"El RIG no pudo leer la foto."};
+  if(r){ const c = +r.confianza || 0;
+    if(r.se_ve === "no_se_distingue") return {est:"sinev", det:"La foto no alcanza: el RIG no distingue nada en ella."};
+    if(c < EM_CONF_FOTO) return {est:"pend", det:`El RIG leyó la foto con poca confianza (${emPct(c)} %): falta que la confirme el agrónomo.`};
+    if(r.se_ve === "plaga") return r.plaga && m.plaga && r.plaga !== m.plaga ? {est:"mal", det:`Se anotó ${emPlagaTxt(m.plaga)} y el RIG ve ${emPlagaTxt(r.plaga)} en la foto (${emPct(c)} %).`} : {est:"ok", det:`El RIG ve lo mismo en la foto (${emPct(c)} %).`};
+    if(r.se_ve === "trampa") return {est:"ok", det:`El RIG leyó la trampa de la foto (${emPct(c)} %).`};
+    return niv != null && niv >= 2 ? {est:"mal", det:`Se anotó nivel ${EM_NIV[niv] || niv} y el RIG no ve la plaga en la foto (${r.se_ve === "planta_sana" ? "ve la planta sana" : "ve otra cosa"}).`} : {est:"ok", det:"El RIG tampoco ve la plaga en la foto."};
+  }
+  if(m.foto) return {est:"pend", det:"Foto subida; el RIG todavía no la leyó."};
+  return {est:"sinev", det:"Registrado sin foto: no hay con qué validarlo."};
+}
+function emValObs(x, C){
+  if(x.tipo === "nada") return {est:"sinev", det:"«Sin novedad» anotado sin foto: no hay con qué validarlo."};
+  if(!x.archivo) return {est:"sinev", det:"Anotado sin foto: no hay con qué validarlo."};
+  const r = (C.reconReg[x.id] || [])[0], que = String((x.datos || {}).que || "").toLowerCase();
+  if(!r) return {est:"pend", det:"Con foto; el RIG todavía no la leyó."};
+  if(r.estado === "confirmado" || r.estado === "corregido") return {est:"ok", det:`La foto la revisó el agrónomo${r.plaga_confirmada ? ": " + emPlagaTxt(r.plaga_confirmada) : ""}.`};
+  if(r.estado === "descartado") return {est:"sinev", det:"El agrónomo descartó la lectura de la foto: no sirve para validar."};
+  if(r.estado === "error") return {est:"sinev", det:"El RIG no pudo leer la foto."};
+  const c = +r.confianza || 0;
+  if(r.se_ve === "no_se_distingue") return {est:"sinev", det:"La foto no alcanza: el RIG no distingue nada en ella."};
+  if(c < EM_CONF_FOTO) return {est:"pend", det:`El RIG leyó la foto con poca confianza (${emPct(c)} %): falta que la confirme el agrónomo.`};
+  if(que === "enfermedad" || que === "plaga"){
+    if(r.se_ve === que) return {est:"ok", det:`El RIG ve lo mismo en la foto (${emPct(c)} %).`};
+    if(r.se_ve === "planta_sana") return {est:"mal", det:`Se anotó ${que} y el RIG ve la planta sana en la foto (${emPct(c)} %).`};
+    if(r.se_ve === "enfermedad" || r.se_ve === "plaga") return {est:"mal", det:`Se anotó ${que} y el RIG ve una ${r.se_ve}${r.plaga ? " (" + emPlagaTxt(r.plaga) + ")" : ""} en la foto.`};
+    return {est:"pend", det:"El RIG ve otra cosa en la foto: falta que la revise el agrónomo."};
+  }
+  return {est:"ok", det:`Con foto; el RIG la leyó (${emPct(c)} %).`};
+}
+function emValFlores(p){
+  const lm = p.lectura_motor;
+  if(!p.foto) return {est:"sinev", det:"Conteo sin foto de flores: no hay con qué validarlo."};
+  if(!lm) return {est:"pend", det:"Foto subida; el RIG todavía no contó las flores."};
+  if(lm.error || !emNum(lm.pct) || !((+lm.confianza || 0) >= EM_CONF_LECT)) return {est:"sinev", det:"El RIG no pudo contar las flores en la foto."};
+  if(!emNum(p.pct_marca) || (emNum(p.flores_revisadas) && +p.flores_revisadas === +lm.flores && +p.flores_con_marca === +lm.con_marca)) return {est:"ok", det:`Contado por el RIG en la foto: ${+lm.con_marca} de ${+lm.flores} flores con marca.`};
+  return Math.abs(+p.pct_marca - +lm.pct) <= EM_TOL_FLOR ? {est:"ok", det:`Lo anotado coincide con la foto (el RIG cuenta ${Math.round(+lm.pct)} %).`} : {est:"mal", det:`Se anotó ${Math.round(+p.pct_marca)} % de flores con marca y el RIG cuenta ${Math.round(+lm.pct)} % en la foto.`};
+}
+function emValLectura(u, s){
+  const lm = u.lectura_motor, f = String(u.fuente || "");
+  if(f === "csv" || f === "rig" || s.digital) return {est:"ok", det:"Lectura del registrador, sin que nadie la escriba."};
+  if(lm && !lm.error && emNum(lm.valor) && (+lm.confianza || 0) >= EM_CONF_LECT){
+    if(f === "foto" || !emNum(u.valor)) return {est:"ok", det:"Valor leído por el RIG en la foto."};
+    const tol = Math.max(EM_TOL_ABS, EM_TOL_REL*Math.max(Math.abs(+u.valor), Math.abs(+lm.valor)));
+    return Math.abs(+u.valor - +lm.valor) <= tol ? {est:"ok", det:`Lo anotado coincide con la foto (el RIG lee ${+lm.valor}).`} : {est:"mal", det:`Se anotó ${+u.valor} y el RIG lee ${+lm.valor} en la foto.`};
+  }
+  if(lm) return {est:"sinev", det:"El RIG no pudo leer el instrumento en la foto."};
+  if(u.foto) return {est:"pend", det: f === "manual" ? "Con foto, pero el RIG todavía no compara las lecturas escritas a mano." : "Foto subida; el RIG todavía no la leyó."};
+  return {est:"sinev", det:"Lectura sin foto del instrumento: no hay con qué validarla."};
+}
+function emPlagas(l, C, g){
+  const pl = C.plaga || null, mons = (C.monit[l.id] || []).filter(m => !pl || m.plaga === pl);
+  const est = (C.plEstado[l.id] || []).filter(e => !pl || e.plaga === pl).slice().sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)))[0] || null;
+  const ruta = (est && Array.isArray(est.puntos_muestreo) ? est.puntos_muestreo : []).filter(p => p && p.id != null && emNum(p.lat) && emNum(p.lon));
+  if(!ruta.length && !mons.length) return {puntos:[], na: pl ? `sin puntos ni recorridos de ${emPlagaTxt(pl)}` : "sin puntos ni recorridos todavía"};
+  const orden = m => String(m.fecha || "") + "|" + String(m.creado_en || ""), ult = {};
+  mons.forEach(m => { const k = m.punto_id != null && m.punto_id !== "" ? String(m.punto_id) : `${m.lat},${m.lon}`; if(!ult[k] || orden(m) > orden(ult[k])) ult[k] = m; });
+  const out = [], enRuta = new Set(ruta.map(p => String(p.id)));
+  const hecho = (m, p) => { const v = emValMonitoreo(m, C, l, g); const n0 = emNum(m.nivel_final) ? +m.nivel_final : emNum(m.nivel_motor) ? +m.nivel_motor : emNum(m.nivel_productor) ? +m.nivel_productor : null; const niv = n0 == null ? null : Math.max(0, Math.min(3, Math.round(n0)));
+    const suyo = emNum(m.lat) && emNum(m.lon) && !emLejosLote(m.lat, m.lon, l, g);
+    return {id: p ? String(p.id) : (m.punto_id ? String(m.punto_id) : "s/n"), lat: p ? +p.lat : suyo ? +m.lat : null, lon: p ? +p.lon : suyo ? +m.lon : null, est:v.est, det:v.det, hecho:true, nivel:niv,
+      que:`${emPlagaTxt(m.plaga)}${niv == null ? "" : " · nivel " + EM_NIV[niv]}${emConteos(m.conteos)}`, u:m.usuario || null, f:m.fecha, arch:m.foto || null}; };
+  ruta.forEach(p => { const m = ult[String(p.id)];
+    if(m && emEnPlazo(m.fecha, C, "plagas")) out.push(hecho(m, p));
+    else { const x = emSinRegistro(l, "plagas", C, m ? m.fecha : null); out.push({id:String(p.id), lat:+p.lat, lon:+p.lon, est:x.est, det:x.det, hecho:false, nivel:null, que:`Punto de monitoreo${pl ? " de " + emPlagaTxt(pl) : ""}`, u:null, f:m ? m.fecha : null, arch:null}); } });
+  Object.keys(ult).forEach(k => { const m = ult[k]; if(enRuta.has(k) || !emEnPlazo(m.fecha, C, "plagas")) return; out.push(hecho(m, null)); });
+  if(!out.length){ const m0 = mons.slice().sort((a,b) => orden(b).localeCompare(orden(a)))[0]; const x = emSinRegistro(l, "plagas", C, m0 ? m0.fecha : null);
+    out.push({id:"lote", todo:true, lat:null, lon:null, est:x.est, det:x.det, hecho:false, nivel:null, que:`Monitoreo de ${pl ? emPlagaTxt(pl) : "plagas"}`, u:null, f:m0 ? m0.fecha : null, arch:null}); }
+  return {puntos:out, na:null};
+}
+// Enfermedades y Cultivo: hoy la app los anota en «Cultivo» (registros de tipo «vi», con datos.que), sin punto en el mapa: se cuentan por lote. «Sin novedad» vale para los dos.
+function emObs(l, C, g, tema){
+  const es = x => { const q = String((x.datos || {}).que || "").toLowerCase(); return x.tipo === "nada" || (x.tipo === "vi" && (tema === "enfermedades" ? q === "enfermedad" : q !== "enfermedad")); };
+  const todos = (C.registros[l.id] || []).filter(es).slice().sort((a,b) => (String(b.fecha) + String(b.creado_en || "")).localeCompare(String(a.fecha) + String(a.creado_en || "")));
+  const out = todos.filter(x => emEnPlazo(x.fecha, C, tema)).slice(0, 40).map((x, i) => { const d = x.datos || {}, v = emValObs(x, C);
+    return {id:(tema === "enfermedades" ? "E" : "O") + (i+1), lat:null, lon:null, est:v.est, det:v.det, hecho:true, nivel: x.tipo === "nada" ? 0 : emNum(d.sev) ? Math.max(1, Math.min(3, Math.round(+d.sev))) : null,
+      que: x.tipo === "nada" ? "Sin novedad" : String(x.texto || d.que || "Observación").slice(0, 160), u:x.usuario || null, f:x.fecha, arch:x.archivo || null}; });
+  if(!out.length){ const x = emSinRegistro(l, tema, C, todos[0] ? todos[0].fecha : null);
+    out.push({id:"lote", todo:true, lat:null, lon:null, est:x.est, det:x.det, hecho:false, nivel:null, que: tema === "enfermedades" ? "Revisión de enfermedades" : "Revisión del cultivo", u:null, f:todos[0] ? todos[0].fecha : null, arch:null}); }
+  return {puntos:out, na:null};
+}
+function emPolin(l, C, g){
+  const cols = (C.colmenas[l.id] || []).filter(c => c.estado === "activa" || (c.estado == null && !c.retirada_el)), flores = C.polin[l.id] || [];
+  if(!cols.length && !flores.length) return {puntos:[], na:"sin colmenas ni revisiones de flores"};
+  const out = [];
+  cols.forEach(c => { const u = (C.conteos[c.id] || []).slice().sort((a,b) => String(b.hora).localeCompare(String(a.hora)))[0]; const et = `Colmena ${c.codigo || ""}`.trim(), pos = {lat: emNum(c.lat) ? +c.lat : null, lon: emNum(c.lon) ? +c.lon : null};
+    if(u && emEnPlazo(u.hora, C, "polinizacion")){
+      const d = emNum(u.lat) && emNum(u.lon) && pos.lat != null && pos.lon != null ? emDist(+u.lat, +u.lon, pos.lat, pos.lon) : null;
+      const v = d == null ? {est:"sinev", det:"Conteo sin ubicación: no se sabe si se hizo al pie de la colmena."} : d > EM_LEJOS_M ? {est:"mal", det:`El conteo se cargó a ${emDistTxt(d)} de la colmena.`} : {est:"ok", det:`Contado al pie de la colmena (a ${Math.round(d)} m).`};
+      out.push({id:et, lat:pos.lat, lon:pos.lon, est:v.est, det:v.det, hecho:true, nivel:null, que:`${et} · salen ${emNum(u.salen) ? +u.salen : "—"}, vuelven ${emNum(u.vuelven) ? +u.vuelven : "—"}${emNum(u.con_polen) ? `, ${+u.con_polen} con polen` : ""}${emNum(u.segundos) ? ` en ${+u.segundos} s` : ""}`, u:u.usuario || null, f:u.hora, arch:null});
+    } else { const x = emSinRegistro(l, "polinizacion", C, u ? u.hora : null); out.push({id:et, lat:pos.lat, lon:pos.lon, est:x.est, det:x.det, hecho:false, nivel:null, que:et, u:null, f:u ? u.hora : null, arch:null}); } });
+  const orden = p => String(p.fecha || "") + "|" + String(p.creado_en || ""), ult = {};
+  flores.forEach(p => { const k = String(p.punto_id || p.sector || `${p.lat},${p.lon}`); if(!ult[k] || orden(p) > orden(ult[k])) ult[k] = p; });
+  const enPlazo = Object.keys(ult).map(k => ult[k]).filter(p => emEnPlazo(p.fecha, C, "polinizacion"));
+  enPlazo.forEach(p => { const v = emValFlores(p);
+    out.push({id:`Flores ${p.punto_id || p.sector || ""}`.trim(), lat: emNum(p.lat) ? +p.lat : null, lon: emNum(p.lon) ? +p.lon : null, est:v.est, det:v.det, hecho:true, nivel: p.nivel === "bueno" ? 0 : p.nivel === "regular" ? 2 : p.nivel === "bajo" ? 3 : null,
+      que:`Flores${p.sector ? " · " + p.sector : ""}${emNum(p.flores_revisadas) ? ` · ${+(p.flores_con_marca || 0)} de ${+p.flores_revisadas} con marca` : ""}${emNum(p.pct_marca) ? ` (${Math.round(+p.pct_marca)} %)` : ""}`, u:p.usuario || null, f:p.fecha, arch:p.foto || null}); });
+  if(!enPlazo.length){ const u = flores.slice().sort((a,b) => orden(b).localeCompare(orden(a)))[0]; const x = emSinRegistro(l, "polinizacion", C, u ? u.fecha : null);
+    out.push({id:"Flores", todo:true, lat:null, lon:null, est:x.est, det:x.det, hecho:false, nivel:null, que:"Revisión de flores con marca", u:null, f:u ? u.fecha : null, arch:null}); }
+  return {puntos:out, na:null};
+}
+function emRiego(l, C, g){
+  const ss = (C.sensores[l.id] || []).filter(s => s.activo !== false && s.tipo !== "trampa");
+  if(!ss.length) return {puntos:[], na:"sin instrumentos"};
+  return {na:null, puntos: ss.map(s => { const u = (C.lecturas[s.id] || []).slice().sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)))[0]; const pos = {lat: emNum(s.lat) ? +s.lat : null, lon: emNum(s.lon) ? +s.lon : null}, et = String(s.nombre || s.tipo || "instrumento");
+    if(u && emEnPlazo(u.fecha, C, "riego")){ const v = emValLectura(u, s), t = s.tipo === "tensiometro" && emNum(u.valor) ? emTensio(+u.valor) : null;
+      return {id:et, lat:pos.lat, lon:pos.lon, est:v.est, det:v.det, hecho:true, nivel: t ? t.n : null, que:`${et} · ${emNum(u.valor) ? (+u.valor + " " + (u.unidad || s.unidad || "")).trim() : "sin valor todavía"}${t ? " · " + t.t : ""}`, u:u.usuario || null, f:u.fecha, arch:u.foto || null}; }
+    const x = emSinRegistro(l, "riego", C, u ? u.fecha : null); return {id:et, lat:pos.lat, lon:pos.lon, est:x.est, det:x.det, hecho:false, nivel:null, que:et, u:null, f:u ? u.fecha : null, arch:null}; })};
+}
+function emVisitas(l, C, g){
+  const n = C.dias.visitas, vs = (C.visitas[l.id] || []).filter(v => v.estado !== "cancelada").filter(v => { const e = emEdad(v.fecha, C.hoy); return e != null && e >= 0 && e <= n; }).sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)));
+  if(!vs.length) return {puntos:[], na:`sin visitas asignadas en ${n} día${n === 1 ? "" : "s"}`};
+  return {na:null, puntos: vs.map((v, i) => { const lejos = emLejosLote(v.inicio_lat, v.inicio_lon, l, g); let est, pz;
+    const dur = v.empezada_el && v.terminada_el ? Math.max(0, Math.round((new Date(v.terminada_el) - new Date(v.empezada_el))/60000)) : null;
+    const extra = [dur != null && !isNaN(dur) ? `duró ${dur} min` : "", emNum(v.registros) ? `${+v.registros} registro${+v.registros === 1 ? "" : "s"}` : ""];
+    if(v.estado === "en_curso"){ est = "pend"; pz = [`En curso${v.empezada_el ? " desde las " + emHora(v.empezada_el) : ""}`, lejos ? `empezó a ${emDistTxt(lejos)} del lote` : ""]; }
+    else if(v.estado === "pendiente"){ if(emDia(v.fecha) === C.hoy){ est = "pend"; pz = ["Asignada para hoy; todavía no empezó"]; } else { est = "falta"; pz = ["Asignada y no hecha"]; } }
+    else if(v.estado === "incompleta"){ est = "mal"; pz = [`Quedó incompleta${v.motivo ? ": " + v.motivo : ""}`, lejos ? `empezó a ${emDistTxt(lejos)} del lote` : ""].concat(extra); }
+    else if(lejos){ est = "mal"; pz = [`Empezó a ${emDistTxt(lejos)} del lote`].concat(extra); }
+    else if(lejos == null){ est = "sinev"; pz = ["Sin ubicación al empezar"].concat(extra); }
+    else { est = "ok"; pz = ["Empezó en el lote"].concat(extra); }
+    const en = lejos === 0;
+    return {id:"V" + (i+1), lat: en ? +v.inicio_lat : null, lon: en ? +v.inicio_lon : null, est, det: pz.filter(Boolean).join(" · ") + ".", hecho: v.estado !== "pendiente", nivel:null,
+      que:`Visita de ${C.nombre(v.visitador) || "visitador"}${(v.tareas || []).length ? " · " + v.tareas.map(k => EM_TAREA_TXT[k] || String(k)).join(", ") : ""}`, u:null, f:v.fecha, arch:null}; })};
+}
+function emPuntos(tema, l, C){
+  const g = emGeo(l, C);
+  const R = tema === "plagas" ? emPlagas(l, C, g) : tema === "polinizacion" ? emPolin(l, C, g) : tema === "riego" ? emRiego(l, C, g) : tema === "visitas" ? emVisitas(l, C, g) : emObs(l, C, g, tema);
+  R.g = g; R.puntos.forEach((p, i) => { p.k = String(i); p.parcela = emParcela(g, p.lat, p.lon); });
+  R.puntos.sort((a,b) => EM_ORD.indexOf(a.est) - EM_ORD.indexOf(b.est) || (+a.k) - (+b.k));
+  return R;
+}
+function emCuenta(puntos){ const c = {ok:0, pend:0, mal:0, falta:0, sinev:0, n0:0, n1:0, n2:0, n3:0, nx:0, total:puntos.length, hechos:0, max:-1}; puntos.forEach(p => { c[p.est]++; if(p.hecho) c.hechos++; if(p.nivel == null) c.nx++; else { c["n" + p.nivel]++; if(p.nivel > c.max) c.max = p.nivel; } }); return c; }
+// las plagas que tienen recorridos (primero la más monitoreada) o, si no hay recorridos, las que el motor ya calculó
+function emPlagasLista(C, ids){ const n = {}; ids.forEach(id => { (C.monit[id] || []).forEach(m => { if(m.plaga) n[m.plaga] = (n[m.plaga] || 0) + 1; }); (C.plEstado[id] || []).forEach(e => { if(e.plaga && n[e.plaga] == null) n[e.plaga] = 0; }); }); return Object.keys(n).sort((a,b) => n[b] - n[a] || a.localeCompare(b)); }
+/*EM-LOGICA-FIN*/
+
+const EM_DIAS_KEY = "egagro-web-empresa-dias-v1";
+const EM_TINTE = {ok:"#D5EBDD", pend:"#FAECBF", mal:"#F4D3CF", falta:"#F4D3CF", sinev:"#DDE3EC"}, EM_TINTE_N = ["#E3E9E5","#D5EBDD","#F6E3B5","#F4D3CF"];
+const EM_BARRA = {ok:"#1F7A49", pend:"#F2C14E", sinev:"#5B6B82", mal:"#B3261E", falta:"#E9A8A2"}, EM_BARRA_N = ["#C2CCC5","#9CD3AE","#E0A526","#B3261E"], EM_NIV_N = ["Sin novedad","Atención baja","Atención media","Atención alta"];
+const EM_REGLA = {plagas:n => `Plagas: cada punto del recorrido, al menos cada ${n}.`, enfermedades:n => `Enfermedades: al menos una revisión por lote cada ${n}. Hoy la app las anota dentro de «Cultivo», sin punto en el mapa.`, polinizacion:n => `Polinización: cada colmena activa y una revisión de flores, al menos cada ${n}.`, riego:n => `Riego: cada instrumento activo, al menos cada ${n}.`, cultivo:n => `Cultivo: al menos una revisión por lote cada ${n}.`, visitas:n => `Visitas: las asignadas en los últimos ${n} y dónde estaba el teléfono al empezar.`};
+const EMS = {tema:"plagas", modo:"hecho", lote:null, punto:null, plaga:null, empresa:"", x:null, cargando:false, calc:null, editando:false, encuadre:""};
+let emMapa = null, emCapas = [];
+function emReset(){ Object.assign(EMS, {lote:null, punto:null, plaga:null, empresa:"", x:null, cargando:false, calc:null, editando:false, encuadre:""}); }
+function emRutaOk(r){ return typeof r === "string" && r.length < 300 && /^(fotos|audios|videos|planillas)\/[A-Za-z0-9][A-Za-z0-9_.\/-]*$/.test(r) && !r.includes("..") && !r.includes("//"); }
+function emDiasLeer(){ const d = {}; EM_TEMAS.forEach(t => { d[t.id] = t.dias; }); try{ const j = JSON.parse(localStorage.getItem(EM_DIAS_KEY) || "{}") || {}; EM_TEMAS.forEach(t => { const n = Math.round(+j[t.id]); if(n >= 1 && n <= 60) d[t.id] = n; }); }catch(e){} return d; }
+function emNombre(u){ if(!u) return ""; const m = ((EMS.x && EMS.x.miembros) || []).find(q => q.usuario === u && q.nombre); return m ? String(m.nombre) : nombreUsuario(u); }
+const emDiasTxt = n => `${n} día${n === 1 ? "" : "s"}`;
+async function emCargar(){
+  const G = (t, p) => db("GET", t, p).catch(e => { console.warn(t, e.message); return null; });
+  const d60 = localISO(new Date(Date.now() - 60*86400000)), d90 = localISO(new Date(Date.now() - 90*86400000));
+  const [emp, miem, vis, col, cont, rec] = await Promise.all([
+    G("empresas", {select:"id,nombre,activa", order:"nombre.asc"}), G("empresa_miembros", {select:"empresa_id,usuario,rol,nombre,activo"}),
+    G("visitas", {select:"*", fecha:"gte." + d60, order:"fecha.desc", limit:"1000"}), G("colmenas", {select:"*"}),
+    G("colmena_conteos", {select:"*", hora:"gte." + new Date(Date.now() - 60*86400000).toISOString(), order:"hora.desc", limit:"3000"}),
+    G("reconocimientos", {select:"id,registro_id,monitoreo_id,lote_id,fecha,se_ve,plaga,estadio,conteo,confianza,estado,plaga_confirmada,creado_en", fecha:"gte." + d90, order:"creado_en.desc", limit:"2000"})
+  ]);
+  EMS.x = {empresas:emp || [], miembros:miem || [], visitas:vis || [], colmenas:col || [], conteos:cont || [], recon:rec || [], sinOperaciones: emp === null};
+}
+function emLotes(){ const e = EMS.empresa; return LOTES.filter(l => !e ? true : e === "sin" ? !l.fila.empresa_id : l.fila.empresa_id === e); }
+function emContexto(){
+  const por = (arr, k) => { const o = {}; (arr || []).forEach(x => { const id = x[k || "lote_id"]; if(id == null) return; (o[id] = o[id] || []).push(x); }); return o; };
+  const x = EMS.x || {}, recon = x.recon || [], reconMon = {}, reconReg = {};
+  recon.forEach(r => { if(r.monitoreo_id) (reconMon[r.monitoreo_id] = reconMon[r.monitoreo_id] || []).push(r); if(r.registro_id) (reconReg[r.registro_id] = reconReg[r.registro_id] || []).push(r); });
+  return {hoy:localISO(), dias:emDiasLeer(), plaga:EMS.plaga, monit:por(D.monit), plEstado:por(D.plEstado), registros:por(D.registros), sensores:por(D.sensores), lecturas:por(D.lecturas, "sensor_id"), polin:por(D.polin), parcelas:por(D.parcelas),
+    colmenas:por(x.colmenas), conteos:por(x.conteos, "colmena_id"), visitas:por(x.visitas), reconMon, reconReg, nombre:emNombre};
+}
+// dónde se dibuja cada punto: en su lugar si lo tiene; si no (una revisión del lote entero, una observación sin ubicación), repartido alrededor del centro
+function emUbicar(R){
+  const g = R.g; if(!g.centro){ R.puntos.forEach(p => { p.la = p.lat; p.lo = p.lon; }); return; }
+  let ext = 0.0004; const vs = []; if(g.poly) g.poly.forEach(v => vs.push(v)); g.parc.forEach(q => q.poly.forEach(v => vs.push(v)));
+  if(vs.length){ let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity; vs.forEach(v => { a0 = Math.min(a0, +v[0]); a1 = Math.max(a1, +v[0]); b0 = Math.min(b0, +v[1]); b1 = Math.max(b1, +v[1]); }); ext = Math.max(0.00005, Math.min(a1 - a0, b1 - b0)/2); }
+  const sueltos = R.puntos.filter(p => p.lat == null || p.lon == null).length; let i = 0;
+  R.puntos.slice().sort((a,b) => (+a.k) - (+b.k)).forEach(p => { if(p.lat != null && p.lon != null){ p.la = p.lat; p.lo = p.lon; return; }
+    const r = sueltos <= 1 ? 0 : ext*0.6*Math.sqrt((i + 0.5)/sueltos), a = i*2.39996; p.la = g.centro[0] + r*Math.cos(a); p.lo = g.centro[1] + r*Math.sin(a)/Math.max(0.2, Math.cos(g.centro[0]*Math.PI/180)); i++; });
+  // los que caen en el mismo lugar (varias visitas que empezaron en la misma entrada) se abren en rueda: ninguno queda escondido debajo de otro
+  const juntos = {}; R.puntos.forEach(p => { if(p.la == null || p.lo == null) return; const k = p.la.toFixed(5) + "," + p.lo.toFixed(5); (juntos[k] = juntos[k] || []).push(p); });
+  Object.keys(juntos).forEach(k => { const G = juntos[k]; if(G.length < 2) return; const r = Math.max(0.00003, ext*0.12); G.sort((a,b) => (+a.k) - (+b.k)).forEach((p, j) => { const a = 2*Math.PI*j/G.length; p.lo += r*Math.sin(a)/Math.max(0.2, Math.cos(p.la*Math.PI/180)); p.la += r*Math.cos(a); }); });
+}
+function emCalcular(){
+  const C = emContexto(), lotes = emLotes(), lista = emPlagasLista(C, lotes.map(l => l.id)); if(!lista.includes(EMS.plaga)) EMS.plaga = lista[0] || null; C.plaga = EMS.plaga;
+  const T = {}; EM_TEMAS.forEach(t => { T[t.id] = {}; lotes.forEach(l => { const R = emPuntos(t.id, l, C); emUbicar(R); R.c = emCuenta(R.puntos); T[t.id][l.id] = R; }); });
+  EMS.calc = {C, lotes, lista, T}; return EMS.calc;
+}
+const emClase = p => EMS.modo === "nivel" ? (p.nivel == null ? "nx" : "n" + p.nivel) : p.est;
+const emEstN = e => EMS.tema === "visitas" ? EM_EST[e].v : EM_EST[e].n;
+function emGlifo(p, extra){ const c = emClase(p); return `<span class="em-g ${c}${extra ? " " + extra : ""}" aria-hidden="true">${EMS.modo === "nivel" ? (p.nivel == null ? "?" : p.nivel) : EM_EST[p.est].g}</span>`; }
+const emGlifoE = e => `<span class="em-g ${e}" aria-hidden="true">${EM_EST[e].g}</span>`;
+const emSubTxt = p => EMS.modo === "nivel" ? (p.nivel == null ? "Sin dato" : EM_NIV_N[p.nivel]) : emEstN(p.est);
+function emTinte(pts){ if(!pts.length) return "#E6ECE7"; if(EMS.modo === "nivel"){ let mx = -1; pts.forEach(p => { if(p.nivel != null && p.nivel > mx) mx = p.nivel; }); return mx < 0 ? "#EEF2EE" : EM_TINTE_N[mx]; } return EM_TINTE[EM_ORD.find(e => pts.some(p => p.est === e))]; }
+function emMiniPunto(x, y, p){ const c = emClase(p);
+  const F = {ok:"#1F7A49", pend:"#F2C14E", mal:"#B3261E", falta:"#FFFFFF", sinev:"#5B6B82", n0:"#D7DED9", n1:"#9CD3AE", n2:"#E0A526", n3:"#B3261E", nx:"#FFFFFF"}[c], B = {ok:"#FFFFFF", pend:"#8A6200", mal:"#FFFFFF", falta:"#B3261E", sinev:"#FFFFFF", n0:"#8E9A93", n1:"#4E9B6A", n2:"#9A6C00", n3:"#FFFFFF", nx:"#6E7B73"}[c];
+  return c === "mal" ? `<rect x="${(x - 2.1).toFixed(1)}" y="${(y - 2.1).toFixed(1)}" width="4.2" height="4.2" rx=".9" fill="${F}" stroke="${B}" stroke-width=".6"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${c === "falta" ? 1.8 : 2.3}" fill="${F}" stroke="${B}" stroke-width="${c === "falta" ? 1.2 : .6}"/>`; }
+function emMini(R){
+  const g = R.g, W = 100, H = 70, pad = 7, vs = []; if(g.poly) g.poly.forEach(v => vs.push(v)); g.parc.forEach(q => q.poly.forEach(v => vs.push(v)));
+  if(!vs.length){ const dots = R.puntos.slice(0, 48).map((p, i) => emMiniPunto(14 + (i % 12)*6.5, 34 + Math.floor(i/12)*8, p)).join("");
+    return `<svg class="em-mini" viewBox="0 0 100 70" aria-hidden="true"><rect x="5" y="5" width="90" height="60" rx="6" fill="#EEF2EE" stroke="#9AA79F" stroke-dasharray="3 3"/><text x="50" y="20" text-anchor="middle" font-size="5.2" fill="#4E6157">sin borde marcado en la app</text>${dots}</svg>`; }
+  const lat0 = vs.reduce((s, v) => s + +v[0], 0)/vs.length, k = Math.cos(lat0*Math.PI/180); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  vs.forEach(v => { const x = +v[1]*k, y = -(+v[0]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+  const s = Math.min((W - 2*pad)/Math.max(1e-9, x1 - x0), (H - 2*pad)/Math.max(1e-9, y1 - y0)), ox = (W - (x1 - x0)*s)/2, oy = (H - (y1 - y0)*s)/2;
+  const P = (lat, lon) => [Math.max(3, Math.min(W - 3, ox + (lon*k - x0)*s)), Math.max(3, Math.min(H - 3, oy + (-lat - y0)*s))], cam = poly => poly.map(v => P(+v[0], +v[1]).map(n => n.toFixed(1)).join(",")).join(" ");
+  const sinLugar = R.puntos.filter(p => p.lat == null || p.lon == null);
+  let out = `<svg class="em-mini" viewBox="0 0 100 70" aria-hidden="true">`;
+  if(g.parc.length){ if(g.poly) out += `<polygon points="${cam(g.poly)}" fill="#E6ECE7" stroke="#9AA79F" stroke-width=".8"/>`; g.parc.forEach(q => { out += `<polygon points="${cam(q.poly)}" fill="${R.na ? "#E6ECE7" : emTinte(R.puntos.filter(p => p.parcela === q.nombre).concat(sinLugar))}" stroke="#FFFFFF" stroke-width="1"/>`; }); }
+  else out += `<polygon points="${cam(g.poly)}" fill="${R.na ? "#E6ECE7" : emTinte(R.puntos)}" stroke="#9AA79F" stroke-width=".8"/>`;
+  R.puntos.forEach(p => { if(p.la == null || p.lo == null) return; const xy = P(p.la, p.lo); out += emMiniPunto(xy[0], xy[1], p); });
+  return out + `</svg>`;
+}
+function emSuma(Rs){ const c = {ok:0, pend:0, mal:0, falta:0, sinev:0, n0:0, n1:0, n2:0, n3:0, nx:0, total:0}; Rs.forEach(R => { Object.keys(c).forEach(k => { c[k] += R.c[k] || 0; }); }); return c; }
+function emLoteCard(l, R, C){
+  const c = R.c, t = EM_TEMAS.find(x => x.id === EMS.tema), vis = EMS.tema === "visitas"; let resumen, nota = "", cls = "", barra = "";
+  if(R.na){ resumen = "No corresponde"; nota = R.na; }
+  else if(EMS.modo === "nivel"){ resumen = c.max < 0 ? "Sin datos" : "Lo más alto: " + EM_NIV_N[c.max].toLowerCase(); nota = c.nx ? `${c.nx} sin dato` : "";
+    barra = [0,1,2,3].filter(n => c["n" + n]).map(n => `<i style="width:${(100*c["n" + n]/c.total).toFixed(1)}%;background:${EM_BARRA_N[n]}"></i>`).join("") + (c.nx ? `<i style="width:${(100*c.nx/c.total).toFixed(1)}%;background:#D5DBD6"></i>` : ""); }
+  else { const uno = c.total === 1 && R.puntos[0].todo;
+    resumen = uno ? emEstN(R.puntos[0].est) : vis ? `${c.total} ${c.total === 1 ? t.uno : t.varios}` : `${c.hechos} de ${c.total} ${c.total === 1 ? t.uno : t.varios} con registro`;
+    if(c.mal){ nota = vis ? `${c.mal} con observación` : `${c.mal} no coincide${c.mal === 1 ? "" : "n"}`; cls = "mal"; } else if(c.falta){ nota = vis ? `${c.falta} no hecha${c.falta === 1 ? "" : "s"}` : `${c.falta} sin registrar`; cls = "mal"; }
+    else if(c.pend){ nota = vis ? `${c.pend} en curso o por empezar` : `${c.pend} por validar o en recorrido`; cls = "pend"; } else if(c.sinev){ nota = vis ? `${c.sinev} sin ubicación` : `${c.sinev} sin evidencia`; cls = "sinev"; } else { nota = vis ? "todo en regla" : "todo validado"; cls = "ok"; }
+    if(uno) nota = "";
+    barra = ["ok","pend","sinev","mal","falta"].filter(e => c[e]).map(e => `<i style="width:${(100*c[e]/c.total).toFixed(1)}%;background:${EM_BARRA[e]}"></i>`).join(""); }
+  const enCampo = (C.visitas[l.id] || []).filter(v => v.estado === "en_curso").map(v => emDia(v.fecha) === C.hoy ? `En campo ahora: ${emNombre(v.visitador) || "visitador"}${v.empezada_el ? ", desde las " + emHora(v.empezada_el) : ""}` : `Visita sin cerrar desde el ${fmtD(emDia(v.fecha))}: ${emNombre(v.visitador) || "visitador"}`);
+  return `<button class="card em-lote" data-em-lote="${esc(l.id)}" aria-label="${esc(`Abrir ${l.nombre}: ${resumen}${nota ? ", " + nota : ""}`)}"><span class="row between"><span class="n">${esc(l.nombre)}</span><span class="small muted">${esc(CULTIVO[l.cultivo] || l.cultivo || "")}${l.ha ? ` · ${num(l.ha, 1)} ha` : ""}</span></span>${emMini(R)}<span class="em-barra">${barra}</span><span class="row between small"><b>${esc(resumen)}</b><b class="em-nota ${cls}">${esc(nota)}</b></span>${enCampo.map(x => `<span class="em-campo">${esc(x)}</span>`).join("")}</button>`;
+}
+function emTemasHTML(scope){ const K = EMS.calc; return EM_TEMAS.map(t => { const c = emSuma(scope.map(l => K.T[t.id][l.id])), n = c.mal + c.falta, on = EMS.tema === t.id;
+  return `<button class="em-tema" data-em-tema="${t.id}" aria-pressed="${on}" aria-label="${esc(t.nombre + (n ? `: ${n} para mirar` : ""))}"><span>${esc(t.nombre)}</span>${n ? `<small>${n > 99 ? "99+" : n}</small>` : ""}</button>`; }).join(""); }
+function emFichaHTML(p){
+  const pie = [p.u ? emNombre(p.u) : "", p.f ? fmtD(emDia(p.f)) : ""].filter(Boolean).join(" · ");
+  const foto = p.arch && emRutaOk(p.arch) ? `<button class="btn sm" data-arch="${esc(p.arch)}">Ver la foto</button>` : "";
+  const nivel = EMS.tema !== "visitas" && p.nivel != null ? ` · ${EM_NIV_N[p.nivel].toLowerCase()}` : "";
+  return `<div class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start">${emGlifo(p)}<div><b style="font-size:16px">${esc(p.todo ? "Todo el lote" : p.id)}${p.parcela ? " · " + esc(p.parcela) : ""}</b><div class="small" style="font-weight:700">${esc(emEstN(p.est))}${esc(nivel)}</div></div></div><p style="margin:10px 0 4px">${esc(p.que)}</p><p class="small" style="margin:0 0 6px">${esc(p.det)}</p>${pie ? `<p class="small muted" style="margin:0">${esc(pie)}</p>` : ""}${foto || p.est === "falta" ? `<div class="row" style="margin-top:10px">${foto}${p.est === "falta" ? `<span class="small muted">Para mandar a alguien: en la app, Empresa → asignar una visita.</span>` : ""}</div>` : ""}`;
+}
+function emPintar(){
+  const sec = $("#sec-empresa"); if(!sec || !sesion) return; const K = EMS.calc || emCalcular(), x = EMS.x || {}, emps = x.empresas || [];
+  const yo = (x.miembros || []).find(m => m.usuario === sesion.user.id && m.activo !== false), una = !esEquipo() && emps.length === 1 ? emps[0] : null, conEmpresa = esEquipo() || emps.length > 0;
+  if(EMS.lote && !K.lotes.some(l => l.id === EMS.lote)){ EMS.lote = null; EMS.punto = null; }
+  if(EMS.tema === "visitas") EMS.modo = "hecho";
+  const t = EM_TEMAS.find(q => q.id === EMS.tema), abierto = EMS.lote ? K.lotes.find(l => l.id === EMS.lote) : null, scope = abierto ? [abierto] : K.lotes, Rs = scope.map(l => K.T[EMS.tema][l.id]), c = emSuma(Rs), vis = EMS.tema === "visitas";
+  $("#nav-empresa-txt").textContent = conEmpresa ? "Mapa de la empresa" : "Mapa de mis lotes";
+  if(yo && !esEquipo()) $("#who").textContent = `${perfil && perfil.nombre ? perfil.nombre + " · " : ""}${sesion.user.email} · ${yo.rol}${una ? " de " + una.nombre : ""}`;      // arriba decía «productor» también para un directivo o un visitador
+  $("#em-eyebrow").textContent = una ? "Mapa de la empresa" : conEmpresa ? "Empresa" : "Sus lotes"; $("#em-h1").textContent = una ? una.nombre : conEmpresa ? "Mapa de la empresa" : "Mapa de mis lotes";
+  $("#em-sub").textContent = `${K.lotes.length} lote${K.lotes.length === 1 ? "" : "s"}${yo ? " · usted entra como " + yo.rol : esEquipo() ? " · usted entra como administrador" : ""} · solo lectura. Elija qué revisar y toque un lote para verlo en grande.${EMS.cargando ? " Cargando visitas y colmenas…" : ""}`;
+  const sel = $("#em-empresa"); sel.hidden = !(esEquipo() && emps.length); if(!sel.hidden){ sel.innerHTML = `<option value="">Todos los lotes</option>` + emps.map(e => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join("") + `<option value="sin">Sin empresa</option>`; sel.value = EMS.empresa; }
+  const modos = vis ? "" : [["hecho","¿Se hizo y se validó?"],["nivel","¿Qué encontraron?"]].map(m => `<button class="em-modo" data-em-modo="${m[0]}" aria-pressed="${EMS.modo === m[0]}">${m[1]}</button>`).join("");
+  $("#em-temas").innerHTML = abierto ? "" : emTemasHTML(scope); $("#em-modos").innerHTML = abierto ? "" : modos; $("#em-barra").hidden = !!abierto;
+  const pl = $("#em-plagas"); pl.hidden = !(EMS.tema === "plagas" && K.lista.length > 1); if(!pl.hidden) pl.innerHTML = `<span class="small muted">Plaga:</span>` + K.lista.map(p => `<button class="chip" data-em-plaga="${esc(p)}" aria-pressed="${EMS.plaga === p}">${esc(emPlagaTxt(p))}</button>`).join("");
+  $("#em-leyenda").innerHTML = EMS.modo === "nivel" ? [0,1,2,3].map(n => `<span class="em-ley">${emGlifo({nivel:n, est:"ok"})}<span><b>${c["n" + n]}</b> ${EM_NIV_N[n]}</span></span>`).join("") + `<span class="em-ley">${emGlifo({nivel:null, est:"ok"})}<span><b>${c.nx}</b> Sin dato</span></span>`
+    : ["ok","pend","mal","falta","sinev"].map(e => `<span class="em-ley">${emGlifo({est:e})}<span><b>${c[e]}</b> ${esc(emEstN(e))}</span></span>`).join("");
+  const n = K.C.dias[EMS.tema]; $("#em-regla").textContent = EM_REGLA[EMS.tema](emDiasTxt(n)) + (EMS.tema === "plagas" && K.lista.length === 1 ? ` Plaga: ${emPlagaTxt(K.lista[0])}.` : "");
+  const ed = $("#em-regla-ed"); ed.hidden = !EMS.editando; if(EMS.editando && !ed.dataset.listo){ ed.dataset.listo = "1"; ed.innerHTML = `<div class="row" style="margin-top:10px">${EM_TEMAS.map(q => `<label class="small">${esc(q.nombre)} <input type="number" min="1" max="60" step="1" value="${K.C.dias[q.id]}" data-em-dias="${q.id}" style="width:64px;border:1px solid var(--line);border-radius:10px;padding:7px 8px"></label>`).join("")}<button class="btn sm" id="em-dias-guardar">Guardar</button><button class="btn sec sm" id="em-dias-volver">Valores iniciales</button></div><p class="note">Cada cuántos días toca cada tema. Se guarda en este navegador (cada persona ve el suyo) hasta que su agrónomo confirme las frecuencias; entonces se fijan para toda la empresa.</p>`; }
+  if(!EMS.editando){ ed.innerHTML = ""; delete ed.dataset.listo; }
+  $("#em-grid").hidden = !!abierto; $("#em-lote").hidden = !abierto;
+  if(!abierto){
+    $("#em-lotes").innerHTML = K.lotes.length ? K.lotes.map(l => emLoteCard(l, K.T[EMS.tema][l.id], K.C)).join("") : `<div class="card vacio">No hay lotes para mostrar${EMS.empresa ? " en esta empresa" : ""}.</div>`;
+    // lo que no coincide y lo sin evidencia, de a uno; lo sin registrar, de a uno si son pocos y en un solo renglón por lote si son 3 o más (un lote sin recorrer no tiene que tapar todo lo demás)
+    const cola = []; K.lotes.forEach(l => { const ps = K.T[EMS.tema][l.id].puntos, fs = ps.filter(p => p.est === "falta"); ps.forEach(p => { if(p.est === "mal" || p.est === "sinev" || (p.est === "falta" && fs.length < 3)) cola.push({l, p}); }); if(fs.length >= 3) cola.push({l, p:fs[0], n:fs.length}); });
+    cola.sort((a,b) => EM_ORD.indexOf(a.p.est) - EM_ORD.indexOf(b.p.est));
+    $("#em-primero").innerHTML = cola.length ? cola.slice(0, 8).map(q => q.n ? `<button class="em-fila" data-em-lote="${esc(q.l.id)}">${emGlifoE("falta")}<span><b>${esc(q.l.nombre)} · ${q.n} ${esc(t.varios)} ${vis ? "no hechas" : "sin registrar"}</b><span class="d">${esc(q.p.det)}</span></span></button>`
+      : `<button class="em-fila" data-em-ir="${esc(q.l.id)}|${esc(q.p.k)}">${emGlifoE(q.p.est)}<span><b>${esc(q.l.nombre)} · ${esc(q.p.todo ? "todo el lote" : q.p.id)}${q.p.parcela ? " · " + esc(q.p.parcela) : ""}</b><span class="d">${esc(q.p.det)}</span></span></button>`).join("") + (cola.length > 8 ? `<p class="note">y ${cola.length - 8} más: abra cada lote para verlos.</p>` : "") : `<p class="note">Nada pendiente en este tema.</p>`;
+    return;
+  }
+  const R = K.T[EMS.tema][abierto.id], sel2 = R.puntos.find(p => p.k === EMS.punto) || null; if(!sel2) EMS.punto = null;
+  $("#em-lt-nombre").textContent = abierto.nombre; $("#em-lt-sub").textContent = `${CULTIVO[abierto.cultivo] || abierto.cultivo || ""}${abierto.ha ? ` · ${num(abierto.ha, 1)} ha` : ""}`;
+  $("#em-lt-ir").dataset.lote = abierto.id;
+  $("#em-temas-lado").innerHTML = emTemasHTML(scope); $("#em-modos-lado").innerHTML = modos; $("#em-modos-lado").hidden = vis;
+  const fi = $("#em-ficha"); fi.hidden = !sel2; fi.innerHTML = sel2 ? emFichaHTML(sel2) : "";
+  $("#em-filas").innerHTML = R.na ? `<p class="note">Este tema no corresponde a este lote: ${esc(R.na)}.</p>` : (sel2 ? "" : `<p class="note">Toque un punto del mapa o un renglón de esta lista.</p>`) + R.puntos.slice(0, 80).map(p => `<button class="em-fila${p.k === EMS.punto ? " sel" : ""}" data-em-punto="${esc(p.k)}">${emGlifo(p)}<span><b>${esc(p.todo ? "Todo el lote" : p.id)}${p.parcela ? " · " + esc(p.parcela) : ""}</b><span class="d">${esc(emSubTxt(p))}</span></span></button>`).join("") + (R.puntos.length > 80 ? `<p class="note">y ${R.puntos.length - 80} más.</p>` : "");
+  $("#em-lt-nota").textContent = R.na ? "" : R.g.centro ? (R.puntos.some(p => p.lat == null) ? "Lo que no tiene ubicación propia (una revisión del lote entero, una observación) se dibuja junto al centro del lote." : "") : "Este lote no tiene borde ni ubicación marcados en la app: no se puede dibujar. La lista de la derecha sí está completa.";
+  emMapaPintar();
+}
+function emMapaPintar(){
+  const abierto = EMS.lote && EMS.calc ? EMS.calc.lotes.find(l => l.id === EMS.lote) : null, el = $("#em-mapa"); if(!el || !abierto || typeof L === "undefined" || !$("#sec-empresa").classList.contains("on")) return;
+  if(!emMapa){ emMapa = L.map("em-mapa", {zoomControl:true, attributionControl:true}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19, attribution:"Esri, Maxar, Earthstar Geographics"}).addTo(emMapa); L.tileLayer(TILE.labels, {maxZoom:20, maxNativeZoom:19}).addTo(emMapa);
+    const et = emMapa.createPane("emEtiquetas"); et.style.zIndex = 450; et.style.pointerEvents = "none"; }                 // los nombres de las parcelas van DEBAJO de los puntos: un cartel no puede tapar un punto
+  emCapas.forEach(c => emMapa.removeLayer(c)); emCapas = []; const add = c => { c.addTo(emMapa); emCapas.push(c); return c; };
+  const R = EMS.calc.T[EMS.tema][abierto.id], g = R.g; let bounds = null;
+  if(g.poly) bounds = add(L.polygon(g.poly, {color:"#F2B544", weight:3, fillColor:"#F2B544", fillOpacity:.08})).getBounds();
+  g.parc.forEach(q => { const pg = add(L.polygon(q.poly, {color:"#fff", weight:1.5, dashArray:"5 4", fill:false})); pg.bindTooltip(esc(q.nombre), {permanent:true, direction:"center", className:"em-etq", pane:"emEtiquetas", opacity:1}); bounds = bounds ? bounds.extend(pg.getBounds()) : pg.getBounds(); });
+  R.puntos.slice().reverse().forEach(p => { if(p.la == null || p.lo == null) return;
+    const mk = add(L.marker([p.la, p.lo], {icon:L.divIcon({className:"", html:emGlifo(p, "gr" + (p.k === EMS.punto ? " sel" : "")), iconSize:[30,30], iconAnchor:[15,15]}), keyboard:true, title:`${p.todo ? "Todo el lote" : p.id} · ${emEstN(p.est)}`, zIndexOffset: p.k === EMS.punto ? 2000 : 0}));
+    mk.on("click", () => { EMS.punto = p.k; emPintar(); }); });
+  const enc = `${abierto.id}|${EMS.tema}|${EMS.plaga || ""}`; if(enc === EMS.encuadre) return; EMS.encuadre = enc;
+  if(bounds) emMapa.fitBounds(bounds, {padding:[30,30]}); else if(g.centro) emMapa.setView(g.centro, 16); else emMapa.setView([23.6, -102.5], 5);
+  setTimeout(() => { try{ emMapa.invalidateSize(); if(bounds) emMapa.fitBounds(bounds, {padding:[30,30]}); }catch(e){} }, 200);
+}
+function renderEmpresa(){
+  if(!$("#sec-empresa") || !sesion) return;
+  if(!EMS.x && !EMS.cargando){ EMS.cargando = true; emCargar().then(() => { EMS.cargando = false; renderEmpresa(); }, () => { EMS.cargando = false; EMS.x = EMS.x || {empresas:[], miembros:[], visitas:[], colmenas:[], conteos:[], recon:[], sinOperaciones:true}; renderEmpresa(); }); }
+  emCalcular(); emPintar();
+}
+function emAlAbrir(){ EMS.encuadre = ""; emPintar(); }
+$("#sec-empresa").addEventListener("click", async e => {
+  const q = s => e.target.closest(s); let b;
+  if((b = q("[data-em-tema]"))){ EMS.tema = b.dataset.emTema; EMS.punto = null; emPintar(); return; }
+  if((b = q("[data-em-modo]"))){ EMS.modo = b.dataset.emModo; emPintar(); return; }
+  if((b = q("[data-em-plaga]"))){ EMS.plaga = b.dataset.emPlaga; EMS.punto = null; emCalcular(); emPintar(); return; }
+  if((b = q("[data-em-ir]"))){ const i = b.dataset.emIr.indexOf("|"); EMS.lote = b.dataset.emIr.slice(0, i); EMS.punto = b.dataset.emIr.slice(i + 1); EMS.modo = "hecho"; emPintar(); window.scrollTo({top:0}); return; }
+  if((b = q("[data-em-lote]"))){ EMS.lote = b.dataset.emLote; EMS.punto = null; emPintar(); window.scrollTo({top:0}); return; }
+  if((b = q("[data-em-punto]"))){ EMS.punto = b.dataset.emPunto; emPintar(); return; }
+  if(q("#em-volver")){ EMS.lote = null; EMS.punto = null; emPintar(); return; }
+  if(q("#em-regla-btn")){ EMS.editando = !EMS.editando; emPintar(); return; }
+  if(q("#em-dias-guardar")){ const d = {}; $$("[data-em-dias]").forEach(i => { const n = Math.round(+i.value); if(n >= 1 && n <= 60) d[i.dataset.emDias] = n; }); try{ localStorage.setItem(EM_DIAS_KEY, JSON.stringify(d)); }catch(err){} EMS.editando = false; emCalcular(); emPintar(); toast("Guardado en este navegador"); return; }
+  if(q("#em-dias-volver")){ try{ localStorage.removeItem(EM_DIAS_KEY); }catch(err){} EMS.editando = false; emCalcular(); emPintar(); toast("Valores iniciales"); return; }
+  if((b = q("#em-actualizar"))){ b.disabled = true; try{ await cargar(); EMS.x = null; renderLoteSel(); renderTodo(); toast("Actualizado"); }catch(err){ toast("No se pudo actualizar: " + String(err.message || err).slice(0, 80)); } b.disabled = false; return; }
+});
+$("#em-empresa").addEventListener("change", () => { EMS.empresa = $("#em-empresa").value; EMS.lote = null; EMS.punto = null; emCalcular(); emPintar(); });
 
 /* ============================== arranque ============================== */
 sesCargar(); if(sesion){ mostrarLogin(false); arrancar(); } else { mostrarLogin(true); }
