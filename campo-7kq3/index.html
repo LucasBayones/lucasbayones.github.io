@@ -2092,7 +2092,8 @@ function opVisRender(){
     if(est==="pendiente") return `<div class="card opv" data-opv="${id}">${cab}<p class="opv-dist" data-opv-dist="${id}">${esc(opDistTxt(l))}</p>${mapa}<button class="btn acc opv-btn" data-opv-empezar="${id}">EMPEZAR</button></div>`;
     let sigue = true; const filas = tareas.map((t,i)=>{ const k = lo.cuenta[t] || 0, cls = k ? "hecha" : sigue ? "sigue" : "", txt = k ? `✓ ${k} registro${k===1?"":"s"} · agregar` : sigue ? "EMPIECE AQUÍ ▸" : "después"; if(!k) sigue = false;
       return `<button class="opv-tarea ${cls}" data-opv-tarea="${esc(t)}" data-id="${id}"><b>${i+1} · ${esc(OP_TAREAS[t].t)}</b><span>${txt}</span></button>`; }).join("");
-    const pie = opFalta===v.id ? `<div class="opv-motivos"><p class="opv-mal">Faltó: ${esc(tareas.filter(t=>!(lo.cuenta[t] > 0)).map(t=>OP_TAREAS[t].t).join(", "))}. ¿Por qué?</p>${OP_MOTIVOS.map((m,i)=>`<button class="btn sec opv-btn" data-opv-motivo="${i}" data-id="${id}">${esc(m)}</button>`).join("")}<button class="inline-link" data-opv-volver="1" style="margin-top:12px;justify-self:center">Volver: todavía lo voy a hacer</button></div>` : `<button class="btn acc opv-btn" data-opv-terminar="${id}">TERMINAR LA VISITA</button>`;
+    const faltan = tareas.filter(t=>!(lo.cuenta[t] > 0)); if(opFalta===v.id && !faltan.length) opFalta = null;          // v62.3: si ya no falta nada, no se pregunta por qué faltó
+    const pie = opFalta===v.id ? `<div class="opv-motivos"><p class="opv-mal">Faltó: ${esc(faltan.map(t=>OP_TAREAS[t].t).join(", "))}. ¿Por qué?</p>${OP_MOTIVOS.map((m,i)=>`<button class="btn sec opv-btn" data-opv-motivo="${i}" data-id="${id}">${esc(m)}</button>`).join("")}<button class="inline-link" data-opv-volver="1" style="margin-top:12px;justify-self:center">Volver: todavía lo voy a hacer</button></div>` : `<button class="btn acc opv-btn" data-opv-terminar="${id}">TERMINAR LA VISITA</button>`;
     return `<div class="card opv en" data-opv="${id}">${cab}<p class="opv-dist">En curso desde las ${esc(opHora(lo.empezada_el || v.empezada_el))}.</p>${filas}${pie}</div>`;
   }).join("");
   opSyncPintar(); opUbicar();
@@ -2108,7 +2109,7 @@ async function opEvento(v, tipo, datos){
 $("#s-opvisita").addEventListener("click", ev=>{
   const b = ev.target.closest("button"); if(!b) return; const vDe = id=>(OP.visitas||[]).find(x=>x.id===id);
   if(b.dataset.opvEmpezar){ const v = vDe(b.dataset.opvEmpezar); if(!v || opOcupado) return; opOcupado = true; b.disabled = true; b.textContent = "Empezando…"; opEvento(v, "empezada", {}).finally(()=>{ opOcupado = false; }); return; }
-  if(b.dataset.opvTarea){ const v = vDe(b.dataset.id), t = OP_TAREAS[b.dataset.opvTarea]; if(!v || !t) return; const i = LOTES.findIndex(l=>l.uuid===v.lote_id); if(i < 0){ toast("El lote todavía no llegó a este teléfono"); return; } lotIdx = i; renderAll(); openFlow(t.flow); return; }
+  if(b.dataset.opvTarea){ const v = vDe(b.dataset.id), t = OP_TAREAS[b.dataset.opvTarea]; if(!v || !t) return; const i = LOTES.findIndex(l=>l.uuid===v.lote_id); if(i < 0){ toast("El lote todavía no llegó a este teléfono"); return; } opFalta = null; lotIdx = i; renderAll(); openFlow(t.flow); return; }     // v62.3: ir a hacer la tarea es «todavía lo voy a hacer»
   if(b.dataset.opvTerminar){ const v = vDe(b.dataset.opvTerminar); if(!v || opOcupado) return; const lo = opLocal(v.id);
     if((v.tareas||[]).filter(t=>OP_TAREAS[t]).some(t=>!(lo.cuenta[t] > 0))){ opFalta = v.id; opVisRender(); return; }
     opOcupado = true; b.disabled = true; b.textContent = "Guardando…"; opEvento(v, "terminada", opDatos(v)).finally(()=>{ opOcupado = false; }); return; }
@@ -2128,7 +2129,7 @@ function renderEmpresa(){
   const nomLote = id=>{ const l = LOTES.find(x=>x.uuid===id); return l ? l.nombre : "lote"; };
   const fila = v=>{ const est = v.estado, l = LOTES.find(x=>x.uuid===v.lote_id), c = opCentro(l), g = l ? geo[l.id] : null;
     const dur = v.empezada_el && v.terminada_el ? Math.max(0, Math.round((new Date(v.terminada_el) - new Date(v.empezada_el))/60000)) : null;
-    const det = est==="hecha" ? `hecha${v.terminada_el ? " " + opHora(v.terminada_el) : ""}${dur!=null ? " · " + dur + " min" : ""}${v.registros!=null ? " · " + v.registros + " reg." : ""}` : est==="incompleta" ? `incompleta${v.motivo ? ": " + v.motivo : ""}` : est==="en_curso" ? `en curso${v.empezada_el ? " desde " + opHora(v.empezada_el) : ""}` : "pendiente";
+    const det = est==="hecha" ? `hecha${v.terminada_el ? " " + opHora(v.terminada_el) : ""}${dur!=null ? " · " + dur + " min" : ""}${v.registros!=null ? " · " + v.registros + " reg." : ""}` : est==="incompleta" ? `incompleta${v.terminada_el ? " " + opHora(v.terminada_el) : ""}${dur!=null ? " · " + dur + " min" : ""}${v.registros!=null ? " · " + v.registros + " reg." : ""}${v.motivo ? ": " + v.motivo : ""}` : est==="en_curso" ? `en curso${v.empezada_el ? " desde " + opHora(v.empezada_el) : ""}` : "pendiente";
     let ojo = "";                                                    // lo que no cuaja, a la vista de quien asigna: dónde estaba el teléfono al empezar (en una app web el GPS se puede falsear: es un dato, no una prueba)
     if(est!=="pendiente"){ if(v.inicio_lat==null) ojo = "sin ubicación al empezar"; else if(c){ const q = {lat:+v.inicio_lat, lon:+v.inicio_lon}, m = plDist(q, c);
       if(m > Math.max(500, Math.sqrt(((l && l.ha) || 0)*10000)) && !(g && g.poly && g.poly.length>=3 && opAdentro(g.poly, q))) ojo = `empezó a ${m < 10000 ? (m/1000).toFixed(1).replace(".", ",") : Math.round(m/1000)} km del lote`; } }
@@ -2196,9 +2197,12 @@ async function matAbrir(modo, id){
   const conVoz = (regs||[]).filter(r=>r.tipo==="voz" || r.tipo==="video").map(r=>r.id).filter(x=>/^[0-9a-f-]{36}$/i.test(String(x))); let trans = [];
   if(conVoz.length){ trans = await db("GET","transcripciones",{select:"registro_id,texto,estado", registro_id:`in.(${conVoz.join(",")})`}).catch(()=>null) || []; if(matActual!==marca) return; }
   const antes = x=>!t1 || new Date(x) < t1, items = [], pon = (dia, etiqueta, txt, uid, ruta)=>items.push({dia: dia || "", etiqueta, txt, quien: v ? "" : matQuien(uid), ruta});
-  (regs||[]).forEach(r=>{ const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
+  const clave = (dia, uid)=>`${dia}|${uid||""}`, hayMon = new Set((mons||[]).map(m=>clave(m.fecha, m.usuario))), hayLec = new Set((lecs||[]).filter(x=>antes(x.fecha)).map(x=>clave(matDiaDe(x.fecha), x.usuario)));
+  const hayPol = new Set((pols||[]).map(q=>clave(q.fecha, q.usuario)).concat((cons||[]).filter(c=>antes(c.hora)).map(c=>clave(matDiaDe(c.hora), c.usuario))));
+  (regs||[]).forEach(r=>{ const k = clave(r.fecha, r.usuario); if((r.tipo==="monitoreo" && hayMon.has(k)) || (r.tipo==="polinizacion" && hayPol.has(k)) || (r.tipo==="sensor" && hayLec.has(k))) return;     // v62.3: es el resumen de lo que ya sale punto por punto
+    const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
   (mons||[]).forEach(m=>{ const n = m.nivel_final ?? m.nivel_productor ?? m.nivel_motor, c = Object.entries(m.conteos||{}).filter(([k,x])=>x!=null && x!=="" && k!=="recorrido").map(([k,x])=>`${plMedTxt(k)}: ${x}`).join(" · ");
-    pon(m.fecha, "Plagas", [l ? plNombre(l, m.plaga) : m.plaga, m.punto_id, c, n!=null ? "nivel " + (NIVEL_TXT[n] || n) : ""].filter(Boolean).join(" · "), m.usuario, m.foto); });
+    pon(m.fecha, "Plagas", [l ? plNombre(l, m.plaga) : m.plaga, m.punto_id, c, n!=null ? "nivel " + (NIVEL_TXT[n] || n) : "", m.acuerdo===false && m.nivel_productor!=null && m.nivel_motor!=null ? `la persona marcó ${NIVEL_TXT[m.nivel_productor] || m.nivel_productor}; por los conteos da ${NIVEL_TXT[m.nivel_motor] || m.nivel_motor}` : ""].filter(Boolean).join(" · "), m.usuario, m.foto); });
   (pols||[]).forEach(q=>pon(q.fecha, "Polinización", [q.sector, q.flores_revisadas!=null ? `${q.flores_con_marca ?? 0} de ${q.flores_revisadas} flores con marca` : "", q.nivel].filter(Boolean).join(" · "), q.usuario, q.foto));
   (cons||[]).filter(c=>antes(c.hora)).forEach(c=>{ const col = COLMENAS.find(x=>x.id===c.colmena_id); pon(matDiaDe(c.hora), "Colmena", [col ? col.codigo : "", `salen ${c.salen} · vuelven ${c.vuelven}`, c.con_polen!=null ? `con polen ${c.con_polen}` : "", c.segundos ? `en ${Math.round(c.segundos/6)/10} min` : "", c.nota].filter(Boolean).join(" · "), c.usuario, null); });
   (lecs||[]).filter(x=>antes(x.fecha)).forEach(x=>{ const se = SENSORES.find(z=>z.id===x.sensor_id); pon(matDiaDe(x.fecha), "Instrumento", [se ? se.nombre : "", x.valor!=null ? `${x.valor}${x.unidad ? " " + x.unidad : ""}` : "sin valor"].filter(Boolean).join(" · "), x.usuario, x.foto); });
@@ -2941,7 +2945,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "62.2 · 27 nov 2026";
+const APP_VERSION = "62.3 · 29 nov 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
