@@ -465,6 +465,14 @@ nav.bottom button.reg svg{background:var(--accent);box-shadow:0 8px 18px rgba(30
 .lt-resumen{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:8px;font-size:14px} .lt-resumen small{display:block;color:var(--muted);font-size:12px} .lt-resumen b{font-weight:600}
 details.grupo-det{border-top:1px solid var(--line);margin-top:10px;padding-top:6px} details.grupo-det summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 4px;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:700}
 details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-det summary::after{content:"›";font-size:18px;letter-spacing:0;transform:rotate(90deg);transition:transform .15s;color:var(--muted)} details.grupo-det[open] summary::after{transform:rotate(-90deg)}
+/* v63 · Enfermedades */
+.seg.dos{grid-template-columns:1fr 1fr}
+.chip.enf-pr{border-color:var(--bad)}
+.enf-protocolo{margin:12px 0 2px;padding:12px;border-radius:12px;background:var(--bad-bg);color:var(--bad);font-size:14px;line-height:1.4}
+.enf-protocolo b{display:block;margin-bottom:2px}
+.enf-check{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700;color:var(--fg)}
+.enf-check input{width:22px;height:22px;flex:none}
+#enf-hallazgo .eyebrow{display:block;margin-top:14px}
 </style>
 </head>
 <body>
@@ -1108,7 +1116,36 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
         <div id="vi-preview" hidden></div>
         <p class="small" id="vi-reco" hidden style="color:var(--blue)"></p>
         <p class="note ay" id="vi-nota">Queda como sospecha: un agrónomo la confirma. La app no diagnostica.</p>
+        <button class="optrow" data-flow="enf" id="opt-enf"><span class="oi"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="12" r="2.2"/></svg></span><span><b>Enfermedades por surco</b><span class="s">Nave y surco, plantas afectadas. Virus y cáncer bacteriano, con su aviso</span></span><span class="chev">›</span></button>
         <button class="optrow" data-flow="visita" id="opt-visita"><span class="oi"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Visita técnica</b><span class="s">El formulario completo del cultivo (visitador o agrónomo)</span></span><span class="chev">›</span></button>
+      </div>
+
+      <div class="flow" id="flow-enf" hidden>
+        <div class="card">
+          <span class="eyebrow">¿Dónde está revisando?</span>
+          <div class="chips" id="enf-lugar"></div>
+          <div class="field" style="margin-top:12px"><label for="enf-surco">Surco o cama</label><input id="enf-surco" maxlength="24" autocomplete="off" placeholder="14 · o 14 al 16"></div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">¿Qué encontró?</span>
+          <div class="seg dos" id="enf-hay"><button aria-pressed="false" data-enf-hay="0">Sin síntomas</button><button aria-pressed="false" data-enf-hay="1">Hay síntomas</button></div>
+          <div id="enf-hallazgo" hidden>
+            <span class="eyebrow">¿Qué enfermedad parece?</span>
+            <div class="chips" id="enf-cual"></div>
+            <div class="field" id="enf-otra-campo" hidden style="margin-top:10px"><label for="enf-otra">¿Cuál?</label><input id="enf-otra" maxlength="60" autocomplete="off" placeholder="como la llaman en su empresa"></div>
+            <div class="enf-protocolo" id="enf-protocolo" hidden><b>Es de protocolo.</b>Cierre el surco y avise ya a su agrónomo. Siga el protocolo de su empresa.<label class="enf-check"><input type="checkbox" id="enf-cerrado"> Ya cerré el surco</label></div>
+            <div class="field" style="margin-top:14px"><label for="enf-plantas">Plantas afectadas</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" type="button" data-enf-pl="-1">−</button><input id="enf-plantas" inputmode="numeric" value="1" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" type="button" data-enf-pl="1">+</button></div></div>
+            <span class="eyebrow">Severidad (opcional)</span>
+            <div class="chips" id="enf-sev"><button class="chip" aria-pressed="false" data-enf-sev="1">leve</button><button class="chip" aria-pressed="false" data-enf-sev="3">media</button><button class="chip" aria-pressed="false" data-enf-sev="5">fuerte</button></div>
+            <button class="btn sec" type="button" id="enf-foto" style="margin-top:14px">Tomar foto del síntoma</button>
+            <div id="enf-preview" hidden style="margin-top:10px"></div>
+          </div>
+        </div>
+        <label class="photo sin-caja" for="enf-input" style="padding:12px"><b>Foto del síntoma</b><span class="small muted">De cerca. Es lo que va a mirar su agrónomo.</span><input class="hiddeninput" id="enf-input" type="file" accept="image/*" capture="environment"></label>
+        <label class="inline-link sin-caja" for="enf-gal" style="justify-self:center;cursor:pointer;text-align:center;display:block">o elegir una foto de la galería<input class="hiddeninput" id="enf-gal" type="file" accept="image/*"></label>
+        <p class="small" id="enf-hechos" hidden style="color:var(--blue)"></p>
+        <p class="note ay">Queda como sospecha: un agrónomo la confirma. Con el primer síntoma ya conviene avisarle. La app no diagnostica ni dice qué aplicar. Lista de enfermedades PRELIMINAR.</p>
+        <button class="btn sec" type="button" id="enf-fin">Terminé de revisar</button>
       </div>
 
       <div class="flow" id="flow-libreta" hidden>
@@ -1390,6 +1427,7 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
       <button class="btn acc" id="ap-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="rg-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="vi-save" hidden>Guardar en la bitácora</button>
+      <button class="btn acc" id="enf-save" hidden disabled>Elija qué encontró</button>
       <button class="btn acc" id="vis-save" hidden>Guardar la visita</button>
       <button class="btn acc" id="lib-interp" hidden>Interpretar las líneas</button>
       <button class="btn acc" id="lib-save" hidden>Guardar en la bitácora</button>
@@ -2013,7 +2051,7 @@ async function token(){
 // Visitador: una sola pantalla con lo que le toca hoy. Sin el esquema v27, o sin empresa, la app queda como antes.
 const OP_KEY = "engram-campo-oper-v1", OP_VACIO = ()=>({miembros:[], empresas:[], personas:[], visitas:[], local:{}});
 let OP = OP_VACIO(), opPos = null, opPosT = 0, opFalta = null, opOcupado = false;
-const OP_TAREAS = {plagas:{t:"Plagas", flow:"plagas"}, polinizacion:{t:"Polinización", flow:"polin"}, riego:{t:"Riego", flow:"regue"}, sensores:{t:"Sensores", flow:"lectura"}, cultivo:{t:"Cultivo", flow:"vi"}};
+const OP_TAREAS = {plagas:{t:"Plagas", flow:"plagas"}, enfermedades:{t:"Enfermedades", flow:"enf"}, polinizacion:{t:"Polinización", flow:"polin"}, riego:{t:"Riego", flow:"regue"}, sensores:{t:"Sensores", flow:"lectura"}, cultivo:{t:"Cultivo", flow:"vi"}};
 const OP_MOTIVOS = ["No pude entrar al lote", "Mal tiempo", "Se acabó el tiempo", "Otro motivo"];
 const OP_ORDEN = {pendiente:0, en_curso:1, incompleta:2, hecha:3, cancelada:4}, OP_JER = {directivo:"Directivo", productor:"Productor", visitador:"Visitador", administrador:"Administrador"};
 function opLeer(){ OP = OP_VACIO(); try{ const c = JSON.parse(localStorage.getItem(OP_KEY)); if(c && sesion && sesion.user && c.uid===sesion.user.id && c.op) OP = Object.assign(OP_VACIO(), c.op); }catch(e){} }
@@ -2053,7 +2091,8 @@ function opAplicar(){
 // ---- visitador
 function opTareaDe(item){ const t = item._tabla || "registros";
   if(t==="monitoreos") return "plagas"; if(t==="polinizacion" || t==="colmena_conteos") return "polinizacion"; if(t==="lecturas_sensor") return "sensores";
-  if(t==="registros") return item.tipo==="regue" ? "riego" : ["vi","voz","video","visita"].includes(item.tipo) ? "cultivo" : null;
+  if(t==="registros"){ if(item.datos && item.datos.rec==="enf") return ["vi","nada"].includes(item.tipo) ? "enfermedades" : null;     // v63: lo anotado en «Enfermedades» cuenta para esa tarea, no para «Cultivo»
+    return item.tipo==="regue" ? "riego" : ["vi","voz","video","visita"].includes(item.tipo) ? "cultivo" : null; }
   return null; }
 function opContar(item){ if(!item || !item.lote_id || !opEsVisitador()) return; const ta = opTareaDe(item); if(!ta) return;
   const v = (OP.visitas||[]).find(x=>x.lote_id===item.lote_id && x.visitador===sesion.user.id && opEstado(x)==="en_curso"); if(!v) return;
@@ -2162,7 +2201,7 @@ $("#mas-empresa").addEventListener("click", async ev=>{
     if(!tareas.length){ toast("Elija al menos una cosa para hacer"); return; } if(dia < hoyISO){ toast("Ese día ya pasó"); return; } if(!navigator.onLine){ toast("Sin señal: asígnela cuando vuelva la señal"); return; }
     b.disabled = true; const id = uuid();
     try{ await db("POST","visitas",null,{id, empresa_id:e.id, lote_id:lote, visitador:quien, fecha:dia, tareas, cliente_id:id}, "return=minimal"); await cargarOperaciones(); renderEmpresa(); toast(`Visita asignada a ${opNombre(quien)}`); }
-    catch(x){ toast(x.status===409 ? "Esa persona ya tiene una visita a ese lote ese día" : x.status===403 ? "No tiene permiso para asignar esa visita" : "No se pudo asignar: " + String(x.message||x).slice(0,70)); b.disabled = false; } return; }
+    catch(x){ toast(x.status===409 ? "Esa persona ya tiene una visita a ese lote ese día" : x.status===403 ? "No tiene permiso para asignar esa visita" : /visitas_tareas_check/.test(String(x.message||x)) ? "Para asignar «Enfermedades» falta correr schema_v29.sql en Supabase" : "No se pudo asignar: " + String(x.message||x).slice(0,70)); b.disabled = false; } return; }
 });
 
 // ===== v62 · MATERIAL (solo lectura): lo cargado en una visita o en un lote, con sus fotos, audios y videos. Lo abren el directivo, el productor y el administrador.
@@ -2200,7 +2239,7 @@ async function matAbrir(modo, id){
   const clave = (dia, uid)=>`${dia}|${uid||""}`, hayMon = new Set((mons||[]).map(m=>clave(m.fecha, m.usuario))), hayLec = new Set((lecs||[]).filter(x=>antes(x.fecha)).map(x=>clave(matDiaDe(x.fecha), x.usuario)));
   const hayPol = new Set((pols||[]).map(q=>clave(q.fecha, q.usuario)).concat((cons||[]).filter(c=>antes(c.hora)).map(c=>clave(matDiaDe(c.hora), c.usuario))));
   (regs||[]).forEach(r=>{ const k = clave(r.fecha, r.usuario); if((r.tipo==="monitoreo" && hayMon.has(k)) || (r.tipo==="polinizacion" && hayPol.has(k)) || (r.tipo==="sensor" && hayLec.has(k))) return;     // v62.3: es el resumen de lo que ya sale punto por punto
-    const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
+    const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, r.datos && r.datos.rec==="enf" ? "Enfermedades" : MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
   (mons||[]).forEach(m=>{ const n = m.nivel_final ?? m.nivel_productor ?? m.nivel_motor, c = Object.entries(m.conteos||{}).filter(([k,x])=>x!=null && x!=="" && k!=="recorrido").map(([k,x])=>`${plMedTxt(k)}: ${x}`).join(" · ");
     pon(m.fecha, "Plagas", [l ? plNombre(l, m.plaga) : m.plaga, m.punto_id, c, n!=null ? "nivel " + (NIVEL_TXT[n] || n) : "", m.acuerdo===false && m.nivel_productor!=null && m.nivel_motor!=null ? `la persona marcó ${NIVEL_TXT[m.nivel_productor] || m.nivel_productor}; por los conteos da ${NIVEL_TXT[m.nivel_motor] || m.nivel_motor}` : ""].filter(Boolean).join(" · "), m.usuario, m.foto); });
   (pols||[]).forEach(q=>pon(q.fecha, "Polinización", [q.sector, q.flores_revisadas!=null ? `${q.flores_con_marca ?? 0} de ${q.flores_revisadas} flores con marca` : "", q.nivel].filter(Boolean).join(" · "), q.usuario, q.foto));
@@ -2945,7 +2984,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "62.3 · 29 nov 2026";
+const APP_VERSION = "63 · 30 nov 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3235,25 +3274,26 @@ $("#verdor-btn").addEventListener("click", ()=>toggleVerdor());
 
 // ---------------------------------------------------------------- registrar: flujos
 const ULTIMOS = [{p:"Fungicida preventivo", d:"2", u:"kg/ha", t:"fungicida"},{p:"Fertilizante foliar", d:"3", u:"L/ha", t:"fertilizante"},{p:"Insecticida (paratrioza)", d:"0.5", u:"L/ha", t:"insecticida"}];
-const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización"};
-const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save"};
+const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización", enf:"Enfermedades"};
+const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save", enf:"enf-save"};
 const FLOWS = Object.keys(TITULOS);
 let sheetOpen = null, ignorePop = false, sheetTimer = null;
 // ---------------------------------------------------------------- v57: voz, libreta y video dentro de cada registro (ya no hay botón «Contar»)
-const SUBS57 = ["voz","libreta","video"]; const TEMA_TXT = {plagas:"Plagas", polin:"Polinización", regue:"Riego", aplique:"Aplicación", lectura:"Sensores", vi:"Cultivo"};
+const SUBS57 = ["voz","libreta","video"]; const TEMA_TXT = {plagas:"Plagas", polin:"Polinización", regue:"Riego", aplique:"Aplicación", lectura:"Sensores", vi:"Cultivo", enf:"Enfermedades"};
 let subDe = null, cuentaT = null;      // subDe: de qué registro se salió para contar algo y cómo estaba, para volver sin perder nada
 function contextoDe(base){ const c = {tema: base};       // lo que se le anota a la nota: de qué tema es y, si los hay, el punto, la plaga, el sector o el instrumento
   try{ if(base==="plagas" && pl){ if(pl.plaga) c.plaga = pl.plaga; if(pl.actual && pl.actual.id!=null) c.punto_id = String(pl.actual.id); }
        if(base==="polin" && po && po.paso==="colmena" && po.col){ c.colmena = String(po.col.codigo); c.colmena_id = po.col.id; }
        if(base==="polin" && po && po.actual && po.paso==="punto"){ if(po.actual.id!=null) c.punto_id = String(po.actual.id); if(po.actual.sector) c.sector = String(po.actual.sector); }
-       if(base==="lectura"){ const sn = document.querySelector('#le-sensores .chip[aria-pressed="true"][data-les]'); if(sn) c.sensor_id = sn.dataset.les; } }catch(e){}
+       if(base==="lectura"){ const sn = document.querySelector('#le-sensores .chip[aria-pressed="true"][data-les]'); if(sn) c.sensor_id = sn.dataset.les; }
+       if(base==="enf"){ const lg = document.querySelector('#enf-lugar .chip[aria-pressed="true"]'); if(lg) c.sector = lg.textContent; } }catch(e){}
   return c; }
 let cuentaMsg = null, cuentaTic = null;
 function cuentaPunto(){ const f = subDe ? null : sheetOpen; return f==="plagas" && pl && pl.paso==="punto" ? "pl" : f==="polin" && po && po.paso==="punto" ? "po" : null; }      // "pl" / "po" con un punto abierto: ahí la nota de voz y la foto son las del punto
 function cuentaFoto(galeria){ const f = subDe ? null : sheetOpen; const pt = cuentaPunto();                                                                                       // qué entrada de foto le toca a la cámara (o a la galería) en esta pantalla
-  if(galeria) return pt==="pl" ? "#pl-foto-gal" : f==="vi" ? "#vi-gal" : null;
-  return pt ? `#${pt}-foto-input` : f==="aplique" ? "#etq-input" : f==="lectura" ? "#le-foto-input" : f==="vi" ? "#vi-input" : null; }
-function cuentaHayFoto(){ const f = subDe ? null : sheetOpen; const pt = cuentaPunto(); const id = pt ? `#${pt}-foto-prev` : f==="aplique" ? "#etq-preview" : f==="lectura" ? "#le-foto-prev" : f==="vi" ? "#vi-preview" : null; const el = id && $(id); return !!el && !el.hidden; }
+  if(galeria) return pt==="pl" ? "#pl-foto-gal" : f==="vi" ? "#vi-gal" : f==="enf" ? "#enf-gal" : null;
+  return pt ? `#${pt}-foto-input` : f==="aplique" ? "#etq-input" : f==="lectura" ? "#le-foto-input" : f==="vi" ? "#vi-input" : f==="enf" ? "#enf-input" : null; }
+function cuentaHayFoto(){ const f = subDe ? null : sheetOpen; const pt = cuentaPunto(); const id = pt ? `#${pt}-foto-prev` : f==="aplique" ? "#etq-preview" : f==="lectura" ? "#le-foto-prev" : f==="vi" ? "#vi-preview" : f==="enf" ? "#enf-preview" : null; const el = id && $(id); return !!el && !el.hidden; }
 function cuentaDecir(msg){ cuentaMsg = msg || null; clearTimeout(cuentaT); if(cuentaMsg) cuentaT = setTimeout(()=>{ cuentaMsg = null; cuentaRender(); }, 6000); cuentaRender(); }
 function cuentaRender(){ const el = $("#sheet-cuenta"); if(!el) return; const base = subDe ? subDe.flow : sheetOpen; const ver = !!(base && TEMA_TXT[base]);
   el.hidden = !ver; clearInterval(cuentaTic); if(!ver) return; const c = subDe ? subDe.ctx : null; const lbl = $("#cuenta-lbl");
@@ -3272,7 +3312,7 @@ $("#sheet-cuenta").addEventListener("click", ev=>{ const b = ev.target.closest("
   if(k==="ayuda"){ const on = !$("#sheet").classList.contains("ayuda"); $("#sheet").classList.toggle("ayuda", on); try{ localStorage.setItem("engram-campo-ayuda", on ? "1" : "0"); }catch(e){} cuentaRender(); } });
 try{ if(localStorage.getItem("engram-campo-ayuda")==="1") $("#sheet").classList.add("ayuda"); }catch(e){}
 { const mo = new MutationObserver(()=>cuentaRender());              // la barra se pone al día sola: al entrar o salir de un punto, al tomar una foto, al empezar o terminar de grabar
-  ["#pl-punto","#po-punto","#pl-foto-prev","#po-foto-prev","#etq-preview","#le-foto-prev","#vi-preview"].forEach(q=>{ const e = $(q); if(e) mo.observe(e, {attributes:true, attributeFilter:["hidden"]}); });
+  ["#pl-punto","#po-punto","#pl-foto-prev","#po-foto-prev","#etq-preview","#le-foto-prev","#vi-preview","#enf-preview"].forEach(q=>{ const e = $(q); if(e) mo.observe(e, {attributes:true, attributeFilter:["hidden"]}); });
   ["#pl-nota-rec","#po-nota-rec"].forEach(q=>{ const e = $(q); if(e) mo.observe(e, {attributes:true, attributeFilter:["class"]}); }); }
 function volverDeSub(msg){ const dd = subDe; if(!dd) return; subDe = null;                      // al guardar o cancelar la nota: el registro de base vuelve como estaba
   if(msg) msg = String(msg).replace("aparece aquí", "aparece en Recorrer");
@@ -3297,6 +3337,7 @@ function openFlow(name, btn){
   if(name==="libreta"){ libShow("step1"); }                              // los botones de interpretar/guardar aparecen por etapa
   if(name==="visita"){ visRender(); }
   if(name==="plagas"){ plIniciar(); }
+  if(name==="enf"){ enfIniciar(); }
   if(name==="sensor"){ seIniciar(); $("#le-save").disabled = false; }
   if(name==="lectura"){ leIniciar(); }
   if(name==="polin"){ poIniciar(); }
@@ -3323,7 +3364,7 @@ window.addEventListener("popstate", ()=>{
 function resetFlows(){
   plGeoParar(); coParar(); pl = null; po = null;
   $("#etq-preview").hidden = true; $("#etq-preview").innerHTML=""; $("#vi-preview").hidden = true; $("#vi-preview").innerHTML=""; $("#ap-prod").value=""; $("#ap-dosis").value="";
-  libReset(); vozReset(); vidReset();
+  libReset(); vozReset(); vidReset(); enfReset();
 }
 function showNewEntry(delay){      // lleva la vista a la bitácora y resalta el registro nuevo (cuando la subpantalla ya salió)
   setTimeout(()=>{
@@ -3334,6 +3375,7 @@ function showNewEntry(delay){      // lleva la vista a la bitácora y resalta el
 }
 function afterSave(msg){ if(subDe){ volverDeSub(msg); return; } closeSheet(false); mostrarListo(msg); }
 function onChip(chip){
+  if(chip.closest("#flow-enf")){ enfChip(chip); return; }     // v63
   if(chip.dataset.ptipo){ const c = chip.closest(".prop"); if(c){ const p = libProps[+c.dataset.i]; p.tipo = chip.dataset.ptipo; p.dudas = []; delete p.nota; withDefaults(p); renderLibRows(); } return; }
   if(chip.dataset.ult!==undefined){ const u = ULTIMOS[parseInt(chip.dataset.ult,10)]; $("#ap-prod").value = u.p; $("#ap-dosis").value = u.d; $("#ap-unidad").value = u.u; $("#ap-tipo").value = u.t; }
   if(chip.parentElement.id==="vi-tipo"){ const t = chip.textContent; $("#vi-nota").textContent = t==="enfermedad"||t==="plaga" ? "Queda como sospecha: un agrónomo la confirma. La app no diagnostica." : t==="fenología" ? "Las fechas de emergencia, floración o senescencia calibran la etapa de su lote: valen oro." : "Con la fecha y el lugar, el evento se cruza con el pronóstico que se emitió: así se mide si avisamos a tiempo."; }
@@ -3359,6 +3401,53 @@ $("#etq-input").addEventListener("change", e=>{ previewPhoto(e.target, $("#etq-p
 $("#vi-input").addEventListener("change", e=>{ previewPhoto(e.target, $("#vi-preview"), "Foto con fecha y lugar guardada."); fotolEnVi(); });
 function pasarArchivo(desde, hacia){ const f = desde.files && desde.files[0]; if(!f) return; try{ const dt = new DataTransfer(); dt.items.add(f); hacia.files = dt.files; hacia.dispatchEvent(new Event("change", {bubbles:true})); }catch(e){ toast("Este navegador no deja elegir de la galería aquí: use la cámara"); } desde.value = ""; }   // v39.1: una foto ya tomada (galería) entra por el mismo camino que la de la cámara
 $("#vi-gal").addEventListener("change", e=>pasarArchivo(e.target, $("#vi-input")));
+
+// ============================== v63 · ENFERMEDADES (30 nov 2026) ==============================
+// Reglas del agrónomo de la empresa: se revisan todas; se anotan las plantas afectadas (la severidad, si se puede); con el primer síntoma ya se avisa.
+// Virus y cáncer bacteriano son «de protocolo»: se cierra el surco donde aparecen y se avisa enseguida. La app nunca dice qué aplicar.
+// Cada entrada: [clave, nombre, de protocolo]. Lista de partida para tomate, PRELIMINAR: la corrige el agrónomo. En otros cultivos se escribe el nombre.
+const ENF_LISTA = {tomate:[["cenicilla","Cenicilla"],["tizon_tardio","Tizón tardío"],["tizon_temprano","Tizón temprano"],["moho_gris","Moho gris (botrytis)"],["moho_hoja","Moho de la hoja"],["marchitez","Marchitez"],["mancha_bacteriana","Mancha o peca bacteriana"],["cancer_bacteriano","Cáncer bacteriano",1],["virus","Virus",1]]};
+const ENF_SIEMPRE = [["otra","Otra"],["no_se","No sé cuál es"]], ENF_SEV = {1:"leve", 3:"media", 5:"fuerte"}, ENF_TODO = "Todo el lote";
+let enfSev = null; const enfLugarUlt = {};          // el último lugar elegido en cada lote: el recorrido sigue por la misma nave
+function enfLista(l){ return (ENF_LISTA[plCultivoClave(l)] || []).concat(ENF_SIEMPRE); }
+function enfEstado(){ const pr = sel=>$$(sel).find(c=>c.getAttribute("aria-pressed")==="true") || null; const h = pr("#enf-hay button"), lug = pr("#enf-lugar .chip"), cual = pr("#enf-cual .chip");
+  return {hay: h ? h.dataset.enfHay==="1" : null, lugar: lug ? lug.textContent : "", cual: cual ? cual.dataset.enf : "", cualTxt: cual ? cual.textContent : "", protocolo: !!(cual && cual.dataset.enfPr)}; }
+function enfPintar(){ const e = enfEstado(); $("#enf-hallazgo").hidden = e.hay!==true; $("#enf-otra-campo").hidden = !(e.hay && e.cual==="otra"); $("#enf-protocolo").hidden = !(e.hay && e.protocolo);
+  $("#enf-surco").placeholder = e.hay && e.protocolo ? "el surco que hay que cerrar" : "14 · o 14 al 16";
+  const b = $("#enf-save"); b.disabled = e.hay===null; b.textContent = e.hay===false ? "Guardar: sin síntomas" : e.hay ? "Guardar el hallazgo" : "Elija qué encontró"; }
+function enfChip(chip){ const p = chip.parentElement.id;
+  if(p==="enf-sev"){ const v = chip.dataset.enfSev; if(enfSev===v){ chip.setAttribute("aria-pressed","false"); enfSev = null; } else enfSev = v; }      // la severidad es opcional: tocarla de nuevo la quita
+  if(p==="enf-lugar"){ enfLugarUlt[LOTES[lotIdx].id] = chip.textContent; }
+  enfPintar(); if(p==="enf-cual" && chip.dataset.enf==="otra") setTimeout(()=>{ try{ $("#enf-otra").focus(); }catch(e){} }, 60); }
+function enfLimpiar(todo){ $$("#enf-hay button, #enf-cual .chip, #enf-sev .chip").forEach(c=>c.setAttribute("aria-pressed","false")); enfSev = null;
+  $("#enf-otra").value = ""; $("#enf-cerrado").checked = false; $("#enf-plantas").value = "1"; $("#enf-surco").value = ""; enfReset(); if(todo) $("#sheet-body").scrollTop = 0; enfPintar(); }
+function enfReset(){ const pv = $("#enf-preview"); if(!pv) return; pv.hidden = true; pv.innerHTML = ""; try{ $("#enf-input").value = ""; $("#enf-gal").value = ""; }catch(e){} enfFotoBtn(); }
+function enfFotoBtn(){ const b = $("#enf-foto"); if(b) b.textContent = $("#enf-preview").hidden ? "Tomar foto del síntoma" : "Cambiar la foto"; }
+function enfCuenta(){ const l = LOTES[lotIdx], n = log.filter(x=>x.lote===l.id && x.f===hoyISO && /^Enfermedad(es)?: /.test(String(x.txt||""))).length; const el = $("#enf-hechos"); el.hidden = !n; el.textContent = n ? `Hoy en este lote: ${n} ${n===1 ? "anotación" : "anotaciones"} de enfermedades.` : ""; }
+function enfIniciar(){ const l = LOTES[lotIdx], g = G(); const lugares = [...new Set((g.parcelas||[]).map(pc=>String(pc.nombre||"").trim()).filter(Boolean).concat([ENF_TODO]))], ult = enfLugarUlt[l.id];
+  $("#enf-lugar").innerHTML = lugares.map(n=>`<button class="chip" aria-pressed="${lugares.includes(ult) ? n===ult : lugares.length===1}">${esc(n)}</button>`).join("");
+  $("#enf-cual").innerHTML = enfLista(l).map(([id,n,pr])=>`<button class="chip${pr ? " enf-pr" : ""}" aria-pressed="false" data-enf="${esc(id)}"${pr ? ' data-enf-pr="1"' : ""}>${esc(n)}</button>`).join("");
+  enfLimpiar(true); enfCuenta(); }
+function enfDespues(msg){ toast(msg); enfLimpiar(true); enfCuenta(); }
+$("#enf-hay").addEventListener("click", ()=>setTimeout(enfPintar, 0));          // el botón se marca en el manejador general; se pinta después
+$("#flow-enf").addEventListener("click", e=>{ const b = e.target.closest("[data-enf-pl]"); if(b){ const i = $("#enf-plantas"); i.value = String(Math.max(1, Math.min(9999, (parseInt(i.value, 10) || 0) + (+b.dataset.enfPl)))); return; }
+  if(e.target.closest("#enf-foto")){ $("#enf-input").click(); return; }          // la misma cámara que abre el botón de la barra
+  if(e.target.closest("#enf-fin")) closeSheet(false); });
+$("#enf-input").addEventListener("change", e=>{ previewPhoto(e.target, $("#enf-preview"), "Foto con fecha y lugar guardada."); enfFotoBtn(); });
+$("#enf-gal").addEventListener("change", e=>pasarArchivo(e.target, $("#enf-input")));
+$("#enf-save").addEventListener("click", ()=>{ const e = enfEstado(); if(e.hay===null) return;
+  if(!e.lugar){ toast("Elija dónde está revisando"); return; }
+  const limpio = (v, n)=>String(v||"").replace(/\s+/g, " ").trim().slice(0, n), surco = limpio($("#enf-surco").value, 24), pc = (G().parcelas||[]).find(x=>String(x.nombre||"").trim()===e.lugar);
+  const lugarTxt = e.lugar + (surco ? `, surco ${surco}` : ""), base = {que:"enfermedad", rec:"enf", donde:lugarTxt, lugar:e.lugar, ...(pc && pc.uuid ? {parcela_id:pc.uuid} : {}), ...(surco ? {surco} : {})};
+  if(e.hay===false){ if(!addLog("nada", `Enfermedades: sin síntomas · ${lugarTxt}`, hoyISO, undefined, base, archivoDe($("#enf-input"), "fotos"))) return; enfDespues(`Anotado: sin síntomas · ${lugarTxt}`); return; }
+  if(!e.cual){ toast("Elija qué enfermedad parece, o «No sé cuál es»"); return; }
+  const otra = limpio($("#enf-otra").value, 60); if(e.cual==="otra" && !otra){ toast("Escriba cuál es"); return; }
+  const cruda = String($("#enf-plantas").value||"").trim(), n = /^\d{1,4}$/.test(cruda) ? parseInt(cruda, 10) : 0; if(n < 1){ toast("Anote cuántas plantas afectadas (1 o más)"); return; }
+  if(e.protocolo && !surco){ toast("Anote el surco: es el que hay que cerrar"); try{ $("#enf-surco").focus(); }catch(x){} return; }
+  const nombre = e.cual==="otra" ? otra : e.cual==="no_se" ? "sin identificar" : e.cualTxt, cerrado = e.protocolo && $("#enf-cerrado").checked, foto = archivoDe($("#enf-input"), "fotos");
+  const txt = `Enfermedad: ${nombre} · ${lugarTxt} · ${n} planta${n===1 ? "" : "s"} afectada${n===1 ? "" : "s"}${enfSev ? " · " + ENF_SEV[enfSev] : ""}${e.protocolo ? (cerrado ? " · DE PROTOCOLO: surco cerrado" : " · DE PROTOCOLO: falta cerrar el surco") : ""}${foto ? " · con foto" : ""}`;
+  if(!addLog("vi", txt, hoyISO, undefined, {...base, enfermedad:e.cual, nombre, plantas:n, ...(enfSev ? {sev:String(enfSev), severidad:ENF_SEV[enfSev]} : {}), ...(e.protocolo ? {protocolo:true, surco_cerrado:cerrado} : {})}, foto)) return;
+  enfDespues(e.protocolo ? "Guardado. Es de protocolo: avise ya a su agrónomo" : "Guardado como sospecha: su agrónomo lo verá"); });
 $("#pl-foto-gal").addEventListener("change", e=>pasarArchivo(e.target, $("#pl-foto-input")));
 $("#vi-tipo").addEventListener("click", ()=>{ setTimeout(fotolEnVi, 50); });
 // ---------------------------------------------------------------- libreta: foto -> transcripción (corregible) -> interpretación -> bitácora
