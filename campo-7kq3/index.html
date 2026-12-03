@@ -473,6 +473,38 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 .enf-check{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700;color:var(--fg)}
 .enf-check input{width:22px;height:22px;flex:none}
 #enf-hallazgo .eyebrow{display:block;margin-top:14px}
+.cc{position:fixed;inset:0;z-index:38;background:#0B120E;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.cc[hidden]{display:none}
+.cc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;font-size:16px}
+.cc-x{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;flex:none}
+.cc-vista{position:relative;overflow:hidden;background:#000;min-height:0;container-type:size}
+.cc-vista video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cc-marco{position:absolute;left:50%;top:50%;width:62vmin;height:62vmin;width:62cqmin;height:62cqmin;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,.3);pointer-events:none}
+.cc-marco.flash{animation:ccflash .22s ease-out}
+@keyframes ccflash{from{background:rgba(255,255,255,.75)}to{background:transparent}}
+.cc-aviso{position:absolute;left:12px;right:12px;top:12px;margin:0;background:var(--warn-bg);color:#3B2A05;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+.cc-panel{background:var(--bg);color:var(--fg);padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;border-radius:16px 16px 0 0}
+.cc-estadio{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc-estadio .chip{justify-content:center;text-align:center;min-height:44px}
+.cc-ayuda{margin:0;font-size:13px;line-height:1.35;color:var(--muted)} .cc-ayuda.falta{color:var(--warn);font-weight:700} #cc-ayuda{min-height:36px}
+.cc-niveles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cc-niveles button{border:0;border-radius:14px;min-height:64px;background:var(--accent);color:#fff;display:grid;place-items:center;align-content:center;font-weight:700}
+.cc-niveles button b{font-size:26px;line-height:1.05} .cc-niveles button span{font-size:11px;font-weight:600;opacity:.9}
+.cc-niveles button[data-ccn="0"]{background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}
+.cc-niveles button:disabled,.cc-fila button:disabled{opacity:.45}
+.cc-fila{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cc-cuenta{font-size:15px;line-height:1.35;min-height:58px} .cc-cuenta span{color:var(--muted);font-size:13px} .cc-cuenta small{display:block;color:var(--muted);font-size:12px}
+.cc-pie{display:flex;gap:8px;align-items:center;min-height:44px}
+.cc-tira{display:flex;gap:6px;align-items:center;overflow:hidden;flex:1;min-width:0}
+.cc-mini{position:relative;width:44px;height:44px;border-radius:8px;overflow:hidden;flex:none;background:#000}
+.cc-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-mini i{position:absolute;right:2px;bottom:2px;background:var(--accent);color:#fff;border-radius:6px;font-style:normal;font-size:11px;font-weight:700;padding:0 5px;line-height:16px}
+.cc-mini.nc i{background:#777}
+@media (max-height:700px){ .cc-def{display:none} .cc-niveles button{min-height:52px} .cc-mini{width:36px;height:36px} .cc-pie{min-height:36px} .cc-top{padding-bottom:6px} }
+@media (orientation:landscape) and (max-height:520px){ .cc{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(300px,46%)} .cc-top{grid-column:1 / -1} .cc-panel{border-radius:16px 0 0 0;overflow:auto;align-content:start} }
+#po-cam{width:100%} #po-cam-campo{margin-bottom:10px}
+#po-cam-info{color:var(--accent);font-weight:600}
+.flores-pend{font-size:13px;line-height:1.4;background:var(--surface-2);border-radius:12px;padding:10px 12px} .flores-pend .rech{display:block;color:var(--warn);margin-top:4px}
 </style>
 </head>
 <body>
@@ -587,6 +619,7 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
   <div class="opv-cab"><span class="eyebrow" id="opv-fecha"></span><h1 id="h-opv">Sus visitas de hoy</h1><p class="small muted" id="opv-quien" style="margin:0"></p></div>
   <div id="opv-lista"></div>
   <div class="syncline" id="opv-sync" style="margin:12px 2px"></div>
+  <div class="flores-pend" id="opv-flores" hidden style="margin:0 2px 12px"></div>
   <p class="note" style="text-align:center"><button class="inline-link" id="opv-actualizar">Actualizar</button> · <button class="inline-link" id="opv-salir">Cerrar sesión</button></p>
   <p class="note" style="text-align:center">EG Agro · PRELIMINAR</p>
 </section>
@@ -808,6 +841,7 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
       <div class="stat"><div class="v" id="ss-pend">0</div><div class="l">registros por subir</div></div>
       <div class="stat"><div class="v" id="ss-red">—</div><div class="l">señal</div></div>
     </div>
+    <div class="flores-pend" id="ss-flores" hidden></div>
     <p class="small" id="ss-caidas" hidden style="color:var(--warn)"></p>
     <p class="small" id="ss-gpu-ios" hidden><button class="inline-link" id="ss-gpu-ios-btn"></button></p>
     <h3 class="small" style="margin-top:6px">Modelo de voz en el teléfono</h3>
@@ -1324,6 +1358,7 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
           <div class="card">
             <div class="row between"><h2 id="po-punto-h" style="font-size:18px"></h2><button class="inline-link" id="po-volver">‹ Ruta</button></div>
             <div id="po-medidas">
+              <div class="field" id="po-cam-campo"><button class="btn sec" id="po-cam" type="button">📷 Contar con cámara</button><p class="small muted" style="margin:0">Cada toque guarda la foto de esa flor. Con esas fotos el modelo de EG Agro aprende a contar, en nuestra propia computadora; no se comparten.</p><p class="note ay">Ponga una flor en el cuadro y toque su nivel de marca: la app lleva la cuenta. Si prefiere, cuente a mano con los dos campos de abajo.</p><p class="small" id="po-cam-info" hidden style="margin:0"></p></div>
               <div class="field"><label>Flores abiertas revisadas</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="flores" data-d="-5">−5</button><input id="po-flores" inputmode="numeric" value="20" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="flores" data-d="5">+5</button></div></div>
               <div class="field"><label>Con marca de abejorro</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="marca" data-d="-1">−</button><input id="po-marca" inputmode="numeric" placeholder="0" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="marca" data-d="1">+</button></div></div>
             </div>
@@ -1452,6 +1487,20 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
   </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="cc" id="cc" hidden>
+  <div class="cc-top"><b id="cc-h">Contar con cámara</b><button class="cc-x" id="cc-cerrar" type="button" aria-label="Cerrar la cámara">✕</button></div>
+  <div class="cc-vista"><video id="cc-video" playsinline muted autoplay></video><div class="cc-marco" id="cc-marco"></div><p class="cc-aviso" id="cc-aviso" hidden></p></div>
+  <div class="cc-panel">
+    <div class="cc-estadio" id="cc-estadio" role="group" aria-label="Qué flores está mirando"><button class="chip" type="button" data-cce="por_cerrar" aria-pressed="false">Abierta, por cerrar</button><button class="chip" type="button" data-cce="recien_cerrada" aria-pressed="false">Recién cerrada</button></div>
+    <p class="cc-ayuda" id="cc-ayuda"></p>
+    <div class="cc-niveles" id="cc-niveles" role="group" aria-label="Nivel de marca de la flor del cuadro"><button type="button" data-ccn="0" aria-label="Nivel 0, sin marca"><b>0</b><span>sin marca</span></button><button type="button" data-ccn="1" aria-label="Nivel 1 de marca"><b>1</b></button><button type="button" data-ccn="2" aria-label="Nivel 2 de marca"><b>2</b></button><button type="button" data-ccn="3" aria-label="Nivel 3 de marca"><b>3</b></button></div>
+    <div class="cc-fila"><button class="btn sec sm" type="button" id="cc-nocuenta">No cuenta</button><button class="btn sec sm" type="button" id="cc-deshacer" disabled>Deshacer</button><button class="btn sm" type="button" id="cc-listo">Listo</button></div>
+    <div class="cc-cuenta" id="cc-cuenta" aria-live="polite"></div>
+    <div class="cc-pie"><div class="cc-tira" id="cc-tira"></div><button class="inline-link" type="button" id="cc-borrar" hidden>Borrar todo</button></div>
+    <p class="cc-ayuda cc-def">0 = sin marca · 1, 2 y 3 = cada vez más marca. PRELIMINAR: qué distingue cada nivel lo define el agrónomo. «No cuenta»: botón o flor recién abierta.</p>
+  </div>
 </div>
 
 <div class="login" id="login" hidden>
@@ -2111,7 +2160,7 @@ function opUbicar(){ if(!navigator.geolocation || Date.now() - opPosT < 20000) r
   navigator.geolocation.getCurrentPosition(q=>{ opPos = {lat:q.coords.latitude, lon:q.coords.longitude, acc:q.coords.accuracy}; opDistPintar(); }, ()=>{ opDistPintar(); }, {enableHighAccuracy:true, timeout:10000, maximumAge:30000}); }
 function opPosAhora(){ return new Promise(res=>{ let hecho = false; const fin = ()=>{ if(!hecho){ hecho = true; res(opPos ? {...opPos} : null); } }; if(!navigator.geolocation){ fin(); return; } setTimeout(fin, 5000);
   navigator.geolocation.getCurrentPosition(q=>{ opPos = {lat:q.coords.latitude, lon:q.coords.longitude, acc:q.coords.accuracy}; fin(); }, fin, {enableHighAccuracy:true, timeout:4500, maximumAge:15000}); }); }
-function opSyncPintar(){ const el = $("#opv-sync"); if(!el || !opEsVisitador()) return; const n = colaCargar().length;
+function opSyncPintar(){ const el = $("#opv-sync"); if(!el || !opEsVisitador()) return; floresPintar(); const n = colaCargar().length;
   el.innerHTML = !navigator.onLine ? `<i class="off"></i>Sin señal: ${n ? `${n} guardado${n===1?"":"s"} en el teléfono; sube${n===1?"":"n"} solo${n===1?"":"s"} al volver la señal.` : "lo que registre se guarda en el teléfono."}` : n ? `<i class="pend"></i>${n} por subir…` : `<i></i>Todo subido.`; }
 function opVisRender(){
   const cont = $("#opv-lista"); if(!cont || !opEsVisitador()) return;
@@ -2455,8 +2504,162 @@ async function vaciarCola(){
       }
     }
     await vaciarPendLotes(); await vaciarPendAlertas(); await vaciarPendTrans();
-  } finally { vaciando = false; save(); renderLog(); renderSync(); colTrasSubir(); }
+  } finally { vaciando = false; save(); renderLog(); renderSync(); colTrasSubir(); floresVaciar(); }
 }
+// ---------------------------------------------------------------- v64 · CONTAR CON CÁMARA (flores)
+// En el punto de polinización: cámara en vivo con un cuadro; se elige qué flores se miran y cada toque de nivel (0–3) o «No cuenta» guarda la foto recortada de ESA flor.
+// El conteo del punto sale de los toques (con marca = nivel 1 o más). Las fotos van a una cola aparte de la de registros: suben con Wi-Fi, a las 12 horas, o con «Subir ahora».
+var CC_ESTADIOS = {por_cerrar:"abierta, por cerrar", recien_cerrada:"recién cerrada"};
+var CC_MAX = 200, CC_LADO = 512, CC_ESPERA_H = 12, CC_PAUSA_MS = 300;
+var cc = {taps:[], estadio:null, stream:null, ult:0, borrar:0};
+var floresSubiendo = false, floresFalta = false, floresRech = 0;
+function ccAbierta(){ const o = $("#cc"); return !!o && !o.hidden; }
+function ccReiniciar(){ if(!cc) return; cc.taps = []; cc.borrar = 0; const i = $("#po-cam-info"); if(i){ i.hidden = true; i.textContent = ""; } }
+function ccCuenta(taps){ const c = {n:0, marca:0, nc:0, niv:[0,0,0,0]}; (taps||[]).forEach(t=>{ if(t.no_cuenta){ c.nc++; return; } c.n++; c.niv[t.nivel]++; if(t.nivel >= 1) c.marca++; }); c.pct = c.n ? Math.round(1000*c.marca/c.n)/10 : null; c.margen = c.n ? Math.min(100, Math.round(100/Math.sqrt(c.n))) : null; return c; }
+function ccResumen(taps){ const c = ccCuenta(taps); return `nivel 0: ${c.niv[0]} · 1: ${c.niv[1]} · 2: ${c.niv[2]} · 3: ${c.niv[3]}${c.nc ? ` · no cuenta: ${c.nc}` : ""}`; }
+function ccPintar(){
+  const c = ccCuenta(cc.taps);
+  $$("#cc-estadio .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.cce===cc.estadio)));
+  $$("#cc-niveles button").forEach(b=>{ b.disabled = !cc.stream; }); $("#cc-nocuenta").disabled = !cc.stream; $("#cc-deshacer").disabled = !cc.taps.length;
+  const ay = $("#cc-ayuda"); ay.textContent = !cc.estadio ? "Primero elija qué flores está mirando." : "Ponga UNA flor dentro del cuadro y toque su nivel de marca. Cada toque guarda la foto de esa flor."; ay.classList.toggle("falta", !cc.estadio);
+  $("#cc-cuenta").innerHTML = c.n ? `<b>${c.n}</b> flor${c.n===1?"":"es"} · <b>${c.marca}</b> con marca · <b>${c.pct} %</b> <span>margen ±${c.margen} puntos${c.n < 20 ? " · cuente 20 o más" : ""}</span><small>${ccResumen(cc.taps)}</small>` : `<small>${c.nc ? ccResumen(cc.taps) : "Todavía no contó ninguna flor."}</small>`;
+  $("#cc-tira").innerHTML = cc.taps.slice(-5).map(t=>`<span class="cc-mini${t.no_cuenta ? " nc" : ""}">${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(t.mini||"") ? `<img src="${t.mini}" alt="">` : ""}<i>${t.no_cuenta ? "–" : t.nivel}</i></span>`).join("");
+  const bt = $("#cc-borrar"); bt.hidden = !cc.taps.length; bt.textContent = cc.borrar ? `Toque otra vez: borra las ${cc.taps.length}` : "Borrar todo";
+}
+async function ccAbrir(){
+  if(typeof po==="undefined" || !po || !po.actual) return;
+  const o = $("#cc"); o.hidden = false; cc.borrar = 0; $("#cc-h").textContent = `${po.actual.id} · contar con cámara`;
+  if(!cc.estadio){ try{ const e = localStorage.getItem("engram-campo-cc-estadio"); if(CC_ESTADIOS[e]) cc.estadio = e; }catch(e){} }
+  ccPintar(); await ccCamara();
+}
+async function ccCamara(){
+  $("#cc-aviso").hidden = true; ccParar();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ ccSinCamara("Este navegador no deja usar la cámara desde la app."); return; }
+  let st = null;
+  try{ st = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:"environment"}, width:{ideal:1920}, height:{ideal:1080}}}); }
+  catch(e){ ccSinCamara(e && (e.name==="NotAllowedError" || e.name==="SecurityError") ? "La cámara no tiene permiso: déselo a la app en los ajustes del navegador y vuelva a abrir." : "No se pudo abrir la cámara."); return; }
+  if(!ccAbierta()){ try{ st.getTracks().forEach(t=>t.stop()); }catch(e){} return; }            // la cerraron mientras se abría
+  cc.stream = st; const v = $("#cc-video"); v.srcObject = st; try{ await v.play(); }catch(e){}
+  ccPintar();
+}
+function ccSinCamara(msg){ const av = $("#cc-aviso"); av.textContent = msg + " Puede contar a mano: toque Listo."; av.hidden = false; ccPintar(); }
+function ccParar(){ if(cc && cc.stream){ try{ cc.stream.getTracks().forEach(t=>t.stop()); }catch(e){} cc.stream = null; } const v = $("#cc-video"); if(v){ try{ v.pause(); v.srcObject = null; }catch(e){} } }
+function ccNitidez(x, n){                                   // varianza del laplaciano sobre grises: cuanto más baja, más movida o fuera de foco está la foto
+  try{ const d = x.getImageData(0, 0, n, n).data, g = new Float32Array(n*n); for(let i = 0; i < n*n; i++) g[i] = 0.299*d[4*i] + 0.587*d[4*i+1] + 0.114*d[4*i+2];
+    let s1 = 0, s2 = 0, k = 0; for(let y = 1; y < n-1; y++) for(let q = 1; q < n-1; q++){ const i = y*n + q, l = 4*g[i] - g[i-1] - g[i+1] - g[i-n] - g[i+n]; s1 += l; s2 += l*l; k++; }
+    const m = s1/k; return Math.round(10*(s2/k - m*m))/10; }catch(e){ return null; }
+}
+function ccRecorte(v){                                      // lo que se ve dentro del cuadro, tal cual: el video llena su caja (object-fit: cover)
+  const caja = v.getBoundingClientRect(), g = $("#cc-marco").getBoundingClientRect(), vw = v.videoWidth, vh = v.videoHeight; if(!caja.width || !caja.height || !g.width || !vw || !vh) return null;
+  const k = Math.max(caja.width/vw, caja.height/vh), ox = (caja.width - vw*k)/2, oy = (caja.height - vh*k)/2;
+  let lado = Math.max(16, Math.min(g.width/k, vw, vh)), sx = (g.left - caja.left - ox)/k, sy = (g.top - caja.top - oy)/k;
+  sx = Math.max(0, Math.min(sx, vw - lado)); sy = Math.max(0, Math.min(sy, vh - lado));
+  const out = Math.round(Math.min(CC_LADO, lado)), lienzo = document.createElement("canvas"); lienzo.width = out; lienzo.height = out; lienzo.getContext("2d").drawImage(v, sx, sy, lado, lado, 0, 0, out, out);
+  const ch = document.createElement("canvas"); ch.width = ch.height = 72; ch.getContext("2d").drawImage(lienzo, 0, 0, 72, 72); let mini = ""; try{ mini = ch.toDataURL("image/jpeg", 0.6); }catch(e){}
+  const nf = Math.min(96, out), cf = document.createElement("canvas"); cf.width = cf.height = nf; const xf = cf.getContext("2d", {willReadFrequently:true}); xf.drawImage(lienzo, (out-nf)/2, (out-nf)/2, nf, nf, 0, 0, nf, nf);
+  return {lienzo, lado: out, fuente: Math.round(lado), mini, nitidez: ccNitidez(xf, nf)};
+}
+function ccToque(nivel){                                    // nivel 0 a 3, o null = «No cuenta»
+  if(!cc.stream) return;
+  if(!cc.estadio){ toast("Primero elija qué flores está mirando"); ccPintar(); return; }
+  if(nivel!==null && ![0,1,2,3].includes(nivel)) return;
+  const ahora = Date.now(); if(ahora - cc.ult < CC_PAUSA_MS) return;                   // dos toques pegados son el mismo dedo, no dos flores
+  if(cc.taps.length >= CC_MAX){ toast(`Tope de ${CC_MAX} flores por punto: toque Listo y guarde el punto`); return; }
+  const v = $("#cc-video"); if(!v.videoWidth || v.readyState < 2){ toast("La cámara todavía no está lista"); return; }
+  const r = ccRecorte(v); if(!r){ toast("No se pudo tomar la foto"); return; }
+  cc.ult = ahora;
+  const tap = {cid: uuid(), t: new Date().toISOString(), estadio: cc.estadio, nivel, no_cuenta: nivel===null, ancho: r.lado, alto: r.lado, nitidez: r.nitidez, mini: r.mini, origen:{app: String(APP_VERSION).split(" ")[0], camara: `${v.videoWidth}x${v.videoHeight}`, lado: r.fuente}, blob:null};
+  tap.listo = new Promise(res=>{ try{ r.lienzo.toBlob(b=>{ tap.blob = b; res(); }, "image/jpeg", 0.85); }catch(e){ res(); } });
+  cc.taps.push(tap); cc.borrar = 0;
+  try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){}
+  const m = $("#cc-marco"); m.classList.remove("flash"); void m.offsetWidth; m.classList.add("flash");
+  ccPintar();
+}
+function ccDeshacer(){ if(!cc.taps.length) return; cc.taps.pop(); cc.borrar = 0; ccPintar(); }
+function ccBorrarTodo(){ if(!cc.taps.length) return; if(!cc.borrar){ cc.borrar = 1; ccPintar(); return; } cc.taps = []; cc.borrar = 0; ccPintar(); }
+function ccListo(){
+  const o = $("#cc"); if(!o || o.hidden) return; ccParar(); o.hidden = true;
+  const c = ccCuenta(cc.taps), i = $("#po-cam-info"), k = cc.taps.length;
+  if(c.n){ $("#po-flores").value = String(c.n); $("#po-marca").value = String(c.marca); if(typeof poCalc==="function") poCalc(); }
+  if(i){ i.hidden = !k; i.textContent = k ? `Contado con cámara: ${c.n} flor${c.n===1?"":"es"} (${ccResumen(cc.taps)}) · ${k} foto${k===1?"":"s"}${MODO==="nube" ? " para subir con Wi-Fi" : ": en demostración no se guardan"}.` : ""; }
+}
+function ccTomar(){ if(!cc || !cc.taps.length) return null; const taps = cc.taps; cc.taps = []; cc.borrar = 0; return {taps}; }
+
+// --- la cola de fotos de flores (filas en localStorage, fotos en IndexedDB): no demora a los registros y espera Wi-Fi
+function floresCola(){ try{ return JSON.parse(localStorage.getItem("engram-campo-flores-v1")) || []; }catch(e){ return []; } }
+function floresGuardar(c){ try{ localStorage.setItem("engram-campo-flores-v1", JSON.stringify(c)); return true; }catch(e){ return false; } }
+function redWifi(){ const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if(!c || typeof c.type!=="string" || !c.type || c.type==="unknown") return null; return (c.type==="wifi" || c.type==="ethernet") && !c.saveData; }   // null = el navegador no lo dice (iPhone)
+function floresMias(){ const yo = sesion && sesion.user ? sesion.user.id : null; return yo ? floresCola().filter(x=>x.usuario===yo) : []; }        // si otra persona entra en este teléfono, lo de la anterior espera a que vuelva
+function floresEdadH(c){ return c.length ? (Date.now() - Math.min(...c.map(x=>+x._t || Date.now())))/3600000 : 0; }
+function floresDelRecorrido(l, lid, uid, grupo){             // al guardar el recorrido: los toques de cada punto pasan a la cola de fotos de flores
+  const filas = [];
+  po.hechos.forEach(h=>{ if(!h.camara || !h.camara.taps) return;
+    h.camara.taps.forEach(t=>{ if(!t.cid) return; filas.push({tap:t, fila:{cliente_id:t.cid, lote_id:lid, usuario:uid, tomada:t.t, fecha:hoyISO, recorrido:grupo, punto_id:String(h.punto_id).slice(0,32), sector: h.sector ? String(h.sector).slice(0,120) : null, lat:h.lat, lon:h.lon, estadio:t.estadio, nivel:t.nivel, no_cuenta:t.no_cuenta, foto:`fotos/${lid}/flores/${t.cid}.jpg`, ancho:t.ancho, alto:t.alto, nitidez:t.nitidez, origen:t.origen}}); });
+    h.camara = {taps: h.camara.taps.map(t=>({nivel:t.nivel, no_cuenta:t.no_cuenta}))}; });
+  if(!filas.length || MODO!=="nube" || !l || !l.nube || !uid || opSoloVe(l)) return 0;          // en demostración no se guarda nada
+  floresEncolar(filas); return filas.length;
+}
+async function floresEncolar(filas){
+  const listas = [];
+  for(const f of filas){ try{ await f.tap.listo; if(!f.tap.blob) continue; await idb.put({cid:f.fila.cliente_id, bucket:"fotos", ext:"jpg", blob:f.tap.blob}); listas.push({...f.fila, _t: Date.now()}); }catch(e){} }
+  if(listas.length && !floresGuardar(floresCola().concat(listas))){ for(const x of listas){ try{ await idb.del(x.cliente_id); }catch(e){} } listas.length = 0; }
+  if(listas.length < filas.length){ const m = filas.length - listas.length; toast(`${m} foto${m===1?"":"s"} de flores no se ${m===1?"pudo":"pudieron"} guardar en el teléfono`); }
+  floresPintar(); floresVaciar();
+}
+async function floresVaciar(forzar){
+  const c0 = MODO==="nube" ? floresMias() : [];
+  if(!c0.length || floresSubiendo || MODO!=="nube" || !sesion || !navigator.onLine){ floresPintar(); return; }
+  if(!forzar && redWifi()!==true && floresEdadH(c0) < CC_ESPERA_H){ floresPintar(); return; }           // sin Wi-Fi esperan; a las 12 horas suben con lo que haya
+  floresSubiendo = true; floresFalta = false; floresPintar(); let subidas = 0, seguidas = 0, rech = 0, perd = 0;
+  try{
+    for(const item of c0){
+      if(!navigator.onLine || !sesion) break;
+      let fin = false;                                          // true = sale de la cola: subió, ya estaba, o la nube la rechazó para siempre
+      try{
+        const a = await idb.get(item.cliente_id);
+        if(!a || !a.blob || !/^[0-9a-f-]{36}$/.test(String(item.cliente_id)) || !/^[0-9a-f-]{36}$/.test(String(item.lote_id))){ fin = true; perd++; }      // el teléfono perdió la foto: la etiqueta sola no sirve
+        else {
+          const t = await token();
+          const r = await fetch(`${NUBE.url}/storage/v1/object/fotos/${item.lote_id}/flores/${item.cliente_id}.jpg`, {method:"POST", headers:{"apikey": NUBE.anon, "Authorization": "Bearer " + t, "Content-Type": "image/jpeg", "x-upsert": "true"}, body: a.blob});
+          if(!r.ok){ let cuerpo = ""; try{ cuerpo = (await r.text()).slice(0, 300); }catch(e){}
+            if(r.status===403 || /row-level security|"statusCode":\s*"403"/i.test(cuerpo)){ fin = true; rech++; }            // la nube no la acepta (venció la ventana de la visita, lote ajeno)
+            else if(!(r.status===409 || /"statusCode":\s*"409"|already exists|Duplicate/i.test(cuerpo))) throw Object.assign(new Error("depósito " + r.status), {para: true}); }      // «ya estaba» = la foto subió en un intento anterior: falta la fila
+          if(!fin){
+            const fila = {...item}; delete fila._t;
+            try{ await db("POST", "flores_etiquetadas", null, fila, "return=minimal"); subidas++; fin = true; }
+            catch(e){
+              if(e.status===409){ subidas++; fin = true; }                                                                    // ya estaba (reintento)
+              else if(e.status===403 || ((e.status===400 || e.status===422) && /violates/i.test(String(e.message)))){ fin = true; rech++; }
+              else { if(e.status===404 || /PGRST20|schema cache|does not exist/i.test(String(e.message))) floresFalta = true; throw Object.assign(e, {para: true}); }
+            }
+          }
+        }
+      }catch(e){ seguidas++; if(e.para || seguidas >= 3) break; continue; }
+      if(fin){ seguidas = 0; floresGuardar(floresCola().filter(q=>q.cliente_id!==item.cliente_id)); try{ await idb.del(item.cliente_id); }catch(e){} }
+    }
+  } finally { floresSubiendo = false; floresRech += rech + perd; floresPintar(); }
+  if(rech) toast(`La nube no aceptó ${rech} foto${rech===1?"":"s"} de flores (¿venció la visita?)`);
+  else if(perd) toast(`${perd} foto${perd===1?"":"s"} de flores ya no estaba${perd===1?"":"n"} en el teléfono`);
+  else if(subidas && !floresMias().length) toast(`Fotos de flores: subieron las ${subidas}`);
+}
+function floresPintar(){
+  const c = MODO==="nube" ? floresMias() : [];
+  const cuando = floresSubiendo ? "subiendo ahora…" : floresFalta ? "la nube todavía no tiene dónde recibirlas (falta un paso de EG Agro); quedan guardadas en el teléfono" : !navigator.onLine ? "suben cuando vuelva la señal" : redWifi()===true ? "suben solas con este Wi-Fi" : floresEdadH(c) >= CC_ESPERA_H ? `ya esperaron ${CC_ESPERA_H} horas: suben con datos` : redWifi()===null ? `este teléfono no avisa si hay Wi-Fi: toque «Subir ahora» cuando lo tenga; a las ${CC_ESPERA_H} horas suben solas` : `esperan Wi-Fi; a las ${CC_ESPERA_H} horas suben con datos`;
+  ["#ss-flores", "#opv-flores"].forEach(sel=>{ const el = $(sel); if(!el) return;
+    if(!c.length && !floresRech){ el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false; el.replaceChildren();
+    if(c.length){ const b = document.createElement("b"); b.textContent = String(c.length); el.append(b, ` foto${c.length===1?"":"s"} de flores por subir (cerca de ${Math.max(1, Math.round(c.length*0.06))} MB): ${cuando}. `);
+      if(navigator.onLine && !floresSubiendo && sesion){ const bt = document.createElement("button"); bt.className = "inline-link"; bt.type = "button"; bt.dataset.floresYa = "1"; bt.textContent = "Subir ahora"; bt.addEventListener("click", ()=>floresVaciar(true)); el.append(bt); } }
+    if(floresRech){ const sp = document.createElement("span"); sp.className = "rech"; sp.textContent = `${floresRech} no ${floresRech===1 ? "subió" : "subieron"}: la nube no las aceptó o el teléfono ya no tenía la foto.`; el.append(sp); } });
+}
+$("#po-cam").addEventListener("click", ccAbrir);
+$("#cc-estadio").addEventListener("click", e=>{ const b = e.target.closest("[data-cce]"); if(!b || !CC_ESTADIOS[b.dataset.cce]) return; cc.estadio = b.dataset.cce; try{ localStorage.setItem("engram-campo-cc-estadio", cc.estadio); }catch(e2){} ccPintar(); });
+$("#cc-niveles").addEventListener("click", e=>{ const b = e.target.closest("[data-ccn]"); if(b) ccToque(+b.dataset.ccn); });
+$("#cc-nocuenta").addEventListener("click", ()=>ccToque(null)); $("#cc-deshacer").addEventListener("click", ccDeshacer); $("#cc-borrar").addEventListener("click", ccBorrarTodo);
+$("#cc-listo").addEventListener("click", ccListo); $("#cc-cerrar").addEventListener("click", ccListo);
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") floresVaciar(); if(!ccAbierta()) return; if(document.visibilityState==="hidden") ccParar(); else ccCamara(); });
+try{ const cx = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if(cx && cx.addEventListener) cx.addEventListener("change", ()=>floresVaciar()); }catch(e){}
+
 function renderSync(){
   opSyncPintar();
   { const chip = $("#net-chip"); if(chip){ const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length : 0; chip.className = "pill-private" + (!navigator.onLine ? " off" : n ? " pend" : ""); chip.textContent = !navigator.onLine ? `Sin señal${n ? " · " + n : ""}` : n ? `${n} por subir` : "Preliminar · socios"; } if(!$("#mas-sinsenal").hidden) renderSinSenal(); }
@@ -2984,7 +3187,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "63 · 30 nov 2026";
+const APP_VERSION = "64 · 3 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3356,13 +3559,14 @@ function closeSheet(fromPop){
   if(!fromPop){ try{ if(history.state && history.state.sheet){ ignorePop = true; history.back(); } else { history.replaceState(null,"","#registrar"); } }catch(e){} }
 }
 window.addEventListener("popstate", ()=>{
+  if(ccAbierta()){ const b64 = sheetOpen; ccListo(); if(b64){ try{ history.pushState({sheet:b64}, "", "#registrar/"+b64); }catch(e){} } return; }      // v64: «atrás» con la cámara abierta cierra la cámara, no el recorrido
   if(sheetOpen && subDe){ const b57 = subDe.flow; volverDeSub(null); try{ history.pushState({sheet:b57}, "", "#registrar/"+b57); }catch(e){} return; }   // v57: «atrás» dentro de voz / libreta / video vuelve al registro de base
   if(sheetOpen){ closeSheet(true); return; }
   if(ignorePop){ ignorePop = false; return; }
   const h = (location.hash||"").replace("#","").split("/")[0]; if(SCREENS.includes(h)) go(h);
 });
 function resetFlows(){
-  plGeoParar(); coParar(); pl = null; po = null;
+  plGeoParar(); coParar(); pl = null; po = null; if(ccAbierta()){ ccParar(); $("#cc").hidden = true; } ccReiniciar();
   $("#etq-preview").hidden = true; $("#etq-preview").innerHTML=""; $("#vi-preview").hidden = true; $("#vi-preview").innerHTML=""; $("#ap-prod").value=""; $("#ap-dosis").value="";
   libReset(); vozReset(); vidReset(); enfReset();
 }
@@ -4346,25 +4550,26 @@ function poDibujar(poly){ if(!poMap){ poMap = L.map("po-map", {zoomControl:true,
   po.puntos.forEach(p=>{ const h = hechos[p.id]; const col = h ? {bueno:"#17955A", regular:"#F2B04E", bajo:"#D63B2F"}[h.nivel] : null; const m = L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div class="plpt${cercaN && cercaN.id===p.id ? " plpt-gps" : ""}" style="${col ? `background:${col};color:#fff;border-color:#fff` : ""}">${p.orden}</div>`, iconSize:[22,22], iconAnchor:[11,11]})}).addTo(poMap); m.on("click", ()=>{ po.actual = p; poPaso("punto"); }); poCapas.push(m); });
   pcLugares(); coMarcas(); if(plPos){ const me = L.circleMarker([plPos.lat, plPos.lon], {radius:7, color:"#fff", weight:2, fillColor:"#2563EB", fillOpacity:1}).addTo(poMap); poCapas.push(me); }
   poMap.fitBounds(pg.getBounds(), {padding:[14,14]}); setTimeout(()=>{ poMap.invalidateSize(); poMap.fitBounds(pg.getBounds(), {padding:[14,14]}); }, 380); }
-function poPuntoRender(){ const p = po.actual; $("#po-punto-h").textContent = `${p.id} · ${p.sector}`; $("#po-flores").value = "20"; $("#po-marca").value = ""; poFoto = null; poTel = null; npReset("po"); { const b = $("#po-foto-reco"); if(b){ b.hidden = true; b.innerHTML = ""; } } $("#po-foto-prev").hidden = true; $("#po-foto-prev").innerHTML = ""; $("#po-foto-input").value = ""; poCalc(); }
+function poPuntoRender(){ const p = po.actual; ccReiniciar(); $("#po-punto-h").textContent = `${p.id} · ${p.sector}`; $("#po-flores").value = "20"; $("#po-marca").value = ""; poFoto = null; poTel = null; npReset("po"); { const b = $("#po-foto-reco"); if(b){ b.hidden = true; b.innerHTML = ""; } } $("#po-foto-prev").hidden = true; $("#po-foto-prev").innerHTML = ""; $("#po-foto-input").value = ""; poCalc(); }
 function poCalc(){ const fl = +$("#po-flores").value || 0, cm = +$("#po-marca").value; const cfg = poCfg(LOTES[lotIdx]); const box = $("#po-calc"); if(!fl || isNaN(cm) || $("#po-marca").value===""){ box.innerHTML = `<p class="note ay">Revise ${fl || 20} flores abiertas de 2 a 3 días y cuente las que tienen la marca (moretón café en el cono de anteras). Si prefiere, tome la foto y el motor cuenta con señal.</p>`; return; } const pct = Math.round(1000*Math.min(cm, fl)/fl)/10; const n = poNivel(pct, cfg); box.innerHTML = `<div class="row between"><span class="big" style="font-size:32px">${pct} %<small> con marca · preliminar</small></span><span class="lvl ${PO_CLS[n]}">${n}</span></div><p class="note ay">${esc(cfg ? cfg.txt : "")}</p>`; }
 $("#po-flores").addEventListener("input", poCalc); $("#po-marca").addEventListener("input", poCalc);
 $("#po-medidas").addEventListener("click", e=>{ const b = e.target.closest("[data-pom]"); if(!b) return; const inp = $("#po-"+b.dataset.pom); inp.value = Math.max(0, (+inp.value||0) + (+b.dataset.d)); poCalc(); });
 $("#po-puntos").addEventListener("click", e=>{ const b = e.target.closest("[data-popt]"); if(!b) return; po.actual = po.puntos.find(p=>p.id===b.dataset.popt); poPaso("punto"); });
 $("#po-foto-input").addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; if(!f) return; poFoto = f; const u = URL.createObjectURL(f); $("#po-foto-prev").hidden = false; $("#po-foto-prev").innerHTML = `<img src="${u}" style="max-width:100%;border-radius:10px">`; if(typeof poAnalizar==="function") poAnalizar(f); });
 $("#po-volver").addEventListener("click", ()=>poPaso("ruta")); $("#po-terminar").addEventListener("click", ()=>poPaso("fin")); $("#po-otro").addEventListener("click", ()=>poPaso("ruta"));
-function poGuardarPunto(){ const p = po.actual; const fl = +$("#po-flores").value || 0; const cmTxt = $("#po-marca").value; const nota = npTomar("po"); if(cmTxt==="" && !poFoto && !nota){ toast("Cuente las flores con marca, tome la foto o deje una nota"); return; } const cm = cmTxt==="" ? null : Math.min(+cmTxt, fl); const pct = cm==null ? null : Math.round(1000*cm/fl)/10; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
-  po.hechos = po.hechos.filter(h=>h.punto_id!==p.id); po.hechos.push({punto_id:p.id, sector:p.sector, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, flores: cm==null ? null : fl, marca: cm, pct, nivel: poNivel(pct, poCfg(LOTES[lotIdx])), foto: poFoto, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false, telefono: poTel ? {flores: poTel.flores, con_marca: poTel.con_marca, pct: poTel.pct, confianza: poTel.confianza, modelo: poTel.modelo, usado: cm!=null && poTel.con_marca===cm && poTel.flores===fl} : null}); toast(`${p.id} guardado${pct!=null ? `: ${pct} %` : poFoto ? " (foto para el motor)" : " (con nota)"}`); po.actual = null; poPaso("ruta"); }
+function poGuardarPunto(){ const p = po.actual; const fl = +$("#po-flores").value || 0; const cmTxt = $("#po-marca").value; const nota = npTomar("po"); if(cmTxt==="" && !poFoto && !nota && !cc.taps.length){ toast("Cuente las flores con marca, tome la foto o deje una nota"); return; } const cm = cmTxt==="" ? null : Math.min(+cmTxt, fl); const pct = cm==null ? null : Math.round(1000*cm/fl)/10; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
+  po.hechos = po.hechos.filter(h=>h.punto_id!==p.id); po.hechos.push({camara: ccTomar(), punto_id:p.id, sector:p.sector, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, flores: cm==null ? null : fl, marca: cm, pct, nivel: poNivel(pct, poCfg(LOTES[lotIdx])), foto: poFoto, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false, telefono: poTel ? {flores: poTel.flores, con_marca: poTel.con_marca, pct: poTel.pct, confianza: poTel.confianza, modelo: poTel.modelo, usado: cm!=null && poTel.con_marca===cm && poTel.flores===fl} : null}); toast(`${p.id} guardado${pct!=null ? `: ${pct} %` : poFoto ? " (foto para el motor)" : " (con nota)"}`); po.actual = null; poPaso("ruta"); }
 function poFinRender(){ const hs = po.hechos; const con = hs.filter(h=>h.pct!=null); const pct = con.length ? Math.round(10*con.reduce((a,h)=>a+h.pct,0)/con.length)/10 : null; const cfg = poCfg(LOTES[lotIdx]); const n = poNivel(pct, cfg);
   $("#po-fin-h").innerHTML = pct!=null ? `Polinización · <b>${pct} %</b> de flores con marca <span class="lvl ${PO_CLS[n]}">${n}</span>` : "Polinización · fotos para que el motor cuente";
-  $("#po-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.sector)}</b><span>${h.pct!=null ? `${h.marca} de ${h.flores} flores con marca` : "foto: el motor cuenta con señal"}${h.foto ? " · con foto" : ""}</span></div>${h.nivel ? `<span class="lvl ${PO_CLS[h.nivel]}">${h.nivel}</span>` : ""}</div>`).join("");
+  $("#po-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.sector)}</b><span>${h.pct!=null ? `${h.marca} de ${h.flores} flores con marca` : "foto: el motor cuenta con señal"}${h.foto ? " · con foto" : ""}${h.camara ? ` · cámara: ${ccResumen(h.camara.taps)}` : ""}</span></div>${h.nivel ? `<span class="lvl ${PO_CLS[h.nivel]}">${h.nivel}</span>` : ""}</div>`).join("");
   $("#po-fin-nota").textContent = `${cfg ? cfg.txt + " " : ""}Trazabilidad: fecha, puntos, conteos y fotos quedan guardados por recorrido. PRELIMINAR: umbrales de práctica de invernadero; el agrónomo los ajusta.`; }
 function poGuardarRecorrido(){ const l = LOTES[lotIdx]; if(!po.hechos.length) return; const uid = sesion && sesion.user ? sesion.user.id : null; const lid = l.uuid||l.id; const grupo = uuid(); const con = po.hechos.filter(h=>h.pct!=null); const pct = con.length ? Math.round(10*con.reduce((a,h)=>a+h.pct,0)/con.length)/10 : null; const n = poNivel(pct, poCfg(l));
   po.hechos.forEach(h=>{ const cid = uuid(); const fila = {_tabla:"polinizacion", cliente_id:cid, lote_id:lid, usuario:uid, fecha:hoyISO, sector:h.sector, punto_id:h.punto_id, lat:h.lat, lon:h.lon, flores_revisadas:h.flores, flores_con_marca:h.marca, pct_marca:h.pct, nivel:h.nivel, recorrido:grupo}; const local = {...fila, id:"local-"+cid}; delete local._tabla; POLINIZACION.unshift(local);
     if(MODO==="nube" && l.nube){ const arch = h.foto ? {bucket:"fotos", ext:extDe(h.foto), blob:h.foto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); } });
   po.hechos.forEach(h=>npRegistrar(h, "polinizacion", h.sector && h.sector!==h.punto_id ? `${h.sector} · polinización` : "polinización", {tabla:"polinizacion", recorrido: grupo, punto_id: h.punto_id, sector: h.sector, lat: h.lat, lon: h.lon, fecha: hoyISO}));
   addLog("polinizacion", `Polinización · ${po.hechos.length} punto${po.hechos.length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca · ${n}` : " · fotos para el motor"}`, hoyISO, undefined, {puntos:po.hechos.length, pct, nivel:n, recorrido:grupo, telefono: po.hechos.filter(h=>h.telefono).map(h=>({punto_id:h.punto_id, ...h.telefono}))});
-  cacheGuardar(); renderPolinHoy(); plGeoParar(); afterSave(pct!=null ? `Recorrido guardado: ${pct} % de flores con marca (${n})` : "Recorrido guardado: el motor cuenta las flores con señal"); }
+  const nfl = floresDelRecorrido(l, lid, uid, grupo);                    // v64: las fotos de las flores contadas con cámara, a su cola
+  cacheGuardar(); renderPolinHoy(); plGeoParar(); afterSave((pct!=null ? `Recorrido guardado: ${pct} % de flores con marca (${n})` : "Recorrido guardado: el motor cuenta las flores con señal") + (nfl ? ` · ${nfl} foto${nfl===1?"":"s"} de flores suben con Wi-Fi` : "")); }
 $("#po-save").addEventListener("click", ()=>{ if(!po) return; if(po.paso==="colmena"){ coBoton(); return; } if(po.paso==="ruta"){ const pend = poPendientes(); if(pend.length){ po.actual = pend[0]; poPaso("punto"); } else if(po.hechos.length) poPaso("fin"); } else if(po.paso==="punto") poGuardarPunto(); else poGuardarRecorrido(); });
 function renderPolinMas(){ const card = $("#mas-polin"); if(!card || card.hidden) return; const l = LOTES[lotIdx]; const cfg = poCfg(l); if(!cfg){ $("#po-mas-txt").textContent = `La polinización con abejorros está configurada para tomate; este lote es de ${nombreCultivo(l.cultivo)}.`; $("#po-mas-kv").innerHTML = ""; $("#po-mas-lista").innerHTML = ""; $("#po-mas-map").hidden = true; return; }
   const u = poUltimo(l); $("#po-mas-txt").textContent = u && u.pct!=null ? `Último recorrido ${fmtD(u.fecha)}: ${u.pct} % de flores con marca en ${u.puntos} punto${u.puntos===1?"":"s"} → ${u.nivel}. ${cfg.txt}` : `Sin recorridos todavía. ${cfg.txt}`;
@@ -4765,7 +4970,7 @@ function vozlGuardarNota(){            // al "Guardar" de la revisión: los regi
 function renderSinSenal(){
   const card = $("#mas-sinsenal"); if(!card || card.hidden) return;
   const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length : 0;
-  $("#ss-pend").textContent = n; $("#ss-red").textContent = navigator.onLine ? "con señal" : "sin señal"; $("#ss-red").style.color = navigator.onLine ? "var(--ok)" : "var(--warn)";
+  floresPintar(); $("#ss-pend").textContent = n; $("#ss-red").textContent = navigator.onLine ? "con señal" : "sin señal"; $("#ss-red").style.color = navigator.onLine ? "var(--ok)" : "var(--warn)";
   const c = vozlConf(); const filas = [];
   const est = vozl.estado==="listo" ? `listo (${VOZL_MODELOS[vozl.modelo||"base"].txt}, ${vozl.motor})` : vozl.estado==="cargando" ? `descargando… ${vozl.progreso} %${vozl.archivo ? " · " + vozl.archivo : ""}` : vozl.estado==="error" ? "error" : c.listo ? `descargado (${VOZL_MODELOS[c.modelo||"base"].txt}); se carga al usarlo` : "no descargado";
   filas.push(["Modelo de voz", est]); if(c.fecha) filas.push(["Descargado el", fmtD(c.fecha.slice(0,10))]); filas.push(["Motor del teléfono", vozlMotor()==="webgpu" ? "gráfico (WebGPU)" : "procesador (WASM)" + (motorCaido("webgpu") ? " · el gráfico tumbó la app: apagado" : navigator.gpu && esIPhone() && !gpuIOSActivo() ? " · el gráfico del iPhone está apagado (experimental)" : "")]); if(vozl.lib) filas.push(["Biblioteca", vozl.lib==="local" ? "en la app (sin señal)" : vozl.lib==="cdn" ? "del CDN (necesita señal la primera vez)" : "en la raíz del sitio (sin señal)"]);
