@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="EG Agro — la app de campo de Engram Technologies: riesgo por lote hoy y la semana, recorridos, sensores y polinización. Versión preliminar para socios.">
-<meta name="theme-color" content="#1E6B46" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1A14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F5F8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C1526" media="(prefers-color-scheme: dark)">
+<script>try{var p=localStorage.getItem("engram-campo-piel-v1");if(p==="light"||p==="dark")document.documentElement.setAttribute("data-theme",p)}catch(e){}</script>
 <meta name="application-name" content="EG Agro">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -505,6 +506,207 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 #po-cam{width:100%} #po-cam-campo{margin-bottom:10px}
 #po-cam-info{color:var(--accent);font-weight:600}
 .flores-pend{font-size:13px;line-height:1.4;background:var(--surface-2);border-radius:12px;padding:10px 12px} .flores-pend .rech{display:block;color:var(--warn);margin-top:4px}
+/* ===== v65 · PIEL NUEVA (3 dic 2026). La de NOCHE es el diseño maestro (azul noche, verde vivo, tarjetas de vidrio); la de DÍA es la misma
+   estructura con otra luz (gris claro, tinta azul marino, verde menta). Solo presentación: ningún identificador ni función cambia.
+   Sigue al teléfono (prefers-color-scheme) y se puede fijar en Ajustes → Apariencia (data-theme en <html>). ===== */
+:root{
+  --bg:#EEF1F4; --bg-2:#E3E7EC; --surface:#FBFCFD; --surface-2:#EDF1F5; --ink:#0E1433; --fg:#1B2242; --muted:#5C6780; --line:#DCE2EA;
+  --accent:#06764F; --accent-vivo:#0B9A6E; --accent-ink:#FFFFFF; --accent-bg:#E2F4EC;
+  --ok:#087A4F; --ok-bg:#E1F4EA; --ok-ink:#FFFFFF; --warn:#9A5B00; --warn-bg:#FCF0D8; --bad:#C62B2B; --bad-bg:#FCE8E8; --bad-ink:#FFFFFF;
+  --blue:#2459C9; --ocre:#946200; --ocre-bg:#FBF0D6; --gps:#2F86F6; --ok-vivo:#0DA377; --warn-vivo:#CF7B00; --bad-vivo:#F03E3E;
+  --lote-bg:#0E1433; --lote-fg:#FFFFFF; --lote-borde:#0E1433;
+  --bar:#F2F5F8; --bar-fg:#0E1433; --bar-muted:#5C6780; --cab:#0E1433; --cab-osc:#0E1433; --cab-fg:#FFFFFF; --on-fg:#FFFFFF;
+  --btn-bg:#0E1433; --btn-fg:#FFFFFF; --btn-sombra:0 8px 20px rgba(14,20,51,.20); --sel-bg:#0E1433; --sel-fg:#FFFFFF;
+  --card-bg:linear-gradient(180deg,#FFFFFF 0%,#F7F9FB 100%); --card-borde:rgba(14,20,51,.07);
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(22,34,60,.05), 0 10px 26px rgba(22,34,60,.08); --shadow-2:0 18px 44px rgba(22,34,60,.18);
+  --nav-bg:rgba(14,20,51,.94); --nav-borde:rgba(255,255,255,.06); --nav-fg:#8E98B8; --nav-on:#3FE2A8; --nav-sombra:0 14px 34px rgba(14,20,51,.30);
+  --top-bg:rgba(242,245,248,.86);
+  --fondo:radial-gradient(420px 320px at 100% 330px, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 100%), linear-gradient(180deg,#F2F5F8 0%,#EEF1F4 100%);
+  --brillo:none; --brillo-suave:none; --halo:rgba(11,154,110,.10); --halo-2:rgba(11,154,110,0); --dial-pista:rgba(14,20,51,.08);
+  --pregunta-borde:linear-gradient(90deg,#7C5CFF,#22B8CF); --r:22px; color-scheme:light
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0A1220; --bg-2:#060B14; --surface:#121C2D; --surface-2:#1A2639; --ink:#F4F7FB; --fg:#E2E8F1; --muted:#94A2B7; --line:#243249;
+  --accent:#2FE39B; --accent-vivo:#2FE39B; --accent-ink:#04140D; --accent-bg:#11302B;
+  --ok:#35E0A0; --ok-bg:#10302A; --ok-ink:#04140D; --warn:#FFB84D; --warn-bg:#3A2A10; --bad:#FF7070; --bad-bg:#421A1E; --bad-ink:#2A0707;
+  --blue:#74B4FF; --ocre:#EDB550; --ocre-bg:#3A2A10; --gps:#4FA3FF; --ok-vivo:#35E0A0; --warn-vivo:#FFB84D; --bad-vivo:#FF7070;
+  --lote-bg:#11302B; --lote-fg:#F4F7FB; --lote-borde:#2FE39B;
+  --bar:#0C1526; --bar-fg:#F4F7FB; --bar-muted:#94A2B7; --cab:#070D18; --cab-osc:#F4F7FB; --cab-fg:#F4F7FB; --on-fg:#0A1220;
+  --btn-bg:#2FE39B; --btn-fg:#04140D; --btn-sombra:0 0 0 1px rgba(47,227,155,.35), 0 10px 26px rgba(47,227,155,.26); --sel-bg:#2FE39B; --sel-fg:#04140D;
+  --card-bg:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 100%), #111B2B; --card-borde:rgba(255,255,255,.09);
+  --shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 12px 30px rgba(0,0,0,.35); --shadow-2:0 20px 50px rgba(0,0,0,.55);
+  --nav-bg:rgba(22,32,50,.82); --nav-borde:rgba(255,255,255,.10); --nav-fg:#94A2B7; --nav-on:#2FE39B; --nav-sombra:0 16px 40px rgba(0,0,0,.55);
+  --top-bg:rgba(12,21,38,.84);
+  --fondo:radial-gradient(340px 300px at 0% 300px, rgba(47,227,155,.10) 0%, rgba(47,227,155,0) 100%), radial-gradient(420px 340px at 100% 380px, rgba(64,140,255,.15) 0%, rgba(64,140,255,0) 100%), linear-gradient(180deg,#0C1526 0%,#0A1220 100%);
+  --brillo:drop-shadow(0 0 7px currentColor); --brillo-suave:drop-shadow(0 0 5px rgba(47,227,155,.45)); --halo:rgba(47,227,155,.10); --halo-2:rgba(47,227,155,.35); --dial-pista:rgba(255,255,255,.09);
+  --pregunta-borde:linear-gradient(90deg,#B56CFF,#4FD8FF); --r:22px; color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --bg:#0A1220; --bg-2:#060B14; --surface:#121C2D; --surface-2:#1A2639; --ink:#F4F7FB; --fg:#E2E8F1; --muted:#94A2B7; --line:#243249;
+  --accent:#2FE39B; --accent-vivo:#2FE39B; --accent-ink:#04140D; --accent-bg:#11302B;
+  --ok:#35E0A0; --ok-bg:#10302A; --ok-ink:#04140D; --warn:#FFB84D; --warn-bg:#3A2A10; --bad:#FF7070; --bad-bg:#421A1E; --bad-ink:#2A0707;
+  --blue:#74B4FF; --ocre:#EDB550; --ocre-bg:#3A2A10; --gps:#4FA3FF; --ok-vivo:#35E0A0; --warn-vivo:#FFB84D; --bad-vivo:#FF7070;
+  --lote-bg:#11302B; --lote-fg:#F4F7FB; --lote-borde:#2FE39B;
+  --bar:#0C1526; --bar-fg:#F4F7FB; --bar-muted:#94A2B7; --cab:#070D18; --cab-osc:#F4F7FB; --cab-fg:#F4F7FB; --on-fg:#0A1220;
+  --btn-bg:#2FE39B; --btn-fg:#04140D; --btn-sombra:0 0 0 1px rgba(47,227,155,.35), 0 10px 26px rgba(47,227,155,.26); --sel-bg:#2FE39B; --sel-fg:#04140D;
+  --card-bg:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 100%), #111B2B; --card-borde:rgba(255,255,255,.09);
+  --shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 12px 30px rgba(0,0,0,.35); --shadow-2:0 20px 50px rgba(0,0,0,.55);
+  --nav-bg:rgba(22,32,50,.82); --nav-borde:rgba(255,255,255,.10); --nav-fg:#94A2B7; --nav-on:#2FE39B; --nav-sombra:0 16px 40px rgba(0,0,0,.55);
+  --top-bg:rgba(12,21,38,.84);
+  --fondo:radial-gradient(340px 300px at 0% 300px, rgba(47,227,155,.10) 0%, rgba(47,227,155,0) 100%), radial-gradient(420px 340px at 100% 380px, rgba(64,140,255,.15) 0%, rgba(64,140,255,0) 100%), linear-gradient(180deg,#0C1526 0%,#0A1220 100%);
+  --brillo:drop-shadow(0 0 7px currentColor); --brillo-suave:drop-shadow(0 0 5px rgba(47,227,155,.45)); --halo:rgba(47,227,155,.10); --halo-2:rgba(47,227,155,.35); --dial-pista:rgba(255,255,255,.09);
+  --pregunta-borde:linear-gradient(90deg,#B56CFF,#4FD8FF); --r:22px; color-scheme:dark
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg)}
+body::before{background:var(--cab);z-index:60}          /* la franja de la hora y la batería (iPhone instalado): siempre oscura, también sobre las subpantallas, para que esas letras blancas se lean */
+.phone,.sheet .panel,.login{background-color:var(--bg);background-image:var(--fondo);background-repeat:no-repeat;background-size:100% 720px}
+@media (min-width:700px){ body,:root[data-theme="dark"] body{background:var(--bg-2)} }
+h1,h2,h3{color:var(--ink)}
+
+/* cabecera: del color del fondo, translúcida; marca chica, fichas de lote como píldoras */
+.top{background:var(--top-bg);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:var(--ink);border-bottom:0;padding-block:10px 10px}
+.brand>div:first-child{flex:0 0 auto} .brand>.row{min-width:0;flex:0 1 auto}
+.brand small{display:none}          /* el nombre de la empresa queda en la entrada y en Ajustes: acá manda «Preliminar», entero */
+.brand b{color:var(--ink);font-size:19px}
+.brand .mark{background:none;padding:0;width:32px;height:32px;border-radius:9px}
+.pill-private{background:var(--surface-2);border-color:var(--card-borde);color:var(--muted);min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.pill-private.off{background:var(--warn-bg);color:var(--warn);border-color:transparent} .pill-private.pend{background:var(--accent-bg);color:var(--accent);border-color:transparent}
+.pill-private.off::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.campana{background:var(--surface-2);color:var(--ink);border:1px solid var(--card-borde)}
+.campana .n{background:var(--bad);color:var(--bad-ink)}
+.lot-chip{background:var(--surface-2);border-color:var(--card-borde);color:var(--fg);border-radius:14px} .lot-chip small{color:var(--muted)}
+.lot-chip[aria-pressed="true"]{background:var(--lote-bg);color:var(--lote-fg);border-color:var(--lote-borde)} .lot-chip[aria-pressed="true"] small{color:var(--lote-fg);opacity:.74}
+.lot-chip.add{border-style:dashed;color:var(--muted);background:transparent}
+
+/* títulos de pantalla, grandes */
+.ini-cab{gap:3px;padding:6px 2px 2px}
+.ini-cab h1,.ini-cab h2,.ini-cab .tit,.opv-cab h1,#h-mas{margin:0;font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.ini-cab h1 .de{color:var(--muted);font-weight:500;font-size:20px;letter-spacing:-.01em}
+.eyebrow{font-size:10.5px;letter-spacing:.1em}
+.note{font-size:12.5px}
+
+/* tarjetas: vidrio de noche, papel suave de día */
+.card{background:var(--card-bg);border:1px solid var(--card-borde);border-radius:var(--r);box-shadow:var(--shadow)}
+#reg-home{border:0}
+.hoja .card{border-color:transparent}
+.card.alerta-card{border-color:var(--card-borde)}
+
+/* Hoy: el dial y sus tres cifras, en una sola tarjeta */
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card-bg);border:1px solid var(--card-borde);border-radius:26px;box-shadow:var(--shadow);padding:10px 8px 8px}
+.dial{grid-column:1 / -1;position:relative;display:grid;place-items:center;border:0;background:none;color:inherit;font:inherit;padding:8px 0 0;margin:0;cursor:pointer;height:212px;border-radius:20px}
+.dial-arco{width:228px;height:228px;display:block;overflow:visible;align-self:start}
+.dial-arco circle{fill:none;stroke-width:9;stroke-linecap:round}
+.dial-arco .pista{stroke:var(--dial-pista);stroke-dasharray:75 100}
+.dial-arco .valor{color:var(--acento,var(--accent-vivo));stroke:currentColor;stroke-dasharray:0 100;transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1);filter:var(--brillo)}
+.dial.sin-num .valor{opacity:0}
+.dial-txt{position:absolute;inset:8px 0 auto;height:228px;display:grid;place-content:center;justify-items:center;gap:3px;text-align:center;padding:0 52px 10px}
+.dial .e{font-size:15px;color:var(--fg);font-weight:500}
+.dial .n{font-size:64px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dial .n small{font-size:30px;font-weight:600;margin-left:2px;letter-spacing:0;color:var(--ink)}
+.dial .n span{font-size:26px !important;line-height:1.1;letter-spacing:-.01em;display:block;overflow-wrap:anywhere}
+.dial.sin-num .n{font-size:40px}
+.dial .q{font-size:12.5px;color:var(--muted);line-height:1.3;max-width:168px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dial.bajo,.kpi.bajo{--acento:var(--ok-vivo)} .dial.medio,.kpi.medio{--acento:var(--warn-vivo)} .dial.alto,.kpi.alto{--acento:var(--bad-vivo)} .dial.sin,.kpi.sin{--acento:var(--muted)} .dial.ocre,.kpi.ocre{--acento:var(--warn-vivo)} .dial.azul,.kpi.azul{--acento:var(--blue)}
+.dot.bajo,.semchip i.bajo,.tline .tdot,.syncline i{background:var(--ok-vivo)} .dot.medio,.semchip i.medio,.tline .tdot.warn,.syncline i.pend{background:var(--warn-vivo)} .dot.alto,.semchip i.alto{background:var(--bad-vivo)}
+.kpi{background:none;box-shadow:none;border-radius:0;padding:10px 8px 8px;min-height:0;gap:3px;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:6px}
+.kpi::before{display:none}
+.kpi.en-dial{display:none}
+.dial + .kpi:not(.en-dial),.kpi.en-dial + .kpi{border-left-color:transparent}
+.kpi .e{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .e::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acento,var(--muted));margin-right:5px;vertical-align:1px}
+.kpi .n{font-size:22px;margin:1px 0 0;color:var(--ink);overflow-wrap:anywhere}
+.kpi .n.txt{font-size:16px;line-height:1.15;margin-top:2px} .kpi .n span{font-size:inherit !important}
+.kpi .n small{font-size:12px;margin-left:2px}
+.kpi .q{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Pregúntele: borde de luz, campo en píldora */
+#hoy-razon{background:linear-gradient(var(--surface),var(--surface)) padding-box, var(--pregunta-borde) border-box;border:1.5px solid transparent;color:var(--fg);border-radius:26px}
+#hoy-razon .eyebrow,#hoy-razon .muted,#hoy-razon .note,#hoy-razon .small{color:var(--muted)}
+#hoy-razon #rz-q{border:1px solid var(--card-borde);border-radius:999px;background:var(--surface-2);color:var(--fg)}
+#hoy-razon #rz-q::placeholder{color:var(--muted)}
+#hoy-razon .btn.acc{background:var(--btn-bg);color:var(--btn-fg)}
+#hoy-razon .chip{background:var(--surface-2);border-color:var(--card-borde);color:var(--fg)}
+#hoy-razon #rz-a{background:var(--surface-2);border-radius:16px}
+#hoy-razon #rz-a p{color:var(--fg)}
+.tag-lite{background:var(--accent-bg);color:var(--accent)}
+
+/* Registrar: seis azulejos de vidrio, ícono de línea grande, una palabra */
+.tiles{gap:12px}
+.tile{background:var(--card-bg);border:1px solid var(--card-borde);border-radius:22px;min-height:136px;gap:12px;padding:18px 10px 16px;box-shadow:var(--shadow)}
+.tile .ic,.tile.ocre .ic,.tile.azul .ic,.tile.ambar .ic{width:auto;height:auto;background:none !important;color:var(--accent-vivo);border-radius:0}
+.tile .ic svg{width:54px;height:54px;stroke-width:1.35;filter:var(--brillo-suave)}
+.tile b{font-size:16px;font-weight:600;color:var(--ink)} .tile small{display:none}
+.tile.done{background:var(--ok-bg);border-color:var(--ok)} .tile.done .ic{background:none !important;color:var(--ok)}
+.bigbtn{background:var(--surface);border-color:var(--card-borde)} .bigbtn.done .ic{color:var(--ok-ink)}
+
+/* botones en píldora; lo elegido, lleno */
+.btn,.btn.acc{background:var(--btn-bg);color:var(--btn-fg);border-radius:999px;box-shadow:var(--btn-sombra)}
+.btn.sec{background:var(--surface-2);color:var(--fg);box-shadow:none;border:1px solid var(--card-borde)}
+.btn:disabled{box-shadow:none}
+.alerta .acts .btn,.rev .acts .btn{border-radius:999px;box-shadow:none}
+.chip{background:var(--surface-2);border-color:var(--card-borde);color:var(--fg)}
+.chip[aria-pressed="true"],.formas .chip[aria-pressed="true"],.seg button[aria-pressed="true"],.seg2 button[aria-pressed="true"],#verdor-btn[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-fg);border-color:var(--sel-bg)}
+.seg button{background:var(--surface-2);border-color:var(--card-borde);border-radius:12px;color:var(--fg)}
+.seg.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg2{border-color:var(--card-borde);border-radius:12px} .seg2 button{background:var(--surface-2);color:var(--fg)}
+.field input,.field select,textarea,.tline input{background:var(--surface-2);border-color:var(--card-borde);border-radius:14px}
+.piel-fila{display:grid;gap:8px;margin:2px 0 6px}
+
+/* barra inferior: una píldora que flota; solo el activo lleva su nombre */
+nav.bottom{background:none;border-top:0;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
+nav.bottom .inner{pointer-events:auto;max-width:398px;height:66px;align-items:center;border-radius:999px;background:var(--nav-bg);border:1px solid var(--nav-borde);box-shadow:var(--nav-sombra);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);padding:0 10px}
+nav.bottom button{color:var(--nav-fg);font-size:0;gap:0;padding:0;height:100%;align-content:center}
+nav.bottom button svg{width:25px;height:25px}
+nav.bottom button[aria-current="page"]{color:var(--nav-on);font-size:10.5px;gap:3px}
+nav.bottom button[aria-current="page"] svg{filter:var(--brillo-suave)}
+nav.bottom button.reg,nav.bottom button.reg[aria-current="page"]{color:var(--nav-fg);font-size:0;gap:0}
+nav.bottom button.reg svg{width:48px;height:48px;margin-top:0;border-radius:50%;background:var(--nav-on);color:#04140D;stroke:#04140D;padding:12px;box-shadow:0 0 0 1px rgba(47,227,155,.38), 0 6px 18px rgba(47,227,155,.32);filter:none}
+nav.bottom button.reg[aria-current="page"] svg{box-shadow:0 0 0 3px rgba(47,227,155,.30), 0 6px 22px rgba(47,227,155,.5)}
+
+/* hojas y subpantallas */
+.hoja-fondo{background:rgba(4,8,16,.55)}
+.hoja{background:var(--surface);border:1px solid var(--card-borde);border-bottom:0;border-radius:28px 28px 0 0}
+.hoja-fondo.arriba .hoja{border-radius:0 0 28px 28px;border:1px solid var(--card-borde);border-top:0}
+.sheet-head{background:var(--top-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--card-borde)}
+.sheet-head .back{color:var(--accent)} .sheet-head .lot{color:var(--muted)} .sheet-head .ttl{color:var(--ink)}
+.sheet-foot{background:var(--top-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--card-borde)}
+.cuenta{background:none;border-bottom:1px solid var(--card-borde)} .cuenta.sub{background:var(--accent-bg)}
+.cuenta .ci{background:var(--surface-2);border-color:var(--card-borde)}
+.cuenta .ci.on{background:var(--bad);border-color:var(--bad);color:var(--bad-ink)}
+.cuenta .ci.ayu.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.list button{background:var(--surface-2);border-color:var(--card-borde);border-radius:16px;color:var(--fg)}
+.list button .li{border-radius:12px;background:var(--surface);border:1px solid var(--card-borde)}
+
+/* LISTO */
+.listo{background-color:var(--bg);background-image:var(--fondo);background-repeat:no-repeat;background-size:100% 720px;color:var(--ink)}
+.listo h2{color:var(--ink)}
+.listo .check{border:0;background:var(--accent-bg);color:var(--accent-vivo);box-shadow:0 0 0 12px var(--halo), 0 0 46px var(--halo-2)}
+.listo .btn{background:var(--btn-bg);color:var(--btn-fg)}
+.listo .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* visitas (EG Operaciones dentro de EG Agro) */
+.opv{border-left:1px solid var(--card-borde);padding:18px 16px 16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+.opv > *{grid-column:1 / -1}
+.opv > a.opv-btn{grid-column:1} .opv > a.opv-btn + .opv-btn{grid-column:2}
+.opv.en{border-color:var(--accent)} .opv.ok{border-color:var(--ok)} .opv.mal{border-color:var(--warn)}
+.opv-lote{font-size:28px;font-weight:700;letter-spacing:-.02em}
+#opv-lista{display:grid;gap:12px}
+.opv-btn{border-radius:999px;min-height:56px;font-size:14px;font-weight:700;letter-spacing:.03em;margin:6px 0 0;padding:12px 8px;white-space:nowrap}
+a.opv-btn{line-height:32px}
+@media (max-width:340px){ .opv-btn{font-size:12.5px;letter-spacing:.01em} }
+.opv-tarea{border-width:1px;border-radius:18px;background:var(--surface-2);border-color:var(--card-borde)}
+.opv-tarea.hecha{border-color:var(--ok);background:var(--ok-bg)} .opv-tarea.sigue{border-color:var(--accent)}
+
+/* contar con cámara y avisos sobre fondos de color */
+.cc-niveles button{background:var(--accent);color:var(--accent-ink)}
+.cc-niveles button[data-ccn="0"]{background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}
+.cc-mini i{background:var(--accent);color:var(--accent-ink)}
+.cc-aviso{color:var(--fg)}
+.cc-panel{border-radius:22px 22px 0 0}
+.banner-ex{color:var(--fg);border-color:transparent}
+.gps-linea{border-color:transparent}
+@media (prefers-reduced-motion: reduce){ .dial-arco .valor{transition:none} }
 </style>
 </head>
 <body>
@@ -523,6 +725,7 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 <section class="screen" id="s-hoy" aria-labelledby="h-hoy">
   <div class="ini-cab"><span class="eyebrow" id="hoy-fecha">Viernes 16 de octubre</span><h1 id="ini-titulo">Hoy en tu lote</h1><p class="small muted" id="hoy-etapa"></p></div>
   <div class="kpis" id="kpis">
+    <button class="dial sin" id="dial" data-hoja="riesgo"><svg class="dial-arco" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(135 100 100)"><circle class="pista" cx="100" cy="100" r="88" pathLength="100"/><circle class="valor" id="dial-valor" cx="100" cy="100" r="88" pathLength="100"/></g></svg><span class="dial-txt"><span class="e" id="dial-e">Riesgo 7 días</span><span class="n" id="dial-n">—</span><span class="q" id="dial-q"></span></span></button>
     <button class="kpi" id="kpi-riesgo" data-hoja="riesgo"><span class="e">Riesgo 7 días</span><div class="n">—</div><span class="q"></span></button>
     <button class="kpi ok" id="kpi-ventana" data-hoja="ventana"><span class="e">Para aplicar</span><div class="n txt">—</div><span class="q"></span></button>
     <button class="kpi ocre" id="kpi-3" data-hoja="suelo"><span class="e">Suelo</span><div class="n">—</div><span class="q"></span></button>
@@ -560,6 +763,7 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 
 <!-- ============================ SEMANA ============================ -->
 <section class="screen" id="s-semana" hidden aria-labelledby="h-sem">
+  <div class="ini-cab"><p class="tit">Semana</p></div>
   <div class="card" id="sem-ventana">
     <div class="row between"><span class="eyebrow">Ventana para aplicar · si va a aplicar algo</span><span class="small muted">preliminar</span></div>
     <div class="vents" id="sem-ventana-dias"></div>
@@ -587,13 +791,13 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 <!-- ============================ REGISTRAR ============================ -->
 <section class="screen" id="s-registrar" hidden aria-labelledby="h-reg">
   <div class="card" id="reg-home" style="background:transparent;box-shadow:none;padding:0">
-    <div class="ini-cab"><span class="eyebrow">Recorrer</span><h2 id="h-reg" style="font-size:21px">¿Qué va a registrar?</h2><p class="small muted">Dos o tres toques y termina en «Listo». Con GPS, el punto más cercano se marca solo.</p></div>
+    <div class="ini-cab"><h2 id="h-reg">Registrar</h2></div>
     <div class="tiles">
       <button class="tile" data-flow="plagas"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 7a3 3 0 0 1 6 0v1H9z"/><path d="M6 12a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0z"/><path d="M3 10l3 2M21 10l-3 2M3 17l3-1M21 17l-3-1M12 12v9"/></svg></span><b>Plagas</b><small>puntos del lote · conteo</small></button>
-      <button class="tile ambar" data-flow="polin" id="opt-polin"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></span><b>Polinización</b><small>flores con marca · por sector</small></button>
+      <button class="tile ambar" data-flow="polin" id="opt-polin"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path id="petalo" d="M12 9.6C9.8 8 9.8 4.2 12 2.4c2.2 1.8 2.2 5.600 0 7.200z"/><use href="#petalo" transform="rotate(72 12 12)"/><use href="#petalo" transform="rotate(144 12 12)"/><use href="#petalo" transform="rotate(216 12 12)"/><use href="#petalo" transform="rotate(288 12 12)"/></svg></span><b>Polinización</b><small>flores con marca · por sector</small></button>
       <button class="tile azul" data-flow="regue"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><b>Riego</b><small>horas · método</small></button>
       <button class="tile" data-flow="aplique"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8v4l3 3v11H5V10l3-3z"/><path d="M9 14h6"/></svg></span><b>Aplicación</b><small>foto de la etiqueta</small></button>
-      <button class="tile ocre" data-flow="lectura"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M12 4v2M20 12h-2M4 12h2"/></svg></span><b>Sensores</b><small>tensiómetro · trampa · sonda</small></button>
+      <button class="tile ocre" data-flow="lectura"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="1.8"/><path d="M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M5.8 3.8a8.8 8.8 0 0 0 0 12.4M18.2 3.8a8.8 8.8 0 0 1 0 12.4M12 11.8V21"/></svg></span><b>Sensores</b><small>tensiómetro · trampa · sonda</small></button>
       <button class="tile" data-flow="vi"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C7 12 4 9 4 4c5 0 8 3 8 8zM12 12c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg></span><b>Cultivo</b><small>enfermedad · daño · etapa</small></button>
     </div>
     <div class="lastreg" id="lastreg" style="margin-top:4px"></div>
@@ -625,6 +829,7 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 </section>
 
 <section class="screen" id="s-lote" hidden aria-labelledby="h-lote">
+  <div class="ini-cab"><p class="tit">Lote</p></div>
   <div class="card">
     <span class="eyebrow">El lote</span>
     <h2 id="h-lote" style="font-size:18px">Marque el lote y elija su forma. El borde se ajusta con los dedos.</h2>
@@ -710,7 +915,8 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 <!-- ============================ MÁS ============================ -->
 <section class="screen" id="s-mas" hidden aria-labelledby="h-mas">
   <div class="card" id="mas-home">
-    <h2 id="h-mas" style="font-size:21px">Ajustes</h2>
+    <h2 id="h-mas">Ajustes</h2>
+    <div class="piel-fila" id="piel-fila"><span class="eyebrow">Apariencia</span><div class="seg tres" role="group" aria-label="Apariencia"><button type="button" data-piel="auto" aria-pressed="true">Automática</button><button type="button" data-piel="light" aria-pressed="false">Día</button><button type="button" data-piel="dark" aria-pressed="false">Noche</button></div><p class="note">Automática: sigue el modo claro u oscuro del teléfono.</p></div>
     <span id="mem-n" hidden></span><span id="mem-txt" hidden></span>
     <div class="list">
       <button data-go="mas-sinsenal"><span class="li">☁</span>Sin señal <span id="btn-sinsenal-sub">modelos del teléfono: voz, fotos, libreta, razonador · pendientes por subir</span></button>
@@ -1620,7 +1826,7 @@ function renderHoy(){
   const n = l.memoria.length; $("#mem-n").innerHTML = `${n} <small>${n===1?"temporada":"temporadas"}</small>`;
   $("#mem-txt").textContent = l.memTxt || (n===1 ? "Este lote empieza hoy su memoria. Con tres temporadas registradas, el reporte deja de hablar de la zona y empieza a hablar de este lote." : "Tres temporadas con el mismo registro. Con cinco, el pronóstico de cosecha pasa a ser del lote.");
   $("#hoy-fecha").textContent = l.fechaTxt || "Viernes 16 de octubre de 2026";
-  { const t = $("#ini-titulo"); if(t){ const et = plEtapa(l); const dia = plDiasSiembra(l); t.textContent = [l.nombre, et || (l.sin ? "sin lote" : ""), dia!=null && dia >= 0 ? `día ${dia}` : ""].filter(Boolean).join(" · "); } }
+  { const t = $("#ini-titulo"); if(t){ const et = plEtapa(l); const dia = plDiasSiembra(l); t.innerHTML = "Hoy" + (l.sin ? "" : ` <span class="de">· ${esc(l.nombre)}</span>`); t.title = [l.nombre, et || (l.sin ? "sin lote" : ""), dia!=null && dia >= 0 ? `día ${dia}` : ""].filter(Boolean).join(" · "); } }
   const lec = l.lectura; $("#hoy-lectura").hidden = !lec;
   if(lec){
     const m = lec._meta || {}; const delModelo = m.origen==="modelo";
@@ -2660,6 +2866,17 @@ $("#cc-listo").addEventListener("click", ccListo); $("#cc-cerrar").addEventListe
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") floresVaciar(); if(!ccAbierta()) return; if(document.visibilityState==="hidden") ccParar(); else ccCamara(); });
 try{ const cx = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if(cx && cx.addEventListener) cx.addEventListener("change", ()=>floresVaciar()); }catch(e){}
 
+// --- v65 · piel: automática (sigue al teléfono), día o noche
+var PIEL_KEY = "engram-campo-piel-v1";
+function pielLeer(){ try{ var v = localStorage.getItem(PIEL_KEY); return v === "light" || v === "dark" ? v : "auto"; }catch(e){ return "auto"; } }
+function pielAplicar(v){
+  var r = document.documentElement; if(v === "light" || v === "dark") r.setAttribute("data-theme", v); else r.removeAttribute("data-theme");
+  $$("[data-piel]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.piel === v)); });
+  $$('meta[name="theme-color"]').forEach(function(m){ var osc = v === "dark" || (v !== "light" && /dark/.test(m.getAttribute("media") || "")); m.setAttribute("content", osc ? "#0C1526" : "#F2F5F8"); });
+}
+document.addEventListener("click", function(ev){ var b = ev.target.closest("[data-piel]"); if(!b) return; var v = b.dataset.piel === "light" || b.dataset.piel === "dark" ? b.dataset.piel : "auto";
+  try{ if(v === "auto") localStorage.removeItem(PIEL_KEY); else localStorage.setItem(PIEL_KEY, v); }catch(e){} pielAplicar(v); });
+pielAplicar(pielLeer());
 function renderSync(){
   opSyncPintar();
   { const chip = $("#net-chip"); if(chip){ const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length : 0; chip.className = "pill-private" + (!navigator.onLine ? " off" : n ? " pend" : ""); chip.textContent = !navigator.onLine ? `Sin señal${n ? " · " + n : ""}` : n ? `${n} por subir` : "Preliminar · socios"; } if(!$("#mas-sinsenal").hidden) renderSinSenal(); }
@@ -3187,7 +3404,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "64 · 3 dic 2026";
+const APP_VERSION = "65 · 3 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3385,6 +3602,17 @@ function plagasKPI(l){
   if(!est.length) return {cls:"sin", n:`<span style="font-size:22px">sin recorrido</span>`, q:`${lista.length} plaga${lista.length===1?"":"s"} del catálogo · toque para empezar`, e:"Plagas"};
   const t = est[0]; return {cls:NIVEL_CLS[t.e.nivel||0], n:`<span style="font-size:22px">${esc(NIVEL_TXT[t.e.nivel||0])}</span>`, q:`${t.p.nombre} · 7 días: ${NIVEL_TXT[t.e.nivel_proy||0]}`, e:"Plagas"};
 }
+// v65 · el dial de Hoy: muestra la cifra principal del lote (la misma ficha de siempre, en grande). Con conteo de flores, polinización; si no, el riesgo.
+function pielDial(){
+  var d = $("#dial"); if(!d) return; var k4 = $("#kpi-4"), kr = $("#kpi-riesgo"); if(!k4 || !kr) return;
+  var num = function(b){ var m = String(b.querySelector(".n").textContent || "").trim().match(/^(\d{1,3})\s*%$/); return m ? Math.min(100, +m[1]) : null; };
+  var src = (k4.dataset.hoja === "polin" && num(k4) != null) ? k4 : kr;
+  $$("#kpis .kpi").forEach(function(b){ b.classList.toggle("en-dial", b === src); });
+  var cls = (src.className.match(/\b(bajo|medio|alto|sin|ocre|azul)\b/) || [])[1] || "sin", p = num(src);
+  d.className = "dial " + cls + (p == null ? " sin-num" : ""); d.dataset.hoja = src.dataset.hoja || "riesgo";
+  $("#dial-e").textContent = src.querySelector(".e").textContent; $("#dial-n").innerHTML = src.querySelector(".n").innerHTML; $("#dial-q").textContent = src.querySelector(".q").textContent;
+  $("#dial-valor").style.strokeDasharray = (p == null ? 0 : Math.max(0.01, 75 * p / 100)).toFixed(2) + " 100";
+}
 function renderInicio(){
   const l = LOTES[lotIdx]; if(!l) return;
   const r = riesgoKPI(l); kpiSet("kpi-riesgo", r.cls, r.n, r.q, "riesgo"); const hn = $("#hj-riesgo-n"), hl = $("#hj-riesgo-lvl"), ht = $("#hj-riesgo-txt"); if(hn){ hn.innerHTML = r.n; hn.style.color = `var(--${{bajo:"ok",medio:"warn",alto:"bad"}[r.cls]||"muted"})`; } if(hl){ hl.className = "lvl " + (l.nivel||"sin"); hl.textContent = l.nivel==="sin" ? "sin reporte" : "riesgo " + l.nivel; } if(ht) ht.textContent = r.txt || "";
@@ -3395,6 +3623,7 @@ function renderInicio(){
   const hoy = log.filter(x=>x.lote===l.id && x.f===hoyISO); const n = hoy.length;
   $("#hoy-reg-n").textContent = `${n} ${n===1 ? "cosa" : "cosas"}`; $("#hoy-reg-txt").textContent = n ? hoy.slice(-3).map(x=>x.t==="regue" ? "riego" : x.t==="aplique" ? "aplicación" : x.t==="vi" ? "observación" : x.t==="nada" ? "todo en orden" : x.t).join(" · ") + " ›" : "nada todavía · toque Recorrer";
   $("#hj-hoy-list").innerHTML = n ? hoy.slice().reverse().map(x=>`<div class="log-item"><span class="d">${fmtD(x.f)}</span><span>${esc(x.txt)}${x.src?`<em class="tag">${esc(x.src)}</em>`:""}${x.tema && TEMA_TXT[x.tema] ? `<em class="tag">${esc(TEMA_TXT[x.tema].toLowerCase())}</em>` : ""}${x.t==="nada" ? `<em class="tag">declarado</em>` : ""}${x.pendiente?`<em class="tag">por subir</em>`:""}</span></div>`).join("") : `<p class="note">Nada registrado hoy en ${esc(l.nombre)}.</p>`;
+  try{ pielDial(); }catch(e){}
 }
 // --- hojas: una sola capa; se abre la tarjeta pedida
 const HOJAS_IDS = ["riesgo","suelo","polin","hoy","web","ubicacion","semaforo","acciones"];
