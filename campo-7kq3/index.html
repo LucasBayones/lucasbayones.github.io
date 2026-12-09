@@ -1185,10 +1185,10 @@ a.opv-btn{line-height:32px}
     <div class="kv" id="sesion-kv"></div>
     <div class="row"><button class="btn sec" id="sesion-salir" hidden>Cerrar sesión</button><button class="btn sec" id="sesion-entrar" hidden>Entrar con mi correo</button></div>
     <details><summary class="small" style="color:var(--blue);cursor:pointer">Nube (configuración)</summary>
-      <div class="field" style="margin-top:8px"><label for="nube-url">Dirección del proyecto</label><input id="nube-url" placeholder="https://xxxx.supabase.co" inputmode="url" autocapitalize="off" autocorrect="off"></div>
+      <div class="field" style="margin-top:8px"><label for="nube-url">Nube local del stand (vacío = la nube real)</label><input id="nube-url" placeholder="https://192.168.4.1:8443" inputmode="url" autocapitalize="off" autocorrect="off"></div>
       <div class="field"><label for="nube-anon">Clave pública (anon key)</label><input id="nube-anon" placeholder="eyJ…" autocapitalize="off" autocorrect="off"></div>
       <div class="row"><button class="btn sec" id="nube-save">Guardar y reiniciar</button><span class="small muted" id="nube-estado"></span></div>
-      <p class="note">Con la dirección y la clave pública, la app pide entrada por correo y guarda lotes y registros en la nube; sin ellas trabaja en modo demostración.</p>
+      <p class="note">Solo para el stand: con la dirección y la clave pública de la nube local, la app trabaja contra esa computadora y pide entrar de nuevo. Vacío, usa la nube real. No se acepta ninguna otra dirección.</p>
     </details>
     <details><summary class="small" style="color:var(--blue);cursor:pointer">Lector de libretas (configuración)</summary>
       <div class="field" style="margin-top:8px"><label for="lector-url">Dirección del lector</label><input id="lector-url" placeholder="https://engram-lector.….workers.dev" inputmode="url" autocapitalize="off" autocorrect="off"></div>
@@ -2237,12 +2237,31 @@ function openLote(){ initMap(); if(!map) return; setTimeout(()=>{ map.invalidate
 const NUBE = { url: "https://lnwgbkdpylnyzuxvzzeg.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxud2dia2RweWxueXp1eHZ6emVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMDMyMTIsImV4cCI6MjEwNzc3OTIxMn0.EkN8Kji6oll8lRYjm2X-pGGJRg3xcrO1wRwTIHx5BKg" };   // proyecto engram-campo; la anon key es pública por diseño (las reglas por fila protegen los datos)
 // v45 (RIG portátil): ?nube=https://192.168.4.1:8443&anon=... (el QR del stand) apunta la app a la nube local de la MacBook; ?nube=real vuelve a la nube real.
 // Queda guardado para esta app (mismo dominio que el ícono de inicio); hay que cerrar sesión y entrar de nuevo con el código del buzón local.
+// v65.1 (8 dic 2026): «otra nube» solo puede ser una nube LOCAL (la MacBook del stand, las pruebas): esta misma máquina o una dirección privada de la red.
+// Antes un enlace con ?nube=<cualquier servidor> dejaba la app apuntando a ese servidor (guardado) y cerraba la sesión. Ahora una dirección que no es local
+// se ignora sin tocar nada, y la sesión se cierra solo (y siempre) cuando de verdad se cambia de nube: nunca se le manda a otra nube que la que la dio.
+function nubeLocalOk(u){ try{ const x = new URL(String(u)); if(x.protocol !== "https:" && x.protocol !== "http:") return false; if(x.username || x.password) return false; const h = x.hostname;
+  return h === "localhost" || /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h) || /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h) || /^192\.168\.\d{1,3}\.\d{1,3}$/.test(h) || /^172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(h); }catch(e){ return false; } }
+function nubeCambiar(nueva, anon){   // nueva: "" = la nube real. Devuelve true si cambió de nube (y entonces cierra la sesión).
+  const antes = localStorage.getItem("engram-campo-nube-url") || "";
+  if(nueva){ localStorage.setItem("engram-campo-nube-url", nueva); if(anon) localStorage.setItem("engram-campo-nube-anon", anon); else localStorage.removeItem("engram-campo-nube-anon"); }
+  else { localStorage.removeItem("engram-campo-nube-url"); localStorage.removeItem("engram-campo-nube-anon"); }
+  if(nueva === antes) return false;
+  localStorage.removeItem("engram-campo-sesion-v1"); return true; }
 try{ const qs = new URLSearchParams(location.search); const qn = qs.get("nube");
-  if(qn){ if(qn==="real"){ localStorage.removeItem("engram-campo-nube-url"); localStorage.removeItem("engram-campo-nube-anon"); } else { localStorage.setItem("engram-campo-nube-url", qn.replace(/\/+$/, "")); if(qs.get("anon")) localStorage.setItem("engram-campo-nube-anon", qs.get("anon")); }
-    localStorage.removeItem("engram-campo-sesion-v1"); localStorage.setItem("engram-campo-nube-aviso", qn==="real" ? "Nube real otra vez: inicie sesión con su correo." : "Nube local del stand configurada (" + qn + "): abra la app desde el ícono e inicie sesión; el código llega al buzón local de la MacBook.");
+  if(qn != null){ let av = "";
+    if(qn === "real"){ if(nubeCambiar("", null)) av = "Nube real otra vez: inicie sesión con su correo."; }
+    else if(nubeLocalOk(qn)){ const x = new URL(qn); if(nubeCambiar(x.origin, qs.get("anon"))) av = "Nube local del stand configurada (" + x.host + "): abra la app desde el ícono e inicie sesión; el código llega al buzón local de la MacBook."; }
+    else av = "El enlace traía otra dirección de nube y se ignoró: la app sigue con la suya.";
+    if(av) localStorage.setItem("engram-campo-nube-aviso", av);
     history.replaceState(null, "", location.pathname); }
 }catch(e){}
-try{ const u = localStorage.getItem("engram-campo-nube-url"), a = localStorage.getItem("engram-campo-nube-anon"); if(u) NUBE.url = u; if(a) NUBE.anon = a; }catch(e){}
+try{ let u = localStorage.getItem("engram-campo-nube-url"), a = localStorage.getItem("engram-campo-nube-anon");
+  if(u && !nubeLocalOk(u)){   // una dirección que no es local, guardada de antes (por un enlace o por Ajustes): se quita
+    const eraLaReal = u.replace(/\/+$/, "") === NUBE.url; localStorage.removeItem("engram-campo-nube-url"); localStorage.removeItem("engram-campo-nube-anon");
+    if(!eraLaReal){ localStorage.removeItem("engram-campo-sesion-v1"); localStorage.setItem("engram-campo-nube-aviso", "Se quitó una dirección de nube que no era local. Inicie sesión otra vez con su correo."); }
+    u = a = null; }
+  if(u){ NUBE.url = u; if(a) NUBE.anon = a; NUBE.local = new URL(u).host; } }catch(e){}
 try{ const av = localStorage.getItem("engram-campo-nube-aviso"); if(av){ localStorage.removeItem("engram-campo-nube-aviso"); setTimeout(()=>{ try{ toast(av); }catch(e){} }, 1200); } }catch(e){}
 let MODO = "demo", sesion = null, perfil = null, estadoRig = null, vaciando = false, pendLotes = {};
 const SES_KEY = "engram-campo-sesion-v1", COLA_KEY = "engram-campo-cola-v1", LOGN_KEY = "engram-campo-bitacora-nube-v1", CACHE_KEY = "engram-campo-lotes-cache-v1", PEND_KEY = "engram-campo-pend-lotes-v1";
@@ -2907,11 +2926,13 @@ function renderSesion(){
   const conf = NUBE.url && NUBE.anon;
   kv_.innerHTML = kv([["Modo", MODO==="nube" ? "conectado a la nube" : conf ? "demostración (sin sesión)" : "demostración (nube sin configurar)"],["Usuario", sesion && sesion.user ? sesion.user.email : "—"],["Rol", perfil ? perfil.rol : "—"]].concat(MODO==="nube" ? [["Motor (última corrida)", latidoTxt()],["Alertas", alertasError ? `no se pudieron leer: ${alertasError}` : `${ALERTAS.length} cargada${ALERTAS.length===1?"":"s"} (${ALERTAS.filter(a=>a.vigente).length} vigente${ALERTAS.filter(a=>a.vigente).length===1?"":"s"})`]].concat(estadoRig && estadoRig.detalle && estadoRig.detalle.evaluacion ? [["Acierto de las alertas", (ev=>`${ev.total} emitidas · ${ev.confirmadas} confirmadas por el agrónomo · ${ev.reportadas} reportadas por el productor · ${ev.sin_evidencia} sin evidencia · ${ev.pendientes} en curso`)(estadoRig.detalle.evaluacion)]] : []).concat(estadoRig && estadoRig.detalle && estadoRig.detalle.acuerdo_telefono ? [["Acuerdo teléfono‑motor", (ac=>Object.entries(ac).filter(([k,v])=>v && v.n).map(([k,v])=>`${({voz:"voz", interpretacion:"interpretación", foto:"fotos", razonamiento:"razonamiento", libreta:"libreta", video:"video", instrumento:"instrumentos", trampa:"trampas", flores:"flores"})[k]||k} ${Math.round((v.media||0)*100)} % (n=${v.n})`).join(" · ") || "sin comparaciones todavía")(estadoRig.detalle.acuerdo_telefono)]] : []) : []).concat([["Versión de la app", APP_VERSION]]));
   $("#sesion-salir").hidden = !(MODO==="nube"); $("#sesion-entrar").hidden = !(conf && MODO!=="nube");
-  $("#nube-url").value = NUBE.url; $("#nube-anon").value = NUBE.anon;
+  $("#nube-url").value = NUBE.local ? NUBE.url : ""; $("#nube-anon").value = NUBE.local ? NUBE.anon : "";   // v65.1: solo se muestra (y solo se acepta) una nube local
 }
 $("#sesion-salir").addEventListener("click", ()=>cerrarSesion(false));
 $("#sesion-entrar").addEventListener("click", ()=>mostrarLogin(true));
-$("#nube-save").addEventListener("click", ()=>{ const u = $("#nube-url").value.trim().replace(/\/+$/,""), a = $("#nube-anon").value.trim(); try{ if(u) localStorage.setItem("engram-campo-nube-url", u); else localStorage.removeItem("engram-campo-nube-url"); if(a) localStorage.setItem("engram-campo-nube-anon", a); else localStorage.removeItem("engram-campo-nube-anon"); }catch(e){} $("#nube-estado").textContent = "Guardado. Reiniciando…"; setTimeout(()=>location.reload(), 500); });
+$("#nube-save").addEventListener("click", ()=>{ const u = $("#nube-url").value.trim(), a = $("#nube-anon").value.trim();
+  if(u && !nubeLocalOk(u)){ $("#nube-estado").textContent = "Solo se acepta una nube local (la del stand). Para la nube real, deje la dirección vacía."; return; }   // v65.1
+  try{ nubeCambiar(u ? new URL(u).origin : "", a || null); }catch(e){} $("#nube-estado").textContent = "Guardado. Reiniciando…"; setTimeout(()=>location.reload(), 500); });
 $("#login-enviar").addEventListener("click", async ()=>{
   const email = $("#login-email").value.trim().toLowerCase(); if(!/.+@.+\..+/.test(email)){ $("#login-msg").textContent = "Escriba un correo válido."; return; }
   $("#login-enviar").disabled = true; $("#login-msg").textContent = "Enviando…";
@@ -3404,7 +3425,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "65 · 3 dic 2026";
+const APP_VERSION = "65.1 · 8 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
