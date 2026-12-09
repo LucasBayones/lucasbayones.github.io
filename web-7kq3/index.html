@@ -324,8 +324,17 @@ const TILE = { sat:"https://server.arcgisonline.com/ArcGIS/rest/services/World_I
 
 /* ============================== nube: la misma que la app (clave pública; las reglas por fila protegen los datos) ============================== */
 const NUBE = { url: "https://lnwgbkdpylnyzuxvzzeg.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxud2dia2RweWxueXp1eHZ6emVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMDMyMTIsImV4cCI6MjEwNzc3OTIxMn0.EkN8Kji6oll8lRYjm2X-pGGJRg3xcrO1wRwTIHx5BKg" };
-{ const q = new URLSearchParams(location.search); if(q.get("nube") && q.get("anon")){ NUBE.url = q.get("nube").replace(/\/$/,""); NUBE.anon = q.get("anon"); } }   // RIG portátil (el QR del stand)
-const SES_KEY = "egagro-web-sesion-v1"; let sesion = null, perfil = null;
+// v6.1 (8 dic 2026): ?nube= solo vale para una nube LOCAL (la MacBook del stand, las pruebas): esta misma máquina o una dirección privada de la red.
+// Antes valía cualquier dirección y se le mandaba la sesión guardada: un enlace armado podía llevarse la sesión a un servidor ajeno.
+function nubeLocalOk(u){ try{ const x = new URL(String(u)); if(x.protocol !== "https:" && x.protocol !== "http:") return false; if(x.username || x.password) return false; const h = x.hostname;
+  return h === "localhost" || /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h) || /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h) || /^192\.168\.\d{1,3}\.\d{1,3}$/.test(h) || /^172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(h); }catch(e){ return false; } }
+{ const q = new URLSearchParams(location.search), qn = q.get("nube"), qa = q.get("anon");
+  if(qn != null || qa != null){
+    if(qn && qa && nubeLocalOk(qn)){ const x = new URL(qn); NUBE.url = x.origin; NUBE.anon = qa; NUBE.local = x.host; }
+    else { NUBE.rechazada = true; try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){} }
+    setTimeout(() => toast(NUBE.local ? "Nube local: " + NUBE.local + " · sesión aparte de la de la nube real" : "El enlace traía otra dirección de nube y se ignoró: se usa la nube real"), 900); } }
+const SES_KEY = NUBE.local ? "egagro-web-sesion-local-v1" : "egagro-web-sesion-v1";   // la sesión de la nube real nunca se le manda a otra nube, ni al revés
+let sesion = null, perfil = null;
 function sesCargar(){ try{ sesion = JSON.parse(localStorage.getItem(SES_KEY)); }catch(e){ sesion = null; } }
 function sesGuardar(s){ sesion = s; try{ if(s) localStorage.setItem(SES_KEY, JSON.stringify(s)); else localStorage.removeItem(SES_KEY); }catch(e){} }
 async function authPost(path, body, bearer){ const h = {"apikey": NUBE.anon, "Content-Type": "application/json"}; if(bearer) h.Authorization = "Bearer " + bearer; const r = await fetch(`${NUBE.url}/auth/v1/${path}`, {method:"POST", headers:h, body: JSON.stringify(body)}); let j = null; try{ j = await r.json(); }catch(e){} if(!r.ok) throw new Error((j && (j.msg || j.message || j.error_description || j.error)) || `auth ${r.status}`); return j; }
@@ -870,7 +879,7 @@ document.addEventListener("click", async e => {
   const qt = e.target.closest("[data-tb-alias-quitar]"); if(qt){ qt.disabled = true; try{ await db("DELETE", "productos_alias", {alias: "eq." + qt.dataset.tbAliasQuitar}, null, "return=minimal"); toast("Equivalencia quitada"); await tbAliasRecargar(); }catch(err){ toast("No se pudo quitar: " + String(err.message || err).slice(0, 80)); qt.disabled = false; } }
 });
 
-function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 6 · 30 nov 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
+function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 6.1 · 8 dic 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
   const p = perfil || {}; $("#cu-wa").innerHTML = [["WhatsApp", p.whatsapp || p.telefono_whatsapp ? "configurado en la app" : "no configurado (Ajustes → WhatsApp en la app)"], ["Avisos al teléfono", "se activan desde la app, en Ajustes → Avisos"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join(""); }
 
 /* ============================== Mapa de la empresa (v5 · 30 nov 2026) ==============================
@@ -1244,6 +1253,7 @@ $("#sec-empresa").addEventListener("click", async e => {
 $("#em-empresa").addEventListener("change", () => { EMS.empresa = $("#em-empresa").value; EMS.lote = null; EMS.punto = null; emCalcular(); emPintar(); });
 
 /* ============================== arranque ============================== */
+if(NUBE.local) $("#lg-msg").textContent = "Nube local (" + NUBE.local + "): el código llega al buzón de esa nube, no a su correo de siempre. Aquí no hay contraseñas.";
 sesCargar(); if(sesion){ mostrarLogin(false); arrancar(); } else { mostrarLogin(true); }
 window.addEventListener("hashchange", () => { const h = (location.hash||"").replace("#","").split("/")[0]; if(SECS.includes(h) && !$("#sec-"+h).classList.contains("on")) ir(h, true); });
 })();
