@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="EG Operaciones — las visitas a los lotes de la empresa: lo que toca hoy, el recorrido y lo que se cargó. Versión preliminar y privada de Engram Technologies.">
-<meta name="theme-color" content="#1F5A8A" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1A14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F5F8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C1526" media="(prefers-color-scheme: dark)">
+<script>try{var p=localStorage.getItem("eg-oper-piel-v1");if(p==="light"||p==="dark")document.documentElement.setAttribute("data-theme",p)}catch(e){}</script>
 <meta name="application-name" content="EG Operaciones">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -473,11 +474,248 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 .enf-check{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700;color:var(--fg)}
 .enf-check input{width:22px;height:22px;flex:none}
 #enf-hallazgo .eyebrow{display:block;margin-top:14px}
+.cc{position:fixed;inset:0;z-index:38;background:#0B120E;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.cc[hidden]{display:none}
+.cc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;font-size:16px}
+.cc-x{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;flex:none}
+.cc-vista{position:relative;overflow:hidden;background:#000;min-height:0;container-type:size}
+.cc-vista video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cc-marco{position:absolute;left:50%;top:50%;width:62vmin;height:62vmin;width:62cqmin;height:62cqmin;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,.3);pointer-events:none}
+.cc-marco.flash{animation:ccflash .22s ease-out}
+@keyframes ccflash{from{background:rgba(255,255,255,.75)}to{background:transparent}}
+.cc-aviso{position:absolute;left:12px;right:12px;top:12px;margin:0;background:var(--warn-bg);color:#3B2A05;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+.cc-panel{background:var(--bg);color:var(--fg);padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;border-radius:16px 16px 0 0}
+.cc-estadio{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc-estadio .chip{justify-content:center;text-align:center;min-height:44px}
+.cc-ayuda{margin:0;font-size:13px;line-height:1.35;color:var(--muted)} .cc-ayuda.falta{color:var(--warn);font-weight:700} #cc-ayuda{min-height:36px}
+.cc-niveles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cc-niveles button{border:0;border-radius:14px;min-height:64px;background:var(--accent);color:#fff;display:grid;place-items:center;align-content:center;font-weight:700}
+.cc-niveles button b{font-size:26px;line-height:1.05} .cc-niveles button span{font-size:11px;font-weight:600;opacity:.9}
+.cc-niveles button[data-ccn="0"]{background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}
+.cc-niveles button:disabled,.cc-fila button:disabled{opacity:.45}
+.cc-fila{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cc-cuenta{font-size:15px;line-height:1.35;min-height:58px} .cc-cuenta span{color:var(--muted);font-size:13px} .cc-cuenta small{display:block;color:var(--muted);font-size:12px}
+.cc-pie{display:flex;gap:8px;align-items:center;min-height:44px}
+.cc-tira{display:flex;gap:6px;align-items:center;overflow:hidden;flex:1;min-width:0}
+.cc-mini{position:relative;width:44px;height:44px;border-radius:8px;overflow:hidden;flex:none;background:#000}
+.cc-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-mini i{position:absolute;right:2px;bottom:2px;background:var(--accent);color:#fff;border-radius:6px;font-style:normal;font-size:11px;font-weight:700;padding:0 5px;line-height:16px}
+.cc-mini.nc i{background:#777}
+@media (max-height:700px){ .cc-def{display:none} .cc-niveles button{min-height:52px} .cc-mini{width:36px;height:36px} .cc-pie{min-height:36px} .cc-top{padding-bottom:6px} }
+@media (orientation:landscape) and (max-height:520px){ .cc{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(300px,46%)} .cc-top{grid-column:1 / -1} .cc-panel{border-radius:16px 0 0 0;overflow:auto;align-content:start} }
+#po-cam{width:100%} #po-cam-campo{margin-bottom:10px}
+#po-cam-info{color:var(--accent);font-weight:600}
+.flores-pend{font-size:13px;line-height:1.4;background:var(--surface-2);border-radius:12px;padding:10px 12px} .flores-pend .rech{display:block;color:var(--warn);margin-top:4px}
+/* ===== v65 · PIEL NUEVA (3 dic 2026). La de NOCHE es el diseño maestro (azul noche, verde vivo, tarjetas de vidrio); la de DÍA es la misma
+   estructura con otra luz (gris claro, tinta azul marino, verde menta). Solo presentación: ningún identificador ni función cambia.
+   Sigue al teléfono (prefers-color-scheme) y se puede fijar en Ajustes → Apariencia (data-theme en <html>). ===== */
+:root{
+  --bg:#EEF1F4; --bg-2:#E3E7EC; --surface:#FBFCFD; --surface-2:#EDF1F5; --ink:#0E1433; --fg:#1B2242; --muted:#5C6780; --line:#DCE2EA;
+  --accent:#06764F; --accent-vivo:#0B9A6E; --accent-ink:#FFFFFF; --accent-bg:#E2F4EC;
+  --ok:#087A4F; --ok-bg:#E1F4EA; --ok-ink:#FFFFFF; --warn:#9A5B00; --warn-bg:#FCF0D8; --bad:#C62B2B; --bad-bg:#FCE8E8; --bad-ink:#FFFFFF;
+  --blue:#2459C9; --ocre:#946200; --ocre-bg:#FBF0D6; --gps:#2F86F6; --ok-vivo:#0DA377; --warn-vivo:#CF7B00; --bad-vivo:#F03E3E;
+  --lote-bg:#0E1433; --lote-fg:#FFFFFF; --lote-borde:#0E1433;
+  --bar:#F2F5F8; --bar-fg:#0E1433; --bar-muted:#5C6780; --cab:#0E1433; --cab-osc:#0E1433; --cab-fg:#FFFFFF; --on-fg:#FFFFFF;
+  --btn-bg:#0E1433; --btn-fg:#FFFFFF; --btn-sombra:0 8px 20px rgba(14,20,51,.20); --sel-bg:#0E1433; --sel-fg:#FFFFFF;
+  --card-bg:linear-gradient(180deg,#FFFFFF 0%,#F7F9FB 100%); --card-borde:rgba(14,20,51,.07);
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(22,34,60,.05), 0 10px 26px rgba(22,34,60,.08); --shadow-2:0 18px 44px rgba(22,34,60,.18);
+  --nav-bg:rgba(14,20,51,.94); --nav-borde:rgba(255,255,255,.06); --nav-fg:#8E98B8; --nav-on:#3FE2A8; --nav-sombra:0 14px 34px rgba(14,20,51,.30);
+  --top-bg:rgba(242,245,248,.86);
+  --fondo:radial-gradient(420px 320px at 100% 330px, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 100%), linear-gradient(180deg,#F2F5F8 0%,#EEF1F4 100%);
+  --brillo:none; --brillo-suave:none; --halo:rgba(11,154,110,.10); --halo-2:rgba(11,154,110,0); --dial-pista:rgba(14,20,51,.08);
+  --pregunta-borde:linear-gradient(90deg,#7C5CFF,#22B8CF); --r:22px; color-scheme:light
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0A1220; --bg-2:#060B14; --surface:#121C2D; --surface-2:#1A2639; --ink:#F4F7FB; --fg:#E2E8F1; --muted:#94A2B7; --line:#243249;
+  --accent:#2FE39B; --accent-vivo:#2FE39B; --accent-ink:#04140D; --accent-bg:#11302B;
+  --ok:#35E0A0; --ok-bg:#10302A; --ok-ink:#04140D; --warn:#FFB84D; --warn-bg:#3A2A10; --bad:#FF7070; --bad-bg:#421A1E; --bad-ink:#2A0707;
+  --blue:#74B4FF; --ocre:#EDB550; --ocre-bg:#3A2A10; --gps:#4FA3FF; --ok-vivo:#35E0A0; --warn-vivo:#FFB84D; --bad-vivo:#FF7070;
+  --lote-bg:#11302B; --lote-fg:#F4F7FB; --lote-borde:#2FE39B;
+  --bar:#0C1526; --bar-fg:#F4F7FB; --bar-muted:#94A2B7; --cab:#070D18; --cab-osc:#F4F7FB; --cab-fg:#F4F7FB; --on-fg:#0A1220;
+  --btn-bg:#2FE39B; --btn-fg:#04140D; --btn-sombra:0 0 0 1px rgba(47,227,155,.35), 0 10px 26px rgba(47,227,155,.26); --sel-bg:#2FE39B; --sel-fg:#04140D;
+  --card-bg:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 100%), #111B2B; --card-borde:rgba(255,255,255,.09);
+  --shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 12px 30px rgba(0,0,0,.35); --shadow-2:0 20px 50px rgba(0,0,0,.55);
+  --nav-bg:rgba(22,32,50,.82); --nav-borde:rgba(255,255,255,.10); --nav-fg:#94A2B7; --nav-on:#2FE39B; --nav-sombra:0 16px 40px rgba(0,0,0,.55);
+  --top-bg:rgba(12,21,38,.84);
+  --fondo:radial-gradient(340px 300px at 0% 300px, rgba(47,227,155,.10) 0%, rgba(47,227,155,0) 100%), radial-gradient(420px 340px at 100% 380px, rgba(64,140,255,.15) 0%, rgba(64,140,255,0) 100%), linear-gradient(180deg,#0C1526 0%,#0A1220 100%);
+  --brillo:drop-shadow(0 0 7px currentColor); --brillo-suave:drop-shadow(0 0 5px rgba(47,227,155,.45)); --halo:rgba(47,227,155,.10); --halo-2:rgba(47,227,155,.35); --dial-pista:rgba(255,255,255,.09);
+  --pregunta-borde:linear-gradient(90deg,#B56CFF,#4FD8FF); --r:22px; color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --bg:#0A1220; --bg-2:#060B14; --surface:#121C2D; --surface-2:#1A2639; --ink:#F4F7FB; --fg:#E2E8F1; --muted:#94A2B7; --line:#243249;
+  --accent:#2FE39B; --accent-vivo:#2FE39B; --accent-ink:#04140D; --accent-bg:#11302B;
+  --ok:#35E0A0; --ok-bg:#10302A; --ok-ink:#04140D; --warn:#FFB84D; --warn-bg:#3A2A10; --bad:#FF7070; --bad-bg:#421A1E; --bad-ink:#2A0707;
+  --blue:#74B4FF; --ocre:#EDB550; --ocre-bg:#3A2A10; --gps:#4FA3FF; --ok-vivo:#35E0A0; --warn-vivo:#FFB84D; --bad-vivo:#FF7070;
+  --lote-bg:#11302B; --lote-fg:#F4F7FB; --lote-borde:#2FE39B;
+  --bar:#0C1526; --bar-fg:#F4F7FB; --bar-muted:#94A2B7; --cab:#070D18; --cab-osc:#F4F7FB; --cab-fg:#F4F7FB; --on-fg:#0A1220;
+  --btn-bg:#2FE39B; --btn-fg:#04140D; --btn-sombra:0 0 0 1px rgba(47,227,155,.35), 0 10px 26px rgba(47,227,155,.26); --sel-bg:#2FE39B; --sel-fg:#04140D;
+  --card-bg:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 100%), #111B2B; --card-borde:rgba(255,255,255,.09);
+  --shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 12px 30px rgba(0,0,0,.35); --shadow-2:0 20px 50px rgba(0,0,0,.55);
+  --nav-bg:rgba(22,32,50,.82); --nav-borde:rgba(255,255,255,.10); --nav-fg:#94A2B7; --nav-on:#2FE39B; --nav-sombra:0 16px 40px rgba(0,0,0,.55);
+  --top-bg:rgba(12,21,38,.84);
+  --fondo:radial-gradient(340px 300px at 0% 300px, rgba(47,227,155,.10) 0%, rgba(47,227,155,0) 100%), radial-gradient(420px 340px at 100% 380px, rgba(64,140,255,.15) 0%, rgba(64,140,255,0) 100%), linear-gradient(180deg,#0C1526 0%,#0A1220 100%);
+  --brillo:drop-shadow(0 0 7px currentColor); --brillo-suave:drop-shadow(0 0 5px rgba(47,227,155,.45)); --halo:rgba(47,227,155,.10); --halo-2:rgba(47,227,155,.35); --dial-pista:rgba(255,255,255,.09);
+  --pregunta-borde:linear-gradient(90deg,#B56CFF,#4FD8FF); --r:22px; color-scheme:dark
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg)}
+body::before{background:var(--cab);z-index:60}          /* la franja de la hora y la batería (iPhone instalado): siempre oscura, también sobre las subpantallas, para que esas letras blancas se lean */
+.phone,.sheet .panel,.login{background-color:var(--bg);background-image:var(--fondo);background-repeat:no-repeat;background-size:100% 720px}
+@media (min-width:700px){ body,:root[data-theme="dark"] body{background:var(--bg-2)} }
+h1,h2,h3{color:var(--ink)}
 
-/* ===== EG OPERACIONES (armado desde EG Agro): azul para la marca y la acción; el semáforo y el ocre no cambian. Tres secciones. ===== */
-:root{ --accent:#1F5A8A; --accent-bg:#E2EDF6; --cab:#1F5A8A; --cab-osc:#153F63 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --accent:#6DB3F2; --accent-bg:#14304A; --cab:#153F63; --cab-osc:#0F2E49 }}
-:root[data-theme="dark"]{ --accent:#6DB3F2; --accent-bg:#14304A; --cab:#153F63; --cab-osc:#0F2E49 }
+/* cabecera: del color del fondo, translúcida; marca chica, fichas de lote como píldoras */
+.top{background:var(--top-bg);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:var(--ink);border-bottom:0;padding-block:10px 10px}
+.brand>div:first-child{flex:0 0 auto} .brand>.row{min-width:0;flex:0 1 auto}
+.brand small{display:none}          /* el nombre de la empresa queda en la entrada y en Ajustes: acá manda «Preliminar», entero */
+.brand b{color:var(--ink);font-size:19px}
+.brand .mark{background:none;padding:0;width:32px;height:32px;border-radius:9px}
+.pill-private{background:var(--surface-2);border-color:var(--card-borde);color:var(--muted);min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.pill-private.off{background:var(--warn-bg);color:var(--warn);border-color:transparent} .pill-private.pend{background:var(--accent-bg);color:var(--accent);border-color:transparent}
+.pill-private.off::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.campana{background:var(--surface-2);color:var(--ink);border:1px solid var(--card-borde)}
+.campana .n{background:var(--bad);color:var(--bad-ink)}
+.lot-chip{background:var(--surface-2);border-color:var(--card-borde);color:var(--fg);border-radius:14px} .lot-chip small{color:var(--muted)}
+.lot-chip[aria-pressed="true"]{background:var(--lote-bg);color:var(--lote-fg);border-color:var(--lote-borde)} .lot-chip[aria-pressed="true"] small{color:var(--lote-fg);opacity:.74}
+.lot-chip.add{border-style:dashed;color:var(--muted);background:transparent}
+
+/* títulos de pantalla, grandes */
+.ini-cab{gap:3px;padding:6px 2px 2px}
+.ini-cab h1,.ini-cab h2,.ini-cab .tit,.opv-cab h1,#h-mas{margin:0;font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.ini-cab h1 .de{color:var(--muted);font-weight:500;font-size:20px;letter-spacing:-.01em}
+.eyebrow{font-size:10.5px;letter-spacing:.1em}
+.note{font-size:12.5px}
+
+/* tarjetas: vidrio de noche, papel suave de día */
+.card{background:var(--card-bg);border:1px solid var(--card-borde);border-radius:var(--r);box-shadow:var(--shadow)}
+#reg-home{border:0}
+.hoja .card{border-color:transparent}
+.card.alerta-card{border-color:var(--card-borde)}
+
+/* Hoy: el dial y sus tres cifras, en una sola tarjeta */
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card-bg);border:1px solid var(--card-borde);border-radius:26px;box-shadow:var(--shadow);padding:10px 8px 8px}
+.dial{grid-column:1 / -1;position:relative;display:grid;place-items:center;border:0;background:none;color:inherit;font:inherit;padding:8px 0 0;margin:0;cursor:pointer;height:212px;border-radius:20px}
+.dial-arco{width:228px;height:228px;display:block;overflow:visible;align-self:start}
+.dial-arco circle{fill:none;stroke-width:9;stroke-linecap:round}
+.dial-arco .pista{stroke:var(--dial-pista);stroke-dasharray:75 100}
+.dial-arco .valor{color:var(--acento,var(--accent-vivo));stroke:currentColor;stroke-dasharray:0 100;transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1);filter:var(--brillo)}
+.dial.sin-num .valor{opacity:0}
+.dial-txt{position:absolute;inset:8px 0 auto;height:228px;display:grid;place-content:center;justify-items:center;gap:3px;text-align:center;padding:0 52px 10px}
+.dial .e{font-size:15px;color:var(--fg);font-weight:500}
+.dial .n{font-size:64px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dial .n small{font-size:30px;font-weight:600;margin-left:2px;letter-spacing:0;color:var(--ink)}
+.dial .n span{font-size:26px !important;line-height:1.1;letter-spacing:-.01em;display:block;overflow-wrap:anywhere}
+.dial.sin-num .n{font-size:40px}
+.dial .q{font-size:12.5px;color:var(--muted);line-height:1.3;max-width:168px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dial.bajo,.kpi.bajo{--acento:var(--ok-vivo)} .dial.medio,.kpi.medio{--acento:var(--warn-vivo)} .dial.alto,.kpi.alto{--acento:var(--bad-vivo)} .dial.sin,.kpi.sin{--acento:var(--muted)} .dial.ocre,.kpi.ocre{--acento:var(--warn-vivo)} .dial.azul,.kpi.azul{--acento:var(--blue)}
+.dot.bajo,.semchip i.bajo,.tline .tdot,.syncline i{background:var(--ok-vivo)} .dot.medio,.semchip i.medio,.tline .tdot.warn,.syncline i.pend{background:var(--warn-vivo)} .dot.alto,.semchip i.alto{background:var(--bad-vivo)}
+.kpi{background:none;box-shadow:none;border-radius:0;padding:10px 8px 8px;min-height:0;gap:3px;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:6px}
+.kpi::before{display:none}
+.kpi.en-dial{display:none}
+.dial + .kpi:not(.en-dial),.kpi.en-dial + .kpi{border-left-color:transparent}
+.kpi .e{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .e::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acento,var(--muted));margin-right:5px;vertical-align:1px}
+.kpi .n{font-size:22px;margin:1px 0 0;color:var(--ink);overflow-wrap:anywhere}
+.kpi .n.txt{font-size:16px;line-height:1.15;margin-top:2px} .kpi .n span{font-size:inherit !important}
+.kpi .n small{font-size:12px;margin-left:2px}
+.kpi .q{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Pregúntele: borde de luz, campo en píldora */
+#hoy-razon{background:linear-gradient(var(--surface),var(--surface)) padding-box, var(--pregunta-borde) border-box;border:1.5px solid transparent;color:var(--fg);border-radius:26px}
+#hoy-razon .eyebrow,#hoy-razon .muted,#hoy-razon .note,#hoy-razon .small{color:var(--muted)}
+#hoy-razon #rz-q{border:1px solid var(--card-borde);border-radius:999px;background:var(--surface-2);color:var(--fg)}
+#hoy-razon #rz-q::placeholder{color:var(--muted)}
+#hoy-razon .btn.acc{background:var(--btn-bg);color:var(--btn-fg)}
+#hoy-razon .chip{background:var(--surface-2);border-color:var(--card-borde);color:var(--fg)}
+#hoy-razon #rz-a{background:var(--surface-2);border-radius:16px}
+#hoy-razon #rz-a p{color:var(--fg)}
+.tag-lite{background:var(--accent-bg);color:var(--accent)}
+
+/* Registrar: seis azulejos de vidrio, ícono de línea grande, una palabra */
+.tiles{gap:12px}
+.tile{background:var(--card-bg);border:1px solid var(--card-borde);border-radius:22px;min-height:136px;gap:12px;padding:18px 10px 16px;box-shadow:var(--shadow)}
+.tile .ic,.tile.ocre .ic,.tile.azul .ic,.tile.ambar .ic{width:auto;height:auto;background:none !important;color:var(--accent-vivo);border-radius:0}
+.tile .ic svg{width:54px;height:54px;stroke-width:1.35;filter:var(--brillo-suave)}
+.tile b{font-size:16px;font-weight:600;color:var(--ink)} .tile small{display:none}
+.tile.done{background:var(--ok-bg);border-color:var(--ok)} .tile.done .ic{background:none !important;color:var(--ok)}
+.bigbtn{background:var(--surface);border-color:var(--card-borde)} .bigbtn.done .ic{color:var(--ok-ink)}
+
+/* botones en píldora; lo elegido, lleno */
+.btn,.btn.acc{background:var(--btn-bg);color:var(--btn-fg);border-radius:999px;box-shadow:var(--btn-sombra)}
+.btn.sec{background:var(--surface-2);color:var(--fg);box-shadow:none;border:1px solid var(--card-borde)}
+.btn:disabled{box-shadow:none}
+.alerta .acts .btn,.rev .acts .btn{border-radius:999px;box-shadow:none}
+.chip{background:var(--surface-2);border-color:var(--card-borde);color:var(--fg)}
+.chip[aria-pressed="true"],.formas .chip[aria-pressed="true"],.seg button[aria-pressed="true"],.seg2 button[aria-pressed="true"],#verdor-btn[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-fg);border-color:var(--sel-bg)}
+.seg button{background:var(--surface-2);border-color:var(--card-borde);border-radius:12px;color:var(--fg)}
+.seg.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg2{border-color:var(--card-borde);border-radius:12px} .seg2 button{background:var(--surface-2);color:var(--fg)}
+.field input,.field select,textarea,.tline input{background:var(--surface-2);border-color:var(--card-borde);border-radius:14px}
+.piel-fila{display:grid;gap:8px;margin:2px 0 6px}
+
+/* barra inferior: una píldora que flota; solo el activo lleva su nombre */
+nav.bottom{background:none;border-top:0;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
+nav.bottom .inner{pointer-events:auto;max-width:398px;height:66px;align-items:center;border-radius:999px;background:var(--nav-bg);border:1px solid var(--nav-borde);box-shadow:var(--nav-sombra);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);padding:0 10px}
+nav.bottom button{color:var(--nav-fg);font-size:0;gap:0;padding:0;height:100%;align-content:center}
+nav.bottom button svg{width:25px;height:25px}
+nav.bottom button[aria-current="page"]{color:var(--nav-on);font-size:10.5px;gap:3px}
+nav.bottom button[aria-current="page"] svg{filter:var(--brillo-suave)}
+nav.bottom button.reg,nav.bottom button.reg[aria-current="page"]{color:var(--nav-fg);font-size:0;gap:0}
+nav.bottom button.reg svg{width:48px;height:48px;margin-top:0;border-radius:50%;background:var(--nav-on);color:#04140D;stroke:#04140D;padding:12px;box-shadow:0 0 0 1px rgba(47,227,155,.38), 0 6px 18px rgba(47,227,155,.32);filter:none}
+nav.bottom button.reg[aria-current="page"] svg{box-shadow:0 0 0 3px rgba(47,227,155,.30), 0 6px 22px rgba(47,227,155,.5)}
+
+/* hojas y subpantallas */
+.hoja-fondo{background:rgba(4,8,16,.55)}
+.hoja{background:var(--surface);border:1px solid var(--card-borde);border-bottom:0;border-radius:28px 28px 0 0}
+.hoja-fondo.arriba .hoja{border-radius:0 0 28px 28px;border:1px solid var(--card-borde);border-top:0}
+.sheet-head{background:var(--top-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--card-borde)}
+.sheet-head .back{color:var(--accent)} .sheet-head .lot{color:var(--muted)} .sheet-head .ttl{color:var(--ink)}
+.sheet-foot{background:var(--top-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--card-borde)}
+.cuenta{background:none;border-bottom:1px solid var(--card-borde)} .cuenta.sub{background:var(--accent-bg)}
+.cuenta .ci{background:var(--surface-2);border-color:var(--card-borde)}
+.cuenta .ci.on{background:var(--bad);border-color:var(--bad);color:var(--bad-ink)}
+.cuenta .ci.ayu.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.list button{background:var(--surface-2);border-color:var(--card-borde);border-radius:16px;color:var(--fg)}
+.list button .li{border-radius:12px;background:var(--surface);border:1px solid var(--card-borde)}
+
+/* LISTO */
+.listo{background-color:var(--bg);background-image:var(--fondo);background-repeat:no-repeat;background-size:100% 720px;color:var(--ink)}
+.listo h2{color:var(--ink)}
+.listo .check{border:0;background:var(--accent-bg);color:var(--accent-vivo);box-shadow:0 0 0 12px var(--halo), 0 0 46px var(--halo-2)}
+.listo .btn{background:var(--btn-bg);color:var(--btn-fg)}
+.listo .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* visitas (EG Operaciones dentro de EG Agro) */
+.opv{border-left:1px solid var(--card-borde);padding:18px 16px 16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+.opv > *{grid-column:1 / -1}
+.opv > a.opv-btn{grid-column:1} .opv > a.opv-btn + .opv-btn{grid-column:2}
+.opv.en{border-color:var(--accent)} .opv.ok{border-color:var(--ok)} .opv.mal{border-color:var(--warn)}
+.opv-lote{font-size:28px;font-weight:700;letter-spacing:-.02em}
+#opv-lista{display:grid;gap:12px}
+.opv-btn{border-radius:999px;min-height:56px;font-size:14px;font-weight:700;letter-spacing:.03em;margin:6px 0 0;padding:12px 8px;white-space:nowrap}
+a.opv-btn{line-height:32px}
+@media (max-width:340px){ .opv-btn{font-size:12.5px;letter-spacing:.01em} }
+.opv-tarea{border-width:1px;border-radius:18px;background:var(--surface-2);border-color:var(--card-borde)}
+.opv-tarea.hecha{border-color:var(--ok);background:var(--ok-bg)} .opv-tarea.sigue{border-color:var(--accent)}
+
+/* contar con cámara y avisos sobre fondos de color */
+.cc-niveles button{background:var(--accent);color:var(--accent-ink)}
+.cc-niveles button[data-ccn="0"]{background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}
+.cc-mini i{background:var(--accent);color:var(--accent-ink)}
+.cc-aviso{color:var(--fg)}
+.cc-panel{border-radius:22px 22px 0 0}
+.banner-ex{color:var(--fg);border-color:transparent}
+.gps-linea{border-color:transparent}
+@media (prefers-reduced-motion: reduce){ .dial-arco .valor{transition:none} }
+
+/* ===== EG OPERACIONES (armado desde EG Agro, con su piel nueva): la misma piel, con AZUL en lugar de verde para la marca y la acción (que no se confundan las dos apps);
+   el semáforo y el ocre no cambian. Tres secciones. ===== */
+:root{ --accent:#1F5A8A; --accent-vivo:#2A78C2; --accent-ink:#FFFFFF; --accent-bg:#E2EDF6; --nav-on:#7CC0FF; --halo:rgba(42,120,194,.10); --halo-2:rgba(42,120,194,0) }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --accent:#5CB6FF; --accent-vivo:#5CB6FF; --accent-ink:#04121F; --accent-bg:#14304A; --lote-bg:#14304A; --lote-borde:#5CB6FF; --btn-bg:#5CB6FF; --btn-fg:#04121F; --btn-sombra:0 0 0 1px rgba(92,182,255,.35), 0 10px 26px rgba(92,182,255,.26); --sel-bg:#5CB6FF; --sel-fg:#04121F; --nav-on:#5CB6FF; --fondo:radial-gradient(340px 300px at 0% 300px, rgba(92,182,255,.10) 0%, rgba(92,182,255,0) 100%), radial-gradient(420px 340px at 100% 380px, rgba(64,140,255,.15) 0%, rgba(64,140,255,0) 100%), linear-gradient(180deg,#0C1526 0%,#0A1220 100%); --brillo-suave:drop-shadow(0 0 5px rgba(92,182,255,.45)); --halo:rgba(92,182,255,.10); --halo-2:rgba(92,182,255,.35) }}
+:root[data-theme="dark"]{ --accent:#5CB6FF; --accent-vivo:#5CB6FF; --accent-ink:#04121F; --accent-bg:#14304A; --lote-bg:#14304A; --lote-borde:#5CB6FF; --btn-bg:#5CB6FF; --btn-fg:#04121F; --btn-sombra:0 0 0 1px rgba(92,182,255,.35), 0 10px 26px rgba(92,182,255,.26); --sel-bg:#5CB6FF; --sel-fg:#04121F; --nav-on:#5CB6FF; --fondo:radial-gradient(340px 300px at 0% 300px, rgba(92,182,255,.10) 0%, rgba(92,182,255,0) 100%), radial-gradient(420px 340px at 100% 380px, rgba(64,140,255,.15) 0%, rgba(64,140,255,0) 100%), linear-gradient(180deg,#0C1526 0%,#0A1220 100%); --brillo-suave:drop-shadow(0 0 5px rgba(92,182,255,.45)); --halo:rgba(92,182,255,.10); --halo-2:rgba(92,182,255,.35) }
+/* de noche el ícono (azul oscuro) se pierde sobre la cabecera oscura de la piel nueva: un filo azul lo recorta */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body.app-oper .brand .mark{box-shadow:0 0 0 1px rgba(92,182,255,.32)} }
+:root[data-theme="dark"] body.app-oper .brand .mark{box-shadow:0 0 0 1px rgba(92,182,255,.32)}
 body.app-oper nav.bottom .inner{grid-template-columns:repeat(3,1fr)}
 body.app-oper nav.bottom button[data-nav="semana"],body.app-oper nav.bottom button[data-nav="registrar"]{display:none}
 body.app-oper #mas-empresa [data-back],body.app-oper #btn-empresa,body.app-oper #login-demo{display:none!important}
@@ -509,6 +747,7 @@ body.app-oper .brand>.row{flex:0 0 auto}
 <section class="screen" id="s-hoy" aria-labelledby="h-hoy">
   <div class="ini-cab"><span class="eyebrow" id="hoy-fecha">Viernes 16 de octubre</span><h1 id="ini-titulo">Hoy en tu lote</h1><p class="small muted" id="hoy-etapa"></p></div>
   <div class="kpis" id="kpis">
+    <button class="dial sin" id="dial" data-hoja="riesgo"><svg class="dial-arco" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(135 100 100)"><circle class="pista" cx="100" cy="100" r="88" pathLength="100"/><circle class="valor" id="dial-valor" cx="100" cy="100" r="88" pathLength="100"/></g></svg><span class="dial-txt"><span class="e" id="dial-e">Riesgo 7 días</span><span class="n" id="dial-n">—</span><span class="q" id="dial-q"></span></span></button>
     <button class="kpi" id="kpi-riesgo" data-hoja="riesgo"><span class="e">Riesgo 7 días</span><div class="n">—</div><span class="q"></span></button>
     <button class="kpi ok" id="kpi-ventana" data-hoja="ventana"><span class="e">Para aplicar</span><div class="n txt">—</div><span class="q"></span></button>
     <button class="kpi ocre" id="kpi-3" data-hoja="suelo"><span class="e">Suelo</span><div class="n">—</div><span class="q"></span></button>
@@ -546,6 +785,7 @@ body.app-oper .brand>.row{flex:0 0 auto}
 
 <!-- ============================ SEMANA ============================ -->
 <section class="screen" id="s-semana" hidden aria-labelledby="h-sem">
+  <div class="ini-cab"><p class="tit">Semana</p></div>
   <div class="card" id="sem-ventana">
     <div class="row between"><span class="eyebrow">Ventana para aplicar · si va a aplicar algo</span><span class="small muted">preliminar</span></div>
     <div class="vents" id="sem-ventana-dias"></div>
@@ -573,13 +813,13 @@ body.app-oper .brand>.row{flex:0 0 auto}
 <!-- ============================ REGISTRAR ============================ -->
 <section class="screen" id="s-registrar" hidden aria-labelledby="h-reg">
   <div class="card" id="reg-home" style="background:transparent;box-shadow:none;padding:0">
-    <div class="ini-cab"><span class="eyebrow">Recorrer</span><h2 id="h-reg" style="font-size:21px">¿Qué va a registrar?</h2><p class="small muted">Dos o tres toques y termina en «Listo». Con GPS, el punto más cercano se marca solo.</p></div>
+    <div class="ini-cab"><h2 id="h-reg">Registrar</h2></div>
     <div class="tiles">
       <button class="tile" data-flow="plagas"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 7a3 3 0 0 1 6 0v1H9z"/><path d="M6 12a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0z"/><path d="M3 10l3 2M21 10l-3 2M3 17l3-1M21 17l-3-1M12 12v9"/></svg></span><b>Plagas</b><small>puntos del lote · conteo</small></button>
-      <button class="tile ambar" data-flow="polin" id="opt-polin"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></span><b>Polinización</b><small>flores con marca · por sector</small></button>
+      <button class="tile ambar" data-flow="polin" id="opt-polin"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path id="petalo" d="M12 9.6C9.8 8 9.8 4.2 12 2.4c2.2 1.8 2.2 5.600 0 7.200z"/><use href="#petalo" transform="rotate(72 12 12)"/><use href="#petalo" transform="rotate(144 12 12)"/><use href="#petalo" transform="rotate(216 12 12)"/><use href="#petalo" transform="rotate(288 12 12)"/></svg></span><b>Polinización</b><small>flores con marca · por sector</small></button>
       <button class="tile azul" data-flow="regue"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><b>Riego</b><small>horas · método</small></button>
       <button class="tile" data-flow="aplique"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8v4l3 3v11H5V10l3-3z"/><path d="M9 14h6"/></svg></span><b>Aplicación</b><small>foto de la etiqueta</small></button>
-      <button class="tile ocre" data-flow="lectura"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M12 4v2M20 12h-2M4 12h2"/></svg></span><b>Sensores</b><small>tensiómetro · trampa · sonda</small></button>
+      <button class="tile ocre" data-flow="lectura"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="1.8"/><path d="M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M5.8 3.8a8.8 8.8 0 0 0 0 12.4M18.2 3.8a8.8 8.8 0 0 1 0 12.4M12 11.8V21"/></svg></span><b>Sensores</b><small>tensiómetro · trampa · sonda</small></button>
       <button class="tile" data-flow="vi"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C7 12 4 9 4 4c5 0 8 3 8 8zM12 12c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg></span><b>Cultivo</b><small>enfermedad · daño · etapa</small></button>
     </div>
     <div class="lastreg" id="lastreg" style="margin-top:4px"></div>
@@ -605,11 +845,13 @@ body.app-oper .brand>.row{flex:0 0 auto}
   <div class="opv-cab"><span class="eyebrow" id="opv-fecha"></span><h1 id="h-opv">Sus visitas de hoy</h1><p class="small muted" id="opv-quien" style="margin:0"></p></div>
   <div id="opv-lista"></div>
   <div class="syncline" id="opv-sync" style="margin:12px 2px"></div>
+  <div class="flores-pend" id="opv-flores" hidden style="margin:0 2px 12px"></div>
   <p class="note" style="text-align:center"><button class="inline-link" id="opv-actualizar">Actualizar</button> · <button class="inline-link" id="opv-salir">Cerrar sesión</button></p>
   <p class="note" style="text-align:center">EG Operaciones · PRELIMINAR</p>
 </section>
 
 <section class="screen" id="s-lote" hidden aria-labelledby="h-lote">
+  <div class="ini-cab"><p class="tit">Lote</p></div>
   <div class="card">
     <span class="eyebrow">El lote</span>
     <h2 id="h-lote" style="font-size:18px">Marque el lote y elija su forma. El borde se ajusta con los dedos.</h2>
@@ -695,7 +937,8 @@ body.app-oper .brand>.row{flex:0 0 auto}
 <!-- ============================ MÁS ============================ -->
 <section class="screen" id="s-mas" hidden aria-labelledby="h-mas">
   <div class="card" id="mas-home">
-    <h2 id="h-mas" style="font-size:21px">Ajustes</h2>
+    <h2 id="h-mas">Ajustes</h2>
+    <div class="piel-fila" id="piel-fila"><span class="eyebrow">Apariencia</span><div class="seg tres" role="group" aria-label="Apariencia"><button type="button" data-piel="auto" aria-pressed="true">Automática</button><button type="button" data-piel="light" aria-pressed="false">Día</button><button type="button" data-piel="dark" aria-pressed="false">Noche</button></div><p class="note">Automática: sigue el modo claro u oscuro del teléfono.</p></div>
     <span id="mem-n" hidden></span><span id="mem-txt" hidden></span>
     <div class="list">
       <button data-go="mas-sinsenal"><span class="li">☁</span>Sin señal <span id="btn-sinsenal-sub">modelos del teléfono: voz, fotos, libreta, razonador · pendientes por subir</span></button>
@@ -826,6 +1069,7 @@ body.app-oper .brand>.row{flex:0 0 auto}
       <div class="stat"><div class="v" id="ss-pend">0</div><div class="l">registros por subir</div></div>
       <div class="stat"><div class="v" id="ss-red">—</div><div class="l">señal</div></div>
     </div>
+    <div class="flores-pend" id="ss-flores" hidden></div>
     <p class="small" id="ss-caidas" hidden style="color:var(--warn)"></p>
     <p class="small" id="ss-gpu-ios" hidden><button class="inline-link" id="ss-gpu-ios-btn"></button></p>
     <h3 class="small" style="margin-top:6px">Modelo de voz en el teléfono</h3>
@@ -1342,6 +1586,7 @@ body.app-oper .brand>.row{flex:0 0 auto}
           <div class="card">
             <div class="row between"><h2 id="po-punto-h" style="font-size:18px"></h2><button class="inline-link" id="po-volver">‹ Ruta</button></div>
             <div id="po-medidas">
+              <div class="field" id="po-cam-campo"><button class="btn sec" id="po-cam" type="button">📷 Contar con cámara</button><p class="small muted" style="margin:0">Cada toque guarda la foto de esa flor. Con esas fotos el modelo de EG Agro aprende a contar, en nuestra propia computadora; no se comparten.</p><p class="note ay">Ponga una flor en el cuadro y toque su nivel de marca: la app lleva la cuenta. Si prefiere, cuente a mano con los dos campos de abajo.</p><p class="small" id="po-cam-info" hidden style="margin:0"></p></div>
               <div class="field"><label>Flores abiertas revisadas</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="flores" data-d="-5">−5</button><input id="po-flores" inputmode="numeric" value="20" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="flores" data-d="5">+5</button></div></div>
               <div class="field"><label>Con marca de abejorro</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="marca" data-d="-1">−</button><input id="po-marca" inputmode="numeric" placeholder="0" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="marca" data-d="1">+</button></div></div>
             </div>
@@ -1472,6 +1717,20 @@ body.app-oper .brand>.row{flex:0 0 auto}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<div class="cc" id="cc" hidden>
+  <div class="cc-top"><b id="cc-h">Contar con cámara</b><button class="cc-x" id="cc-cerrar" type="button" aria-label="Cerrar la cámara">✕</button></div>
+  <div class="cc-vista"><video id="cc-video" playsinline muted autoplay></video><div class="cc-marco" id="cc-marco"></div><p class="cc-aviso" id="cc-aviso" hidden></p></div>
+  <div class="cc-panel">
+    <div class="cc-estadio" id="cc-estadio" role="group" aria-label="Qué flores está mirando"><button class="chip" type="button" data-cce="por_cerrar" aria-pressed="false">Abierta, por cerrar</button><button class="chip" type="button" data-cce="recien_cerrada" aria-pressed="false">Recién cerrada</button></div>
+    <p class="cc-ayuda" id="cc-ayuda"></p>
+    <div class="cc-niveles" id="cc-niveles" role="group" aria-label="Nivel de marca de la flor del cuadro"><button type="button" data-ccn="0" aria-label="Nivel 0, sin marca"><b>0</b><span>sin marca</span></button><button type="button" data-ccn="1" aria-label="Nivel 1 de marca"><b>1</b></button><button type="button" data-ccn="2" aria-label="Nivel 2 de marca"><b>2</b></button><button type="button" data-ccn="3" aria-label="Nivel 3 de marca"><b>3</b></button></div>
+    <div class="cc-fila"><button class="btn sec sm" type="button" id="cc-nocuenta">No cuenta</button><button class="btn sec sm" type="button" id="cc-deshacer" disabled>Deshacer</button><button class="btn sm" type="button" id="cc-listo">Listo</button></div>
+    <div class="cc-cuenta" id="cc-cuenta" aria-live="polite"></div>
+    <div class="cc-pie"><div class="cc-tira" id="cc-tira"></div><button class="inline-link" type="button" id="cc-borrar" hidden>Borrar todo</button></div>
+    <p class="cc-ayuda cc-def">0 = sin marca · 1, 2 y 3 = cada vez más marca. PRELIMINAR: qué distingue cada nivel lo define el agrónomo. «No cuenta»: botón o flor recién abierta.</p>
+  </div>
+</div>
+
 <div class="login" id="login" hidden>
   <div class="box">
     <div class="logo"><img src="icon-192.png" alt=""></div>
@@ -1589,7 +1848,7 @@ function renderHoy(){
   const n = l.memoria.length; $("#mem-n").innerHTML = `${n} <small>${n===1?"temporada":"temporadas"}</small>`;
   $("#mem-txt").textContent = l.memTxt || (n===1 ? "Este lote empieza hoy su memoria. Con tres temporadas registradas, el reporte deja de hablar de la zona y empieza a hablar de este lote." : "Tres temporadas con el mismo registro. Con cinco, el pronóstico de cosecha pasa a ser del lote.");
   $("#hoy-fecha").textContent = l.fechaTxt || "Viernes 16 de octubre de 2026";
-  { const t = $("#ini-titulo"); if(t){ const et = plEtapa(l); const dia = plDiasSiembra(l); t.textContent = [l.nombre, et || (l.sin ? "sin lote" : ""), dia!=null && dia >= 0 ? `día ${dia}` : ""].filter(Boolean).join(" · "); } }
+  { const t = $("#ini-titulo"); if(t){ const et = plEtapa(l); const dia = plDiasSiembra(l); t.innerHTML = "Hoy" + (l.sin ? "" : ` <span class="de">· ${esc(l.nombre)}</span>`); t.title = [l.nombre, et || (l.sin ? "sin lote" : ""), dia!=null && dia >= 0 ? `día ${dia}` : ""].filter(Boolean).join(" · "); } }
   const lec = l.lectura; $("#hoy-lectura").hidden = !lec;
   if(lec){
     const m = lec._meta || {}; const delModelo = m.origen==="modelo";
@@ -2129,7 +2388,7 @@ function opUbicar(){ if(!navigator.geolocation || Date.now() - opPosT < 20000) r
   navigator.geolocation.getCurrentPosition(q=>{ opPos = {lat:q.coords.latitude, lon:q.coords.longitude, acc:q.coords.accuracy}; opDistPintar(); }, ()=>{ opDistPintar(); }, {enableHighAccuracy:true, timeout:10000, maximumAge:30000}); }
 function opPosAhora(){ return new Promise(res=>{ let hecho = false; const fin = ()=>{ if(!hecho){ hecho = true; res(opPos ? {...opPos} : null); } }; if(!navigator.geolocation){ fin(); return; } setTimeout(fin, 5000);
   navigator.geolocation.getCurrentPosition(q=>{ opPos = {lat:q.coords.latitude, lon:q.coords.longitude, acc:q.coords.accuracy}; fin(); }, fin, {enableHighAccuracy:true, timeout:4500, maximumAge:15000}); }); }
-function opSyncPintar(){ const el = $("#opv-sync"); if(!el || !opEsVisitador()) return; const n = colaCargar().length;
+function opSyncPintar(){ const el = $("#opv-sync"); if(!el || !opEsVisitador()) return; floresPintar(); const n = colaCargar().length;
   el.innerHTML = !navigator.onLine ? `<i class="off"></i>Sin señal: ${n ? `${n} guardado${n===1?"":"s"} en el teléfono; sube${n===1?"":"n"} solo${n===1?"":"s"} al volver la señal.` : "lo que registre se guarda en el teléfono."}` : n ? `<i class="pend"></i>${n} por subir…` : `<i></i>Todo subido.`; }
 function opVisRender(){
   const cont = $("#opv-lista"); if(!cont || !opEsVisitador()) return;
@@ -2473,8 +2732,173 @@ async function vaciarCola(){
       }
     }
     await vaciarPendLotes(); await vaciarPendAlertas(); await vaciarPendTrans();
-  } finally { vaciando = false; save(); renderLog(); renderSync(); colTrasSubir(); }
+  } finally { vaciando = false; save(); renderLog(); renderSync(); colTrasSubir(); floresVaciar(); }
 }
+// ---------------------------------------------------------------- v64 · CONTAR CON CÁMARA (flores)
+// En el punto de polinización: cámara en vivo con un cuadro; se elige qué flores se miran y cada toque de nivel (0–3) o «No cuenta» guarda la foto recortada de ESA flor.
+// El conteo del punto sale de los toques (con marca = nivel 1 o más). Las fotos van a una cola aparte de la de registros: suben con Wi-Fi, a las 12 horas, o con «Subir ahora».
+var CC_ESTADIOS = {por_cerrar:"abierta, por cerrar", recien_cerrada:"recién cerrada"};
+var CC_MAX = 200, CC_LADO = 512, CC_ESPERA_H = 12, CC_PAUSA_MS = 300;
+var cc = {taps:[], estadio:null, stream:null, ult:0, borrar:0};
+var floresSubiendo = false, floresFalta = false, floresRech = 0;
+function ccAbierta(){ const o = $("#cc"); return !!o && !o.hidden; }
+function ccReiniciar(){ if(!cc) return; cc.taps = []; cc.borrar = 0; const i = $("#po-cam-info"); if(i){ i.hidden = true; i.textContent = ""; } }
+function ccCuenta(taps){ const c = {n:0, marca:0, nc:0, niv:[0,0,0,0]}; (taps||[]).forEach(t=>{ if(t.no_cuenta){ c.nc++; return; } c.n++; c.niv[t.nivel]++; if(t.nivel >= 1) c.marca++; }); c.pct = c.n ? Math.round(1000*c.marca/c.n)/10 : null; c.margen = c.n ? Math.min(100, Math.round(100/Math.sqrt(c.n))) : null; return c; }
+function ccResumen(taps){ const c = ccCuenta(taps); return `nivel 0: ${c.niv[0]} · 1: ${c.niv[1]} · 2: ${c.niv[2]} · 3: ${c.niv[3]}${c.nc ? ` · no cuenta: ${c.nc}` : ""}`; }
+function ccPintar(){
+  const c = ccCuenta(cc.taps);
+  $$("#cc-estadio .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.cce===cc.estadio)));
+  $$("#cc-niveles button").forEach(b=>{ b.disabled = !cc.stream; }); $("#cc-nocuenta").disabled = !cc.stream; $("#cc-deshacer").disabled = !cc.taps.length;
+  const ay = $("#cc-ayuda"); ay.textContent = !cc.estadio ? "Primero elija qué flores está mirando." : "Ponga UNA flor dentro del cuadro y toque su nivel de marca. Cada toque guarda la foto de esa flor."; ay.classList.toggle("falta", !cc.estadio);
+  $("#cc-cuenta").innerHTML = c.n ? `<b>${c.n}</b> flor${c.n===1?"":"es"} · <b>${c.marca}</b> con marca · <b>${c.pct} %</b> <span>margen ±${c.margen} puntos${c.n < 20 ? " · cuente 20 o más" : ""}</span><small>${ccResumen(cc.taps)}</small>` : `<small>${c.nc ? ccResumen(cc.taps) : "Todavía no contó ninguna flor."}</small>`;
+  $("#cc-tira").innerHTML = cc.taps.slice(-5).map(t=>`<span class="cc-mini${t.no_cuenta ? " nc" : ""}">${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(t.mini||"") ? `<img src="${t.mini}" alt="">` : ""}<i>${t.no_cuenta ? "–" : t.nivel}</i></span>`).join("");
+  const bt = $("#cc-borrar"); bt.hidden = !cc.taps.length; bt.textContent = cc.borrar ? `Toque otra vez: borra las ${cc.taps.length}` : "Borrar todo";
+}
+async function ccAbrir(){
+  if(typeof po==="undefined" || !po || !po.actual) return;
+  const o = $("#cc"); o.hidden = false; cc.borrar = 0; $("#cc-h").textContent = `${po.actual.id} · contar con cámara`;
+  if(!cc.estadio){ try{ const e = localStorage.getItem("eg-oper-cc-estadio"); if(CC_ESTADIOS[e]) cc.estadio = e; }catch(e){} }
+  ccPintar(); await ccCamara();
+}
+async function ccCamara(){
+  $("#cc-aviso").hidden = true; ccParar();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ ccSinCamara("Este navegador no deja usar la cámara desde la app."); return; }
+  let st = null;
+  try{ st = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:"environment"}, width:{ideal:1920}, height:{ideal:1080}}}); }
+  catch(e){ ccSinCamara(e && (e.name==="NotAllowedError" || e.name==="SecurityError") ? "La cámara no tiene permiso: déselo a la app en los ajustes del navegador y vuelva a abrir." : "No se pudo abrir la cámara."); return; }
+  if(!ccAbierta()){ try{ st.getTracks().forEach(t=>t.stop()); }catch(e){} return; }            // la cerraron mientras se abría
+  cc.stream = st; const v = $("#cc-video"); v.srcObject = st; try{ await v.play(); }catch(e){}
+  ccPintar();
+}
+function ccSinCamara(msg){ const av = $("#cc-aviso"); av.textContent = msg + " Puede contar a mano: toque Listo."; av.hidden = false; ccPintar(); }
+function ccParar(){ if(cc && cc.stream){ try{ cc.stream.getTracks().forEach(t=>t.stop()); }catch(e){} cc.stream = null; } const v = $("#cc-video"); if(v){ try{ v.pause(); v.srcObject = null; }catch(e){} } }
+function ccNitidez(x, n){                                   // varianza del laplaciano sobre grises: cuanto más baja, más movida o fuera de foco está la foto
+  try{ const d = x.getImageData(0, 0, n, n).data, g = new Float32Array(n*n); for(let i = 0; i < n*n; i++) g[i] = 0.299*d[4*i] + 0.587*d[4*i+1] + 0.114*d[4*i+2];
+    let s1 = 0, s2 = 0, k = 0; for(let y = 1; y < n-1; y++) for(let q = 1; q < n-1; q++){ const i = y*n + q, l = 4*g[i] - g[i-1] - g[i+1] - g[i-n] - g[i+n]; s1 += l; s2 += l*l; k++; }
+    const m = s1/k; return Math.round(10*(s2/k - m*m))/10; }catch(e){ return null; }
+}
+function ccRecorte(v){                                      // lo que se ve dentro del cuadro, tal cual: el video llena su caja (object-fit: cover)
+  const caja = v.getBoundingClientRect(), g = $("#cc-marco").getBoundingClientRect(), vw = v.videoWidth, vh = v.videoHeight; if(!caja.width || !caja.height || !g.width || !vw || !vh) return null;
+  const k = Math.max(caja.width/vw, caja.height/vh), ox = (caja.width - vw*k)/2, oy = (caja.height - vh*k)/2;
+  let lado = Math.max(16, Math.min(g.width/k, vw, vh)), sx = (g.left - caja.left - ox)/k, sy = (g.top - caja.top - oy)/k;
+  sx = Math.max(0, Math.min(sx, vw - lado)); sy = Math.max(0, Math.min(sy, vh - lado));
+  const out = Math.round(Math.min(CC_LADO, lado)), lienzo = document.createElement("canvas"); lienzo.width = out; lienzo.height = out; lienzo.getContext("2d").drawImage(v, sx, sy, lado, lado, 0, 0, out, out);
+  const ch = document.createElement("canvas"); ch.width = ch.height = 72; ch.getContext("2d").drawImage(lienzo, 0, 0, 72, 72); let mini = ""; try{ mini = ch.toDataURL("image/jpeg", 0.6); }catch(e){}
+  const nf = Math.min(96, out), cf = document.createElement("canvas"); cf.width = cf.height = nf; const xf = cf.getContext("2d", {willReadFrequently:true}); xf.drawImage(lienzo, (out-nf)/2, (out-nf)/2, nf, nf, 0, 0, nf, nf);
+  return {lienzo, lado: out, fuente: Math.round(lado), mini, nitidez: ccNitidez(xf, nf)};
+}
+function ccToque(nivel){                                    // nivel 0 a 3, o null = «No cuenta»
+  if(!cc.stream) return;
+  if(!cc.estadio){ toast("Primero elija qué flores está mirando"); ccPintar(); return; }
+  if(nivel!==null && ![0,1,2,3].includes(nivel)) return;
+  const ahora = Date.now(); if(ahora - cc.ult < CC_PAUSA_MS) return;                   // dos toques pegados son el mismo dedo, no dos flores
+  if(cc.taps.length >= CC_MAX){ toast(`Tope de ${CC_MAX} flores por punto: toque Listo y guarde el punto`); return; }
+  const v = $("#cc-video"); if(!v.videoWidth || v.readyState < 2){ toast("La cámara todavía no está lista"); return; }
+  const r = ccRecorte(v); if(!r){ toast("No se pudo tomar la foto"); return; }
+  cc.ult = ahora;
+  const tap = {cid: uuid(), t: new Date().toISOString(), estadio: cc.estadio, nivel, no_cuenta: nivel===null, ancho: r.lado, alto: r.lado, nitidez: r.nitidez, mini: r.mini, origen:{app: String(APP_VERSION).split(" ")[0], camara: `${v.videoWidth}x${v.videoHeight}`, lado: r.fuente}, blob:null};
+  tap.listo = new Promise(res=>{ try{ r.lienzo.toBlob(b=>{ tap.blob = b; res(); }, "image/jpeg", 0.85); }catch(e){ res(); } });
+  cc.taps.push(tap); cc.borrar = 0;
+  try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){}
+  const m = $("#cc-marco"); m.classList.remove("flash"); void m.offsetWidth; m.classList.add("flash");
+  ccPintar();
+}
+function ccDeshacer(){ if(!cc.taps.length) return; cc.taps.pop(); cc.borrar = 0; ccPintar(); }
+function ccBorrarTodo(){ if(!cc.taps.length) return; if(!cc.borrar){ cc.borrar = 1; ccPintar(); return; } cc.taps = []; cc.borrar = 0; ccPintar(); }
+function ccListo(){
+  const o = $("#cc"); if(!o || o.hidden) return; ccParar(); o.hidden = true;
+  const c = ccCuenta(cc.taps), i = $("#po-cam-info"), k = cc.taps.length;
+  if(c.n){ $("#po-flores").value = String(c.n); $("#po-marca").value = String(c.marca); if(typeof poCalc==="function") poCalc(); }
+  if(i){ i.hidden = !k; i.textContent = k ? `Contado con cámara: ${c.n} flor${c.n===1?"":"es"} (${ccResumen(cc.taps)}) · ${k} foto${k===1?"":"s"}${MODO==="nube" ? " para subir con Wi-Fi" : ": en demostración no se guardan"}.` : ""; }
+}
+function ccTomar(){ if(!cc || !cc.taps.length) return null; const taps = cc.taps; cc.taps = []; cc.borrar = 0; return {taps}; }
+
+// --- la cola de fotos de flores (filas en localStorage, fotos en IndexedDB): no demora a los registros y espera Wi-Fi
+function floresCola(){ try{ return JSON.parse(localStorage.getItem("eg-oper-flores-v1")) || []; }catch(e){ return []; } }
+function floresGuardar(c){ try{ localStorage.setItem("eg-oper-flores-v1", JSON.stringify(c)); return true; }catch(e){ return false; } }
+function redWifi(){ const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if(!c || typeof c.type!=="string" || !c.type || c.type==="unknown") return null; return (c.type==="wifi" || c.type==="ethernet") && !c.saveData; }   // null = el navegador no lo dice (iPhone)
+function floresMias(){ const yo = sesion && sesion.user ? sesion.user.id : null; return yo ? floresCola().filter(x=>x.usuario===yo) : []; }        // si otra persona entra en este teléfono, lo de la anterior espera a que vuelva
+function floresEdadH(c){ return c.length ? (Date.now() - Math.min(...c.map(x=>+x._t || Date.now())))/3600000 : 0; }
+function floresDelRecorrido(l, lid, uid, grupo){             // al guardar el recorrido: los toques de cada punto pasan a la cola de fotos de flores
+  const filas = [];
+  po.hechos.forEach(h=>{ if(!h.camara || !h.camara.taps) return;
+    h.camara.taps.forEach(t=>{ if(!t.cid) return; filas.push({tap:t, fila:{cliente_id:t.cid, lote_id:lid, usuario:uid, tomada:t.t, fecha:hoyISO, recorrido:grupo, punto_id:String(h.punto_id).slice(0,32), sector: h.sector ? String(h.sector).slice(0,120) : null, lat:h.lat, lon:h.lon, estadio:t.estadio, nivel:t.nivel, no_cuenta:t.no_cuenta, foto:`fotos/${lid}/flores/${t.cid}.jpg`, ancho:t.ancho, alto:t.alto, nitidez:t.nitidez, origen:t.origen}}); });
+    h.camara = {taps: h.camara.taps.map(t=>({nivel:t.nivel, no_cuenta:t.no_cuenta}))}; });
+  if(!filas.length || MODO!=="nube" || !l || !l.nube || !uid || opSoloVe(l)) return 0;          // en demostración no se guarda nada
+  floresEncolar(filas); return filas.length;
+}
+async function floresEncolar(filas){
+  const listas = [];
+  for(const f of filas){ try{ await f.tap.listo; if(!f.tap.blob) continue; await idb.put({cid:f.fila.cliente_id, bucket:"fotos", ext:"jpg", blob:f.tap.blob}); listas.push({...f.fila, _t: Date.now()}); }catch(e){} }
+  if(listas.length && !floresGuardar(floresCola().concat(listas))){ for(const x of listas){ try{ await idb.del(x.cliente_id); }catch(e){} } listas.length = 0; }
+  if(listas.length < filas.length){ const m = filas.length - listas.length; toast(`${m} foto${m===1?"":"s"} de flores no se ${m===1?"pudo":"pudieron"} guardar en el teléfono`); }
+  floresPintar(); floresVaciar();
+}
+async function floresVaciar(forzar){
+  const c0 = MODO==="nube" ? floresMias() : [];
+  if(!c0.length || floresSubiendo || MODO!=="nube" || !sesion || !navigator.onLine){ floresPintar(); return; }
+  if(!forzar && redWifi()!==true && floresEdadH(c0) < CC_ESPERA_H){ floresPintar(); return; }           // sin Wi-Fi esperan; a las 12 horas suben con lo que haya
+  floresSubiendo = true; floresFalta = false; floresPintar(); let subidas = 0, seguidas = 0, rech = 0, perd = 0;
+  try{
+    for(const item of c0){
+      if(!navigator.onLine || !sesion) break;
+      let fin = false;                                          // true = sale de la cola: subió, ya estaba, o la nube la rechazó para siempre
+      try{
+        const a = await idb.get(item.cliente_id);
+        if(!a || !a.blob || !/^[0-9a-f-]{36}$/.test(String(item.cliente_id)) || !/^[0-9a-f-]{36}$/.test(String(item.lote_id))){ fin = true; perd++; }      // el teléfono perdió la foto: la etiqueta sola no sirve
+        else {
+          const t = await token();
+          const r = await fetch(`${NUBE.url}/storage/v1/object/fotos/${item.lote_id}/flores/${item.cliente_id}.jpg`, {method:"POST", headers:{"apikey": NUBE.anon, "Authorization": "Bearer " + t, "Content-Type": "image/jpeg", "x-upsert": "true"}, body: a.blob});
+          if(!r.ok){ let cuerpo = ""; try{ cuerpo = (await r.text()).slice(0, 300); }catch(e){}
+            if(r.status===403 || /row-level security|"statusCode":\s*"403"/i.test(cuerpo)){ fin = true; rech++; }            // la nube no la acepta (venció la ventana de la visita, lote ajeno)
+            else if(!(r.status===409 || /"statusCode":\s*"409"|already exists|Duplicate/i.test(cuerpo))) throw Object.assign(new Error("depósito " + r.status), {para: true}); }      // «ya estaba» = la foto subió en un intento anterior: falta la fila
+          if(!fin){
+            const fila = {...item}; delete fila._t;
+            try{ await db("POST", "flores_etiquetadas", null, fila, "return=minimal"); subidas++; fin = true; }
+            catch(e){
+              if(e.status===409){ subidas++; fin = true; }                                                                    // ya estaba (reintento)
+              else if(e.status===403 || ((e.status===400 || e.status===422) && /violates/i.test(String(e.message)))){ fin = true; rech++; }
+              else { if(e.status===404 || /PGRST20|schema cache|does not exist/i.test(String(e.message))) floresFalta = true; throw Object.assign(e, {para: true}); }
+            }
+          }
+        }
+      }catch(e){ seguidas++; if(e.para || seguidas >= 3) break; continue; }
+      if(fin){ seguidas = 0; floresGuardar(floresCola().filter(q=>q.cliente_id!==item.cliente_id)); try{ await idb.del(item.cliente_id); }catch(e){} }
+    }
+  } finally { floresSubiendo = false; floresRech += rech + perd; floresPintar(); }
+  if(rech) toast(`La nube no aceptó ${rech} foto${rech===1?"":"s"} de flores (¿venció la visita?)`);
+  else if(perd) toast(`${perd} foto${perd===1?"":"s"} de flores ya no estaba${perd===1?"":"n"} en el teléfono`);
+  else if(subidas && !floresMias().length) toast(`Fotos de flores: subieron las ${subidas}`);
+}
+function floresPintar(){
+  const c = MODO==="nube" ? floresMias() : [];
+  const cuando = floresSubiendo ? "subiendo ahora…" : floresFalta ? "la nube todavía no tiene dónde recibirlas (falta un paso de EG Agro); quedan guardadas en el teléfono" : !navigator.onLine ? "suben cuando vuelva la señal" : redWifi()===true ? "suben solas con este Wi-Fi" : floresEdadH(c) >= CC_ESPERA_H ? `ya esperaron ${CC_ESPERA_H} horas: suben con datos` : redWifi()===null ? `este teléfono no avisa si hay Wi-Fi: toque «Subir ahora» cuando lo tenga; a las ${CC_ESPERA_H} horas suben solas` : `esperan Wi-Fi; a las ${CC_ESPERA_H} horas suben con datos`;
+  ["#ss-flores", "#opv-flores"].forEach(sel=>{ const el = $(sel); if(!el) return;
+    if(!c.length && !floresRech){ el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false; el.replaceChildren();
+    if(c.length){ const b = document.createElement("b"); b.textContent = String(c.length); el.append(b, ` foto${c.length===1?"":"s"} de flores por subir (cerca de ${Math.max(1, Math.round(c.length*0.06))} MB): ${cuando}. `);
+      if(navigator.onLine && !floresSubiendo && sesion){ const bt = document.createElement("button"); bt.className = "inline-link"; bt.type = "button"; bt.dataset.floresYa = "1"; bt.textContent = "Subir ahora"; bt.addEventListener("click", ()=>floresVaciar(true)); el.append(bt); } }
+    if(floresRech){ const sp = document.createElement("span"); sp.className = "rech"; sp.textContent = `${floresRech} no ${floresRech===1 ? "subió" : "subieron"}: la nube no las aceptó o el teléfono ya no tenía la foto.`; el.append(sp); } });
+}
+$("#po-cam").addEventListener("click", ccAbrir);
+$("#cc-estadio").addEventListener("click", e=>{ const b = e.target.closest("[data-cce]"); if(!b || !CC_ESTADIOS[b.dataset.cce]) return; cc.estadio = b.dataset.cce; try{ localStorage.setItem("eg-oper-cc-estadio", cc.estadio); }catch(e2){} ccPintar(); });
+$("#cc-niveles").addEventListener("click", e=>{ const b = e.target.closest("[data-ccn]"); if(b) ccToque(+b.dataset.ccn); });
+$("#cc-nocuenta").addEventListener("click", ()=>ccToque(null)); $("#cc-deshacer").addEventListener("click", ccDeshacer); $("#cc-borrar").addEventListener("click", ccBorrarTodo);
+$("#cc-listo").addEventListener("click", ccListo); $("#cc-cerrar").addEventListener("click", ccListo);
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") floresVaciar(); if(!ccAbierta()) return; if(document.visibilityState==="hidden") ccParar(); else ccCamara(); });
+try{ const cx = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if(cx && cx.addEventListener) cx.addEventListener("change", ()=>floresVaciar()); }catch(e){}
+
+// --- v65 · piel: automática (sigue al teléfono), día o noche
+var PIEL_KEY = "eg-oper-piel-v1";
+function pielLeer(){ try{ var v = localStorage.getItem(PIEL_KEY); return v === "light" || v === "dark" ? v : "auto"; }catch(e){ return "auto"; } }
+function pielAplicar(v){
+  var r = document.documentElement; if(v === "light" || v === "dark") r.setAttribute("data-theme", v); else r.removeAttribute("data-theme");
+  $$("[data-piel]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.piel === v)); });
+  $$('meta[name="theme-color"]').forEach(function(m){ var osc = v === "dark" || (v !== "light" && /dark/.test(m.getAttribute("media") || "")); m.setAttribute("content", osc ? "#0C1526" : "#F2F5F8"); });
+}
+document.addEventListener("click", function(ev){ var b = ev.target.closest("[data-piel]"); if(!b) return; var v = b.dataset.piel === "light" || b.dataset.piel === "dark" ? b.dataset.piel : "auto";
+  try{ if(v === "auto") localStorage.removeItem(PIEL_KEY); else localStorage.setItem(PIEL_KEY, v); }catch(e){} pielAplicar(v); });
+pielAplicar(pielLeer());
 function renderSync(){
   opSyncPintar();
   { const chip = $("#net-chip"); if(chip){ const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length : 0; chip.className = "pill-private" + (!navigator.onLine ? " off" : n ? " pend" : ""); chip.textContent = !navigator.onLine ? `Sin señal${n ? " · " + n : ""}` : n ? `${n} por subir` : "Preliminar"; } if(!$("#mas-sinsenal").hidden) renderSinSenal(); }
@@ -3002,7 +3426,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "Op 1 (base 63) · 1 dic 2026";
+const APP_VERSION = "Op 2 (base 65) · 8 dic 2026";
 const PENDA_KEY = "eg-oper-pend-alertas-v1", AVIS_KEY = "eg-oper-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3208,6 +3632,17 @@ function plagasKPI(l){
   if(!est.length) return {cls:"sin", n:`<span style="font-size:22px">sin recorrido</span>`, q:`${lista.length} plaga${lista.length===1?"":"s"} del catálogo · toque para empezar`, e:"Plagas"};
   const t = est[0]; return {cls:NIVEL_CLS[t.e.nivel||0], n:`<span style="font-size:22px">${esc(NIVEL_TXT[t.e.nivel||0])}</span>`, q:`${t.p.nombre} · 7 días: ${NIVEL_TXT[t.e.nivel_proy||0]}`, e:"Plagas"};
 }
+// v65 · el dial de Hoy: muestra la cifra principal del lote (la misma ficha de siempre, en grande). Con conteo de flores, polinización; si no, el riesgo.
+function pielDial(){
+  var d = $("#dial"); if(!d) return; var k4 = $("#kpi-4"), kr = $("#kpi-riesgo"); if(!k4 || !kr) return;
+  var num = function(b){ var m = String(b.querySelector(".n").textContent || "").trim().match(/^(\d{1,3})\s*%$/); return m ? Math.min(100, +m[1]) : null; };
+  var src = (k4.dataset.hoja === "polin" && num(k4) != null) ? k4 : kr;
+  $$("#kpis .kpi").forEach(function(b){ b.classList.toggle("en-dial", b === src); });
+  var cls = (src.className.match(/\b(bajo|medio|alto|sin|ocre|azul)\b/) || [])[1] || "sin", p = num(src);
+  d.className = "dial " + cls + (p == null ? " sin-num" : ""); d.dataset.hoja = src.dataset.hoja || "riesgo";
+  $("#dial-e").textContent = src.querySelector(".e").textContent; $("#dial-n").innerHTML = src.querySelector(".n").innerHTML; $("#dial-q").textContent = src.querySelector(".q").textContent;
+  $("#dial-valor").style.strokeDasharray = (p == null ? 0 : Math.max(0.01, 75 * p / 100)).toFixed(2) + " 100";
+}
 function renderInicio(){
   const l = LOTES[lotIdx]; if(!l) return;
   const r = riesgoKPI(l); kpiSet("kpi-riesgo", r.cls, r.n, r.q, "riesgo"); const hn = $("#hj-riesgo-n"), hl = $("#hj-riesgo-lvl"), ht = $("#hj-riesgo-txt"); if(hn){ hn.innerHTML = r.n; hn.style.color = `var(--${{bajo:"ok",medio:"warn",alto:"bad"}[r.cls]||"muted"})`; } if(hl){ hl.className = "lvl " + (l.nivel||"sin"); hl.textContent = l.nivel==="sin" ? "sin reporte" : "riesgo " + l.nivel; } if(ht) ht.textContent = r.txt || "";
@@ -3218,6 +3653,7 @@ function renderInicio(){
   const hoy = log.filter(x=>x.lote===l.id && x.f===hoyISO); const n = hoy.length;
   $("#hoy-reg-n").textContent = `${n} ${n===1 ? "cosa" : "cosas"}`; $("#hoy-reg-txt").textContent = n ? hoy.slice(-3).map(x=>x.t==="regue" ? "riego" : x.t==="aplique" ? "aplicación" : x.t==="vi" ? "observación" : x.t==="nada" ? "todo en orden" : x.t).join(" · ") + " ›" : "nada todavía · toque Recorrer";
   $("#hj-hoy-list").innerHTML = n ? hoy.slice().reverse().map(x=>`<div class="log-item"><span class="d">${fmtD(x.f)}</span><span>${esc(x.txt)}${x.src?`<em class="tag">${esc(x.src)}</em>`:""}${x.tema && TEMA_TXT[x.tema] ? `<em class="tag">${esc(TEMA_TXT[x.tema].toLowerCase())}</em>` : ""}${x.t==="nada" ? `<em class="tag">declarado</em>` : ""}${x.pendiente?`<em class="tag">por subir</em>`:""}</span></div>`).join("") : `<p class="note">Nada registrado hoy en ${esc(l.nombre)}.</p>`;
+  try{ pielDial(); }catch(e){}
 }
 // --- hojas: una sola capa; se abre la tarjeta pedida
 const HOJAS_IDS = ["riesgo","suelo","polin","hoy","web","ubicacion","semaforo","acciones"];
@@ -3382,13 +3818,14 @@ function closeSheet(fromPop){
   if(!fromPop){ try{ if(history.state && history.state.sheet){ ignorePop = true; history.back(); } else { history.replaceState(null,"","#registrar"); } }catch(e){} }
 }
 window.addEventListener("popstate", ()=>{
+  if(ccAbierta()){ const b64 = sheetOpen; ccListo(); if(b64){ try{ history.pushState({sheet:b64}, "", "#registrar/"+b64); }catch(e){} } return; }      // v64: «atrás» con la cámara abierta cierra la cámara, no el recorrido
   if(sheetOpen && subDe){ const b57 = subDe.flow; volverDeSub(null); try{ history.pushState({sheet:b57}, "", "#registrar/"+b57); }catch(e){} return; }   // v57: «atrás» dentro de voz / libreta / video vuelve al registro de base
   if(sheetOpen){ closeSheet(true); return; }
   if(ignorePop){ ignorePop = false; return; }
   const h = (location.hash||"").replace("#","").split("/")[0]; if(SCREENS.includes(h)) go(h);
 });
 function resetFlows(){
-  plGeoParar(); coParar(); pl = null; po = null;
+  plGeoParar(); coParar(); pl = null; po = null; if(ccAbierta()){ ccParar(); $("#cc").hidden = true; } ccReiniciar();
   $("#etq-preview").hidden = true; $("#etq-preview").innerHTML=""; $("#vi-preview").hidden = true; $("#vi-preview").innerHTML=""; $("#ap-prod").value=""; $("#ap-dosis").value="";
   libReset(); vozReset(); vidReset(); enfReset();
 }
@@ -4372,25 +4809,26 @@ function poDibujar(poly){ if(!poMap){ poMap = L.map("po-map", {zoomControl:true,
   po.puntos.forEach(p=>{ const h = hechos[p.id]; const col = h ? {bueno:"#17955A", regular:"#F2B04E", bajo:"#D63B2F"}[h.nivel] : null; const m = L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div class="plpt${cercaN && cercaN.id===p.id ? " plpt-gps" : ""}" style="${col ? `background:${col};color:#fff;border-color:#fff` : ""}">${p.orden}</div>`, iconSize:[22,22], iconAnchor:[11,11]})}).addTo(poMap); m.on("click", ()=>{ po.actual = p; poPaso("punto"); }); poCapas.push(m); });
   pcLugares(); coMarcas(); if(plPos){ const me = L.circleMarker([plPos.lat, plPos.lon], {radius:7, color:"#fff", weight:2, fillColor:"#2563EB", fillOpacity:1}).addTo(poMap); poCapas.push(me); }
   poMap.fitBounds(pg.getBounds(), {padding:[14,14]}); setTimeout(()=>{ poMap.invalidateSize(); poMap.fitBounds(pg.getBounds(), {padding:[14,14]}); }, 380); }
-function poPuntoRender(){ const p = po.actual; $("#po-punto-h").textContent = `${p.id} · ${p.sector}`; $("#po-flores").value = "20"; $("#po-marca").value = ""; poFoto = null; poTel = null; npReset("po"); { const b = $("#po-foto-reco"); if(b){ b.hidden = true; b.innerHTML = ""; } } $("#po-foto-prev").hidden = true; $("#po-foto-prev").innerHTML = ""; $("#po-foto-input").value = ""; poCalc(); }
+function poPuntoRender(){ const p = po.actual; ccReiniciar(); $("#po-punto-h").textContent = `${p.id} · ${p.sector}`; $("#po-flores").value = "20"; $("#po-marca").value = ""; poFoto = null; poTel = null; npReset("po"); { const b = $("#po-foto-reco"); if(b){ b.hidden = true; b.innerHTML = ""; } } $("#po-foto-prev").hidden = true; $("#po-foto-prev").innerHTML = ""; $("#po-foto-input").value = ""; poCalc(); }
 function poCalc(){ const fl = +$("#po-flores").value || 0, cm = +$("#po-marca").value; const cfg = poCfg(LOTES[lotIdx]); const box = $("#po-calc"); if(!fl || isNaN(cm) || $("#po-marca").value===""){ box.innerHTML = `<p class="note ay">Revise ${fl || 20} flores abiertas de 2 a 3 días y cuente las que tienen la marca (moretón café en el cono de anteras). Si prefiere, tome la foto y el motor cuenta con señal.</p>`; return; } const pct = Math.round(1000*Math.min(cm, fl)/fl)/10; const n = poNivel(pct, cfg); box.innerHTML = `<div class="row between"><span class="big" style="font-size:32px">${pct} %<small> con marca · preliminar</small></span><span class="lvl ${PO_CLS[n]}">${n}</span></div><p class="note ay">${esc(cfg ? cfg.txt : "")}</p>`; }
 $("#po-flores").addEventListener("input", poCalc); $("#po-marca").addEventListener("input", poCalc);
 $("#po-medidas").addEventListener("click", e=>{ const b = e.target.closest("[data-pom]"); if(!b) return; const inp = $("#po-"+b.dataset.pom); inp.value = Math.max(0, (+inp.value||0) + (+b.dataset.d)); poCalc(); });
 $("#po-puntos").addEventListener("click", e=>{ const b = e.target.closest("[data-popt]"); if(!b) return; po.actual = po.puntos.find(p=>p.id===b.dataset.popt); poPaso("punto"); });
 $("#po-foto-input").addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; if(!f) return; poFoto = f; const u = URL.createObjectURL(f); $("#po-foto-prev").hidden = false; $("#po-foto-prev").innerHTML = `<img src="${u}" style="max-width:100%;border-radius:10px">`; if(typeof poAnalizar==="function") poAnalizar(f); });
 $("#po-volver").addEventListener("click", ()=>poPaso("ruta")); $("#po-terminar").addEventListener("click", ()=>poPaso("fin")); $("#po-otro").addEventListener("click", ()=>poPaso("ruta"));
-function poGuardarPunto(){ const p = po.actual; const fl = +$("#po-flores").value || 0; const cmTxt = $("#po-marca").value; const nota = npTomar("po"); if(cmTxt==="" && !poFoto && !nota){ toast("Cuente las flores con marca, tome la foto o deje una nota"); return; } const cm = cmTxt==="" ? null : Math.min(+cmTxt, fl); const pct = cm==null ? null : Math.round(1000*cm/fl)/10; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
-  po.hechos = po.hechos.filter(h=>h.punto_id!==p.id); po.hechos.push({punto_id:p.id, sector:p.sector, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, flores: cm==null ? null : fl, marca: cm, pct, nivel: poNivel(pct, poCfg(LOTES[lotIdx])), foto: poFoto, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false, telefono: poTel ? {flores: poTel.flores, con_marca: poTel.con_marca, pct: poTel.pct, confianza: poTel.confianza, modelo: poTel.modelo, usado: cm!=null && poTel.con_marca===cm && poTel.flores===fl} : null}); toast(`${p.id} guardado${pct!=null ? `: ${pct} %` : poFoto ? " (foto para el motor)" : " (con nota)"}`); po.actual = null; poPaso("ruta"); }
+function poGuardarPunto(){ const p = po.actual; const fl = +$("#po-flores").value || 0; const cmTxt = $("#po-marca").value; const nota = npTomar("po"); if(cmTxt==="" && !poFoto && !nota && !cc.taps.length){ toast("Cuente las flores con marca, tome la foto o deje una nota"); return; } const cm = cmTxt==="" ? null : Math.min(+cmTxt, fl); const pct = cm==null ? null : Math.round(1000*cm/fl)/10; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
+  po.hechos = po.hechos.filter(h=>h.punto_id!==p.id); po.hechos.push({camara: ccTomar(), punto_id:p.id, sector:p.sector, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, flores: cm==null ? null : fl, marca: cm, pct, nivel: poNivel(pct, poCfg(LOTES[lotIdx])), foto: poFoto, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false, telefono: poTel ? {flores: poTel.flores, con_marca: poTel.con_marca, pct: poTel.pct, confianza: poTel.confianza, modelo: poTel.modelo, usado: cm!=null && poTel.con_marca===cm && poTel.flores===fl} : null}); toast(`${p.id} guardado${pct!=null ? `: ${pct} %` : poFoto ? " (foto para el motor)" : " (con nota)"}`); po.actual = null; poPaso("ruta"); }
 function poFinRender(){ const hs = po.hechos; const con = hs.filter(h=>h.pct!=null); const pct = con.length ? Math.round(10*con.reduce((a,h)=>a+h.pct,0)/con.length)/10 : null; const cfg = poCfg(LOTES[lotIdx]); const n = poNivel(pct, cfg);
   $("#po-fin-h").innerHTML = pct!=null ? `Polinización · <b>${pct} %</b> de flores con marca <span class="lvl ${PO_CLS[n]}">${n}</span>` : "Polinización · fotos para que el motor cuente";
-  $("#po-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.sector)}</b><span>${h.pct!=null ? `${h.marca} de ${h.flores} flores con marca` : "foto: el motor cuenta con señal"}${h.foto ? " · con foto" : ""}</span></div>${h.nivel ? `<span class="lvl ${PO_CLS[h.nivel]}">${h.nivel}</span>` : ""}</div>`).join("");
+  $("#po-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.sector)}</b><span>${h.pct!=null ? `${h.marca} de ${h.flores} flores con marca` : "foto: el motor cuenta con señal"}${h.foto ? " · con foto" : ""}${h.camara ? ` · cámara: ${ccResumen(h.camara.taps)}` : ""}</span></div>${h.nivel ? `<span class="lvl ${PO_CLS[h.nivel]}">${h.nivel}</span>` : ""}</div>`).join("");
   $("#po-fin-nota").textContent = `${cfg ? cfg.txt + " " : ""}Trazabilidad: fecha, puntos, conteos y fotos quedan guardados por recorrido. PRELIMINAR: umbrales de práctica de invernadero; el agrónomo los ajusta.`; }
 function poGuardarRecorrido(){ const l = LOTES[lotIdx]; if(!po.hechos.length) return; const uid = sesion && sesion.user ? sesion.user.id : null; const lid = l.uuid||l.id; const grupo = uuid(); const con = po.hechos.filter(h=>h.pct!=null); const pct = con.length ? Math.round(10*con.reduce((a,h)=>a+h.pct,0)/con.length)/10 : null; const n = poNivel(pct, poCfg(l));
   po.hechos.forEach(h=>{ const cid = uuid(); const fila = {_tabla:"polinizacion", cliente_id:cid, lote_id:lid, usuario:uid, fecha:hoyISO, sector:h.sector, punto_id:h.punto_id, lat:h.lat, lon:h.lon, flores_revisadas:h.flores, flores_con_marca:h.marca, pct_marca:h.pct, nivel:h.nivel, recorrido:grupo}; const local = {...fila, id:"local-"+cid}; delete local._tabla; POLINIZACION.unshift(local);
     if(MODO==="nube" && l.nube){ const arch = h.foto ? {bucket:"fotos", ext:extDe(h.foto), blob:h.foto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); } });
   po.hechos.forEach(h=>npRegistrar(h, "polinizacion", h.sector && h.sector!==h.punto_id ? `${h.sector} · polinización` : "polinización", {tabla:"polinizacion", recorrido: grupo, punto_id: h.punto_id, sector: h.sector, lat: h.lat, lon: h.lon, fecha: hoyISO}));
   addLog("polinizacion", `Polinización · ${po.hechos.length} punto${po.hechos.length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca · ${n}` : " · fotos para el motor"}`, hoyISO, undefined, {puntos:po.hechos.length, pct, nivel:n, recorrido:grupo, telefono: po.hechos.filter(h=>h.telefono).map(h=>({punto_id:h.punto_id, ...h.telefono}))});
-  cacheGuardar(); renderPolinHoy(); plGeoParar(); afterSave(pct!=null ? `Recorrido guardado: ${pct} % de flores con marca (${n})` : "Recorrido guardado: el motor cuenta las flores con señal"); }
+  const nfl = floresDelRecorrido(l, lid, uid, grupo);                    // v64: las fotos de las flores contadas con cámara, a su cola
+  cacheGuardar(); renderPolinHoy(); plGeoParar(); afterSave((pct!=null ? `Recorrido guardado: ${pct} % de flores con marca (${n})` : "Recorrido guardado: el motor cuenta las flores con señal") + (nfl ? ` · ${nfl} foto${nfl===1?"":"s"} de flores suben con Wi-Fi` : "")); }
 $("#po-save").addEventListener("click", ()=>{ if(!po) return; if(po.paso==="colmena"){ coBoton(); return; } if(po.paso==="ruta"){ const pend = poPendientes(); if(pend.length){ po.actual = pend[0]; poPaso("punto"); } else if(po.hechos.length) poPaso("fin"); } else if(po.paso==="punto") poGuardarPunto(); else poGuardarRecorrido(); });
 function renderPolinMas(){ const card = $("#mas-polin"); if(!card || card.hidden) return; const l = LOTES[lotIdx]; const cfg = poCfg(l); if(!cfg){ $("#po-mas-txt").textContent = `La polinización con abejorros está configurada para tomate; este lote es de ${nombreCultivo(l.cultivo)}.`; $("#po-mas-kv").innerHTML = ""; $("#po-mas-lista").innerHTML = ""; $("#po-mas-map").hidden = true; return; }
   const u = poUltimo(l); $("#po-mas-txt").textContent = u && u.pct!=null ? `Último recorrido ${fmtD(u.fecha)}: ${u.pct} % de flores con marca en ${u.puntos} punto${u.puntos===1?"":"s"} → ${u.nivel}. ${cfg.txt}` : `Sin recorridos todavía. ${cfg.txt}`;
@@ -4791,7 +5229,7 @@ function vozlGuardarNota(){            // al "Guardar" de la revisión: los regi
 function renderSinSenal(){
   const card = $("#mas-sinsenal"); if(!card || card.hidden) return;
   const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length : 0;
-  $("#ss-pend").textContent = n; $("#ss-red").textContent = navigator.onLine ? "con señal" : "sin señal"; $("#ss-red").style.color = navigator.onLine ? "var(--ok)" : "var(--warn)";
+  floresPintar(); $("#ss-pend").textContent = n; $("#ss-red").textContent = navigator.onLine ? "con señal" : "sin señal"; $("#ss-red").style.color = navigator.onLine ? "var(--ok)" : "var(--warn)";
   const c = vozlConf(); const filas = [];
   const est = vozl.estado==="listo" ? `listo (${VOZL_MODELOS[vozl.modelo||"base"].txt}, ${vozl.motor})` : vozl.estado==="cargando" ? `descargando… ${vozl.progreso} %${vozl.archivo ? " · " + vozl.archivo : ""}` : vozl.estado==="error" ? "error" : c.listo ? `descargado (${VOZL_MODELOS[c.modelo||"base"].txt}); se carga al usarlo` : "no descargado";
   filas.push(["Modelo de voz", est]); if(c.fecha) filas.push(["Descargado el", fmtD(c.fecha.slice(0,10))]); filas.push(["Motor del teléfono", vozlMotor()==="webgpu" ? "gráfico (WebGPU)" : "procesador (WASM)" + (motorCaido("webgpu") ? " · el gráfico tumbó la app: apagado" : navigator.gpu && esIPhone() && !gpuIOSActivo() ? " · el gráfico del iPhone está apagado (experimental)" : "")]); if(vozl.lib) filas.push(["Biblioteca", vozl.lib==="local" ? "en la app (sin señal)" : vozl.lib==="cdn" ? "del CDN (necesita señal la primera vez)" : "en la raíz del sitio (sin señal)"]);
