@@ -119,6 +119,13 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
 .tl-mapa{height:300px;border-radius:12px;border:1px solid var(--line);margin-top:8px;overflow:hidden;position:relative;z-index:0}
 .tl-msg{margin-top:10px;border:1px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px} .tl-msg.ok{border-color:var(--line);background:var(--surface-2)}
 .tl-borrar{margin-top:12px;border:1px solid var(--bad);background:var(--bad-bg);color:var(--ink);border-radius:12px;padding:12px 14px} .tl-borrar input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;min-width:220px}
+.dt-tablas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center} .dt-grupo{width:100%;font-size:12.5px;color:var(--muted);margin-top:6px} .dt-vacias{display:flex;gap:6px;align-items:center;width:100%;margin-top:4px}
+.dt-h3{font-size:15px;margin:16px 0 4px} .dt-fila,.dt-h{border-top:1px solid var(--line);padding:10px 0} .dt-fila.on{background:var(--surface-2);margin:0 -10px;padding:10px;border-radius:12px}
+.dt-cab{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap} .dt-res{min-width:0;flex:1 1 320px;overflow-wrap:anywhere;font-size:14px;line-height:1.5} .dt-cuando{font-weight:600;margin-right:4px;white-space:nowrap}
+.dt-form{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px} @media (max-width:900px){.dt-form{grid-template-columns:1fr}} .dt-form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted);min-width:0} .dt-form label.ancho{grid-column:1/-1}
+.dt-form input,.dt-form select,.dt-form textarea{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 10px;min-width:0;width:100%;box-sizing:border-box;font:inherit;font-size:14px} .dt-form textarea{min-height:92px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px} .dt-form textarea.prosa{font:inherit;font-size:14px;min-height:70px}
+.dt-fijas{margin-top:10px;font-size:12.5px} .dt-fijas summary{cursor:pointer;color:var(--muted)} .dt-fijas dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0} .dt-fijas dt{color:var(--muted)} .dt-fijas dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.dt-b-borrar.seguro{background:var(--bad);color:#fff} .dt-hd{font-size:12.5px;margin-top:6px;padding-left:4px} .dt-hd div{padding:3px 0;overflow-wrap:anywhere} #dt-aviso .btn{margin-left:6px} #tb-personas .link{white-space:nowrap}
 #tl-tabla tr.tl-arch td:not(:last-child){opacity:.62} #tl-punto:disabled{opacity:.6} #tl-borrar-si{background:var(--bad)} #tl-borrar-si:disabled{opacity:.45}
 .tl-v{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #F2B544;box-shadow:0 0 0 1px rgba(0,0,0,.45);cursor:grab;box-sizing:border-box} .tl-m{width:12px;height:12px;border-radius:50%;background:#F2B544;border:1px solid #fff;opacity:.6;cursor:copy;box-sizing:border-box} .tl-m:hover{opacity:1} #tl-b-dibujar[aria-pressed="true"]{background:var(--accent);color:#fff} #tl-borrar-todo{min-width:0;width:18px;height:18px;padding:0;flex:none}
 .tb-form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)} .tb-form select,.tb-form input{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;min-width:0;width:100%}
@@ -259,9 +266,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
         <p class="note">Arriba va lo del motor y lo que alguien avisó o la app registró sola; después, lo que está esperando a una persona. Lo que sale de los datos (un archivo en cola, un lote sin ubicación) se va solo cuando se arregla; lo avisado se marca «resuelto» a mano.</p></div>
       <div class="tb-dos">
         <div class="card"><div class="row between"><h2>Actividad</h2><div class="row"><select id="tb-f-persona" class="chip" aria-label="Persona"></select><select id="tb-f-clase" class="chip" aria-label="Qué"></select></div></div><div class="tb-feed" id="tb-feed"></div></div>
-        <div class="card"><div class="row between"><h2>Personas</h2><span class="small muted" id="tb-personas-meta"></span></div><div class="tw" style="margin-top:6px"><table id="tb-personas"><thead><tr><th>Persona</th><th>Lotes</th><th>Entró</th><th>Hizo algo</th><th>7 días</th></tr></thead><tbody></tbody></table></div><p class="note">Toque una persona para ver solo lo suyo en Actividad. «7 días» cuenta registros, fotos, notas de voz, recorridos y archivos.</p></div>
+        <div class="card"><div class="row between"><h2>Personas</h2><span class="small muted" id="tb-personas-meta"></span></div><div class="tw" style="margin-top:6px"><table id="tb-personas"><thead><tr><th>Persona</th><th>Lotes</th><th>Entró</th><th>Hizo algo</th><th>7 días</th><th></th></tr></thead><tbody></tbody></table></div><p class="note">Toque una persona para ver solo lo suyo en Actividad; «datos» abre su perfil y lo que cargó. «7 días» cuenta registros, fotos, notas de voz, recorridos y archivos.</p></div>
       </div>
-      <div class="card" id="tb-lotes-card"><div class="row between"><h2>Lotes de las personas</h2><div class="row"><span class="small muted" id="tl-meta"></span><button class="btn sm" id="tl-nuevo">+ Crear lote</button></div></div>
+      <div class="card" id="tb-lotes-card"><div class="row between"><h2>Lotes de las personas</h2><div class="row"><span class="small muted" id="tl-meta"></span><button class="btn sec sm" id="dt-historial">Historial de cambios</button><button class="btn sm" id="tl-nuevo">+ Crear lote</button></div></div>
         <p class="small muted" style="margin:4px 0 0">Para crear un lote a nombre de alguien que lo pidió, corregir sus datos, pasarlo a otra cuenta o archivarlo. La persona lo ve en su app la próxima vez que la abre con señal.</p>
         <div class="row" style="margin-top:10px"><select id="tl-f-persona" class="chip" aria-label="De quién"></select><label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="tl-archivados"> ver también los archivados</label></div>
         <div class="tw" style="margin-top:8px"><table id="tl-tabla"><thead><tr><th>Lote</th><th>De quién es</th><th>Cultivo</th><th>Ubicación</th><th>Siembra</th><th>Creado</th><th></th></tr></thead><tbody></tbody></table></div>
@@ -280,10 +287,15 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
           <div class="tl-msg" id="tl-pasa" hidden></div>
           <div class="tl-msg" id="tl-msg" hidden></div>
           <div class="row" style="margin-top:12px"><button class="btn" id="tl-guardar">Crear el lote</button><button class="btn sec" id="tl-cancelar">Cancelar</button><span style="flex:1"></span><button class="btn sec" id="tl-archivar" hidden>Archivar</button><button class="link small" id="tl-borrar" hidden>Borrar del todo…</button></div>
-          <div class="tl-borrar" id="tl-borrar-caja" hidden><b>Borrar del todo no se puede deshacer.</b> <span class="small" id="tl-borrar-txt"></span><div id="tl-borrar-todo-l" hidden><label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="tl-borrar-todo"> Entiendo: se borra también todo lo cargado en este lote</label></div><div class="small" style="margin-top:8px">Para confirmar, escriba el nombre del lote tal cual:</div>
+          <div class="tl-borrar" id="tl-borrar-caja" hidden><b id="tl-borrar-tit">Borrar del todo no se puede deshacer.</b> <span class="small" id="tl-borrar-txt"></span><div id="tl-borrar-todo-l" hidden><label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="tl-borrar-todo"> Entiendo: se borra también todo lo cargado en este lote</label></div><div class="small" style="margin-top:8px">Para confirmar, escriba el nombre del lote tal cual:</div>
             <div class="row" style="margin-top:8px"><input id="tl-borrar-nombre" autocomplete="off" aria-label="Nombre del lote"><button class="btn sm" id="tl-borrar-si" disabled>Borrar del todo</button><button class="btn sec sm" id="tl-borrar-no">No borrar</button></div></div>
         </div>
         <p class="note">Archivar saca el lote de la app de la persona y del motor sin borrar nada, y se puede deshacer. «Borrar del todo» solo aparece en un lote archivado; si el lote tiene cosas cargadas, dice cuáles y pide marcar una casilla además de escribir su nombre. Las cuentas nuevas se siguen creando como hasta ahora.</p></div>
+      <div class="card" id="dt-card" hidden><div class="row between"><h2 id="dt-titulo">Datos</h2><div class="row"><button class="btn sec sm" id="dt-b-tablas" hidden>Volver a los datos</button><button class="btn sec sm" id="dt-b-hist">Historial de cambios</button><button class="btn sec sm" id="dt-cerrar">Cerrar</button></div></div>
+        <p class="small muted" id="dt-sub" style="margin:4px 0 0"></p>
+        <div class="tl-msg" id="dt-msg" hidden></div><div class="tl-msg ok" id="dt-aviso" hidden></div>
+        <div id="dt-tablas" class="dt-tablas"></div><div id="dt-lista"></div><div id="dt-hist" hidden></div>
+        <p class="note" id="dt-nota">Lo que se cambia o se borra acá se ve al instante en la app y en la Web, y queda anotado en «Historial de cambios», desde donde se puede deshacer. El motor vuelve a bajar los registros cambiados en su próxima pasada; de los registros BORRADOS todavía no se entera (falta un arreglo en el RIG). No se cambia desde acá a qué lote pertenece cada cosa, quién la cargó ni el rol de las personas.</p></div>
       <div class="card" id="tb-subir-card"><h2>Subir por un cliente</h2><p class="small muted" style="margin:4px 0 0">Cualquier tipo de archivo. Queda en la carpeta y en la lista de Archivos de esa persona, con la marca de que lo subió el equipo. Lo que el motor lee sigue el camino de siempre: se ordena y espera confirmación; nada entra solo a la memoria del campo.</p>
         <div class="tb-form"><label>De quién es<select id="tb-up-persona"></select></label><label>Lote<select id="tb-up-lote"></select></label><label>Qué es<select id="tb-up-destino"><option value="cliente">Archivo del cliente: el motor lo lee</option><option value="referencia">Material de referencia: se guarda aparte</option></select></label></div>
         <label class="drop" id="tb-drop" style="display:block;margin-top:12px;padding:22px 16px"><b>Suelte los archivos aquí o toque para elegir</b><span class="small muted" id="tb-drop-txt" style="display:block"></span><input id="tb-drop-input" type="file" multiple hidden></label>
@@ -435,7 +447,7 @@ function tensioNivel(v){ if(v==null || isNaN(+v)) return null; v = +v; return v 
 
 /* ============================== sesión / arranque ============================== */
 function mostrarLogin(on){ $("#login").hidden = !on; }
-function cerrarSesion(silencio){ sesGuardar(null); perfil = null; D = {}; LOTES = []; emReset(); try{ tlCerrar(); }catch(e){} clearInterval(tbTimer); TB = null; $("#nav-tablero").hidden = true; if(!silencio) toast("Sesión cerrada"); $("#who").textContent = ""; $("#salir").hidden = true; mostrarLogin(true); }
+function cerrarSesion(silencio){ sesGuardar(null); perfil = null; D = {}; LOTES = []; emReset(); try{ tlCerrar(); }catch(e){} try{ dtReset(); }catch(e){} clearInterval(tbTimer); TB = null; $("#nav-tablero").hidden = true; if(!silencio) toast("Sesión cerrada"); $("#who").textContent = ""; $("#salir").hidden = true; mostrarLogin(true); }
 $("#lg-enviar").addEventListener("click", async () => { const email = $("#lg-email").value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("#lg-msg").textContent = "Escriba el correo con el que fue invitado."; return; } $("#lg-enviar").disabled = true; $("#lg-msg").textContent = "Enviando…";
   try{ await authPost("otp", {email, create_user:false}); $("#lg-1").hidden = true; $("#lg-2").hidden = false; $("#lg-msg2").textContent = `Revise el correo de ${email} (también en spam) y escriba el código.`; $("#lg-code").focus(); }
   catch(e){ $("#lg-msg").textContent = /signups? not allowed|not found|invalid/i.test(e.message) ? "Ese correo no está invitado todavía: pídale la invitación a Engram." : "No se pudo enviar el código: " + e.message; }
@@ -920,7 +932,7 @@ function renderTablero(){
   const filas = base.map(id => { const p = tbPersona(id), suyos = act.filter(a => a.usuario === id && a.clase !== "ingreso" && a.clase !== "lote"); return {p, emp: tbEnEmpresa(id), lotes: TB.lotes.filter(l => l.propietario === id && l.activo !== false).length, ultima: suyos[0] ? suyos[0].t : null, n7: suyos.filter(a => a.ms >= hace7).length, trabas: abiertas.filter(t => t.persona === id).length}; })
     .sort((a, b) => tbMs(b.ultima || b.p.ingreso) - tbMs(a.ultima || a.p.ingreso));
   $("#tb-personas-meta").textContent = `${filas.length} cuenta${filas.length === 1 ? "" : "s"}${TB.usuarios ? "" : " (sin correos: falta schema_v24.sql)"}`;
-  $("#tb-personas tbody").innerHTML = filas.map(f => `<tr data-persona="${esc(f.p.id)}"${tbFiltro.persona === f.p.id ? ' class="sel"' : ""}><td><b>${esc(f.p.nombre || f.p.correo || "sin nombre")}</b>${f.p.rol !== "productor" ? ` <span class="estado">${esc(f.p.rol)}</span>` : ""}${f.emp ? ` <span class="estado" data-tb-emp>${esc(f.emp.rol)}${f.emp.empresa ? " · " + esc(f.emp.empresa) : ""}</span>` : ""}${f.trabas ? ` <span class="estado warn">${f.trabas} traba${f.trabas === 1 ? "" : "s"}</span>` : ""}<span class="cor">${esc(f.p.nombre && f.p.correo ? f.p.correo : "")}</span></td><td>${f.lotes}</td><td class="small">${esc(TB.usuarios ? tbHace(f.p.ingreso) : "—")}</td><td class="small">${esc(f.ultima ? tbHace(f.ultima) : "nunca")}</td><td>${f.n7}</td></tr>`).join("") || `<tr><td colspan="5" class="vacio">Sin cuentas para mostrar.</td></tr>`;
+  $("#tb-personas tbody").innerHTML = filas.map(f => `<tr data-persona="${esc(f.p.id)}"${tbFiltro.persona === f.p.id ? ' class="sel"' : ""}><td><b>${esc(f.p.nombre || f.p.correo || "sin nombre")}</b>${f.p.rol !== "productor" ? ` <span class="estado">${esc(f.p.rol)}</span>` : ""}${f.emp ? ` <span class="estado" data-tb-emp>${esc(f.emp.rol)}${f.emp.empresa ? " · " + esc(f.emp.empresa) : ""}</span>` : ""}${f.trabas ? ` <span class="estado warn">${f.trabas} traba${f.trabas === 1 ? "" : "s"}</span>` : ""}<span class="cor">${esc(f.p.nombre && f.p.correo ? f.p.correo : "")}</span></td><td>${f.lotes}</td><td class="small">${esc(TB.usuarios ? tbHace(f.p.ingreso) : "—")}</td><td class="small">${esc(f.ultima ? tbHace(f.ultima) : "nunca")}</td><td>${f.n7}</td><td><button class="link small" data-dt-persona="${esc(f.p.id)}">datos</button></td></tr>`).join("") || `<tr><td colspan="6" class="vacio">Sin cuentas para mostrar.</td></tr>`;
   tlRender();                                      // v8: lotes de las personas
   // --- subir por un cliente
   const up = $("#tb-up-persona"), antes = up.value; up.innerHTML = `<option value="">elija la persona</option>` + filas.filter(f => f.p.rol !== "admin").map(f => `<option value="${esc(f.p.id)}">${esc(f.p.nombre || f.p.correo || "sin nombre")}${f.p.nombre && f.p.correo ? " · " + esc(f.p.correo) : ""}</option>`).join(""); up.value = filas.some(f => f.p.id === antes) ? antes : ""; tbLotesDe();
@@ -1015,7 +1027,7 @@ function tlRender(){
   const lista = todos.filter(l => (tlFiltro.arch || l.activo !== false) && (!tlFiltro.persona || l.propietario === tlFiltro.persona)).sort((a, b) => String(b.creado_en || "").localeCompare(String(a.creado_en || "")));
   $("#tl-meta").textContent = `${enUso} lote${enUso === 1 ? "" : "s"} en uso${arch ? ` · ${arch} archivado${arch === 1 ? "" : "s"}` : ""}`;
   $("#tl-tabla tbody").innerHTML = lista.map(l => { const ubi = l.lat == null ? `<span class="estado warn">sin ubicación</span>` : l.poligono ? "punto y borde" : "punto, sin borde";
-    return `<tr data-tl-fila="${esc(l.id)}"${l.activo === false ? ' class="tl-arch"' : ""}><td><b>${esc(l.nombre)}</b>${l.codigo ? ` <span class="small muted">${esc(l.codigo)}</span>` : ""}${l.activo === false ? ` <span class="estado">archivado</span>` : ""}</td><td>${esc(tbNombre(l.propietario))}</td><td>${esc(CULTIVO[l.cultivo] || l.cultivo || "")}${l.variedad ? ` <span class="small muted">${esc(l.variedad)}</span>` : ""}</td><td class="small">${ubi}</td><td class="small">${esc(l.fecha_siembra ? fmtD(l.fecha_siembra) : "sin fecha")}</td><td class="small muted">${esc(tbFecha(l.creado_en))}</td><td><button class="btn sec sm" data-tl-editar="${esc(l.id)}">Editar</button></td></tr>`; }).join("")
+    return `<tr data-tl-fila="${esc(l.id)}"${l.activo === false ? ' class="tl-arch"' : ""}><td><b>${esc(l.nombre)}</b>${l.codigo ? ` <span class="small muted">${esc(l.codigo)}</span>` : ""}${l.activo === false ? ` <span class="estado">archivado</span>` : ""}</td><td>${esc(tbNombre(l.propietario))}</td><td>${esc(CULTIVO[l.cultivo] || l.cultivo || "")}${l.variedad ? ` <span class="small muted">${esc(l.variedad)}</span>` : ""}</td><td class="small">${ubi}</td><td class="small">${esc(l.fecha_siembra ? fmtD(l.fecha_siembra) : "sin fecha")}</td><td class="small muted">${esc(tbFecha(l.creado_en))}</td><td style="white-space:nowrap"><button class="btn sec sm" data-tl-editar="${esc(l.id)}">Editar</button> <button class="btn sec sm" data-dt-lote="${esc(l.id)}">Datos</button></td></tr>`; }).join("")
     || `<tr><td colspan="7" class="vacio">${todos.length ? "Ningún lote con ese filtro." : "Todavía no hay lotes."}</td></tr>`;
   tlPersonasForm();
 }
@@ -1155,14 +1167,15 @@ async function tlTieneDatos(id){ const ks = Object.keys(TL_CON_DATOS);
   if(rs.some(n => n < 0)) return {sinSaber: true}; return {con: [...new Set(ks.filter((t, i) => rs[i] > 0).map(t => TL_CON_DATOS[t]))]}; }
 async function tlBorrarAbrir(){
   if(!tlEd || !tlEd.fila || tlEd.fila.activo !== false || tlOcupado || !esEquipo()) return; tlOcupado = true; tlMsg("Mirando qué tiene cargado el lote…", true);
-  try{ const r = await tlTieneDatos(tlEd.fila.id);
+  try{ const r = await tlTieneDatos(tlEd.fila.id); try{ await dtCatalogo(); }catch(e){} if(!tlEd || !tlEd.fila) return;      // v10: ¿está el esquema v31? (si está, el borrado queda anotado y se puede deshacer)
     if(r.sinSaber){ tlMsg("No se pudo comprobar qué tiene cargado el lote: así no se borra. Pruebe de nuevo en un momento."); return; }
     tlEd.conDatos = r.con; tlMsg(""); $("#tl-borrar-caja").hidden = false; $("#tl-borrar-nombre").value = ""; $("#tl-borrar-todo").checked = false; tlPintarBorrar(); try{ $("#tl-borrar-nombre").focus(); }catch(e){} }
   finally{ tlOcupado = false; }
 }
 // el botón rojo se prende solo con el nombre exacto y, si el lote tiene cosas cargadas, con la casilla marcada
 function tlPintarBorrar(){ if(!tlEd || !tlEd.fila) return; const con = tlEd.conDatos || [];
-  $("#tl-borrar-txt").textContent = con.length ? `Este lote TIENE cosas cargadas: ${con.join(", ")}. Borrarlo del todo borra también todo eso, para siempre: de la app de la persona, de la Web y de lo que el motor sabe del lote.` : "El lote está archivado y no tiene nada cargado.";
+  const anota = !!DT.cat; $("#tl-borrar-tit").textContent = anota ? "Borrar del todo queda anotado: se puede deshacer desde «Historial de cambios»." : "Borrar del todo no se puede deshacer.";
+  $("#tl-borrar-txt").textContent = con.length ? `Este lote TIENE cosas cargadas: ${con.join(", ")}. Borrarlo del todo borra también todo eso${anota ? "" : ", para siempre"}: de la app de la persona, de la Web y de lo que el motor sabe del lote.` : "El lote está archivado y no tiene nada cargado.";
   $("#tl-borrar-todo-l").hidden = !con.length;
   $("#tl-borrar-si").disabled = $("#tl-borrar-nombre").value.trim() !== String(tlEd.fila.nombre).trim() || (con.length > 0 && !$("#tl-borrar-todo").checked); }
 async function tlBorrar(){
@@ -1197,7 +1210,193 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
   catch(err){ toast("No se pudo: " + String(err.message || err).slice(0, 90)); b.disabled = false; } });
 document.addEventListener("click", e => { const ed = e.target.closest("[data-tl-editar]"); if(ed){ tlAbrir(ed.dataset.tlEditar); return; } const cr = e.target.closest("[data-tl-crear]"); if(cr) tlAbrir(null, cr.dataset.tlCrear); });
 
-function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 9 · 9 dic 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
+/* ============================== v10 · «Datos»: el administrador mira, cambia y borra cualquier dato · historial de cambios y deshacer ==============================
+   Necesita el SQL del esquema v31. Todo pasa por sus funciones (admin_…): la nube comprueba en cada una que quien llama sea administrador y anota sola cada cambio.
+   Todo texto que viene de la nube entra a la página por esc() o por textContent / value: nunca como HTML. */
+const DT_TIT = {registros:"Registros", monitoreos:"Conteos de plagas", temporadas:"Campañas", temporada_eventos:"Trabajos de campaña", parcelas:"Parcelas", colmenas:"Colmenas", colmena_conteos:"Conteos de piquera",
+  colmena_eventos:"Eventos de colmenas", polinizacion:"Recorridos de polinización", flores_etiquetadas:"Flores etiquetadas", sensores:"Instrumentos", lecturas_sensor:"Lecturas de instrumentos", lecturas_libreta:"Fotos de libreta",
+  transcripciones:"Audios transcriptos", planillas:"Archivos subidos", reconocimientos:"Fotos leídas", visitas:"Visitas", visita_eventos:"Eventos de visitas", revisiones:"Revisiones del agrónomo", problemas:"Avisos de problemas",
+  whatsapp_mensajes:"Mensajes de WhatsApp", recetas:"Recetas", alertas:"Alertas", reportes:"Reportes", reportes_pdf:"Reportes en PDF", verdor:"Verdor por satélite", plagas_estado:"Estado de plagas",
+  polinizacion_clima:"Clima para polinización", ventanas_aplicacion:"Ventanas de aplicación", acuerdos_telefono:"Acuerdo entre teléfono y motor", memoria:"Memoria del lote", perfiles:"Perfil de la persona", lotes:"Lotes"};
+const DT_GRUPOS = [["campo", "Lo que cargan las personas"], ["motor", "Lo que escribe el motor (se puede borrar; no se edita)"], ["persona", "La persona"]];
+const DT_PAG = 30, DT_FALTA = "Para esta pantalla hace falta correr una vez el SQL del esquema v31 (schema_v31.sql) en Supabase.", DT_CALLADAS = ["sincronizado_rig", "actualizado_en", "actualizada_en"];
+function dtNuevo(){ return {cat:null, catP:null, falta:"", error:"", de:null, res:null, vacias:false, tabla:"", filas:[], total:0, abierta:"", cargando:false, borrando:"", bt:null, aviso:null, vista:"tablas", hist:null, histFin:false, histAbierta:"", histDet:null, deshaciendo:"", ocupado:false, n:0}; }
+let DT = dtNuevo();
+function dtReset(){ clearTimeout(DT.bt); DT = dtNuevo(); const c = $("#dt-card"); if(c){ c.hidden = true; ["#dt-tablas", "#dt-lista", "#dt-hist", "#dt-aviso"].forEach(s => { const e = $(s); if(e) e.textContent = ""; }); } }
+const dtTit = t => DT_TIT[t] || String(t || "").replace(/_/g, " ");
+const dtEtiqueta = c => { const s = String(c || "").replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+const dtCorto = (v, n) => { const s = v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+const dtFilas = n => `${n} fila${n === 1 ? "" : "s"}`;
+async function dtRpc(fn, args){ const t = await token();
+  const r = await fetch(`${NUBE.url}/rest/v1/rpc/${fn}`, {method:"POST", headers:{"apikey": NUBE.anon, "Authorization": "Bearer " + t, "Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify(args || {})});
+  if(r.status === 401){ cerrarSesion(true); throw new Error("sesión vencida"); }
+  let txt = ""; try{ txt = await r.text(); }catch(e){} let j = null; try{ j = txt ? JSON.parse(txt) : null; }catch(e){}
+  if(!r.ok){ const e = new Error((j && typeof j.message === "string" && j.message) || `la nube contestó ${r.status}`); e.status = r.status; e.code = j && j.code; throw e; }
+  return j; }
+function dtMsgDe(e){ if(e && (e.status === 404 || e.code === "PGRST202")) return DT_FALTA; return String((e && e.message) || e || "no se pudo").slice(0, 400); }
+function dtCatalogo(){ if(DT.cat) return Promise.resolve(DT.cat);
+  if(!DT.catP){ const yo = DT; DT.catP = dtRpc("admin_tablas").then(j => { const m = {}; (Array.isArray(j) ? j : []).forEach(t => { if(t && typeof t.tabla === "string" && Array.isArray(t.columnas)) m[t.tabla] = t; }); yo.cat = m; yo.falta = ""; return m; })
+    .catch(e => { yo.catP = null; if(e.status === 404 || e.code === "PGRST202") yo.falta = DT_FALTA; throw e; }); }
+  return DT.catP; }
+function dtDeQue(){ const d = DT.de || {}, h = DT.vista === "historial";
+  if(d.lote){ const l = ((TB && TB.lotes) || []).find(x => x.id === d.lote) || {}; return {titulo: `${h ? "Historial de cambios" : "Datos"} del lote «${l.nombre || "sin nombre"}»`, sub: `De ${tbNombre(l.propietario)}${l.activo === false ? " · archivado" : ""}`}; }
+  if(d.usuario && !h) return {titulo: `Datos de ${tbNombre(d.usuario)}`, sub: "Su perfil y lo que cargó esa persona, en cualquier lote."};
+  return {titulo: "Historial de cambios", sub: "Lo que hicieron los administradores, en todos los lotes."}; }
+async function dtAbrir(de){ if(!esEquipo()) return; const n = ++DT.n; clearTimeout(DT.bt); Object.assign(DT, {de, res:null, tabla:"", filas:[], total:0, abierta:"", cargando:false, borrando:"", aviso:null, error:"", vista: de.lote || de.usuario ? "tablas" : "historial", hist:null, histFin:false, histAbierta:"", histDet:null, deshaciendo:""});
+  $("#dt-card").hidden = false; dtPintar(); try{ $("#dt-card").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  try{ await dtCatalogo(); if(n !== DT.n) return;
+    if(DT.vista === "historial"){ await dtHistCargar(false); return; }
+    const r = await dtRpc("admin_resumen", de.lote ? {p_lote: de.lote} : {p_usuario: de.usuario}); if(n !== DT.n) return; DT.res = r && typeof r === "object" ? r : {}; }
+  catch(e){ if(n !== DT.n) return; DT.error = dtMsgDe(e); }
+  dtPintar(); }
+function dtCerrar(){ DT.n++; clearTimeout(DT.bt); Object.assign(DT, {de:null, res:null, tabla:"", filas:[], abierta:"", aviso:null, hist:null}); $("#dt-card").hidden = true; }
+function dtPintar(){ const c = $("#dt-card"); if(!c || c.hidden) return; const q = dtDeQue(); $("#dt-titulo").textContent = q.titulo; $("#dt-sub").textContent = q.sub;
+  const m = $("#dt-msg"), txt = DT.falta || DT.error; m.hidden = !txt; m.textContent = txt || "";
+  const av = $("#dt-aviso"); av.hidden = !DT.aviso; av.textContent = "";
+  if(DT.aviso){ const s = document.createElement("span"); s.textContent = DT.aviso.txt + " "; av.appendChild(s);
+    if(DT.aviso.tanda){ const b = document.createElement("button"); b.className = "btn sec sm"; b.dataset.dtDeshacer = DT.aviso.tanda; b.textContent = DT.deshaciendo === DT.aviso.tanda ? "¿Seguro? Toque otra vez para deshacer" : "Deshacer"; av.appendChild(b); } }
+  $("#dt-b-hist").hidden = DT.vista === "historial" || !!DT.falta; $("#dt-b-tablas").hidden = DT.vista !== "historial" || !(DT.de && (DT.de.lote || DT.de.usuario));
+  $("#dt-nota").hidden = !!DT.falta || DT.vista === "historial";
+  if(DT.vista === "historial"){ $("#dt-tablas").textContent = ""; $("#dt-lista").textContent = ""; $("#dt-hist").hidden = false; dtPintarHist(); return; }
+  $("#dt-hist").hidden = true; $("#dt-hist").textContent = ""; dtPintarTablas(); dtPintarLista(); }
+function dtPintarTablas(){ const el = $("#dt-tablas"); if(!DT.cat || !DT.res){ el.innerHTML = DT.falta || DT.error ? "" : `<span class="small muted">Mirando qué hay cargado…</span>`; return; }
+  const hay = t => DT.res[t] != null; let total = 0, vacias = 0;
+  const html = DT_GRUPOS.map(([g, tit]) => { const ts = Object.values(DT.cat).filter(t => t.grupo === g && hay(t.tabla)).sort((a, b) => (DT.res[b.tabla] - DT.res[a.tabla]) || dtTit(a.tabla).localeCompare(dtTit(b.tabla), "es"));
+    ts.forEach(t => { total += DT.res[t.tabla]; if(!DT.res[t.tabla]) vacias++; }); const ver = ts.filter(t => DT.vacias || DT.res[t.tabla] > 0 || t.tabla === DT.tabla); if(!ver.length) return "";
+    return `<div class="dt-grupo">${esc(tit)}</div>` + ver.map(t => `<button class="chip" data-dt-tabla="${esc(t.tabla)}" aria-pressed="${DT.tabla === t.tabla}">${esc(dtTit(t.tabla))} <b>${DT.res[t.tabla]}</b></button>`).join(""); }).join("");
+  el.innerHTML = (html || `<span class="small muted">No hay nada cargado.</span>`) + (vacias ? `<label class="small muted dt-vacias"><input type="checkbox" id="dt-vacias"${DT.vacias ? " checked" : ""}> ver también las ${vacias} que están vacías</label>` : "");
+  $("#dt-sub").textContent = dtDeQue().sub + ` · ${dtFilas(total)} en total`; }
+const dtLote = id => { const l = ((TB && TB.lotes) || []).find(x => x.id === id); return l ? String(l.nombre || "") : ""; };
+function dtCuando(t, f){ const c = (DT.cat[t] || {}).orden, v = f[c] != null ? f[c] : (f.fecha || f.creado_en); if(!v) return ""; return /T\d\d:/.test(String(v)) ? fmtDT(v) : fmtD(v); }
+function dtResumen(t, f){ const marcas = ["tipo", "plaga", "clase", "estado", "veredicto", "peligro", "nivel", "campana", "codigo"].filter(k => f[k] != null && f[k] !== "" && typeof f[k] !== "object").slice(0, 3).map(k => `<span class="estado">${esc(dtCorto(f[k], 28))}</span>`).join(" ");
+  const txt = ["nombre", "titulo", "texto", "mensaje", "nota", "notas", "nota_agronomo", "archivo", "foto", "wa_id"].map(k => f[k]).find(v => v != null && v !== "" && typeof v !== "object");
+  const col = (DT.cat[t] || {}).persona, quien = col && col !== "id" ? f[col] : null, lote = DT.de && DT.de.usuario && f.lote_id ? dtLote(f.lote_id) : "";
+  return `<span class="dt-cuando">${esc(dtCuando(t, f))}</span> ${marcas} <span>${esc(dtCorto(txt, 120))}</span>${quien ? ` <span class="small muted">· ${esc(tbNombre(quien))}</span>` : ""}${lote ? ` <span class="small muted">· lote «${esc(lote)}»</span>` : ""}`; }
+function dtPintarLista(sinBorrador){ const el = $("#dt-lista"), t = DT.tabla, c = DT.cat && DT.cat[t]; if(!t || !c){ el.textContent = ""; return; }
+  const abierta = $("#dt-lista .dt-fila.on"), borrador = {}, deQuien = abierta ? abierta.dataset.dtFila : ""; if(abierta && !sinBorrador) $$("[data-dt-col]", abierta).forEach(e => { if(e.value !== e.dataset.dtOrig) borrador[e.dataset.dtCol] = e.value; });
+  if(DT.cargando){ el.innerHTML = `<h3 class="dt-h3">${esc(dtTit(t))}</h3><span class="small muted" data-dt-cargando>Cargando…</span>`; return; }
+  el.innerHTML = `<h3 class="dt-h3">${esc(dtTit(t))} <span class="small muted">· ${DT.total === DT.filas.length ? dtFilas(DT.total) : `${DT.filas.length} de ${DT.total}`}${c.cambia ? "" : " · no se editan desde acá"}</span></h3>` +
+    (DT.filas.map(f => `<div class="dt-fila${DT.abierta === f.id ? " on" : ""}" data-dt-fila="${esc(f.id)}"><div class="dt-cab"><div class="dt-res">${dtResumen(t, f)}</div><div class="row"><button class="btn sec sm" data-dt-abrir="${esc(f.id)}">${DT.abierta === f.id ? "Cerrar" : c.cambia ? "Ver y editar" : "Ver"}</button>${c.borra ? `<button class="btn sec sm dt-b-borrar${DT.borrando === f.id ? " seguro" : ""}" data-dt-borrar="${esc(f.id)}">${DT.borrando === f.id ? "¿Seguro? Toque otra vez para borrar" : "Borrar"}</button>` : ""}</div></div><div class="dt-det"></div></div>`).join("") || `<div class="vacio">No hay filas.</div>`) +
+    (DT.filas.length < DT.total ? `<div class="row" style="margin-top:10px"><button class="btn sec sm" id="dt-mas">Ver más</button></div>` : "");
+  if(DT.abierta){ const f = DT.filas.find(x => x.id === DT.abierta), caja = $$("#dt-lista .dt-fila").find(x => x.dataset.dtFila === DT.abierta);
+    if(f && caja){ dtForm($(".dt-det", caja), t, f); if(deQuien === DT.abierta) $$("[data-dt-col]", caja).forEach(e => { if(e.dataset.dtCol in borrador) e.value = borrador[e.dataset.dtCol]; }); } } }
+// el formulario de una fila se arma con elementos (no con HTML): lo que viene de la nube entra como valor o como texto
+function dtCampo(k, v){ let el, orig;
+  if(k.opciones && k.opciones.length){ el = document.createElement("select"); const ops = (k.nulo ? [""] : []).concat(v != null && !k.opciones.includes(v) ? [String(v)] : []).concat(k.opciones);
+    ops.forEach(o => { const op = document.createElement("option"); op.value = o; op.textContent = o === "" ? "(vacío)" : o; el.appendChild(op); }); orig = v == null ? "" : String(v); el.value = orig; }
+  else if(k.t === "sino"){ el = document.createElement("select"); (k.nulo ? [["", "(vacío)"]] : []).concat([["true", "sí"], ["false", "no"]]).forEach(([a, b]) => { const op = document.createElement("option"); op.value = a; op.textContent = b; el.appendChild(op); }); orig = v == null ? "" : String(v === true); el.value = orig; }
+  else if(k.t === "fecha"){ el = document.createElement("input"); el.type = "date"; orig = v ? String(v).slice(0, 10) : ""; el.value = orig; }
+  else if(k.t === "json" || k.t === "lista"){ el = document.createElement("textarea"); el.spellcheck = false; orig = v == null ? "" : JSON.stringify(v, null, 1); el.value = orig; }
+  else if(k.t === "texto" && (String(v == null ? "" : v).length > 60 || /texto|nota|mensaje|comentario|motivo|respuesta|resumen|aviso|error|condiciones/.test(k.c))){ el = document.createElement("textarea"); el.className = "prosa"; orig = v == null ? "" : String(v); el.value = orig; }
+  else { el = document.createElement("input"); el.type = "text"; el.autocomplete = "off"; if(k.t === "entero" || k.t === "numero") el.inputMode = "decimal"; orig = v == null ? "" : String(v); el.value = orig; }
+  el.dataset.dtCol = k.c; el.dataset.dtTipo = k.t; el.dataset.dtOrig = el.value; if(k.nulo) el.dataset.dtNulo = "1"; return el; }      // «orig» es lo que el control muestra (un área de texto cambia los saltos de línea): así «no toqué nada» es no tocar nada
+function dtForm(cont, t, f){ const c = DT.cat[t]; cont.textContent = ""; const edit = c.columnas.filter(k => !k.fija), fijas = c.columnas.filter(k => k.fija);
+  if(edit.length){ const g = document.createElement("div"); g.className = "dt-form";
+    edit.forEach(k => { const lab = document.createElement("label"), s = document.createElement("span"); s.textContent = dtEtiqueta(k.c) + (k.nulo ? "" : " *") + (k.t === "json" || k.t === "lista" ? " (JSON)" : k.t === "momento" ? " (fecha y hora)" : ""); lab.appendChild(s); const el = dtCampo(k, f[k.c]); if(el.tagName === "TEXTAREA") lab.className = "ancho"; lab.appendChild(el); g.appendChild(lab); });
+    cont.appendChild(g); }
+  const msg = document.createElement("div"); msg.className = "tl-msg"; msg.hidden = true; msg.dataset.dtFmsg = "1"; cont.appendChild(msg);
+  const fila = document.createElement("div"); fila.className = "row"; fila.style.marginTop = "10px";
+  if(edit.length){ const g = document.createElement("button"); g.className = "btn sm"; g.dataset.dtGuardar = f.id; g.textContent = "Guardar cambios"; fila.appendChild(g); }
+  const x = document.createElement("button"); x.className = "btn sec sm"; x.dataset.dtAbrir = f.id; x.textContent = "Cerrar"; fila.appendChild(x); cont.appendChild(fila);
+  const d = document.createElement("details"); d.className = "dt-fijas"; const sm = document.createElement("summary"); sm.textContent = edit.length ? `Lo que no se cambia desde acá (${fijas.length})` : `Todos sus datos (${fijas.length})`; d.appendChild(sm); if(!edit.length) d.open = true;
+  const dl = document.createElement("dl"); fijas.forEach(k => { const a = document.createElement("dt"), b = document.createElement("dd"), v = f[k.c]; a.textContent = dtEtiqueta(k.c);
+    b.textContent = v == null ? "—" : typeof v === "object" ? JSON.stringify(v, null, 1) : ((k.c === (c.persona || "") && k.c !== "id") || /^(usuario|propietario|visitador|agronomo|productor|asignada_por|confirmado_por|revisado_por|resuelto_por|subido_por|revisada_por|respondida_por)$/.test(k.c)) ? `${tbNombre(v)} (${v})` : String(v); dl.appendChild(a); dl.appendChild(b); });
+  d.appendChild(dl); cont.appendChild(d); }
+function dtValor(el){ const t = el.dataset.dtTipo, s = el.value, nulo = el.dataset.dtNulo === "1", nom = `«${dtEtiqueta(el.dataset.dtCol)}»`;
+  if(t === "texto") return s === "" && nulo ? null : s;
+  if(s.trim() === ""){ if(nulo) return null; throw new Error(`${nom} no puede quedar vacío.`); }
+  if(t === "entero"){ if(!/^-?\d{1,15}$/.test(s.trim())) throw new Error(`${nom} tiene que ser un número entero.`); return Number(s.trim()); }
+  if(t === "numero"){ const x = s.trim().replace(",", "."); if(!/^-?\d{1,15}(\.\d{1,10})?$/.test(x)) throw new Error(`${nom} tiene que ser un número.`); return Number(x); }
+  if(t === "fecha"){ if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) throw new Error(`${nom} tiene que ser una fecha.`); return s; }
+  if(t === "momento"){ if(isNaN(new Date(s.trim()))) throw new Error(`${nom} tiene que ser una fecha con hora, como 2026-12-10T08:30:00-06:00.`); return s.trim(); }
+  if(t === "sino") return s === "true";
+  if(t === "json" || t === "lista"){ let j; try{ j = JSON.parse(s); }catch(e){ throw new Error(`${nom} no es JSON válido.`); } if(t === "lista" && !Array.isArray(j)) throw new Error(`${nom} tiene que ser una lista, como ["a", "b"].`); return j; }
+  return s; }
+function dtFmsg(caja, txt, ok){ const m = $("[data-dt-fmsg]", caja); if(!m) return; m.hidden = !txt; m.textContent = txt || ""; m.classList.toggle("ok", !!ok); }
+async function dtVer(tabla, mas){ if(DT.ocupado || !DT.cat || !DT.cat[tabla]) return; const n = DT.n, de = DT.de || {}; DT.ocupado = true;
+  if(!mas){ clearTimeout(DT.bt); Object.assign(DT, {tabla, filas:[], total:0, abierta:"", borrando:"", error:"", cargando:true}); dtPintar(); }
+  try{ const r = await dtRpc("admin_leer", {p_tabla: tabla, p_lote: de.lote || null, p_usuario: de.usuario || null, p_limite: DT_PAG, p_salto: mas ? DT.filas.length : 0}); if(n !== DT.n || DT.tabla !== tabla) return;
+    const nuevas = (r && Array.isArray(r.filas) ? r.filas : []).filter(f => f && typeof f.id === "string" && !DT.filas.some(x => x.id === f.id)); DT.filas = DT.filas.concat(nuevas); DT.total = Math.max(Number(r && r.total) || 0, DT.filas.length); if(DT.res) DT.res[tabla] = DT.total; }
+  catch(e){ if(n !== DT.n) return; DT.error = dtMsgDe(e); }
+  finally{ DT.ocupado = false; if(n === DT.n) DT.cargando = false; }
+  dtPintar(); }
+async function dtGuardar(id){ if(DT.ocupado) return; const caja = $$("#dt-lista .dt-fila").find(x => x.dataset.dtFila === id), f = DT.filas.find(x => x.id === id); if(!caja || !f) return; const cambios = {};
+  try{ $$("[data-dt-col]", caja).forEach(el => { if(el.value !== el.dataset.dtOrig) cambios[el.dataset.dtCol] = dtValor(el); }); }catch(e){ dtFmsg(caja, e.message); return; }
+  if(!Object.keys(cambios).length){ dtFmsg(caja, "No cambió nada."); return; }
+  const n = DT.n, tabla = DT.tabla; DT.ocupado = true; dtFmsg(caja, "Guardando…", true);
+  try{ const r = await dtRpc("admin_cambiar", {p_tabla: tabla, p_id: id, p_cambios: cambios}); if(n !== DT.n || DT.tabla !== tabla) return;
+    if(r && typeof r === "object" && r.id === id){ const i = DT.filas.findIndex(x => x.id === id); if(i >= 0) DT.filas[i] = r; }
+    DT.ocupado = false; dtPintarLista(true); const c2 = $$("#dt-lista .dt-fila").find(x => x.dataset.dtFila === id); if(c2) dtFmsg(c2, `Guardado: ${Object.keys(cambios).map(dtEtiqueta).join(", ")}. Quedó anotado en el historial.`, true); toast("Guardado"); }
+  catch(e){ if(n !== DT.n) return; dtFmsg(caja, dtMsgDe(e)); }
+  finally{ DT.ocupado = false; } }
+async function dtBorrar(id){ if(DT.ocupado) return; const f = DT.filas.find(x => x.id === id), c = DT.cat && DT.cat[DT.tabla]; if(!f || !c || !c.borra) return;
+  if(DT.borrando !== id){ clearTimeout(DT.bt); DT.borrando = id; DT.bt = setTimeout(() => { DT.borrando = ""; dtPintar(); }, 6000); dtPintarLista(); return; }      // primer toque: pregunta; el segundo, dentro de 6 segundos, borra
+  clearTimeout(DT.bt); const n = DT.n, tabla = DT.tabla; DT.ocupado = true; DT.borrando = "";
+  try{ const r = await dtRpc("admin_borrar", {p_tabla: tabla, p_id: id}); if(n !== DT.n) return; const otras = Math.max((Number(r && r.filas) || 1) - 1, 0);
+    DT.filas = DT.filas.filter(x => x.id !== id); DT.total = Math.max(DT.total - 1, 0); if(DT.abierta === id) DT.abierta = "";
+    DT.aviso = {txt: `Se borró 1 fila de «${dtTit(tabla)}»${otras ? ` y ${otras === 1 ? "otra que dependía" : otras + " más que dependían"} de ella` : ""}. Quedó anotado.`, tanda: r && r.tanda ? String(r.tanda) : ""}; DT.deshaciendo = ""; toast("Borrado");
+    try{ const de = DT.de || {}, s = await dtRpc("admin_resumen", de.lote ? {p_lote: de.lote} : {p_usuario: de.usuario}); if(n === DT.n && s && typeof s === "object") DT.res = s; }catch(e){} }
+  catch(e){ if(n !== DT.n) return; DT.error = dtMsgDe(e); }
+  finally{ DT.ocupado = false; }
+  dtPintar(); }
+async function dtDeshacer(tanda){ if(DT.ocupado || !/^\d{1,18}$/.test(String(tanda || ""))) return;
+  if(DT.deshaciendo !== tanda){ clearTimeout(DT.bt); DT.deshaciendo = tanda; DT.bt = setTimeout(() => { DT.deshaciendo = ""; dtPintar(); }, 6000); dtPintar(); return; }
+  clearTimeout(DT.bt); const n = DT.n; DT.ocupado = true; DT.deshaciendo = ""; DT.error = "";
+  try{ const r = await dtRpc("admin_deshacer", {p_tanda: tanda}); if(n !== DT.n) return; const a = Number(r && r.repuestas) || 0, b = Number(r && r.devueltas) || 0;
+    DT.aviso = {txt: `Deshecho: ${a ? `${a === 1 ? "volvió 1 fila" : "volvieron " + a + " filas"}` : ""}${a && b ? " y " : ""}${b ? `${b === 1 ? "1 fila volvió" : b + " filas volvieron"} a como ${b === 1 ? "estaba" : "estaban"}` : ""}${a || b ? "." : "no había nada que mover."}`, tanda: ""}; toast("Deshecho");
+    DT.ocupado = false; const de = DT.de || {};
+    if(de.lote || de.usuario){ try{ const s = await dtRpc("admin_resumen", de.lote ? {p_lote: de.lote} : {p_usuario: de.usuario}); if(n === DT.n && s && typeof s === "object") DT.res = s; }catch(e){} }
+    if(DT.vista === "historial"){ await dtHistCargar(false); return; }
+    if(DT.tabla){ const t = DT.tabla; DT.tabla = ""; await dtVer(t, false); return; }
+    try{ tbCargar(true); }catch(e){} }
+  catch(e){ if(n !== DT.n) return; DT.error = dtMsgDe(e); }
+  finally{ DT.ocupado = false; }
+  dtPintar(); }
+/* --- el historial: una línea por operación (lo que se fue «en cascada» con una fila cuenta como la misma operación) --- */
+function dtQue(h){ const p = h.principal || {}, tit = dtTit(p.tabla), f = p.antes || p.despues || {}, que = dtCorto(f.nombre || f.texto || f.titulo || f.mensaje || f.codigo || f.plaga || f.tipo || "", 70), otras = Math.max((Number(h.filas) || 1) - 1, 0), y = otras ? ` (y ${otras === 1 ? "otra fila" : otras + " filas más"})` : "";
+  if(p.accion === "borrar") return `borró de «${tit}»${que ? `: ${que}` : ""}${y}`;
+  if(p.accion === "cambiar"){ const ks = Object.keys(p.despues || {}).filter(k => !DT_CALLADAS.includes(k) && JSON.stringify((p.antes || {})[k]) !== JSON.stringify(p.despues[k])); return `cambió en «${tit}»${que ? ` (${que})` : ""}: ${ks.map(dtEtiqueta).join(", ") || "nada a la vista"}${y}`; }
+  if(p.accion === "crear") return `cargó en «${tit}»${que ? `: ${que}` : ""}${y}`;
+  if(p.accion === "deshacer"){ const d = p.despues || {}, a = Number(d.repuestas) || 0, b = Number(d.devueltas) || 0; return `deshizo una operación sobre «${tit}»: ${[a ? `${a} ${a === 1 ? "fila repuesta" : "filas repuestas"}` : "", b ? `${b} ${b === 1 ? "devuelta a como estaba" : "devueltas a como estaban"}` : ""].filter(Boolean).join(", ") || "sin filas que mover"}`; }
+  return String(p.accion || ""); }
+async function dtHistCargar(mas){ const n = DT.n, de = DT.de || {}; if(!mas){ DT.hist = null; DT.histFin = false; DT.histAbierta = ""; DT.histDet = null; dtPintar(); }
+  try{ const ult = mas && DT.hist && DT.hist.length ? DT.hist[DT.hist.length - 1].ultimo : null; const r = await dtRpc("admin_historial", {p_lote: de.lote || null, p_limite: DT_PAG, p_antes_de: ult}); if(n !== DT.n) return;
+    const lista = (Array.isArray(r) ? r : []).filter(h => h && /^\d{1,18}$/.test(String(h.tanda || ""))); DT.hist = (mas && DT.hist ? DT.hist : []).concat(lista); DT.histFin = lista.length < DT_PAG; }
+  catch(e){ if(n !== DT.n) return; DT.error = dtMsgDe(e); DT.hist = DT.hist || []; }
+  dtPintar(); }
+function dtPintarHist(){ const el = $("#dt-hist"); if(!DT.hist){ el.innerHTML = DT.falta || DT.error ? "" : `<span class="small muted">Cargando el historial…</span>`; return; }
+  el.innerHTML = (DT.hist.map(h => { const t = String(h.tanda), ab = DT.histAbierta === t, p = h.principal || {}, lote = !(DT.de && DT.de.lote) && p.lote_id && p.tabla !== "lotes" ? dtLote(p.lote_id) : "";
+    return `<div class="dt-h" data-dt-h="${esc(t)}"><div class="dt-cab"><div class="dt-res"><span class="dt-cuando">${esc(fmtDT(h.cuando))}</span> <b>${esc(h.nombre || tbNombre(h.quien))}</b> ${esc(dtQue(h))}${lote ? ` <span class="small muted">· lote «${esc(lote)}»</span>` : ""}${h.deshecho_en ? ` <span class="estado">deshecho el ${esc(fmtDT(h.deshecho_en))}</span>` : ""}</div><div class="row"><button class="btn sec sm" data-dt-hver="${esc(t)}">${ab ? "Cerrar" : "Ver"}</button>${h.se_puede ? `<button class="btn sec sm dt-b-borrar${DT.deshaciendo === t ? " seguro" : ""}" data-dt-deshacer="${esc(t)}">${DT.deshaciendo === t ? "¿Seguro? Toque otra vez para deshacer" : "Deshacer"}</button>` : ""}</div></div>${ab ? `<div class="dt-hd">${dtDetalle()}</div>` : ""}</div>`; }).join("") || `<div class="vacio">Todavía no hay nada anotado${DT.de && DT.de.lote ? " para este lote" : ""}.</div>`) +
+    (DT.hist.length && !DT.histFin ? `<div class="row" style="margin-top:10px"><button class="btn sec sm" id="dt-hmas">Ver más antiguas</button></div>` : ""); }
+function dtDetalle(){ const d = DT.histDet; if(!d) return `<span class="small muted">Cargando…</span>`; if(typeof d === "string") return `<span class="small">${esc(d)}</span>`;
+  const verbo = {crear: "se cargó", cambiar: "cambió", borrar: "se borró", deshacer: "se deshizo una operación"};
+  return d.slice(0, 60).map(x => { const f = x.antes || x.despues || {}; let det = "";
+    if(x.accion === "cambiar"){ det = Object.keys(x.despues || {}).filter(k => JSON.stringify((x.antes || {})[k]) !== JSON.stringify(x.despues[k])).map(k => `${esc(dtEtiqueta(k))}: ${esc(dtCorto((x.antes || {})[k], 80) || "(vacío)")} → ${esc(dtCorto(x.despues[k], 80) || "(vacío)")}`).join(" · "); }
+    else det = esc(dtCorto(f.nombre || f.texto || f.titulo || f.mensaje || f.codigo || f.plaga || f.tipo || f.archivo || "", 110));
+    return `<div><b>${esc(dtTit(x.tabla))}</b> · ${esc(verbo[x.accion] || x.accion)}${det ? " · " + det : ""}</div>`; }).join("") + (d.length > 60 ? `<div class="muted">… y ${d.length - 60} más</div>` : ""); }
+async function dtHistVer(tanda){ if(DT.histAbierta === tanda){ DT.histAbierta = ""; DT.histDet = null; dtPintar(); return; } const n = DT.n; DT.histAbierta = tanda; DT.histDet = null; dtPintar();
+  try{ const r = await dtRpc("admin_tanda", {p_tanda: tanda, p_limite: 200}); if(n !== DT.n || DT.histAbierta !== tanda) return; DT.histDet = Array.isArray(r) ? r.filter(x => x && typeof x === "object") : []; }
+  catch(e){ if(n !== DT.n || DT.histAbierta !== tanda) return; DT.histDet = dtMsgDe(e); }
+  dtPintar(); }
+document.addEventListener("click", e => { const p = e.target.closest && e.target.closest("[data-dt-persona]"); if(p){ e.stopPropagation(); dtAbrir({usuario: p.dataset.dtPersona}); } }, true);      // antes que la fila de la persona (que filtra la actividad)
+document.addEventListener("click", e => { const q = s => e.target.closest && e.target.closest(s); let b;
+  if((b = q("[data-dt-lote]"))){ dtAbrir({lote: b.dataset.dtLote}); return; }
+  if(q("#dt-historial")){ dtAbrir({}); return; }
+  if(!q("#dt-card")) return;
+  if(q("#dt-cerrar")){ dtCerrar(); return; }
+  if(q("#dt-b-hist")){ clearTimeout(DT.bt); Object.assign(DT, {vista: "historial", error: "", borrando: "", deshaciendo: "", abierta: ""}); dtHistCargar(false); return; }
+  if(q("#dt-b-tablas")){ clearTimeout(DT.bt); Object.assign(DT, {vista: "tablas", error: "", borrando: "", deshaciendo: ""}); dtPintar(); return; }
+  if((b = q("[data-dt-tabla]"))){ dtVer(b.dataset.dtTabla, false); return; }
+  if(q("#dt-mas")){ dtVer(DT.tabla, true); return; }
+  if((b = q("[data-dt-guardar]"))){ dtGuardar(b.dataset.dtGuardar); return; }
+  if((b = q("[data-dt-abrir]"))){ DT.abierta = DT.abierta === b.dataset.dtAbrir ? "" : b.dataset.dtAbrir; dtPintarLista(); return; }
+  if((b = q("[data-dt-borrar]"))){ dtBorrar(b.dataset.dtBorrar); return; }
+  if((b = q("[data-dt-deshacer]"))){ dtDeshacer(b.dataset.dtDeshacer); return; }
+  if((b = q("[data-dt-hver]"))){ dtHistVer(b.dataset.dtHver); return; }
+  if(q("#dt-hmas")){ dtHistCargar(true); return; } });
+document.addEventListener("change", e => { if(e.target && e.target.id === "dt-vacias"){ DT.vacias = !!e.target.checked; dtPintarTablas(); } });
+
+function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 10 · 10 dic 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
   const p = perfil || {}; $("#cu-wa").innerHTML = [["WhatsApp", p.whatsapp || p.telefono_whatsapp ? "configurado en la app" : "no configurado (Ajustes → WhatsApp en la app)"], ["Avisos al teléfono", "se activan desde la app, en Ajustes → Avisos"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join(""); }
 
 /* ============================== Mapa de la empresa (v5 · 30 nov 2026) ==============================
