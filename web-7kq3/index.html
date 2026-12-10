@@ -120,6 +120,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
 .tl-msg{margin-top:10px;border:1px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px} .tl-msg.ok{border-color:var(--line);background:var(--surface-2)}
 .tl-borrar{margin-top:12px;border:1px solid var(--bad);background:var(--bad-bg);color:var(--ink);border-radius:12px;padding:12px 14px} .tl-borrar input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;min-width:220px}
 #tl-tabla tr.tl-arch td:not(:last-child){opacity:.62} #tl-punto:disabled{opacity:.6} #tl-borrar-si{background:var(--bad)} #tl-borrar-si:disabled{opacity:.45}
+.tl-v{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #F2B544;box-shadow:0 0 0 1px rgba(0,0,0,.45);cursor:grab;box-sizing:border-box} .tl-m{width:12px;height:12px;border-radius:50%;background:#F2B544;border:1px solid #fff;opacity:.6;cursor:copy;box-sizing:border-box} .tl-m:hover{opacity:1} #tl-b-dibujar[aria-pressed="true"]{background:var(--accent);color:#fff} #tl-borrar-todo{min-width:0;width:18px;height:18px;padding:0;flex:none}
 .tb-form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)} .tb-form select,.tb-form input{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;min-width:0;width:100%}
 .tb-par{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;font-size:14px}
 /* ---------- Mapa de la empresa (v5) ---------- */
@@ -269,17 +270,20 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
           <div class="tb-form"><label>De quién es<select id="tl-persona"></select></label><label>Nombre del lote<input id="tl-nombre" maxlength="80" autocomplete="off" placeholder="p. ej. Parcela 7, El Potrero norte"></label><label>Cultivo<select id="tl-cultivo"></select></label>
             <label>Variedad<input id="tl-variedad" maxlength="60" autocomplete="off" placeholder="opcional"></label><label>Condición<select id="tl-condicion"></select></label><label>Riego<select id="tl-riego"></select></label>
             <label>Hectáreas<input id="tl-ha" inputmode="decimal" autocomplete="off" placeholder="opcional"></label><label>Fecha de siembra o trasplante<input id="tl-siembra" type="date"></label><label id="tl-empresa-l">Empresa<select id="tl-empresa"></select></label></div>
+          <details id="tl-mas" style="margin-top:10px"><summary class="small" style="cursor:pointer">Más datos del lote</summary><div class="tb-form"><label>Altitud (m)<input id="tl-altitud" inputmode="numeric" autocomplete="off" placeholder="opcional"></label><label>Textura del suelo<input id="tl-textura" maxlength="60" autocomplete="off" placeholder="opcional"></label><label>Cosecha estimada<input id="tl-cosecha" type="date"></label><label style="grid-column:1/-1">Notas<input id="tl-notas" maxlength="1000" autocomplete="off" placeholder="opcional"></label></div><p class="small muted" id="tl-codigo" style="margin:6px 0 0"></p></details>
           <div class="tb-form" style="grid-template-columns:1fr"><label>Ubicación: latitud, longitud<input id="tl-punto" autocomplete="off" placeholder="19.2921, -99.6532"></label></div>
           <p class="note" id="tl-punto-nota"></p>
           <div class="tl-msg" id="tl-punto-aviso" hidden>Ese punto cae fuera de México, Centroamérica y Sudamérica. Mire el mapa: ¿no estarán al revés la latitud y la longitud?</div>
           <div id="tl-mapa" class="tl-mapa"></div>
+          <div class="row" id="tl-borde-barra" style="margin-top:8px"><span class="small" id="tl-borde-txt"></span><span style="flex:1"></span><button class="btn sec sm" id="tl-b-proponer">Proponer borde</button><button class="btn sec sm" id="tl-b-pivote">Pivote (círculo)</button><button class="btn sec sm" id="tl-b-dibujar" aria-pressed="false">Dibujar a mano</button><button class="btn sec sm" id="tl-b-deshacer" hidden>Deshacer último</button><button class="link small" id="tl-b-borrar" hidden>Borrar el borde</button></div>
+          <p class="note">El punto azul es la ubicación del lote y la línea ocre es su borde. «Proponer borde» lo dibuja alrededor del punto con las hectáreas escritas, igual que la app; después se arrastran los vértices (los círculos blancos). Un toque en el punto chico del medio de un lado agrega un vértice; doble clic en un vértice lo quita. Con «Dibujar a mano», cada toque en el mapa agrega un vértice. Al cambiar el borde, las hectáreas se calculan solas.</p>
           <div class="tl-msg" id="tl-pasa" hidden></div>
           <div class="tl-msg" id="tl-msg" hidden></div>
           <div class="row" style="margin-top:12px"><button class="btn" id="tl-guardar">Crear el lote</button><button class="btn sec" id="tl-cancelar">Cancelar</button><span style="flex:1"></span><button class="btn sec" id="tl-archivar" hidden>Archivar</button><button class="link small" id="tl-borrar" hidden>Borrar del todo…</button></div>
-          <div class="tl-borrar" id="tl-borrar-caja" hidden><b>Borrar del todo no se puede deshacer.</b> <span class="small">El lote está archivado y no tiene nada cargado. Para confirmar, escriba su nombre tal cual:</span>
+          <div class="tl-borrar" id="tl-borrar-caja" hidden><b>Borrar del todo no se puede deshacer.</b> <span class="small" id="tl-borrar-txt"></span><div id="tl-borrar-todo-l" hidden><label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="tl-borrar-todo"> Entiendo: se borra también todo lo cargado en este lote</label></div><div class="small" style="margin-top:8px">Para confirmar, escriba el nombre del lote tal cual:</div>
             <div class="row" style="margin-top:8px"><input id="tl-borrar-nombre" autocomplete="off" aria-label="Nombre del lote"><button class="btn sm" id="tl-borrar-si" disabled>Borrar del todo</button><button class="btn sec sm" id="tl-borrar-no">No borrar</button></div></div>
         </div>
-        <p class="note">Archivar saca el lote de la app de la persona y del motor sin borrar nada, y se puede deshacer. «Borrar del todo» solo aparece en un lote archivado y solo funciona si no tiene nada cargado. Las cuentas nuevas se siguen creando como hasta ahora.</p></div>
+        <p class="note">Archivar saca el lote de la app de la persona y del motor sin borrar nada, y se puede deshacer. «Borrar del todo» solo aparece en un lote archivado; si el lote tiene cosas cargadas, dice cuáles y pide marcar una casilla además de escribir su nombre. Las cuentas nuevas se siguen creando como hasta ahora.</p></div>
       <div class="card" id="tb-subir-card"><h2>Subir por un cliente</h2><p class="small muted" style="margin:4px 0 0">Cualquier tipo de archivo. Queda en la carpeta y en la lista de Archivos de esa persona, con la marca de que lo subió el equipo. Lo que el motor lee sigue el camino de siempre: se ordena y espera confirmación; nada entra solo a la memoria del campo.</p>
         <div class="tb-form"><label>De quién es<select id="tb-up-persona"></select></label><label>Lote<select id="tb-up-lote"></select></label><label>Qué es<select id="tb-up-destino"><option value="cliente">Archivo del cliente: el motor lo lee</option><option value="referencia">Material de referencia: se guarda aparte</option></select></label></div>
         <label class="drop" id="tb-drop" style="display:block;margin-top:12px;padding:22px 16px"><b>Suelte los archivos aquí o toque para elegir</b><span class="small muted" id="tb-drop-txt" style="display:block"></span><input id="tb-drop-input" type="file" multiple hidden></label>
@@ -709,7 +713,7 @@ function renderPanel(){
     body.innerHTML = c.length ? filtro + cv.map(it => { if(it.tipo==="foto") return fotoRevHTML(it.recon); const l = loteDe(it.lote); const acts = it.tipo==="alerta" ? `<button class="btn sec sm" data-rev="umbral_ok" data-i="${esc(it.id)}">Bien avisado</button><button class="btn sec sm" data-rev="umbral_alto" data-i="${esc(it.id)}">Umbral alto para este lote</button>` : `<button class="btn sm" data-rev="confirmado" data-i="${esc(it.id)}">Confirmar</button><button class="btn sec sm" data-rev="corregido" data-i="${esc(it.id)}">Corregir</button><button class="btn sec sm" data-rev="descartado" data-i="${esc(it.id)}">Descartar</button>`;
       return `<div class="rev" data-item="${esc(it.id)}" data-tipo="${it.tipo}" data-lt="${esc(it.lote||"")}" data-etq="${esc(it.etq||"")}"><div class="meta">${esc(fmtD(it.f||""))} · <b>${esc(l ? l.nombre : "lote")}</b>${l ? ` · ${esc(CULTIVO[l.cultivo]||l.cultivo||"")}` : ""}${it.u ? ` · ${esc(nombreUsuario(it.u))}` : ""} · ${it.tipo==="alerta" ? "alerta" : it.tipo==="visita" ? "visita técnica" : "sospecha del productor"}</div><div>${esc(it.txt||"")}</div>${it.arch && rutaPartes(it.arch) ? `<button class="link small" data-arch="${esc(it.arch)}" style="align-self:flex-start">ver la evidencia</button>` : ""}<div class="row" data-corr hidden><input data-corr-txt placeholder="¿Qué era? (plaga, enfermedad, otra cosa)" style="flex:1"></div><div class="row"><input data-nota placeholder="Nota (opcional)" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${acts}</div></div>`; }).join("") : `<p class="vacio">Nada por revisar. Las sospechas del productor (enfermedad o plaga en «Cultivo»), las visitas con problema, las alertas marcadas «no aplica» y las fotos leídas por el motor aparecen aquí.</p>`; cargarFotos(body); }
   if(ptab==="red"){ body.innerHTML = `<div class="card"><div class="tw"><table><thead><tr><th>Lote</th><th>Productor</th><th>Cultivo</th><th>Etapa</th><th>Riesgo</th><th>Alertas</th><th>Registros 30 d</th><th>Último reporte</th></tr></thead><tbody>${LOTES.map(l => `<tr><td><button class="link" data-lote="${esc(l.id)}" data-ir2="lote">${esc(l.nombre)}</button></td><td>${esc(nombreUsuario(l.fila.propietario))}</td><td>${esc(CULTIVO[l.cultivo]||l.cultivo||"")}</td><td>${esc(l.etapaTxt)}</td><td><span class="lvl ${esc(l.nivel)}">${esc(l.nivel)}</span></td><td>${alertasDe(l).filter(a => a.vigente).length}</td><td>${D.registros.filter(x => x.lote_id === l.id && x.fecha >= d30).length}</td><td>${l.emitido ? esc(fmtD(l.emitido)) : "—"}</td></tr>`).join("")}</tbody></table></div></div>`; }
-  if(ptab==="fotos"){ const rs = (D.recon||[]).slice(0, 60); body.innerHTML = rs.length ? `<div class="card"><div class="tw"><table><thead><tr><th>Fecha</th><th>Lote</th><th>El motor vio</th><th>Teléfono</th><th>Estado</th><th></th></tr></thead><tbody>${rs.map(r => { const l = loteDe(r.lote_id); return `<tr><td>${esc(fmtDT(r.creado_en))}</td><td>${esc(l ? l.nombre : "")}</td><td>${esc(reconVio(r, l))}${r.estadio ? ` · ${esc(r.estadio)}` : ""}${r.conteo!=null ? ` · ${esc(r.conteo)} ${esc(r.unidad||"")}` : ""}${r.confianza!=null ? ` · ${Math.round(r.confianza*100)} %` : ""}</td><td class="small muted">${esc(reconTel(r, l))}</td><td>${reconEstadoHTML(r, l)}</td><td>${rutaPartes(r.archivo) ? `<button class="link small" data-arch="${esc(r.archivo)}">ver</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div></div>` : `<p class="vacio">Sin fotos ni videos leídos por el motor todavía.</p>`; }
+  if(ptab==="fotos"){ const rs = (D.recon||[]).slice(0, 60); body.innerHTML = rs.length ? `<div class="card"><div class="tw"><table><thead><tr><th>Fecha</th><th>Lote</th><th>El motor vio</th><th>Teléfono</th><th>Estado</th><th></th></tr></thead><tbody>${rs.map(r => { const l = loteDe(r.lote_id); return `<tr><td>${esc(fmtDT(r.creado_en))}</td><td>${esc(l ? l.nombre : "")}</td><td>${esc(reconVio(r, l))}${r.estadio ? ` · ${esc(r.estadio)}` : ""}${r.conteo!=null ? ` · ${esc(r.conteo)} ${esc(r.unidad||"")}` : ""}${r.confianza!=null ? ` · ${Math.round(r.confianza*100)} %` : ""}</td><td class="small muted">${esc(reconTel(r, l))}</td><td>${reconEstadoHTML(r, l)}</td><td style="white-space:nowrap">${rutaPartes(r.archivo) ? `<button class="link small" data-arch="${esc(r.archivo)}">ver</button>` : ""}${["confirmado","corregido","descartado"].includes(r.estado) ? ` <button class="link small" data-reabrir="${esc(r.id)}">volver a revisar</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div><p class="note">«volver a revisar» devuelve una foto ya revisada a «Por revisar» (por si el veredicto se dio por error o era una prueba): se borra el veredicto anterior y se da de nuevo.</p></div>` : `<p class="vacio">Sin fotos ni videos leídos por el motor todavía.</p>`; }
   if(ptab==="recetas"){ const rs = D.recetas.filter(r => r.estado!=="anulada").slice(0, 40); body.innerHTML = `<div class="row"><button class="btn sec" id="rc-nuevo">+ Nuevo borrador para ${esc(loteSel ? loteSel.nombre : "el lote elegido")}</button><span class="small muted">Solo el agrónomo ve y edita los borradores; el productor ve la receta firmada en la app, en Inicio.</span></div>` + (rs.length ? rs.map(r => recetaCard(r)).join("") : `<p class="vacio">Sin recetas en 180 días. El motor crea un borrador cuando una plaga llega a nivel medio o alto y hay productos curados; también puede crearlo aquí.</p>`); }
 }
 function recetaCard(r){ const l = loteDe(r.lote_id) || {}; const lineas = r.lineas || [];
@@ -976,7 +980,10 @@ document.addEventListener("click", async e => {
    Crear un lote a nombre de otra persona, corregirlo, pasarlo a otra cuenta, archivarlo y volver a activarlo. «Borrar del todo»: solo un lote
    archivado y sin nada cargado. La nube deja a un administrador CAMBIAR cualquier lote pero solo CREAR lotes propios; por eso un lote para otra
    persona se crea a nombre del administrador y en el mismo momento se pasa (dos pedidos). Si el segundo falla, se dice y se reintenta desde el
-   mismo formulario. Nada de esto cambia permisos: usa los que el administrador ya tiene. */
+   mismo formulario. Nada de esto cambia permisos: usa los que el administrador ya tiene.
+   v9: el borde del lote se marca acá como en la app (proponer alrededor del punto, pivote, dibujar a mano, arrastrar vértices); el punto se puede
+   cambiar aunque haya borde; más datos del lote (altitud, textura, cosecha estimada, notas); y un lote archivado se puede borrar del todo AUNQUE
+   tenga cosas cargadas, marcando una casilla además de escribir su nombre (decisión de Lucas, 9 dic: «poder total, bajo mi responsabilidad»). */
 const TL_RIEGOS = ["aspersión","goteo","gravedad","pivote","temporal","secano"], TL_COND = ["campo abierto","malla sombra","invernadero"];
 // tablas donde una persona (o el agrónomo) dejó algo: si el lote tiene una sola fila en cualquiera de ellas, NO se borra. Lo que arma solo el motor
 // (reportes, alertas, verdor, ventanas, estado de plagas) no cuenta: se vuelve a calcular.
@@ -984,7 +991,7 @@ const TL_CON_DATOS = {registros:"registros", monitoreos:"conteos de plagas", vis
   lecturas_libreta:"fotos de libreta", polinizacion:"polinización", colmenas:"colmenas", colmena_conteos:"colmenas", colmena_eventos:"colmenas", sensores:"instrumentos", lecturas_sensor:"instrumentos", parcelas:"parcelas",
   temporadas:"campañas", temporada_eventos:"campañas", memoria:"memoria del campo", revisiones:"revisiones del agrónomo", acuerdos_telefono:"mediciones del teléfono"};
 let tlEd = null;                   // null: formulario cerrado · {id:null, fila:null}: lote nuevo · {id, fila}: editando (fila = como está en la nube)
-let tlOcupado = false, tlMapaObj = null, tlCapas = [], tlPt = null, tlFijo = false, tlFiltro = {persona:"", arch:false};
+let tlOcupado = false, tlMapaObj = null, tlCapas = [], tlPt = null, tlBorde = null, tlDib = false, tlFiltro = {persona:"", arch:false};      // v9: tlBorde = el borde que se está marcando ([[lat, lon], …]) · tlDib = «dibujar a mano» prendido
 const tlTxt = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 // «19.2921, -99.6532» (como lo copia Google Maps) o un enlace de Google Maps → [lat, lon] · vacío → null · cualquier otra cosa → false
 function tlPunto(txt){ const t = String(txt || "").replace(/[−‐‑–]/g, "-").trim(); if(!t) return null;
@@ -1027,17 +1034,44 @@ function tlPintarForm(){ if(!tlEd) return; const f = tlEd.fila, per = $("#tl-per
   $("#tl-archivar").hidden = !f; if(f) $("#tl-archivar").textContent = f.activo === false ? "Volver a activar" : tlEd.seguro ? "Toque otra vez para archivar" : "Archivar";
   $("#tl-borrar").hidden = !(f && f.activo === false); if(!(f && f.activo === false)) $("#tl-borrar-caja").hidden = true;
   $("#tl-pasa").hidden = !pasa; if(pasa) $("#tl-pasa").textContent = `Al guardar, este lote y todo lo cargado en él pasan a la cuenta de ${tbNombre(per)}. ${tbNombre(f.propietario)} deja de verlo.`;
-  $("#tl-punto").disabled = tlFijo;
-  $("#tl-punto-nota").textContent = tlFijo ? "Este lote ya tiene el borde marcado: el punto sale de ese borde y se cambia desde la app." : "Pegue «latitud, longitud» (en Google Maps: botón derecho sobre el lugar y toque los números para copiarlos) o toque el mapa. Si no lo sabe, déjelo vacío: la persona lo marca desde la app, parada en el lote.";
-  $("#tl-punto-aviso").hidden = !(tlPt && !tlFijo && !tlEnAmerica(tlPt)); }
+  $("#tl-punto-nota").textContent = "Pegue «latitud, longitud» (en Google Maps: botón derecho sobre el lugar y toque los números para copiarlos) o toque el mapa. Si no lo sabe, déjelo vacío: la persona lo marca desde la app, parada en el lote.";
+  $("#tl-punto-aviso").hidden = !(tlPt && !tlEnAmerica(tlPt));
+  const nb = tlBorde ? tlBorde.length : 0;
+  $("#tl-borde-txt").textContent = nb >= 3 ? `Borde: ${nb} vértices · ${tlAreaHa(tlBorde).toFixed(2)} ha` : nb ? `Borde a medio marcar: ${nb} vértice${nb === 1 ? "" : "s"} (hacen falta 3)` : "Sin borde marcado";
+  $("#tl-b-dibujar").setAttribute("aria-pressed", String(tlDib)); $("#tl-b-dibujar").textContent = tlDib ? "Terminar de dibujar" : "Dibujar a mano"; $("#tl-b-deshacer").hidden = !(tlDib && nb); $("#tl-b-borrar").hidden = !nb;
+  $("#tl-codigo").textContent = f ? `${f.codigo ? "Código del motor: " + f.codigo : "El motor todavía no le puso código"}${f.region ? " · región que usa el motor: " + f.region : ""}. El código y la región los pone el motor: no se cambian acá.` : ""; }
+// ---- v9 · el borde: las mismas cuentas que hace la app
+const tlRed = p => [Math.round(p[0] * 1e6) / 1e6, Math.round(p[1] * 1e6) / 1e6];
+function tlAreaHa(pts){ if(!pts || pts.length < 3) return 0; const k = Math.PI / 180, R = 6371008.8, lat0 = pts.reduce((a, p) => a + p[0], 0) / pts.length; const xy = pts.map(p => [R * p[1] * k * Math.cos(lat0 * k), R * p[0] * k]);
+  let a = 0; for(let i = 0; i < xy.length; i++){ const [x1, y1] = xy[i], [x2, y2] = xy[(i + 1) % xy.length]; a += x1 * y2 - x2 * y1; } return Math.abs(a) / 2 / 10000; }
+const tlCentro = pts => tlRed([pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length]);
+function tlBordeCambio(){ if(tlBorde && tlBorde.length >= 3) $("#tl-ha").value = String(Math.round(tlAreaHa(tlBorde) * 100) / 100); tlPintarForm(); tlMapa(false); }      // al cambiar el borde, las hectáreas salen del borde (como en la app)
+function tlQuitarVertice(i){ if(!tlBorde) return; if(tlBorde.length <= 3){ tlMsg("Un borde necesita al menos 3 vértices. Para sacarlo entero: «Borrar el borde»."); return; } tlBorde.splice(i, 1); tlMsg(""); tlBordeCambio(); }
+// «Proponer borde»: un rectángulo de las hectáreas escritas (o 4) alrededor del punto, girado un poco, igual que la app · «Pivote»: un círculo de esas hectáreas
+function tlProponer(circulo){ if(!tlEd || tlOcupado) return; const p = tlPt || (tlBorde && tlBorde.length >= 3 ? tlCentro(tlBorde) : null);
+  if(!p){ tlMsg("Primero marque el punto del lote: pegue «latitud, longitud» o toque el mapa."); return; }
+  const haTxt = String($("#tl-ha").value || "").trim().replace(",", "."), ha = /^\d+(\.\d+)?$/.test(haTxt) && Number(haTxt) > 0 ? Math.min(Number(haTxt), 5000) : 4;
+  const k = Math.PI / 180, R = 6371008.8, dLat = m => m / (R * k), dLon = m => m / (R * k * Math.cos(p[0] * k)); let pts;
+  if(circulo){ const r = Math.sqrt(ha * 10000 / Math.PI) * 1.0032; pts = Array.from({length: 32}, (_, i) => { const a = 2 * Math.PI * i / 32; return [p[0] + dLat(r * Math.sin(a)), p[1] + dLon(r * Math.cos(a))]; }); }      // 32 lados: el 1.0032 compensa lo que el polígono le recorta al círculo
+  else { const m2 = ha * 10000, w = Math.sqrt(m2 * 1.45), h = m2 / w, ang = -12 * k, rot = (x, y) => [x * Math.cos(ang) - y * Math.sin(ang), x * Math.sin(ang) + y * Math.cos(ang)];
+    pts = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => { const [rx, ry] = rot(x, y); return [p[0] + dLat(ry), p[1] + dLon(rx)]; }); }
+  tlBorde = pts.map(tlRed); tlDib = false; tlMsg(""); tlBordeCambio(); try{ tlMapaObj.fitBounds(L.polygon(tlBorde).getBounds(), {padding:[40, 40]}); }catch(e){} }
 function tlMapa(centrar){ const el = $("#tl-mapa"); if(!el || typeof L === "undefined" || !tlEd) return;
-  if(!tlMapaObj){ tlMapaObj = L.map("tl-mapa", {zoomControl:true, attributionControl:true}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19, attribution:"Esri, Maxar, Earthstar Geographics"}).addTo(tlMapaObj); L.tileLayer(TILE.labels, {maxZoom:20, maxNativeZoom:19}).addTo(tlMapaObj);
-    tlMapaObj.on("click", e => { if(!tlEd || tlFijo || tlOcupado) return; tlPt = [Math.round(e.latlng.lat * 1e6) / 1e6, Math.round(e.latlng.lng * 1e6) / 1e6]; $("#tl-punto").value = tlPt.join(", "); tlMsg(""); tlPintarForm(); tlMapa(false); }); }
-  tlCapas.forEach(c => tlMapaObj.removeLayer(c)); tlCapas = []; const f = tlEd.fila; let borde = null;
-  if(f && Array.isArray(f.poligono) && f.poligono.length >= 3){ try{ const pg = L.polygon(f.poligono, {color:"#F2B544", weight:3, fillColor:"#F2B544", fillOpacity:.12, interactive:false}).addTo(tlMapaObj); tlCapas.push(pg); borde = pg.getBounds(); }catch(e){} }
-  if(tlPt) tlCapas.push(L.circleMarker(tlPt, {radius:9, color:"#fff", weight:2, fillColor:"#F2B544", fillOpacity:1, interactive:false}).addTo(tlMapaObj));
+  if(!tlMapaObj){ tlMapaObj = L.map("tl-mapa", {zoomControl:true, attributionControl:true, doubleClickZoom:false}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19, attribution:"Esri, Maxar, Earthstar Geographics"}).addTo(tlMapaObj); L.tileLayer(TILE.labels, {maxZoom:20, maxNativeZoom:19}).addTo(tlMapaObj);
+    tlMapaObj.on("click", e => { if(!tlEd || tlOcupado) return; const pt = tlRed([e.latlng.lat, e.latlng.lng]);
+      if(tlDib){ if((tlBorde || []).length >= 200){ tlMsg("El borde ya tiene 200 vértices: no se agregan más."); return; } tlBorde = (tlBorde || []).concat([pt]); tlMsg(""); tlBordeCambio(); return; }      // dibujando: cada toque es un vértice
+      tlPt = pt; $("#tl-punto").value = tlPt.join(", "); tlMsg(""); tlPintarForm(); tlMapa(false); }); }
+  tlCapas.forEach(c => tlMapaObj.removeLayer(c)); tlCapas = []; const pon = c => { c.addTo(tlMapaObj); tlCapas.push(c); return c; }; let borde = null; const nb = tlBorde ? tlBorde.length : 0;
+  if(nb >= 3){ try{ const pg = pon(L.polygon(tlBorde, {color:"#F2B544", weight:3, fillColor:"#F2B544", fillOpacity:.12, interactive:false})); borde = pg.getBounds();
+      if(nb <= 24 && !tlDib) tlBorde.forEach((p, i) => { const q = tlBorde[(i + 1) % nb], medio = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];      // el punto chico del medio de cada lado: un toque agrega un vértice ahí
+        const md = pon(L.marker(medio, {keyboard:false, icon: L.divIcon({className:"tl-m", iconSize:[12, 12], iconAnchor:[6, 6]}), title:"Toque para agregar un vértice acá"})); md.on("click", () => { if(tlOcupado) return; tlBorde.splice(i + 1, 0, tlRed(medio)); tlMsg(""); tlBordeCambio(); }); });
+      tlBorde.forEach((p, i) => { const mk = pon(L.marker(p, {draggable:true, keyboard:false, icon: L.divIcon({className:"tl-v", iconSize:[16, 16], iconAnchor:[8, 8]}), title:"Arrastre para mover · doble clic para quitar"}));
+        mk.on("drag", ev => { const q = ev.target.getLatLng(); tlBorde[i] = tlRed([q.lat, q.lng]); pg.setLatLngs(tlBorde); }); mk.on("dragend", () => tlBordeCambio()); mk.on("dblclick", () => tlQuitarVertice(i)); mk.on("contextmenu", () => tlQuitarVertice(i));
+        mk.on("click", () => {}); }); }catch(e){} }      // el «click» vacío hace falta: sin nadie que lo escuche, Leaflet le pasa el toque al mapa (movería el punto y redibujaría antes del doble clic)
+  else if(nb){ try{ if(nb === 2) pon(L.polyline(tlBorde, {color:"#F2B544", weight:3, dashArray:"6 5", interactive:false})); tlBorde.forEach(p => pon(L.marker(p, {keyboard:false, interactive:false, icon: L.divIcon({className:"tl-v", iconSize:[16, 16], iconAnchor:[8, 8]})}))); }catch(e){} }
+  if(tlPt) pon(L.circleMarker(tlPt, {radius:9, color:"#fff", weight:2, fillColor:"#2B6CB0", fillOpacity:1, interactive:false}));      // el punto del lote, azul como en la app
   if(centrar){ const otro = !tlPt && !borde ? ((TB && TB.lotes) || []).find(l => l.propietario === $("#tl-persona").value && l.lat != null && l.lon != null) : null;
-    try{ tlMapaObj.invalidateSize(); if(borde) tlMapaObj.fitBounds(borde, {padding:[30,30]}); else if(tlPt) tlMapaObj.setView(tlPt, 15); else if(otro) tlMapaObj.setView([otro.lat, otro.lon], 11); else tlMapaObj.setView([23.6, -102.5], 5); }catch(e){}
+    try{ tlMapaObj.invalidateSize(); if(borde) tlMapaObj.fitBounds(borde, {padding:[40, 40]}); else if(tlPt) tlMapaObj.setView(tlPt, 15); else if(otro) tlMapaObj.setView([otro.lat, otro.lon], 11); else tlMapaObj.setView([23.6, -102.5], 5); }catch(e){}
     setTimeout(() => { try{ tlMapaObj.invalidateSize(); }catch(e){} }, 200); } }
 async function tlAbrir(id, persona){
   if(!esEquipo() || tlOcupado || !TB) return; let fila = null;
@@ -1047,12 +1081,15 @@ async function tlAbrir(id, persona){
   $("#tl-persona").value = fila ? fila.propietario : (persona || ""); $("#tl-nombre").value = f.nombre || ""; $("#tl-cultivo").value = f.cultivo || "papa"; $("#tl-variedad").value = f.variedad || ""; $("#tl-condicion").value = f.condicion || "campo abierto";
   const rg = $("#tl-riego"); rg.innerHTML = `<option value="">sin dato</option>` + [...new Set(TL_RIEGOS.concat(f.riego ? [String(f.riego)] : []))].map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join(""); rg.value = f.riego || "";
   $("#tl-ha").value = f.superficie_ha != null ? String(Number(f.superficie_ha)) : ""; $("#tl-siembra").value = f.fecha_siembra || "";
+  $("#tl-altitud").value = f.altitud_m != null ? String(f.altitud_m) : ""; $("#tl-textura").value = f.textura_suelo || ""; $("#tl-cosecha").value = f.fecha_cosecha_estimada || ""; $("#tl-notas").value = f.notas || ""; $("#tl-mas").open = false;
   tlEmpresasForm($("#tl-persona").value, fila ? (fila.empresa_id || "") : undefined);
-  tlFijo = !!(fila && Array.isArray(fila.poligono) && fila.poligono.length >= 3); tlPt = fila && fila.lat != null && fila.lon != null ? [Number(fila.lat), Number(fila.lon)] : null; $("#tl-punto").value = tlPt ? tlPt.join(", ") : ""; tlEd.puntoTxt = $("#tl-punto").value;      // el punto solo se manda a la nube si se lo cambia acá
+  tlBorde = fila && Array.isArray(fila.poligono) ? fila.poligono.filter(p => Array.isArray(p) && isFinite(Number(p[0])) && isFinite(Number(p[1]))).map(p => [Number(p[0]), Number(p[1])]) : null; if(tlBorde && tlBorde.length < 3) tlBorde = null;
+  tlDib = false; tlEd.bordeTxt = JSON.stringify(tlBorde);      // el borde solo se manda a la nube si se lo cambia acá
+  tlPt = fila && fila.lat != null && fila.lon != null ? [Number(fila.lat), Number(fila.lon)] : null; $("#tl-punto").value = tlPt ? tlPt.join(", ") : ""; tlEd.puntoTxt = $("#tl-punto").value;      // el punto solo se manda a la nube si se lo cambia acá
   $("#tl-borrar-caja").hidden = true; $("#tl-borrar-nombre").value = ""; $("#tl-form").hidden = false; tlMsg(""); tlPintarForm(); tlMapa(true);
   try{ $("#tl-form").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
 }
-function tlCerrar(){ tlEd = null; const f = $("#tl-form"); if(f) f.hidden = true; }
+function tlCerrar(){ tlEd = null; tlDib = false; const f = $("#tl-form"); if(f) f.hidden = true; }
 async function tlRefrescar(){ for(let i = 0; i < 60 && tbCorriendo; i++) await new Promise(r => setTimeout(r, 150)); await tbCargar(true); }
 // no se espera: quien guardó puede seguir con otro lote mientras la Web se pone al día
 async function tlTrasCambio(){ await tlRefrescar(); try{ await cargar(); renderLoteSel(); renderTodo(); }catch(e){} }      // el tablero primero; después lo demás de la Web (la lista de lotes de arriba, el inicio…)
@@ -1065,7 +1102,16 @@ function tlLeer(){ const f = tlEd.fila, per = $("#tl-persona").value || (f ? f.p
   if(ha){ if(!/^\d{1,6}(\.\d{1,4})?$/.test(ha) || !(Number(ha) > 0) || Number(ha) > 100000) return {error: "Hectáreas: escriba solo el número, por ejemplo 4.5 (o déjelo vacío)."}; d.superficie_ha = Number(ha); }
   const fs = $("#tl-siembra").value || ""; d.fecha_siembra = null;
   if(fs){ if(!/^\d{4}-\d{2}-\d{2}$/.test(fs) || isNaN(new Date(fs + "T12:00:00")) || fs < "1990-01-01" || fs > localISO(new Date(Date.now() + 400 * 86400000))) return {error: "Revise la fecha de siembra."}; d.fecha_siembra = fs; }
-  if(!tlFijo && !(f && $("#tl-punto").value.trim() === tlEd.puntoTxt)){ const p = tlPunto($("#tl-punto").value); if(p === false) return {error: "La ubicación no se entiende. Va así: 19.2921, -99.6532 (latitud, longitud, con punto decimal). O déjela vacía."}; d.lat = p ? p[0] : null; d.lon = p ? p[1] : null; }
+  d.textura_suelo = tlTxt($("#tl-textura").value, 60) || null; d.notas = tlTxt($("#tl-notas").value, 1000) || null;
+  const alt = String($("#tl-altitud").value || "").trim(); d.altitud_m = null;
+  if(alt){ if(!/^-?\d{1,4}$/.test(alt) || Number(alt) < -100 || Number(alt) > 6000) return {error: "Altitud: en metros y sin decimales (por ejemplo 2650), o vacía."}; d.altitud_m = Number(alt); }
+  const fc = $("#tl-cosecha").value || ""; d.fecha_cosecha_estimada = null;
+  if(fc){ if(!/^\d{4}-\d{2}-\d{2}$/.test(fc) || isNaN(new Date(fc + "T12:00:00")) || fc < "1990-01-01" || fc > localISO(new Date(Date.now() + 1100 * 86400000))) return {error: "Revise la fecha de cosecha estimada."}; d.fecha_cosecha_estimada = fc; }
+  if(!(f && $("#tl-punto").value.trim() === tlEd.puntoTxt)){ const p = tlPunto($("#tl-punto").value); if(p === false) return {error: "La ubicación no se entiende. Va así: 19.2921, -99.6532 (latitud, longitud, con punto decimal). O déjela vacía."}; d.lat = p ? p[0] : null; d.lon = p ? p[1] : null; }
+  const nb = tlBorde ? tlBorde.length : 0; if(nb && nb < 3) return {error: "El borde está a medio marcar: hacen falta al menos 3 vértices. Siga marcando o toque «Borrar el borde»."};
+  if(!f || JSON.stringify(nb >= 3 ? tlBorde : null) !== tlEd.bordeTxt){ d.poligono = null;
+    if(nb >= 3){ const a = tlAreaHa(tlBorde); if(nb > 200 || tlBorde.some(p => !isFinite(p[0]) || !isFinite(p[1]) || Math.abs(p[0]) > 90 || Math.abs(p[1]) > 180) || !(a >= 0.01) || a > 50000) return {error: "El borde no se puede guardar así: tiene que tener entre 3 y 200 vértices y entre 0,01 y 50.000 hectáreas. Corríjalo o bórrelo."}; d.poligono = tlBorde.map(tlRed); } }
+  if(nb >= 3 && !$("#tl-punto").value.trim()){ const c = tlCentro(tlBorde); d.lat = c[0]; d.lon = c[1]; }      // con borde y sin punto, el punto del lote es el centro del borde
   return {d}; }
 async function tlRepetido(per, nombre, salvo){ const suyos = (await db("GET", "lotes", {select:"id,nombre,activo", propietario:"eq." + per})) || []; const iguales = suyos.filter(l => l.id !== salvo && llano(l.nombre) === llano(nombre)); return iguales.find(l => l.activo !== false) || iguales[0] || null; }
 async function tlGuardar(){
@@ -1085,7 +1131,7 @@ async function tlGuardar(){
         fila = out[0]; }
       toast(`Lote «${fila.nombre}» creado a nombre de ${tbNombre(fila.propietario)}`); tlCerrar(); tlTrasCambio(); return;
     }
-    const campos = {}; Object.keys(d).forEach(k => { const num = k === "superficie_ha" || k === "lat" || k === "lon";
+    const campos = {}; Object.keys(d).forEach(k => { const num = k === "superficie_ha" || k === "lat" || k === "lon" || k === "altitud_m";
       const a = f[k] == null || f[k] === "" ? null : (num ? Number(f[k]) : f[k]), b = d[k] == null ? null : d[k]; if(a !== b) campos[k] = b; });
     if(!Object.keys(campos).length){ toast("Sin cambios"); tlCerrar(); return; }
     const out = await db("PATCH", "lotes", {id: "eq." + f.id}, campos, "return=representation"); if(!Array.isArray(out) || out.length !== 1) throw new Error("la nube no guardó el cambio");
@@ -1108,34 +1154,50 @@ async function tlTieneDatos(id){ const ks = Object.keys(TL_CON_DATOS);
   const rs = await Promise.all(ks.map(t => db("GET", t, {select:"lote_id", lote_id:"eq." + id, limit:"1"}).then(x => Array.isArray(x) ? x.length : -1).catch(() => -1)));
   if(rs.some(n => n < 0)) return {sinSaber: true}; return {con: [...new Set(ks.filter((t, i) => rs[i] > 0).map(t => TL_CON_DATOS[t]))]}; }
 async function tlBorrarAbrir(){
-  if(!tlEd || !tlEd.fila || tlEd.fila.activo !== false || tlOcupado || !esEquipo()) return; tlOcupado = true; tlMsg("Mirando si el lote tiene algo cargado…", true);
+  if(!tlEd || !tlEd.fila || tlEd.fila.activo !== false || tlOcupado || !esEquipo()) return; tlOcupado = true; tlMsg("Mirando qué tiene cargado el lote…", true);
   try{ const r = await tlTieneDatos(tlEd.fila.id);
-    if(r.sinSaber){ tlMsg("No se pudo comprobar si el lote tiene cosas cargadas: no se borra. Pruebe de nuevo en un momento."); return; }
-    if(r.con.length){ tlMsg(`Este lote tiene cosas cargadas (${r.con.join(", ")}): no se borra. Queda archivado, que lo saca de la app sin perder nada.`); return; }
-    tlMsg(""); $("#tl-borrar-caja").hidden = false; $("#tl-borrar-nombre").value = ""; $("#tl-borrar-si").disabled = true; try{ $("#tl-borrar-nombre").focus(); }catch(e){} }
+    if(r.sinSaber){ tlMsg("No se pudo comprobar qué tiene cargado el lote: así no se borra. Pruebe de nuevo en un momento."); return; }
+    tlEd.conDatos = r.con; tlMsg(""); $("#tl-borrar-caja").hidden = false; $("#tl-borrar-nombre").value = ""; $("#tl-borrar-todo").checked = false; tlPintarBorrar(); try{ $("#tl-borrar-nombre").focus(); }catch(e){} }
   finally{ tlOcupado = false; }
 }
+// el botón rojo se prende solo con el nombre exacto y, si el lote tiene cosas cargadas, con la casilla marcada
+function tlPintarBorrar(){ if(!tlEd || !tlEd.fila) return; const con = tlEd.conDatos || [];
+  $("#tl-borrar-txt").textContent = con.length ? `Este lote TIENE cosas cargadas: ${con.join(", ")}. Borrarlo del todo borra también todo eso, para siempre: de la app de la persona, de la Web y de lo que el motor sabe del lote.` : "El lote está archivado y no tiene nada cargado.";
+  $("#tl-borrar-todo-l").hidden = !con.length;
+  $("#tl-borrar-si").disabled = $("#tl-borrar-nombre").value.trim() !== String(tlEd.fila.nombre).trim() || (con.length > 0 && !$("#tl-borrar-todo").checked); }
 async function tlBorrar(){
   if(!tlEd || !tlEd.fila || tlEd.fila.activo !== false || tlOcupado || !esEquipo()) return; const f = tlEd.fila; if($("#tl-borrar-nombre").value.trim() !== String(f.nombre).trim()) return;
+  if((tlEd.conDatos || []).length && !$("#tl-borrar-todo").checked) return;
   tlOcupado = true; $("#tl-borrar-si").disabled = true;
   try{ const r = await tlTieneDatos(f.id);                                      // se vuelve a mirar justo antes: un teléfono sin actualizar pudo subir algo mientras tanto
-    if(r.sinSaber || r.con.length){ $("#tl-borrar-caja").hidden = true; tlMsg(r.sinSaber ? "No se pudo comprobar si el lote tiene cosas cargadas: no se borra." : `Mientras tanto se cargó algo en este lote (${r.con.join(", ")}): no se borra.`); return; }
+    if(r.sinSaber){ $("#tl-borrar-caja").hidden = true; tlMsg("No se pudo comprobar qué tiene cargado el lote: así no se borra."); return; }
+    if(r.con.length && r.con.join("|") !== (tlEd.conDatos || []).join("|")){ tlEd.conDatos = r.con; $("#tl-borrar-todo").checked = false; tlPintarBorrar(); tlMsg(`Mientras tanto cambió lo que el lote tiene cargado (${r.con.join(", ")}). Lea de nuevo el aviso rojo y confirme otra vez.`); return; }
     const out = await db("DELETE", "lotes", {id: "eq." + f.id, activo: "eq.false"}, null, "return=representation"); if(!Array.isArray(out) || out.length !== 1) throw new Error("la nube no lo borró");
-    toast(`Lote «${f.nombre}» borrado del todo`); tlCerrar(); tlTrasCambio(); }
-  catch(e){ tlMsg("No se pudo borrar: " + String(e.message || e).slice(0, 140)); }
+    toast(`Lote «${f.nombre}» borrado del todo${r.con.length ? ", con todo lo que tenía cargado" : ""}`); tlCerrar(); tlTrasCambio(); }
+  catch(e){ tlMsg("No se pudo borrar: " + String(e.message || e).slice(0, 140)); tlPintarBorrar(); }
   finally{ tlOcupado = false; }
 }
 $("#tl-cultivo").innerHTML = Object.entries(CULTIVO).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""); $("#tl-condicion").innerHTML = TL_COND.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
 $("#tl-nuevo").addEventListener("click", () => tlAbrir(null, tlFiltro.persona));
 $("#tl-f-persona").addEventListener("change", e => { tlFiltro.persona = e.target.value; tlRender(); }); $("#tl-archivados").addEventListener("change", e => { tlFiltro.arch = !!e.target.checked; tlRender(); });
 $("#tl-persona").addEventListener("change", () => { if(!tlEd) return; const f = tlEd.fila, per = $("#tl-persona").value; tlEmpresasForm(per, f && per === f.propietario ? (f.empresa_id || "") : undefined); tlPintarForm(); if(!tlPt) tlMapa(true); });
-$("#tl-punto").addEventListener("input", () => { if(!tlEd || tlFijo) return; const p = tlPunto($("#tl-punto").value); if(p === false) return; tlPt = p; tlPintarForm(); tlMapa(!!p); });
+$("#tl-punto").addEventListener("input", () => { if(!tlEd) return; const p = tlPunto($("#tl-punto").value); if(p === false) return; tlPt = p; tlPintarForm(); tlMapa(!!p); });
 $("#tl-guardar").addEventListener("click", tlGuardar); $("#tl-cancelar").addEventListener("click", tlCerrar); $("#tl-archivar").addEventListener("click", tlArchivar); $("#tl-borrar").addEventListener("click", tlBorrarAbrir);
 $("#tl-borrar-no").addEventListener("click", () => { $("#tl-borrar-caja").hidden = true; }); $("#tl-borrar-si").addEventListener("click", tlBorrar);
-$("#tl-borrar-nombre").addEventListener("input", () => { $("#tl-borrar-si").disabled = !tlEd || !tlEd.fila || $("#tl-borrar-nombre").value.trim() !== String(tlEd.fila.nombre).trim(); });
+$("#tl-borrar-nombre").addEventListener("input", tlPintarBorrar); $("#tl-borrar-todo").addEventListener("change", tlPintarBorrar);
+$("#tl-b-proponer").addEventListener("click", () => tlProponer(false)); $("#tl-b-pivote").addEventListener("click", () => tlProponer(true));
+$("#tl-b-dibujar").addEventListener("click", () => { if(!tlEd || tlOcupado) return; tlDib = !tlDib; tlMsg(""); tlPintarForm(); tlMapa(false); });
+$("#tl-b-deshacer").addEventListener("click", () => { if(!tlEd || tlOcupado || !tlBorde || !tlBorde.length) return; tlBorde.pop(); if(!tlBorde.length) tlBorde = null; tlMsg(""); tlBordeCambio(); });
+$("#tl-b-borrar").addEventListener("click", () => { if(!tlEd || tlOcupado) return; tlBorde = null; tlDib = false; tlMsg(""); tlBordeCambio(); });
+// v9 · «Fotos y videos»: una foto ya revisada puede volver a «Por revisar» (el veredicto se dio por error, o era una prueba)
+document.addEventListener("click", async e => { const b = e.target.closest("[data-reabrir]"); if(!b || !esEquipo()) return; const id = b.dataset.reabrir, r = (D.recon || []).find(x => x.id === id); if(!r) return; b.disabled = true;
+  const limpio = {estado: "propuesto", confirmado_por: null, confirmado_en: null, plaga_confirmada: null, estadio_confirmado: null, conteo_confirmado: null};
+  try{ const out = await db("PATCH", "reconocimientos", {id: "eq." + id, estado: "in.(confirmado,corregido,descartado)", select: "id"}, limpio, "return=representation"); if(!Array.isArray(out) || out.length !== 1) throw new Error("la nube no guardó el cambio");
+    Object.assign(r, limpio); toast("La foto volvió a «Por revisar»"); renderPanel(); }
+  catch(err){ toast("No se pudo: " + String(err.message || err).slice(0, 90)); b.disabled = false; } });
 document.addEventListener("click", e => { const ed = e.target.closest("[data-tl-editar]"); if(ed){ tlAbrir(ed.dataset.tlEditar); return; } const cr = e.target.closest("[data-tl-crear]"); if(cr) tlAbrir(null, cr.dataset.tlCrear); });
 
-function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 8 · 9 dic 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
+function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 9 · 9 dic 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
   const p = perfil || {}; $("#cu-wa").innerHTML = [["WhatsApp", p.whatsapp || p.telefono_whatsapp ? "configurado en la app" : "no configurado (Ajustes → WhatsApp en la app)"], ["Avisos al teléfono", "se activan desde la app, en Ajustes → Avisos"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join(""); }
 
 /* ============================== Mapa de la empresa (v5 · 30 nov 2026) ==============================
