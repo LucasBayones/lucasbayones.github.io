@@ -115,6 +115,11 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
 #tb-personas td,#tb-personas th{padding:8px 6px} #tb-personas tr[data-persona]{cursor:pointer} #tb-personas tr[data-persona]:hover td{background:var(--surface-2)} #tb-personas tr.sel td{background:var(--accent-bg)}
 #tb-personas .cor{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .tb-form{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px} @media (max-width:900px){.tb-form{grid-template-columns:1fr}}
+.tl-form{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)} .tl-form h3{font-size:16px}
+.tl-mapa{height:300px;border-radius:12px;border:1px solid var(--line);margin-top:8px;overflow:hidden;position:relative;z-index:0}
+.tl-msg{margin-top:10px;border:1px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px} .tl-msg.ok{border-color:var(--line);background:var(--surface-2)}
+.tl-borrar{margin-top:12px;border:1px solid var(--bad);background:var(--bad-bg);color:var(--ink);border-radius:12px;padding:12px 14px} .tl-borrar input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;min-width:220px}
+#tl-tabla tr.tl-arch td:not(:last-child){opacity:.62} #tl-punto:disabled{opacity:.6} #tl-borrar-si{background:var(--bad)} #tl-borrar-si:disabled{opacity:.45}
 .tb-form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)} .tb-form select,.tb-form input{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;min-width:0;width:100%}
 .tb-par{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;font-size:14px}
 /* ---------- Mapa de la empresa (v5) ---------- */
@@ -255,6 +260,26 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
         <div class="card"><div class="row between"><h2>Actividad</h2><div class="row"><select id="tb-f-persona" class="chip" aria-label="Persona"></select><select id="tb-f-clase" class="chip" aria-label="Qué"></select></div></div><div class="tb-feed" id="tb-feed"></div></div>
         <div class="card"><div class="row between"><h2>Personas</h2><span class="small muted" id="tb-personas-meta"></span></div><div class="tw" style="margin-top:6px"><table id="tb-personas"><thead><tr><th>Persona</th><th>Lotes</th><th>Entró</th><th>Hizo algo</th><th>7 días</th></tr></thead><tbody></tbody></table></div><p class="note">Toque una persona para ver solo lo suyo en Actividad. «7 días» cuenta registros, fotos, notas de voz, recorridos y archivos.</p></div>
       </div>
+      <div class="card" id="tb-lotes-card"><div class="row between"><h2>Lotes de las personas</h2><div class="row"><span class="small muted" id="tl-meta"></span><button class="btn sm" id="tl-nuevo">+ Crear lote</button></div></div>
+        <p class="small muted" style="margin:4px 0 0">Para crear un lote a nombre de alguien que lo pidió, corregir sus datos, pasarlo a otra cuenta o archivarlo. La persona lo ve en su app la próxima vez que la abre con señal.</p>
+        <div class="row" style="margin-top:10px"><select id="tl-f-persona" class="chip" aria-label="De quién"></select><label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="tl-archivados"> ver también los archivados</label></div>
+        <div class="tw" style="margin-top:8px"><table id="tl-tabla"><thead><tr><th>Lote</th><th>De quién es</th><th>Cultivo</th><th>Ubicación</th><th>Siembra</th><th>Creado</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div id="tl-form" class="tl-form" hidden>
+          <h3 id="tl-titulo"></h3>
+          <div class="tb-form"><label>De quién es<select id="tl-persona"></select></label><label>Nombre del lote<input id="tl-nombre" maxlength="80" autocomplete="off" placeholder="p. ej. Parcela 7, El Potrero norte"></label><label>Cultivo<select id="tl-cultivo"></select></label>
+            <label>Variedad<input id="tl-variedad" maxlength="60" autocomplete="off" placeholder="opcional"></label><label>Condición<select id="tl-condicion"></select></label><label>Riego<select id="tl-riego"></select></label>
+            <label>Hectáreas<input id="tl-ha" inputmode="decimal" autocomplete="off" placeholder="opcional"></label><label>Fecha de siembra o trasplante<input id="tl-siembra" type="date"></label><label id="tl-empresa-l">Empresa<select id="tl-empresa"></select></label></div>
+          <div class="tb-form" style="grid-template-columns:1fr"><label>Ubicación: latitud, longitud<input id="tl-punto" autocomplete="off" placeholder="19.2921, -99.6532"></label></div>
+          <p class="note" id="tl-punto-nota"></p>
+          <div class="tl-msg" id="tl-punto-aviso" hidden>Ese punto cae fuera de México, Centroamérica y Sudamérica. Mire el mapa: ¿no estarán al revés la latitud y la longitud?</div>
+          <div id="tl-mapa" class="tl-mapa"></div>
+          <div class="tl-msg" id="tl-pasa" hidden></div>
+          <div class="tl-msg" id="tl-msg" hidden></div>
+          <div class="row" style="margin-top:12px"><button class="btn" id="tl-guardar">Crear el lote</button><button class="btn sec" id="tl-cancelar">Cancelar</button><span style="flex:1"></span><button class="btn sec" id="tl-archivar" hidden>Archivar</button><button class="link small" id="tl-borrar" hidden>Borrar del todo…</button></div>
+          <div class="tl-borrar" id="tl-borrar-caja" hidden><b>Borrar del todo no se puede deshacer.</b> <span class="small">El lote está archivado y no tiene nada cargado. Para confirmar, escriba su nombre tal cual:</span>
+            <div class="row" style="margin-top:8px"><input id="tl-borrar-nombre" autocomplete="off" aria-label="Nombre del lote"><button class="btn sm" id="tl-borrar-si" disabled>Borrar del todo</button><button class="btn sec sm" id="tl-borrar-no">No borrar</button></div></div>
+        </div>
+        <p class="note">Archivar saca el lote de la app de la persona y del motor sin borrar nada, y se puede deshacer. «Borrar del todo» solo aparece en un lote archivado y solo funciona si no tiene nada cargado. Las cuentas nuevas se siguen creando como hasta ahora.</p></div>
       <div class="card" id="tb-subir-card"><h2>Subir por un cliente</h2><p class="small muted" style="margin:4px 0 0">Cualquier tipo de archivo. Queda en la carpeta y en la lista de Archivos de esa persona, con la marca de que lo subió el equipo. Lo que el motor lee sigue el camino de siempre: se ordena y espera confirmación; nada entra solo a la memoria del campo.</p>
         <div class="tb-form"><label>De quién es<select id="tb-up-persona"></select></label><label>Lote<select id="tb-up-lote"></select></label><label>Qué es<select id="tb-up-destino"><option value="cliente">Archivo del cliente: el motor lo lee</option><option value="referencia">Material de referencia: se guarda aparte</option></select></label></div>
         <label class="drop" id="tb-drop" style="display:block;margin-top:12px;padding:22px 16px"><b>Suelte los archivos aquí o toque para elegir</b><span class="small muted" id="tb-drop-txt" style="display:block"></span><input id="tb-drop-input" type="file" multiple hidden></label>
@@ -406,7 +431,7 @@ function tensioNivel(v){ if(v==null || isNaN(+v)) return null; v = +v; return v 
 
 /* ============================== sesión / arranque ============================== */
 function mostrarLogin(on){ $("#login").hidden = !on; }
-function cerrarSesion(silencio){ sesGuardar(null); perfil = null; D = {}; LOTES = []; emReset(); clearInterval(tbTimer); TB = null; $("#nav-tablero").hidden = true; if(!silencio) toast("Sesión cerrada"); $("#who").textContent = ""; $("#salir").hidden = true; mostrarLogin(true); }
+function cerrarSesion(silencio){ sesGuardar(null); perfil = null; D = {}; LOTES = []; emReset(); try{ tlCerrar(); }catch(e){} clearInterval(tbTimer); TB = null; $("#nav-tablero").hidden = true; if(!silencio) toast("Sesión cerrada"); $("#who").textContent = ""; $("#salir").hidden = true; mostrarLogin(true); }
 $("#lg-enviar").addEventListener("click", async () => { const email = $("#lg-email").value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("#lg-msg").textContent = "Escriba el correo con el que fue invitado."; return; } $("#lg-enviar").disabled = true; $("#lg-msg").textContent = "Enviando…";
   try{ await authPost("otp", {email, create_user:false}); $("#lg-1").hidden = true; $("#lg-2").hidden = false; $("#lg-msg2").textContent = `Revise el correo de ${email} (también en spam) y escriba el código.`; $("#lg-code").focus(); }
   catch(e){ $("#lg-msg").textContent = /signups? not allowed|not found|invalid/i.test(e.message) ? "Ese correo no está invitado todavía: pídale la invitación a Engram." : "No se pudo enviar el código: " + e.message; }
@@ -756,7 +781,7 @@ async function tbCargar(completo){
     const lentas = completo || !TB ? Promise.all([
       db("POST", "rpc/usuarios_admin", null, {}).catch(e => { falta.usuarios_admin = e.status || 0; return null; }),
       G("perfiles", {select:"id,nombre,rol,telefono,creado_en"}),
-      G("lotes", {select:"id,propietario,codigo,nombre,cultivo,lat,poligono,fecha_siembra,activo,creado_en", order:"creado_en.asc"}),
+      G("lotes", {select:"id,propietario,codigo,nombre,cultivo,variedad,lat,lon,poligono,fecha_siembra,activo,empresa_id,creado_en", order:"creado_en.asc"}),
       G("productos_alias", {select:"*", order:"producto.asc"}),
       db("GET", "empresa_miembros", {select:"empresa_id,usuario,rol,activo"}).catch(() => null), db("GET", "empresas", {select:"id,nombre"}).catch(() => null)]) : Promise.resolve(null);
     const [problemas, registros, planillas0, trans, recon, monit, polin, libreta, wa0, rig, lentasR] = await Promise.all([
@@ -841,10 +866,10 @@ function tbTrabas(verResueltos){
       sin_lote: tbConLotes(m.usuario) ? [`${quien} tiene ${n === 1 ? "un mensaje" : n + " mensajes"} de WhatsApp esperando que diga de qué lote ${n === 1 ? "es" : "son"}`, "Se le preguntó por WhatsApp: en cuanto conteste con el número del lote, se guardan. Lo que lleva más de 48 horas esperando ya no se guarda, y se le avisa."]
         : [`${quien} escribe por WhatsApp y no tiene lote donde anotarlo`, "Sus mensajes llegan pero no hay lote: hay que crearle uno o que lo cree desde la app."],
       no_soportado:[`${quien} mandó por WhatsApp algo que todavía no se lee`, `Tipo: ${m.tipo || "?"}.`], error:[`${n === 1 ? "Un mensaje" : n + " mensajes"} de WhatsApp de ${quien} no se ${n === 1 ? "pudo" : "pudieron"} procesar`, String(m.error || "").slice(0, 200)]}[m.estado];
-    pon(m.estado === "error" || insiste ? "medio" : "bajo", "WhatsApp", T[0], T[1], m.recibido_en, {persona: m.usuario || ""}); });
+    pon(m.estado === "error" || insiste ? "medio" : "bajo", "WhatsApp", T[0], T[1], m.recibido_en, {persona: m.usuario || "", crear: m.estado === "sin_lote" && m.usuario && !tbConLotes(m.usuario) ? m.usuario : ""}); });
   if(TB.usuarios) TB.usuarios.forEach(u => { const p = tbPersona(u.id); if(p.rol === "admin") return; const lotes = TB.lotes.filter(l => l.propietario === u.id && l.activo !== false);
     if(!u.ultimo_ingreso){ if(tbEdadMin(u.creado_en) > 3*1440) pon("bajo", "Persona", `${p.nombre || p.correo} fue invitado y nunca entró`, `Cuenta creada el ${tbFecha(u.creado_en)}.`, u.creado_en, {persona: u.id}); return; }
-    if(!lotes.length && tbEdadMin(u.creado_en) > 1440 && !tbEnEmpresa(u.id)) pon("bajo", "Persona", `${p.nombre || p.correo} entró y todavía no tiene ningún lote`, `Último ingreso ${tbHace(u.ultimo_ingreso)}. Sin lote no puede registrar nada ni recibir reporte.`, u.ultimo_ingreso, {persona: u.id});
+    if(!lotes.length && tbEdadMin(u.creado_en) > 1440 && !tbEnEmpresa(u.id)) pon("bajo", "Persona", `${p.nombre || p.correo} entró y todavía no tiene ningún lote`, `Último ingreso ${tbHace(u.ultimo_ingreso)}. Sin lote no puede registrar nada ni recibir reporte.`, u.ultimo_ingreso, {persona: u.id, crear: u.id});
     const faltas = lotes.map(l => { const f = []; if(l.lat == null) f.push("sin ubicación"); else if(!l.poligono) f.push("sin el borde marcado"); if(!l.fecha_siembra) f.push("sin fecha de siembra"); return f.length ? `«${l.nombre}» ${f.join(" y ")}` : ""; }).filter(Boolean);
     if(faltas.length) pon("bajo", "Lote", `${p.nombre || p.correo}: ${faltas.slice(0, 3).join("; ")}${faltas.length > 3 ? ` y ${faltas.length - 3} más` : ""}`, "Sin ubicación el motor no calcula clima ni riesgo; sin borde no hay verdor por satélite; sin fecha de siembra no hay etapa del cultivo.", lotes[0].creado_en, {persona: u.id}); });
   (TB.problemas || []).forEach(p => { if(p.resuelto_en && !verResueltos) return; const rig2 = p.origen === "rig";
@@ -876,7 +901,7 @@ function renderTablero(){
   $("#tb-kpis").innerHTML = K.map(([c, t, n, q]) => `<div class="card kpi" style="--acento:${c}"><span class="eyebrow">${esc(t)}</span><div class="n">${esc(n)}</div><div class="q">${esc(q)}</div></div>`).join("");
   const nb = $("#nav-trabas"); nb.hidden = !(altos + medios); nb.textContent = altos + medios;
   // --- problemas y trabas
-  $("#tb-trabas").innerHTML = trabas.length ? trabas.slice(0, 80).map(t => `<div class="tb-traba${t.hecho ? " hecho" : ""}"><span class="gr ${esc(t.gr)}">${esc(t.clase)}</span><div><b>${esc(t.titulo)}</b><div class="det">${esc(t.det)}</div>${t.crudo ? `<details><summary>datos técnicos</summary><pre>${esc(JSON.stringify(t.crudo, null, 1).slice(0, 2400))}</pre></details>` : ""}</div><div class="acc">${t.persona ? `<button class="link small" data-tb-persona="${esc(t.persona)}">ver su actividad</button>` : ""}${t.id ? (t.hecho ? `<button class="btn sec sm" data-tb-reabrir="${esc(t.id)}">Reabrir</button>` : `${t.rig ? `<button class="btn sec sm" data-tb-callar="${esc(t.id)}" title="No es un problema: que el motor no lo vuelva a avisar">No avisar más</button>` : ""}<button class="btn sm" data-tb-resolver="${esc(t.id)}">Resuelto</button>`) : ""}</div></div>`).join("") : `<p class="vacio">Nada trabado. El motor late y no hay avisos pendientes.</p>`;
+  $("#tb-trabas").innerHTML = trabas.length ? trabas.slice(0, 80).map(t => `<div class="tb-traba${t.hecho ? " hecho" : ""}"><span class="gr ${esc(t.gr)}">${esc(t.clase)}</span><div><b>${esc(t.titulo)}</b><div class="det">${esc(t.det)}</div>${t.crudo ? `<details><summary>datos técnicos</summary><pre>${esc(JSON.stringify(t.crudo, null, 1).slice(0, 2400))}</pre></details>` : ""}</div><div class="acc">${t.persona ? `<button class="link small" data-tb-persona="${esc(t.persona)}">ver su actividad</button>` : ""}${t.crear ? `<button class="btn sec sm" data-tl-crear="${esc(t.crear)}">Crear lote</button>` : ""}${t.id ? (t.hecho ? `<button class="btn sec sm" data-tb-reabrir="${esc(t.id)}">Reabrir</button>` : `${t.rig ? `<button class="btn sec sm" data-tb-callar="${esc(t.id)}" title="No es un problema: que el motor no lo vuelva a avisar">No avisar más</button>` : ""}<button class="btn sm" data-tb-resolver="${esc(t.id)}">Resuelto</button>`) : ""}</div></div>`).join("") : `<p class="vacio">Nada trabado. El motor late y no hay avisos pendientes.</p>`;
   const altosAhora = new Set(abiertas.filter(t => t.gr === "alto").map(t => t.titulo)); if(tbAltosVistos){ const nuevo = [...altosAhora].find(x => !tbAltosVistos.has(x)); if(nuevo) toast("Nuevo en el tablero: " + nuevo.slice(0, 110)); } tbAltosVistos = altosAhora;
   // --- actividad
   const sp = $("#tb-f-persona"), sc = $("#tb-f-clase"); const personas = [...new Set(act.map(a => a.usuario).filter(Boolean))].map(id => [id, tbNombre(id)]).sort((a, b) => a[1].localeCompare(b[1]));
@@ -892,6 +917,7 @@ function renderTablero(){
     .sort((a, b) => tbMs(b.ultima || b.p.ingreso) - tbMs(a.ultima || a.p.ingreso));
   $("#tb-personas-meta").textContent = `${filas.length} cuenta${filas.length === 1 ? "" : "s"}${TB.usuarios ? "" : " (sin correos: falta schema_v24.sql)"}`;
   $("#tb-personas tbody").innerHTML = filas.map(f => `<tr data-persona="${esc(f.p.id)}"${tbFiltro.persona === f.p.id ? ' class="sel"' : ""}><td><b>${esc(f.p.nombre || f.p.correo || "sin nombre")}</b>${f.p.rol !== "productor" ? ` <span class="estado">${esc(f.p.rol)}</span>` : ""}${f.emp ? ` <span class="estado" data-tb-emp>${esc(f.emp.rol)}${f.emp.empresa ? " · " + esc(f.emp.empresa) : ""}</span>` : ""}${f.trabas ? ` <span class="estado warn">${f.trabas} traba${f.trabas === 1 ? "" : "s"}</span>` : ""}<span class="cor">${esc(f.p.nombre && f.p.correo ? f.p.correo : "")}</span></td><td>${f.lotes}</td><td class="small">${esc(TB.usuarios ? tbHace(f.p.ingreso) : "—")}</td><td class="small">${esc(f.ultima ? tbHace(f.ultima) : "nunca")}</td><td>${f.n7}</td></tr>`).join("") || `<tr><td colspan="5" class="vacio">Sin cuentas para mostrar.</td></tr>`;
+  tlRender();                                      // v8: lotes de las personas
   // --- subir por un cliente
   const up = $("#tb-up-persona"), antes = up.value; up.innerHTML = `<option value="">elija la persona</option>` + filas.filter(f => f.p.rol !== "admin").map(f => `<option value="${esc(f.p.id)}">${esc(f.p.nombre || f.p.correo || "sin nombre")}${f.p.nombre && f.p.correo ? " · " + esc(f.p.correo) : ""}</option>`).join(""); up.value = filas.some(f => f.p.id === antes) ? antes : ""; tbLotesDe();
   $("#tb-subir-card").style.opacity = falta.subido_por ? ".55" : "";
@@ -946,7 +972,170 @@ document.addEventListener("click", async e => {
   const qt = e.target.closest("[data-tb-alias-quitar]"); if(qt){ qt.disabled = true; try{ await db("DELETE", "productos_alias", {alias: "eq." + qt.dataset.tbAliasQuitar}, null, "return=minimal"); toast("Equivalencia quitada"); await tbAliasRecargar(); }catch(err){ toast("No se pudo quitar: " + String(err.message || err).slice(0, 80)); qt.disabled = false; } }
 });
 
-function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 7 · 9 dic 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
+/* ============================== v8 · Lotes de las personas (solo administradores) ==============================
+   Crear un lote a nombre de otra persona, corregirlo, pasarlo a otra cuenta, archivarlo y volver a activarlo. «Borrar del todo»: solo un lote
+   archivado y sin nada cargado. La nube deja a un administrador CAMBIAR cualquier lote pero solo CREAR lotes propios; por eso un lote para otra
+   persona se crea a nombre del administrador y en el mismo momento se pasa (dos pedidos). Si el segundo falla, se dice y se reintenta desde el
+   mismo formulario. Nada de esto cambia permisos: usa los que el administrador ya tiene. */
+const TL_RIEGOS = ["aspersión","goteo","gravedad","pivote","temporal","secano"], TL_COND = ["campo abierto","malla sombra","invernadero"];
+// tablas donde una persona (o el agrónomo) dejó algo: si el lote tiene una sola fila en cualquiera de ellas, NO se borra. Lo que arma solo el motor
+// (reportes, alertas, verdor, ventanas, estado de plagas) no cuenta: se vuelve a calcular.
+const TL_CON_DATOS = {registros:"registros", monitoreos:"conteos de plagas", visitas:"visitas", visita_eventos:"visitas", planillas:"archivos", recetas:"recetas", reconocimientos:"fotos leídas", transcripciones:"notas de voz",
+  lecturas_libreta:"fotos de libreta", polinizacion:"polinización", colmenas:"colmenas", colmena_conteos:"colmenas", colmena_eventos:"colmenas", sensores:"instrumentos", lecturas_sensor:"instrumentos", parcelas:"parcelas",
+  temporadas:"campañas", temporada_eventos:"campañas", memoria:"memoria del campo", revisiones:"revisiones del agrónomo", acuerdos_telefono:"mediciones del teléfono"};
+let tlEd = null;                   // null: formulario cerrado · {id:null, fila:null}: lote nuevo · {id, fila}: editando (fila = como está en la nube)
+let tlOcupado = false, tlMapaObj = null, tlCapas = [], tlPt = null, tlFijo = false, tlFiltro = {persona:"", arch:false};
+const tlTxt = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+// «19.2921, -99.6532» (como lo copia Google Maps) o un enlace de Google Maps → [lat, lon] · vacío → null · cualquier otra cosa → false
+function tlPunto(txt){ const t = String(txt || "").replace(/[−‐‑–]/g, "-").trim(); if(!t) return null;
+  const m = /^https?:\/\//i.test(t) ? t.match(/[@=](-?\d{1,2}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)/) : t.match(/^\(?\s*(-?\d{1,2}(?:\.\d+)?)\s*(?:[,;]\s*|\s+)(-?\d{1,3}(?:\.\d+)?)\s*\)?$/);
+  if(!m) return false; const lat = Number(m[1]), lon = Number(m[2]);
+  if(!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) return false;
+  return [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6]; }
+const tlEnAmerica = p => p[0] >= -56.5 && p[0] <= 33.5 && p[1] >= -118.6 && p[1] <= -34;       // de Tijuana a Ushuaia: fuera de eso casi seguro están al revés
+function tlPersonas(){ return ((TB && TB.perfiles) || []).map(p => tbPersona(p.id)).sort((a, b) => llano(a.nombre || a.correo).localeCompare(llano(b.nombre || b.correo))); }
+const tlEtiqueta = p => (p.nombre || p.correo || "sin nombre") + (p.nombre && p.correo ? " · " + p.correo : "") + (p.rol === "admin" ? " (administrador)" : "");
+function tlEmpresasDe(uid){ const es = (TB && TB.empresas) || []; return ((TB && TB.miembros) || []).filter(m => m.usuario === uid && m.activo !== false && (m.rol === "productor" || m.rol === "directivo")).map(m => es.find(e => e.id === m.empresa_id)).filter(Boolean).map(e => ({id: e.id, nombre: String(e.nombre || "empresa")})); }
+// la empresa que se propone para un lote nuevo de esa persona: la de sus otros lotes en uso si todos están en la misma; si no tiene lotes, la única empresa donde es productor
+function tlEmpresaSugerida(uid){ const suyos = ((TB && TB.lotes) || []).filter(l => l.propietario === uid && l.activo !== false);
+  if(suyos.length){ const ids = [...new Set(suyos.map(l => l.empresa_id || ""))]; return ids.length === 1 ? ids[0] : ""; }
+  const prod = ((TB && TB.miembros) || []).filter(m => m.usuario === uid && m.activo !== false && m.rol === "productor"); return prod.length === 1 ? prod[0].empresa_id : ""; }
+
+function tlRender(){
+  if(!$("#tb-lotes-card") || !TB) return;
+  const pers = tlPersonas(), fp = $("#tl-f-persona"); tlLista(fp, "Todas las personas", pers); tlFiltro.persona = fp.value;
+  const todos = TB.lotes || [], arch = todos.filter(l => l.activo === false).length, enUso = todos.length - arch;
+  const lista = todos.filter(l => (tlFiltro.arch || l.activo !== false) && (!tlFiltro.persona || l.propietario === tlFiltro.persona)).sort((a, b) => String(b.creado_en || "").localeCompare(String(a.creado_en || "")));
+  $("#tl-meta").textContent = `${enUso} lote${enUso === 1 ? "" : "s"} en uso${arch ? ` · ${arch} archivado${arch === 1 ? "" : "s"}` : ""}`;
+  $("#tl-tabla tbody").innerHTML = lista.map(l => { const ubi = l.lat == null ? `<span class="estado warn">sin ubicación</span>` : l.poligono ? "punto y borde" : "punto, sin borde";
+    return `<tr data-tl-fila="${esc(l.id)}"${l.activo === false ? ' class="tl-arch"' : ""}><td><b>${esc(l.nombre)}</b>${l.codigo ? ` <span class="small muted">${esc(l.codigo)}</span>` : ""}${l.activo === false ? ` <span class="estado">archivado</span>` : ""}</td><td>${esc(tbNombre(l.propietario))}</td><td>${esc(CULTIVO[l.cultivo] || l.cultivo || "")}${l.variedad ? ` <span class="small muted">${esc(l.variedad)}</span>` : ""}</td><td class="small">${ubi}</td><td class="small">${esc(l.fecha_siembra ? fmtD(l.fecha_siembra) : "sin fecha")}</td><td class="small muted">${esc(tbFecha(l.creado_en))}</td><td><button class="btn sec sm" data-tl-editar="${esc(l.id)}">Editar</button></td></tr>`; }).join("")
+    || `<tr><td colspan="7" class="vacio">${todos.length ? "Ningún lote con ese filtro." : "Todavía no hay lotes."}</td></tr>`;
+  tlPersonasForm();
+}
+function tlLista(s, vacio, pers){ const firma = pers.map(p => p.id + "|" + tlEtiqueta(p)).join("\n"); if(s.dataset.firma === firma && s.options.length === pers.length + 1) return;       // solo se rearma si cambió quiénes son: no se le cierra la lista a quien la tiene abierta
+  const antes = s.value; s.innerHTML = `<option value="">${esc(vacio)}</option>` + pers.map(p => `<option value="${esc(p.id)}">${esc(tlEtiqueta(p))}</option>`).join(""); s.value = pers.some(p => p.id === antes) ? antes : ""; s.dataset.firma = firma; }
+function tlPersonasForm(){ tlLista($("#tl-persona"), "elija la persona", tlPersonas()); }
+// actual === undefined: lote nuevo o cambio de persona (se propone la empresa); si no, la empresa que el lote tiene hoy ("" = ninguna)
+function tlEmpresasForm(uid, actual){ const s = $("#tl-empresa"), ops = tlEmpresasDe(uid);
+  if(actual && !ops.some(e => e.id === actual)){ const e = ((TB && TB.empresas) || []).find(x => x.id === actual); ops.push({id: actual, nombre: (e ? String(e.nombre || "empresa") : "otra empresa") + " (donde está hoy)"}); }
+  s.innerHTML = `<option value="">ninguna</option>` + ops.map(e => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join(""); const sug = tlEmpresaSugerida(uid);
+  s.value = actual !== undefined ? (actual || "") : (ops.some(e => e.id === sug) ? sug : ""); $("#tl-empresa-l").hidden = !ops.length; }
+function tlMsg(t, suave){ const m = $("#tl-msg"); m.hidden = !t; m.textContent = t || ""; m.className = "tl-msg" + (suave ? " ok" : ""); }
+function tlPintarForm(){ if(!tlEd) return; const f = tlEd.fila, per = $("#tl-persona").value, pasa = !!(f && per && per !== f.propietario);
+  $("#tl-titulo").textContent = f ? `Editar «${f.nombre}»${f.activo === false ? " (archivado)" : ""}` : "Crear un lote a nombre de una persona";
+  $("#tl-guardar").textContent = !f ? "Crear el lote" : pasa ? `Guardar y pasar a ${tbNombre(per)}` : "Guardar cambios";
+  $("#tl-archivar").hidden = !f; if(f) $("#tl-archivar").textContent = f.activo === false ? "Volver a activar" : tlEd.seguro ? "Toque otra vez para archivar" : "Archivar";
+  $("#tl-borrar").hidden = !(f && f.activo === false); if(!(f && f.activo === false)) $("#tl-borrar-caja").hidden = true;
+  $("#tl-pasa").hidden = !pasa; if(pasa) $("#tl-pasa").textContent = `Al guardar, este lote y todo lo cargado en él pasan a la cuenta de ${tbNombre(per)}. ${tbNombre(f.propietario)} deja de verlo.`;
+  $("#tl-punto").disabled = tlFijo;
+  $("#tl-punto-nota").textContent = tlFijo ? "Este lote ya tiene el borde marcado: el punto sale de ese borde y se cambia desde la app." : "Pegue «latitud, longitud» (en Google Maps: botón derecho sobre el lugar y toque los números para copiarlos) o toque el mapa. Si no lo sabe, déjelo vacío: la persona lo marca desde la app, parada en el lote.";
+  $("#tl-punto-aviso").hidden = !(tlPt && !tlFijo && !tlEnAmerica(tlPt)); }
+function tlMapa(centrar){ const el = $("#tl-mapa"); if(!el || typeof L === "undefined" || !tlEd) return;
+  if(!tlMapaObj){ tlMapaObj = L.map("tl-mapa", {zoomControl:true, attributionControl:true}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19, attribution:"Esri, Maxar, Earthstar Geographics"}).addTo(tlMapaObj); L.tileLayer(TILE.labels, {maxZoom:20, maxNativeZoom:19}).addTo(tlMapaObj);
+    tlMapaObj.on("click", e => { if(!tlEd || tlFijo || tlOcupado) return; tlPt = [Math.round(e.latlng.lat * 1e6) / 1e6, Math.round(e.latlng.lng * 1e6) / 1e6]; $("#tl-punto").value = tlPt.join(", "); tlMsg(""); tlPintarForm(); tlMapa(false); }); }
+  tlCapas.forEach(c => tlMapaObj.removeLayer(c)); tlCapas = []; const f = tlEd.fila; let borde = null;
+  if(f && Array.isArray(f.poligono) && f.poligono.length >= 3){ try{ const pg = L.polygon(f.poligono, {color:"#F2B544", weight:3, fillColor:"#F2B544", fillOpacity:.12, interactive:false}).addTo(tlMapaObj); tlCapas.push(pg); borde = pg.getBounds(); }catch(e){} }
+  if(tlPt) tlCapas.push(L.circleMarker(tlPt, {radius:9, color:"#fff", weight:2, fillColor:"#F2B544", fillOpacity:1, interactive:false}).addTo(tlMapaObj));
+  if(centrar){ const otro = !tlPt && !borde ? ((TB && TB.lotes) || []).find(l => l.propietario === $("#tl-persona").value && l.lat != null && l.lon != null) : null;
+    try{ tlMapaObj.invalidateSize(); if(borde) tlMapaObj.fitBounds(borde, {padding:[30,30]}); else if(tlPt) tlMapaObj.setView(tlPt, 15); else if(otro) tlMapaObj.setView([otro.lat, otro.lon], 11); else tlMapaObj.setView([23.6, -102.5], 5); }catch(e){}
+    setTimeout(() => { try{ tlMapaObj.invalidateSize(); }catch(e){} }, 200); } }
+async function tlAbrir(id, persona){
+  if(!esEquipo() || tlOcupado || !TB) return; let fila = null;
+  if(id){ try{ fila = ((await db("GET", "lotes", {select:"*", id:"eq." + id})) || [])[0] || null; }catch(e){ toast("No se pudo abrir el lote: " + String(e.message || e).slice(0, 80)); return; }
+    if(!fila){ toast("Ese lote ya no existe"); tlRefrescar(); return; } }
+  tlEd = {id: fila ? fila.id : null, fila}; tlPersonasForm(); const f = fila || {};
+  $("#tl-persona").value = fila ? fila.propietario : (persona || ""); $("#tl-nombre").value = f.nombre || ""; $("#tl-cultivo").value = f.cultivo || "papa"; $("#tl-variedad").value = f.variedad || ""; $("#tl-condicion").value = f.condicion || "campo abierto";
+  const rg = $("#tl-riego"); rg.innerHTML = `<option value="">sin dato</option>` + [...new Set(TL_RIEGOS.concat(f.riego ? [String(f.riego)] : []))].map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join(""); rg.value = f.riego || "";
+  $("#tl-ha").value = f.superficie_ha != null ? String(Number(f.superficie_ha)) : ""; $("#tl-siembra").value = f.fecha_siembra || "";
+  tlEmpresasForm($("#tl-persona").value, fila ? (fila.empresa_id || "") : undefined);
+  tlFijo = !!(fila && Array.isArray(fila.poligono) && fila.poligono.length >= 3); tlPt = fila && fila.lat != null && fila.lon != null ? [Number(fila.lat), Number(fila.lon)] : null; $("#tl-punto").value = tlPt ? tlPt.join(", ") : ""; tlEd.puntoTxt = $("#tl-punto").value;      // el punto solo se manda a la nube si se lo cambia acá
+  $("#tl-borrar-caja").hidden = true; $("#tl-borrar-nombre").value = ""; $("#tl-form").hidden = false; tlMsg(""); tlPintarForm(); tlMapa(true);
+  try{ $("#tl-form").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+}
+function tlCerrar(){ tlEd = null; const f = $("#tl-form"); if(f) f.hidden = true; }
+async function tlRefrescar(){ for(let i = 0; i < 60 && tbCorriendo; i++) await new Promise(r => setTimeout(r, 150)); await tbCargar(true); }
+// no se espera: quien guardó puede seguir con otro lote mientras la Web se pone al día
+async function tlTrasCambio(){ await tlRefrescar(); try{ await cargar(); renderLoteSel(); renderTodo(); }catch(e){} }      // el tablero primero; después lo demás de la Web (la lista de lotes de arriba, el inicio…)
+function tlLeer(){ const f = tlEd.fila, per = $("#tl-persona").value || (f ? f.propietario : "");
+  const d = {propietario: per, nombre: tlTxt($("#tl-nombre").value, 80), cultivo: $("#tl-cultivo").value, variedad: tlTxt($("#tl-variedad").value, 60) || null, condicion: $("#tl-condicion").value, riego: tlTxt($("#tl-riego").value, 40) || null, empresa_id: $("#tl-empresa").value || null};
+  if(!per || (!(f && per === f.propietario) && !((TB && TB.perfiles) || []).some(p => p.id === per))) return {error: "Elija de quién es el lote."};
+  if(!d.nombre) return {error: "Escriba el nombre del lote."};
+  if(!Object.prototype.hasOwnProperty.call(CULTIVO, d.cultivo)) return {error: "Elija el cultivo."}; if(!TL_COND.includes(d.condicion)) return {error: "Elija la condición."};
+  const ha = String($("#tl-ha").value || "").trim().replace(",", "."); d.superficie_ha = null;
+  if(ha){ if(!/^\d{1,6}(\.\d{1,4})?$/.test(ha) || !(Number(ha) > 0) || Number(ha) > 100000) return {error: "Hectáreas: escriba solo el número, por ejemplo 4.5 (o déjelo vacío)."}; d.superficie_ha = Number(ha); }
+  const fs = $("#tl-siembra").value || ""; d.fecha_siembra = null;
+  if(fs){ if(!/^\d{4}-\d{2}-\d{2}$/.test(fs) || isNaN(new Date(fs + "T12:00:00")) || fs < "1990-01-01" || fs > localISO(new Date(Date.now() + 400 * 86400000))) return {error: "Revise la fecha de siembra."}; d.fecha_siembra = fs; }
+  if(!tlFijo && !(f && $("#tl-punto").value.trim() === tlEd.puntoTxt)){ const p = tlPunto($("#tl-punto").value); if(p === false) return {error: "La ubicación no se entiende. Va así: 19.2921, -99.6532 (latitud, longitud, con punto decimal). O déjela vacía."}; d.lat = p ? p[0] : null; d.lon = p ? p[1] : null; }
+  return {d}; }
+async function tlRepetido(per, nombre, salvo){ const suyos = (await db("GET", "lotes", {select:"id,nombre,activo", propietario:"eq." + per})) || []; const iguales = suyos.filter(l => l.id !== salvo && llano(l.nombre) === llano(nombre)); return iguales.find(l => l.activo !== false) || iguales[0] || null; }
+async function tlGuardar(){
+  if(!tlEd || tlOcupado || !esEquipo()) return; const r = tlLeer(); if(r.error){ tlMsg(r.error); return; }
+  const d = r.d, f = tlEd.fila, yo = sesion.user.id; tlOcupado = true; $("#tl-guardar").disabled = true; tlMsg("");
+  try{
+    if(!f || llano(f.nombre) !== llano(d.nombre) || f.propietario !== d.propietario){ const rep = await tlRepetido(d.propietario, d.nombre, f ? f.id : null);
+      if(rep){ tlMsg(rep.activo === false ? `${tbNombre(d.propietario)} ya tiene un lote archivado con ese nombre. Búsquelo con «ver también los archivados» y vuelva a activarlo, o ponga otro nombre.` : `${tbNombre(d.propietario)} ya tiene un lote con ese nombre.`); return; } }
+    if(!f){
+      let fila;
+      if(d.propietario === yo){ fila = ((await db("POST", "lotes", null, d, "return=representation")) || [])[0]; if(!fila || !fila.id) throw new Error("la nube no devolvió el lote"); }
+      else { const mio = ((await db("POST", "lotes", null, {...d, propietario: yo, empresa_id: null}, "return=representation")) || [])[0]; if(!mio || !mio.id) throw new Error("la nube no devolvió el lote");
+        let out = null, falla = "";
+        try{ out = await db("PATCH", "lotes", {id: "eq." + mio.id, propietario: "eq." + yo}, {propietario: d.propietario, empresa_id: d.empresa_id}, "return=representation"); }catch(e){ falla = String(e.message || e).slice(0, 90); }
+        if(!Array.isArray(out) || out.length !== 1 || out[0].propietario !== d.propietario){      // el lote existe pero quedó a nombre del administrador: se deja abierto para reintentar el pase (no se borra solo)
+          tlEd = {id: mio.id, fila: mio}; tlPintarForm(); tlMsg(`El lote se creó, pero no se pudo pasar a ${tbNombre(d.propietario)}${falla ? " (" + falla + ")" : ""}: quedó a su nombre. Toque «Guardar y pasar…» para intentarlo otra vez.`); tlRefrescar(); return; }
+        fila = out[0]; }
+      toast(`Lote «${fila.nombre}» creado a nombre de ${tbNombre(fila.propietario)}`); tlCerrar(); tlTrasCambio(); return;
+    }
+    const campos = {}; Object.keys(d).forEach(k => { const num = k === "superficie_ha" || k === "lat" || k === "lon";
+      const a = f[k] == null || f[k] === "" ? null : (num ? Number(f[k]) : f[k]), b = d[k] == null ? null : d[k]; if(a !== b) campos[k] = b; });
+    if(!Object.keys(campos).length){ toast("Sin cambios"); tlCerrar(); return; }
+    const out = await db("PATCH", "lotes", {id: "eq." + f.id}, campos, "return=representation"); if(!Array.isArray(out) || out.length !== 1) throw new Error("la nube no guardó el cambio");
+    toast("propietario" in campos ? `Lote «${out[0].nombre}» pasado a ${tbNombre(out[0].propietario)}` : `Lote «${out[0].nombre}» guardado`); tlCerrar(); tlTrasCambio();
+  }catch(e){ tlMsg("No se pudo guardar: " + String(e.message || e).slice(0, 140)); }
+  finally{ tlOcupado = false; $("#tl-guardar").disabled = false; }
+}
+async function tlArchivar(){
+  if(!tlEd || !tlEd.fila || tlOcupado || !esEquipo()) return; const f = tlEd.fila, activar = f.activo === false;
+  if(!activar && !tlEd.seguro){ const ed = tlEd; ed.seguro = true; tlPintarForm(); setTimeout(() => { if(tlEd === ed && ed.seguro){ ed.seguro = false; tlPintarForm(); } }, 6000); return; }     // archivar saca el lote de la app de la persona: dos toques
+  tlOcupado = true; $("#tl-archivar").disabled = true;
+  try{ if(activar){ const rep = await tlRepetido(f.propietario, f.nombre, f.id); if(rep && rep.activo !== false){ tlMsg(`${tbNombre(f.propietario)} ya tiene en uso otro lote con ese nombre: cámbiele el nombre a uno de los dos antes de activarlo.`); return; } }
+    const out = await db("PATCH", "lotes", {id: "eq." + f.id}, {activo: activar}, "return=representation"); if(!Array.isArray(out) || out.length !== 1) throw new Error("la nube no guardó el cambio");
+    toast(activar ? `«${f.nombre}» vuelve a estar en uso` : `«${f.nombre}» archivado: ${tbNombre(f.propietario)} deja de verlo en la app. No se borró nada.`); tlCerrar(); tlTrasCambio(); }
+  catch(e){ tlMsg("No se pudo guardar: " + String(e.message || e).slice(0, 140)); }
+  finally{ tlOcupado = false; $("#tl-archivar").disabled = false; }
+}
+// ¿hay algo cargado en el lote? Una fila en cualquiera de las tablas alcanza. Si una sola consulta falla, no se sabe: y sin saber no se borra.
+async function tlTieneDatos(id){ const ks = Object.keys(TL_CON_DATOS);
+  const rs = await Promise.all(ks.map(t => db("GET", t, {select:"lote_id", lote_id:"eq." + id, limit:"1"}).then(x => Array.isArray(x) ? x.length : -1).catch(() => -1)));
+  if(rs.some(n => n < 0)) return {sinSaber: true}; return {con: [...new Set(ks.filter((t, i) => rs[i] > 0).map(t => TL_CON_DATOS[t]))]}; }
+async function tlBorrarAbrir(){
+  if(!tlEd || !tlEd.fila || tlEd.fila.activo !== false || tlOcupado || !esEquipo()) return; tlOcupado = true; tlMsg("Mirando si el lote tiene algo cargado…", true);
+  try{ const r = await tlTieneDatos(tlEd.fila.id);
+    if(r.sinSaber){ tlMsg("No se pudo comprobar si el lote tiene cosas cargadas: no se borra. Pruebe de nuevo en un momento."); return; }
+    if(r.con.length){ tlMsg(`Este lote tiene cosas cargadas (${r.con.join(", ")}): no se borra. Queda archivado, que lo saca de la app sin perder nada.`); return; }
+    tlMsg(""); $("#tl-borrar-caja").hidden = false; $("#tl-borrar-nombre").value = ""; $("#tl-borrar-si").disabled = true; try{ $("#tl-borrar-nombre").focus(); }catch(e){} }
+  finally{ tlOcupado = false; }
+}
+async function tlBorrar(){
+  if(!tlEd || !tlEd.fila || tlEd.fila.activo !== false || tlOcupado || !esEquipo()) return; const f = tlEd.fila; if($("#tl-borrar-nombre").value.trim() !== String(f.nombre).trim()) return;
+  tlOcupado = true; $("#tl-borrar-si").disabled = true;
+  try{ const r = await tlTieneDatos(f.id);                                      // se vuelve a mirar justo antes: un teléfono sin actualizar pudo subir algo mientras tanto
+    if(r.sinSaber || r.con.length){ $("#tl-borrar-caja").hidden = true; tlMsg(r.sinSaber ? "No se pudo comprobar si el lote tiene cosas cargadas: no se borra." : `Mientras tanto se cargó algo en este lote (${r.con.join(", ")}): no se borra.`); return; }
+    const out = await db("DELETE", "lotes", {id: "eq." + f.id, activo: "eq.false"}, null, "return=representation"); if(!Array.isArray(out) || out.length !== 1) throw new Error("la nube no lo borró");
+    toast(`Lote «${f.nombre}» borrado del todo`); tlCerrar(); tlTrasCambio(); }
+  catch(e){ tlMsg("No se pudo borrar: " + String(e.message || e).slice(0, 140)); }
+  finally{ tlOcupado = false; }
+}
+$("#tl-cultivo").innerHTML = Object.entries(CULTIVO).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""); $("#tl-condicion").innerHTML = TL_COND.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+$("#tl-nuevo").addEventListener("click", () => tlAbrir(null, tlFiltro.persona));
+$("#tl-f-persona").addEventListener("change", e => { tlFiltro.persona = e.target.value; tlRender(); }); $("#tl-archivados").addEventListener("change", e => { tlFiltro.arch = !!e.target.checked; tlRender(); });
+$("#tl-persona").addEventListener("change", () => { if(!tlEd) return; const f = tlEd.fila, per = $("#tl-persona").value; tlEmpresasForm(per, f && per === f.propietario ? (f.empresa_id || "") : undefined); tlPintarForm(); if(!tlPt) tlMapa(true); });
+$("#tl-punto").addEventListener("input", () => { if(!tlEd || tlFijo) return; const p = tlPunto($("#tl-punto").value); if(p === false) return; tlPt = p; tlPintarForm(); tlMapa(!!p); });
+$("#tl-guardar").addEventListener("click", tlGuardar); $("#tl-cancelar").addEventListener("click", tlCerrar); $("#tl-archivar").addEventListener("click", tlArchivar); $("#tl-borrar").addEventListener("click", tlBorrarAbrir);
+$("#tl-borrar-no").addEventListener("click", () => { $("#tl-borrar-caja").hidden = true; }); $("#tl-borrar-si").addEventListener("click", tlBorrar);
+$("#tl-borrar-nombre").addEventListener("input", () => { $("#tl-borrar-si").disabled = !tlEd || !tlEd.fila || $("#tl-borrar-nombre").value.trim() !== String(tlEd.fila.nombre).trim(); });
+document.addEventListener("click", e => { const ed = e.target.closest("[data-tl-editar]"); if(ed){ tlAbrir(ed.dataset.tlEditar); return; } const cr = e.target.closest("[data-tl-crear]"); if(cr) tlAbrir(null, cr.dataset.tlCrear); });
+
+function renderCuenta(){ if(!sesion) return; $("#cu-kv").innerHTML = [["Correo", sesion.user.email], ["Nombre", (perfil && perfil.nombre) || "—"], ["Rol", (perfil && perfil.rol) || "productor"], ["Lotes", String(LOTES.length)], ["Versión", "EG Agro Web 8 · 9 dic 2026"], ["Nube", NUBE.url.replace(/^https?:\/\//,"")], ["Motor", D.rig ? `${D.rig.ultima_corrida ? "noche " + fmtDT(D.rig.ultima_corrida) : "sin corrida"}${D.rig.latido ? " · latido " + fmtDT(D.rig.latido) : ""}` : "sin estado"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("");
   const p = perfil || {}; $("#cu-wa").innerHTML = [["WhatsApp", p.whatsapp || p.telefono_whatsapp ? "configurado en la app" : "no configurado (Ajustes → WhatsApp en la app)"], ["Avisos al teléfono", "se activan desde la app, en Ajustes → Avisos"]].map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join(""); }
 
 /* ============================== Mapa de la empresa (v5 · 30 nov 2026) ==============================
