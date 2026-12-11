@@ -1792,6 +1792,7 @@ a.opv-btn{line-height:32px}
 <script>
 (function(){
 "use strict";
+function errTxt(e){ return String((e && e.message) || e || "sin detalle"); }   // v68.1: un error puede venir vacío (Safari rechaza con null cuando no puede leer un audio)
 // v55 · errores de la app: se anotan en el teléfono apenas ocurren (también si la app no llega a arrancar) y salen hacia el equipo cuando hay sesión y señal
 const PROB_KEY = "engram-campo-problemas-v1";
 function probCola(){ try{ return JSON.parse(localStorage.getItem(PROB_KEY)) || []; }catch(e){ return []; } }
@@ -2534,12 +2535,12 @@ $("#mas-empresa").addEventListener("click", async ev=>{
   if(b.dataset.empLote){ const l = LOTES.find(x=>x.uuid===b.dataset.empLote); if(!l || l.ajeno) return; const on = l.empresa_id!==e.id; l.empresa_id = on ? e.id : null; patchLote(l, {empresa_id: l.empresa_id}); renderEmpresa(); toast(on ? "La empresa ya ve este lote" : "La empresa dejó de ver este lote"); return; }
   if(b.dataset.empCancelar){ if(!navigator.onLine){ toast("Sin señal: cancélela cuando vuelva la señal"); return; } b.disabled = true;
     try{ await db("PATCH","visitas",{id:"eq."+b.dataset.empCancelar}, {estado:"cancelada"}, "return=minimal"); await cargarOperaciones(); renderEmpresa(); toast("Visita cancelada"); }
-    catch(x){ toast("No se pudo cancelar: " + String(x.message||x).slice(0,70)); b.disabled = false; } return; }
+    catch(x){ toast("No se pudo cancelar: " + errTxt(x).slice(0,70)); b.disabled = false; } return; }
   if(b.id==="emp-asignar"){ const tareas = $$("#emp-tareas .chip").filter(c=>c.getAttribute("aria-pressed")==="true").map(c=>c.dataset.empTarea), lote = $("#emp-lote").value, quien = $("#emp-quien-va").value, dia = $("#emp-dia").value || hoyISO;
     if(!tareas.length){ toast("Elija al menos una cosa para hacer"); return; } if(dia < hoyISO){ toast("Ese día ya pasó"); return; } if(!navigator.onLine){ toast("Sin señal: asígnela cuando vuelva la señal"); return; }
     b.disabled = true; const id = uuid();
     try{ await db("POST","visitas",null,{id, empresa_id:e.id, lote_id:lote, visitador:quien, fecha:dia, tareas, cliente_id:id}, "return=minimal"); await cargarOperaciones(); renderEmpresa(); toast(`Visita asignada a ${opNombre(quien)}`); }
-    catch(x){ toast(x.status===409 ? "Esa persona ya tiene una visita a ese lote ese día" : x.status===403 ? "No tiene permiso para asignar esa visita" : /visitas_tareas_check/.test(String(x.message||x)) ? "Para asignar «Enfermedades» falta correr schema_v29.sql en Supabase" : "No se pudo asignar: " + String(x.message||x).slice(0,70)); b.disabled = false; } return; }
+    catch(x){ toast(x.status===409 ? "Esa persona ya tiene una visita a ese lote ese día" : x.status===403 ? "No tiene permiso para asignar esa visita" : /visitas_tareas_check/.test(errTxt(x)) ? "Para asignar «Enfermedades» falta correr schema_v29.sql en Supabase" : "No se pudo asignar: " + errTxt(x).slice(0,70)); b.disabled = false; } return; }
 });
 
 // ===== v62 · MATERIAL (solo lectura): lo cargado en una visita o en un lote, con sus fotos, audios y videos. Lo abren el directivo, el productor y el administrador.
@@ -2743,7 +2744,7 @@ function patchLote(l, campos){                     // cambios del lote (datos, p
 async function vaciarPendLotes(){
   if(MODO!=="nube" || !sesion || !navigator.onLine) return;
   for(const [id, campos] of Object.entries(pendLotes)){
-    try{ await db("PATCH","lotes",{id:"eq."+id}, campos, "return=minimal"); delete pendLotes[id]; pendGuardar(); }catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendLotes[id]; pendGuardar(); toast("La nube rechazó un cambio del lote: " + e.message.slice(0,80)); } }
+    try{ await db("PATCH","lotes",{id:"eq."+id}, campos, "return=minimal"); delete pendLotes[id]; pendGuardar(); }catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendLotes[id]; pendGuardar(); toast("La nube rechazó un cambio del lote: " + errTxt(e).slice(0,80)); } }
   }
   renderSync();
 }
@@ -3052,7 +3053,7 @@ $("#nl-save").addEventListener("click", async ()=>{
     await cargarLotes(); lotIdx = Math.max(0, LOTES.findIndex(l=>l.uuid===fila.id)); renderAll();
     closeSheet(false); toast(`Lote "${nombre}" creado: ahora marque el punto y el borde`); setTimeout(()=>go("lote"), 350);
     $("#nl-nombre").value = ""; $("#nl-variedad").value = ""; $("#nl-ha").value = ""; $("#nl-siembra").value = "";
-  }catch(e){ toast("No se pudo crear el lote: " + (navigator.onLine ? e.message.slice(0,80) : "sin señal")); }
+  }catch(e){ toast("No se pudo crear el lote: " + (navigator.onLine ? errTxt(e).slice(0,80) : "sin señal")); }
   finally{ $("#nl-save").disabled = false; $("#nl-save").textContent = "Crear el lote"; }
 });
 // --- datos del lote (pantalla Lote) -> nube
@@ -3490,7 +3491,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "68 · 11 dic 2026";
+const APP_VERSION = "68.1 · 11 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3542,7 +3543,7 @@ async function vaciarPendAlertas(){
   if(MODO!=="nube" || !sesion || !navigator.onLine) return;
   for(const [id, campos] of Object.entries(pendAlertas)){
     try{ await db("PATCH","alertas",{id:"eq."+id}, campos, "return=minimal"); delete pendAlertas[id]; pendAGuardar(); }
-    catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendAlertas[id]; pendAGuardar(); toast("La nube rechazó la respuesta a una alerta: " + e.message.slice(0,80)); } }
+    catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendAlertas[id]; pendAGuardar(); toast("La nube rechazó la respuesta a una alerta: " + errTxt(e).slice(0,80)); } }
   }
   renderSync();
 }
@@ -3600,7 +3601,7 @@ async function vaciarPendTrans(){
   if(MODO!=="nube" || !sesion || !navigator.onLine) return;
   for(const [id, campos] of Object.entries(pendTrans)){
     try{ await db("PATCH","transcripciones",{id:"eq."+id}, campos, "return=minimal"); delete pendTrans[id]; pendTGuardar(); }
-    catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendTrans[id]; pendTGuardar(); toast("La nube rechazó la revisión de una nota: " + e.message.slice(0,80)); } }
+    catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendTrans[id]; pendTGuardar(); toast("La nube rechazó la revisión de una nota: " + errTxt(e).slice(0,80)); } }
   }
   renderSync();
 }
@@ -3631,9 +3632,9 @@ document.addEventListener("click", ev => {
     if(ver==="corregido"){ const box = card.querySelector("[data-rcorr]"); if(box.hidden){ box.hidden = false; toast("Elija la plaga y el estadio y vuelva a tocar Corregir"); return; } let pl_ = box.querySelector("[data-rcorr-pl]").value; const es_ = box.querySelector("[data-rcorr-est]").value; if(pl_==="__otra"){ pl_ = (box.querySelector("[data-rcorr-txt]").value || "").trim().toLowerCase().replace(/\s+/g, " ").slice(0, 60); if(!pl_){ toast("Escriba qué plaga es"); return; } } if(!pl_){ toast("Elija la plaga"); return; } campos.plaga_confirmada = pl_; campos.estadio_confirmado = es_ || null; }
     if(ver==="descartado"){ campos.plaga_confirmada = null; campos.estadio_confirmado = null; }
     Object.assign(r, campos);
-    if(MODO==="nube" && sesion){ db("PATCH","reconocimientos",{id:"eq."+id}, campos, "return=minimal").then(()=>toast(ver==="confirmado" ? "Confirmado: entra al conjunto de fotos etiquetadas" : ver==="corregido" ? "Corregido: entra al conjunto con su etiqueta" : "Descartado")).catch(e=>toast("No se pudo guardar: " + String(e.message||e).slice(0,60))); }
+    if(MODO==="nube" && sesion){ db("PATCH","reconocimientos",{id:"eq."+id}, campos, "return=minimal").then(()=>toast(ver==="confirmado" ? "Confirmado: entra al conjunto de fotos etiquetadas" : ver==="corregido" ? "Corregido: entra al conjunto con su etiqueta" : "Descartado")).catch(e=>toast("No se pudo guardar: " + errTxt(e).slice(0,60))); }
     cacheGuardar(); renderPanel(); renderLog(); return; }
-  const mr = ev.target.closest("[data-mrev]"); if(mr){ const id = mr.dataset.mrev, n = +mr.dataset.n; const m = (MONITOREOS||[]).find(x=>x.id===id); if(m){ m.nivel_agronomo = n; } if(MODO==="nube" && sesion && !String(id).startsWith("local-")){ db("PATCH","monitoreos",{id:"eq."+id},{nivel_agronomo:n, revisado_por:sesion.user.id, revisado_en:new Date().toISOString()},"return=minimal").then(()=>toast(`Nivel del agrónomo: ${NIVEL_TXT[n]}`)).catch(e=>toast("No se pudo guardar: " + String(e.message||e).slice(0,60))); } renderPanel(); return; }
+  const mr = ev.target.closest("[data-mrev]"); if(mr){ const id = mr.dataset.mrev, n = +mr.dataset.n; const m = (MONITOREOS||[]).find(x=>x.id===id); if(m){ m.nivel_agronomo = n; } if(MODO==="nube" && sesion && !String(id).startsWith("local-")){ db("PATCH","monitoreos",{id:"eq."+id},{nivel_agronomo:n, revisado_por:sesion.user.id, revisado_en:new Date().toISOString()},"return=minimal").then(()=>toast(`Nivel del agrónomo: ${NIVEL_TXT[n]}`)).catch(e=>toast("No se pudo guardar: " + errTxt(e).slice(0,60))); } renderPanel(); return; }
   const td = ev.target.closest("[data-tdesc]"); if(td){ marcarTranscripcion(td.dataset.tdesc, "descartada"); toast("Nota quitada de la lista"); return; }
   const flow = ev.target.closest("[data-flow]"); if(flow){ openFlow(flow.dataset.flow, flow); return; }
   const cancel = ev.target.closest("[data-cancel]"); if(cancel){ if(subDe) volverDeSub(null); else closeSheet(false); return; }
@@ -4212,7 +4213,7 @@ async function libInterpretar(conModelo){
     try{ if(conModelo && !razlResidente()){ $("#lib-interp").textContent = "Cargando el modelo del teléfono…"; try{ wkTerminar("razonador a pedido"); await ortLiberar(); }catch(e){} }
       const l = LOTES[lotIdx]; const rr = await razlInterpretar(libLines, {cultivo: nombreCultivo(l.cultivo), lote: l.nombre}, m=>{ $("#lib-interp").textContent = m; });
       if(rr.registros.length || rr.sin.length){ r = rr; libRazon = {modelo: rr.modelo, segundos: rr.segundos, origen:"llm"}; } }
-    catch(e){ libRazon = {error: String(e.message||e).slice(0,120)}; }
+    catch(e){ libRazon = {error: errTxt(e).slice(0,120)}; }
   }
   if(!r){ r = interpretLines(libLines); if(!(libRazon && libRazon.error)) libRazon = {origen:"reglas"}; }
   libProps = r.registros; libUnparsed = r.sin; libEdited = false; libPropsOrig = JSON.parse(JSON.stringify(libProps)); renderLibRows(); libShow("review");
@@ -4441,7 +4442,7 @@ function renderPlagasMas(){
   const mapa = e && e.mapa; $("#mp-kv").innerHTML = mapa ? kv([["Nivel hoy", NIVEL_TXT[e.nivel||0]], ["Nivel en 7 días", NIVEL_TXT[e.nivel_proy||mapa.nivel_proy||0]], ["Lote con presión media o más", `${Math.round((mapa.frac_hoy||0)*100)} % → ${Math.round((mapa.frac_proy||0)*100)} %`], ["Grados-día de la semana", `${mapa.gd_semana} (${mapa.generaciones_semana} generaciones)`], ["Calculado", e.local ? "en el teléfono (el motor lo afina con señal)" : `por el motor el ${fmtD(e.fecha)}`]]) : "";
   $$("#mp-vista button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.vista===mpVista)));
   if(!poly){ $("#mp-map").hidden = true; $("#mp-map-nota").textContent = "Marque el lote en el mapa (Lote) para ver los puntos y la presión."; }
-  else { $("#mp-map").hidden = false; $("#mp-map-nota").textContent = ""; try{ mpDibujar(poly, e, mapa); }catch(err){ $("#mp-map-nota").textContent = "No se pudo dibujar el mapa: " + String(err.message||err).slice(0,80); } }
+  else { $("#mp-map").hidden = false; $("#mp-map-nota").textContent = ""; try{ mpDibujar(poly, e, mapa); }catch(err){ $("#mp-map-nota").textContent = "No se pudo dibujar el mapa: " + errTxt(err).slice(0,80); } }
   const mons = plMonitoreosLote(l, mpPlaga); const porFecha = {}; mons.forEach(m=>{ (porFecha[m.fecha] = porFecha[m.fecha] || []).push(m); });
   $("#mp-lista").innerHTML = Object.keys(porFecha).sort().reverse().slice(0,10).map(f=>{ const ms = porFecha[f]; const mx = Math.max(...ms.map(m=>m.nivel_final!=null ? m.nivel_final : (m.nivel_motor||0))); const des = ms.filter(m=>m.acuerdo===false).length; return `<div class="log-item"><span class="d">${fmtD(f)}</span><span>${ms.length} punto${ms.length===1?"":"s"} · nivel ${NIVEL_TXT[mx]}${des ? ` · ${des} con desacuerdo productor/motor` : ""}${ms.some(m=>m.nivel_agronomo!=null) ? " · revisado por el agrónomo" : ""} <span class="lvl ${NIVEL_CLS[mx]}" style="margin-left:6px">${NIVEL_TXT[mx]}</span></span></div>`; }).join("") || `<p class="note">Sin recorridos guardados.</p>`;
 }
@@ -4964,7 +4965,7 @@ function renderRecetasHoy(){ const card = $("#hoy-receta"); if(!card) return; co
 document.addEventListener("click", e=>{ const b = e.target.closest("[data-rapl]"); if(!b) return; const r = (RECETAS||[]).find(x=>x.id===b.dataset.rapl); if(!r) return; const l = LOTES[lotIdx];
   (r.lineas||[]).forEach(x=>{ addLog("aplique", `${x.clase||"aplicación"}: ${x.nombre||"producto"}${x.dosis!=null ? ` · ${x.dosis} ${x.unidad||""}` : ""} · según receta firmada por ${r.firma||"el agrónomo"}`, hoyISO, undefined, {producto:x.nombre||"", dosis:x.dosis!=null ? String(x.dosis) : "", unidad:x.unidad||"", clase:x.clase||"otro", receta:r.id}); });
   r.estado = "aplicada"; r.aplicada_en = new Date().toISOString();
-  if(MODO==="nube" && sesion) db("PATCH","recetas",{id:"eq."+r.id},{estado:"aplicada", aplicada_en:r.aplicada_en, actualizado_en:r.aplicada_en},"return=minimal").catch(err=>toast("No se pudo marcar en la nube: " + String(err.message||err).slice(0,60)));
+  if(MODO==="nube" && sesion) db("PATCH","recetas",{id:"eq."+r.id},{estado:"aplicada", aplicada_en:r.aplicada_en, actualizado_en:r.aplicada_en},"return=minimal").catch(err=>toast("No se pudo marcar en la nube: " + errTxt(err).slice(0,60)));
   cacheGuardar(); renderRecetasHoy(); renderLog(); toast("Aplicación registrada en la bitácora con la receta"); });
 // --- panel del agrónomo: borradores, firma y lista de productos
 let recTab = "borradores", recForm = null;
@@ -5001,7 +5002,7 @@ function renderRecetasPanel(body){
 function recLeer(card, r){ const lineas = $$("[data-rl]", card).map((c,i)=>{ const x = {...((r.lineas||[])[i] || {})}; $$("[data-rk]", c).forEach(i2=>{ const k = i2.dataset.rk; x[k] = i2.value; }); const p = (PRODUCTOS||[]).find(q=>q.id===x.producto_id); if(p){ x.nombre = x.nombre || p.nombre_comercial; x.ingrediente = p.ingrediente_activo; x.clase = p.clase; x.dosis_min = p.dosis_min; x.dosis_max = p.dosis_max; x.unidad = x.unidad || p.unidad; x.intervalo_seguridad_d = p.intervalo_seguridad_d; x.reentrada_h = p.reentrada_h; } x.dosis = x.dosis==="" ? null : +String(x.dosis).replace(",","."); x.agua_l_ha = x.agua_l_ha==="" ? null : +x.agua_l_ha; return x; });
   const g = k => { const el = card.querySelector(`[data-rk="${k}"]:not([data-rl] [data-rk])`); return el ? el.value : ""; }; const fecha = card.querySelector('[data-rk="ventana_fecha"]').value, hora = card.querySelector('[data-rk="ventana_hora"]').value;
   return {lineas, ventana: fecha ? {...(r.ventana||{}), fecha, mejor_hora: hora||null} : (r.ventana||null), condiciones: card.querySelector('[data-rk="condiciones"]').value, firma: card.querySelector('[data-rk="firma"]').value.trim()}; }
-async function recPatch(r, campos){ Object.assign(r, campos); if(MODO==="nube" && sesion){ try{ await db("PATCH","recetas",{id:"eq."+r.id}, {...campos, actualizado_en:new Date().toISOString()}, "return=minimal"); }catch(e){ toast("No se pudo guardar: " + String(e.message||e).slice(0,80)); return false; } } cacheGuardar(); return true; }
+async function recPatch(r, campos){ Object.assign(r, campos); if(MODO==="nube" && sesion){ try{ await db("PATCH","recetas",{id:"eq."+r.id}, {...campos, actualizado_en:new Date().toISOString()}, "return=minimal"); }catch(e){ toast("No se pudo guardar: " + errTxt(e).slice(0,80)); return false; } } cacheGuardar(); return true; }
 document.addEventListener("click", async e=>{
   const t = e.target.closest("[data-rtab]"); if(t){ recTab = t.dataset.rtab; renderPanel(); return; }
   const f = e.target.closest("[data-rfirma]"); if(f){ const card = f.closest("[data-rec]"); const r = (RECETAS||[]).find(x=>x.id===f.dataset.rfirma); if(!r) return; const d = recLeer(card, r);
@@ -5014,10 +5015,10 @@ document.addEventListener("click", async e=>{
   const add = e.target.closest("[data-rladd]"); if(add){ const r = (RECETAS||[]).find(x=>x.id===add.dataset.rladd); if(!r) return; const card = add.closest("[data-rec]"); Object.assign(r, recLeer(card, r)); r.lineas = (r.lineas||[]).concat([{nombre:"", dosis:null, unidad:"L/ha"}]); renderPanel(); return; }
   const rm = e.target.closest("[data-rlrm]"); if(rm){ const card = rm.closest("[data-rec]"); const r = (RECETAS||[]).find(x=>x.id===card.dataset.rec); if(!r) return; const d = recLeer(card, r); d.lineas.splice(+rm.dataset.rlrm, 1); Object.assign(r, d); renderPanel(); return; }
   const nv = e.target.closest("#rc-nuevo"); if(nv){ const l = LOTES[lotIdx]; if(l.sin || !l.nube){ toast("Elija un lote de la nube"); return; } const fila = {lote_id:l.uuid||l.id, productor:l.fila ? l.fila.propietario : null, agronomo: sesion && sesion.user ? sesion.user.id : null, fecha:hoyISO, estado:"borrador", plaga:null, nivel:null, motivo:"Borrador creado por el agrónomo en la app.", ventana:null, lineas:[], condiciones:CONDICIONES_TXT, origen:"app", version:"1.0"};
-    try{ const r = await db("POST","recetas",null,fila,"return=representation"); RECETAS.unshift(r[0]); cacheGuardar(); renderPanel(); }catch(err){ toast("No se pudo crear: " + String(err.message||err).slice(0,80)); } return; }
+    try{ const r = await db("POST","recetas",null,fila,"return=representation"); RECETAS.unshift(r[0]); cacheGuardar(); renderPanel(); }catch(err){ toast("No se pudo crear: " + errTxt(err).slice(0,80)); } return; }
   const pg = e.target.closest("#pr-guardar"); if(pg){ const v = id => ($("#"+id)||{}).value || ""; if(!v("pr-nombre").trim()){ toast("Escriba el nombre comercial"); return; }
     const fila = {cultivo: v("pr-cultivo")||null, plaga: v("pr-plaga")||null, nombre_comercial: v("pr-nombre").trim(), ingrediente_activo: v("pr-ia").trim()||null, clase: v("pr-clase"), dosis_min: v("pr-dmin") ? +v("pr-dmin").replace(",",".") : null, dosis_max: v("pr-dmax") ? +v("pr-dmax").replace(",",".") : null, unidad: v("pr-unidad"), intervalo_seguridad_d: v("pr-int") ? +v("pr-int") : null, reentrada_h: v("pr-reent") ? +v("pr-reent") : null, registro: v("pr-reg").trim()||null, notas: v("pr-notas").trim()||null, activo:true, creado_por: sesion && sesion.user ? sesion.user.id : null};
-    try{ const r = await db("POST","productos_curados",null,fila,"return=representation"); PRODUCTOS.push(r[0]); cacheGuardar(); toast("Producto guardado en la lista curada"); renderPanel(); }catch(err){ toast("No se pudo guardar: " + String(err.message||err).slice(0,80)); } return; }
+    try{ const r = await db("POST","productos_curados",null,fila,"return=representation"); PRODUCTOS.push(r[0]); cacheGuardar(); toast("Producto guardado en la lista curada"); renderPanel(); }catch(err){ toast("No se pudo guardar: " + errTxt(err).slice(0,80)); } return; }
   const pb = e.target.closest("[data-pbaja]"); if(pb){ const p = (PRODUCTOS||[]).find(x=>x.id===pb.dataset.pbaja); if(!p) return; p.activo = false; if(MODO==="nube" && sesion) db("PATCH","productos_curados",{id:"eq."+p.id},{activo:false},"return=minimal").catch(()=>{}); cacheGuardar(); renderPanel(); return; }
 });
 const CONDICIONES_TXT = "Aplicar con viento suave (3–15 km/h), sin lluvia en las 6 h siguientes, fuera del mediodía si hace calor. Equipo de protección completo; respetar el intervalo de seguridad a cosecha y el plazo de reentrada de la etiqueta; calibrar el equipo y usar el volumen de agua indicado; no mezclar sin compatibilidad conocida.";
@@ -5294,7 +5295,7 @@ async function vozlAsegurar(){ if(vozl.estado==="listo" && vozl.pipe) return tru
 async function blobAFloat32(blob, ms){
   const ab = await blob.arrayBuffer(); const AC = window.AudioContext || window.webkitAudioContext; let ac;
   try{ ac = new AC({sampleRate:16000}); }catch(e){ ac = new AC(); }
-  const buf = await Promise.race([new Promise((ok, no)=>{ try{ const r = ac.decodeAudioData(ab, ok, no); if(r && r.then) r.then(ok, no); }catch(e){ no(e); } }),
+  const buf = await Promise.race([new Promise((ok, no0)=>{ const no = e => no0(e || new Error("el teléfono no pudo leer el audio de este archivo")); try{ const r = ac.decodeAudioData(ab, ok, no); if(r && r.then) r.then(ok, no); }catch(e){ no(e); } })   /* v68.1: Safari rechaza con null */,
                                   new Promise((_, no)=>setTimeout(()=>{ try{ ac.close(); }catch(e){} no(new Error("no pude separar el audio de este archivo (formato)")); }, ms || 30000))]);   // v46: antes podía quedarse en "Preparando el audio…" para siempre
   let data = buf.getChannelData(0);
   if(buf.numberOfChannels > 1){ const n = buf.length, out = new Float32Array(n); for(let c=0;c<buf.numberOfChannels;c++){ const d = buf.getChannelData(c); for(let i=0;i<n;i++) out[i] += d[i]/buf.numberOfChannels; } data = out; }
@@ -5334,7 +5335,7 @@ async function vozlEntender(blob, dur){
     $("#lib-fuente-sum").textContent = "Escuchar la nota"; $("#lib-img2").hidden = true; const au = $("#lib-audio"); au.hidden = false; au.src = URL.createObjectURL(blob);
     $("#lib-leido-eyebrow").textContent = "Lo que oí (en el teléfono)"; $("#lib-leido-ayuda").textContent = "Transcripción hecha en este teléfono, sin internet. Corrija cualquier palabra mal oída antes de interpretar.";
     renderLibLines(); libShow("trans");
-  }catch(e){ avisar("No se pudo entender en el teléfono (" + String(e.message||e).slice(0,80) + "): guárdela y el motor la transcribe con señal."); $("#voz-save").disabled = false; $("#voz-rec").disabled = false; }
+  }catch(e){ avisar("No se pudo entender en el teléfono (" + errTxt(e).slice(0,80) + "): guárdela y el motor la transcribe con señal."); $("#voz-save").disabled = false; $("#voz-rec").disabled = false; }
 }
 function vozlGuardarNota(){            // al "Guardar" de la revisión: los registros ya entraron; ahora la nota de voz con lo que el teléfono entendió (el motor la confirma después)
   if(!vozlPend) return; const v = vozlPend; vozlPend = null;
@@ -5392,7 +5393,7 @@ async function guardarMapaLote(){
   let ok = 0, fallo = 0; try{ const cache = await caches.open(MAPA_CACHE);
     for(let i=0;i<urls.length;i+=8){ await Promise.all(urls.slice(i,i+8).map(async u=>{ try{ const r = await fetch(u, {mode:"no-cors"}); await cache.put(u, r); ok++; }catch(e){ fallo++; } })); mapaProg = `${Math.min(i+8, urls.length)}/${urls.length}`; renderSinSenal(); }
     const all = (()=>{ try{ return JSON.parse(localStorage.getItem(MAPA_KEY)) || {}; }catch(e){ return {}; } })(); all[LOTES[lotIdx].id] = {guardado:true, tiles:ok, fecha: hoyISO}; try{ localStorage.setItem(MAPA_KEY, JSON.stringify(all)); }catch(e){}
-  }catch(e){ toast("No se pudo guardar el mapa: " + String(e.message||e).slice(0,60)); }
+  }catch(e){ toast("No se pudo guardar el mapa: " + errTxt(e).slice(0,60)); }
   mapaGuardando = false; renderSinSenal(); if(ok) toast(`Mapa guardado: ${ok} baldosas${fallo ? ` (${fallo} fallaron)` : ""}`);
 }
 $("#ss-mapa-guardar").addEventListener("click", guardarMapaLote);
@@ -5609,7 +5610,7 @@ async function razlProbar(){                                 // v32.1: "Probar":
   const el = $("#ss-razon-prueba"); el.hidden = false; el.textContent = "Probando el modelo…";
   try{ const t0 = Date.now(); const r = await razlGenerar([{role:"user", content:"Responde solo con una palabra: hola"}], 8, m=>{ el.textContent = m; });
     el.textContent = `Funciona: respondió «${r.slice(0,40)}» en ${Math.round((Date.now()-t0)/1000)} s (${razl.motor}/${razl.dtype||"?"}). Ya puede usarlo sin señal.`; }
-  catch(e){ el.textContent = "No funcionó: " + String(e.message||e).slice(0,200); }
+  catch(e){ el.textContent = "No funcionó: " + errTxt(e).slice(0,200); }
   renderSinSenal();
 }
 function razlDiagTexto(){ const c = razlConf(); const e = window.__espacio; let inst = "?"; try{ inst = (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "instalada" : "navegador"; }catch(x){}
@@ -5878,7 +5879,7 @@ $("#ss-razon-probar").addEventListener("click", razlProbar);
 $("#ss-razon-diag").addEventListener("click", async ()=>{ const t = razlDiagTexto(); try{ await navigator.clipboard.writeText(t); toast("Diagnóstico copiado: péguelo en el chat"); }catch(e){ prompt("Copie este diagnóstico:", t); } });
 $$("#ss-razon-btns button[data-razl]").forEach(b=>b.addEventListener("click", ()=>razlCargar(b.dataset.razl)));
 window.__engramRazl = {hechos: razlHechos, compuerta: razlCompuerta, sinProductos: razlSinProductos, json: razlJSON};   // para depurar en el teléfono (consola)
-window.__engramMotor = {rig: {posible: rigPosible, est: rigEst, guardar: rigGuardar, hechos: rigHechos, porque: rigPorque, vivo: rigVivo, olvidarLatido: ()=>{ rigLatidoT = 0; }, tiempos: (a, b, c)=>{ RIG_ESPERA_TOMA = a; RIG_ESPERA_RESP = b; RIG_PASO = c; }}, sinProductos: razlSinProductos, audioPorReproduccion, motor: vozlMotor, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx], diagGuardado, descargarMotor: razlDescargarMotor, cargar: razlCargar, bajar: razlBajar, vozAsegurar: vozlAsegurar, fotosAsegurar: fotolAsegurar, libretaAsegurar: ocrlAsegurar, rpc: wkRpc, hilos: ()=>({creados: wkCreados, reusos: wkReusos, vivo: !!wk}), conRespaldo: fotolConRespaldo, veredicto: veredictoHTML, errorFoto: fotolErrorTxt};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
+window.__engramMotor = {errTxt, rig: {posible: rigPosible, est: rigEst, guardar: rigGuardar, hechos: rigHechos, porque: rigPorque, vivo: rigVivo, olvidarLatido: ()=>{ rigLatidoT = 0; }, tiempos: (a, b, c)=>{ RIG_ESPERA_TOMA = a; RIG_ESPERA_RESP = b; RIG_PASO = c; }}, sinProductos: razlSinProductos, audioPorReproduccion, motor: vozlMotor, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx], diagGuardado, descargarMotor: razlDescargarMotor, cargar: razlCargar, bajar: razlBajar, vozAsegurar: vozlAsegurar, fotosAsegurar: fotolAsegurar, libretaAsegurar: ocrlAsegurar, rpc: wkRpc, hilos: ()=>({creados: wkCreados, reusos: wkReusos, vivo: !!wk}), conRespaldo: fotolConRespaldo, veredicto: veredictoHTML, errorFoto: fotolErrorTxt};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
 $("#ss-razon-quitar").addEventListener("click", async ()=>{ razlGuardarConf({}); const eng = razl.engine; razl = {estado:"no", progreso:0, pipe:null, engine:null, modelo:null, motor:null, error:null, archivo:"", ocupado:false, ultimo:null}; renderSinSenal(); renderRazonHoy();
   try{ if(eng && eng.unload) await eng.unload(); }catch(e){}
   try{ const lib = window.__webllm || (navigator.onLine ? await webllmLib() : null); if(lib && lib.deleteModelAllInfoInCache){ for(const k of Object.keys(RAZL_MODELOS)){ try{ await lib.deleteModelAllInfoInCache(RAZL_MODELOS[k].mlc); }catch(e){} } } }catch(e){}   // v38: pesos de WebLLM fuera de la caché
@@ -5971,7 +5972,7 @@ async function vozlEnVideoReproduciendo(f){                      // v48: a pedid
   try{ const audio = await audioPorReproduccion(f, m=>{ box.textContent = m; }); let mx = 0; for(let i=0;i<audio.length;i+=5) mx = Math.max(mx, Math.abs(audio[i]));
     if(audio.length < 16000 || mx < 0.003){ box.textContent = "No se oyó sonido en el video (¿tiene audio? ¿el teléfono está en silencio?). Con señal el motor lo intenta igual; si dijo algo importante, grábelo como nota de voz."; return; }
     const r = await vozlTranscribir(audio, m=>{ box.textContent = m; }); vozlVideoListo(box, r); }
-  catch(e){ const msg = String(e.message||e).slice(0,70); vidVoz = {fallo: msg, lineas: []}; box.textContent = `No pude escuchar el video (${msg}). Con señal el motor lo escucha y le propone los registros; o grabe lo mismo como nota de voz.`; }
+  catch(e){ const msg = errTxt(e).slice(0,70); vidVoz = {fallo: msg, lineas: []}; box.textContent = `No pude escuchar el video (${msg}). Con señal el motor lo escucha y le propone los registros; o grabe lo mismo como nota de voz.`; }
 }
 async function vozlEnVideo(f){
   vidVoz = null; const box = $("#vid-voz"); if(!box) return; box.hidden = true; if(!f || !vozlDisponible()) return;
@@ -5979,7 +5980,7 @@ async function vozlEnVideo(f){
   const vigilante = setTimeout(()=>{ if(vidFile===f && !vidVoz){ diagAnotar(vozl.diag, `video: vigilante a los 120 s en «${etapa}»`); vozlVideoFallo(box, f, `se trabó en «${etapa}»`); } }, 120000);   // v50: nunca más "para siempre"
   try{ anotar("cargando el modelo de voz"); if(!(await vozlAsegurar())){ clearTimeout(vigilante); vidVoz = {fallo: "modelo de voz no disponible", lineas: []}; box.textContent = `El modelo de voz no está listo en este teléfono (${String(vozl.error||"no descargado").slice(0,80)}): ${navigator.onLine ? "al guardar, el motor escucha el video y le propone los registros en Recorrer." : "con señal, el motor escucha el video."}`; return; }
     const r = await vozlTranscribir(f, m=>{ box.textContent = m; anotar(m.replace(/….*$/, "")); }, {msDecodificar: 12000, maxSegHiloPrincipal: 40}); clearTimeout(vigilante); if(vidFile!==f) return; vozlVideoListo(box, r); anotar(`listo (${r.segundos} s)`); }
-  catch(e){ clearTimeout(vigilante); const msg = String(e.message||e).slice(0,90); anotar(`falló: ${msg}`); vozlVideoFallo(box, f, msg); }
+  catch(e){ clearTimeout(vigilante); const msg = errTxt(e).slice(0,90); anotar(`falló: ${msg}`); vozlVideoFallo(box, f, msg); }
 }
 function vozlVideoFallo(box, f, msg){                              // v50: el aviso y el botón de escuchar reproduciendo, en un solo lugar
   if(!vidVoz || !vidVoz.lineas || !vidVoz.lineas.length) vidVoz = {fallo: msg, lineas: []};
@@ -6326,7 +6327,7 @@ async function leAnalizar(f){
     else { const cal = agujaCal(s.id); cal.unidad = s.unidad || "cb"; r = await agujaLeer(f, cal); r.cal = {v0:cal.v0, vmax:cal.vmax, a0:cal.a0, a1:cal.a1, sentido:cal.sentido, manual: !!cal.escalaManual}; if(r.valor!=null){ usar = `Usar ${r.valor}`; if(r.confianza >= .4 && !$("#le-valor").value){ $("#le-valor").value = String(r.valor); } } }
     leTel = r; visTarjeta(box, r, usar);
     if(s.tipo === "tensiometro" && !s.digital) box.insertAdjacentHTML("beforeend", `<div class="row" style="gap:8px;flex-wrap:wrap"><button class="inline-link" data-aguja="punta">Marcar la punta de la aguja</button><button class="inline-link" data-aguja="escala">Marcar el 0 y el máximo</button><button class="inline-link" data-aguja="centro">Marcar el centro</button><button class="inline-link" data-aguja="reiniciar">Escala de fábrica</button></div><p class="small muted" id="le-aguja-ayuda"></p>`);
-  }catch(e){ box.innerHTML = `<p class="small muted">No se pudo leer en el teléfono (${esc(String(e.message||e).slice(0,90))}); el motor la lee con señal.</p>`; }
+  }catch(e){ box.innerHTML = `<p class="small muted">No se pudo leer en el teléfono (${esc(errTxt(e).slice(0,90))}); el motor la lee con señal.</p>`; }
 }
 let agujaModo = null, agujaPuntos = [];
 function leMostrarValor(v, a){                                // v46: el valor marcado a mano se ve en la tarjeta, en el campo y en el botón "Usar"
@@ -6357,7 +6358,7 @@ async function poAnalizar(f){
         const pf = (res||[]).find(x=>x.label===et[0]); r.es_flor = pf ? +pf.score.toFixed(2) : null; if(r.es_flor != null && r.es_flor < 0.35 && !r.abejorro && !/confirmó/.test(r.nota||"")){ r.nota = `No parece una flor (el modelo de fotos ve ${(res||[]).sort((a_,b_)=>b_.score-a_.score)[0].label.replace(/^a /,"")}, ${Math.round(r.es_flor*100)} % de flor). ` + r.nota; r.pct = null; } }catch(e){} }
     poTel = r; visTarjeta(box, r, r.pct!=null ? `Usar ${r.flores} flores · ${r.con_marca} con marca` : null);
     if(r.pct!=null && r.flores >= 1){ $("#po-flores").value = String(r.flores); $("#po-marca").value = String(r.con_marca); $("#po-flores").dispatchEvent(new Event("input")); $("#po-marca").dispatchEvent(new Event("input")); toast(`Conteo tomado de la foto: ${r.flores} flores, ${r.con_marca} con marca. Corríjalo si no coincide.`); }
-  }catch(e){ box.innerHTML = `<p class="small muted">No se pudo mirar en el teléfono (${esc(String(e.message||e).slice(0,80))}).</p>`; }
+  }catch(e){ box.innerHTML = `<p class="small muted">No se pudo mirar en el teléfono (${esc(errTxt(e).slice(0,80))}).</p>`; }
 }
 $("#po-foto-reco").addEventListener("click", e=>{ const u = e.target.closest("[data-usar]"); if(u && poTel && poTel.pct!=null){ $("#po-flores").value = String(poTel.flores); $("#po-marca").value = String(poTel.con_marca); $("#po-flores").dispatchEvent(new Event("input")); $("#po-marca").dispatchEvent(new Event("input")); toast("Conteo tomado de la foto: revíselo"); } });
 async function plAnalizarTrampa(f){
@@ -6365,7 +6366,7 @@ async function plAnalizarTrampa(f){
   const keys = $$("#pl-medidas input[data-plk]").map(i=>i.dataset.plk); const kTrampa = keys.find(k=>/trampa/i.test(k) || /trampa/i.test(plMedTxt(k))); if(!kTrampa) return;
   box.hidden = false; box.innerHTML = `<p class="small muted">Contando la trampa en el teléfono…</p>`;
   try{ const r = await trampaContar(f); plTelTrampa = {...r, medida: kTrampa}; delete plTelTrampa.dataURL; visTarjeta(box, r, r.conteo!=null ? `Usar ${r.conteo} en «${plMedTxt(kTrampa)}»` : null); }
-  catch(e){ box.innerHTML = `<p class="small muted">No se pudo contar en el teléfono (${esc(String(e.message||e).slice(0,80))}).</p>`; }
+  catch(e){ box.innerHTML = `<p class="small muted">No se pudo contar en el teléfono (${esc(errTxt(e).slice(0,80))}).</p>`; }
 }
 $("#pl-foto-trampa").addEventListener("click", e=>{ const u = e.target.closest("[data-usar]"); if(u && plTelTrampa && plTelTrampa.conteo!=null){ const inp = $(`#pl-medidas input[data-plk="${plTelTrampa.medida}"]`); if(inp){ inp.value = String(plTelTrampa.conteo); inp.dispatchEvent(new Event("input")); toast("Conteo de la trampa tomado de la foto: revíselo"); } } });
 window.__engramVision = {trampaContar, agujaLeer, floresEstimar, dilatar, erosionar, valorDeAngulo, anguloHorario, anguloDeValor, agujaCentro, agujaCubo, agujaDial, agujaRadioCara, umbralTinta, cadenaMarcas, valorEnEscala, veredictoHTML, AGUJA_DEF};
@@ -6427,7 +6428,7 @@ function clasifTxt(r){ return `Clasificador propio ${r.version}: ${r.nombre} ${M
 async function clasifAnexar(reco, fuente, box){           // al lado de la sospecha del modelo general: lo que dice el clasificador propio (si hay)
   if(!reco || !clasifDisponible()) return reco;
   try{ const r = await clasifPredecir(fuente); reco.propio = {plaga: r.plaga, confianza: r.confianza, top: r.top, version: r.version, segundos: r.segundos}; if(box) box.textContent += " " + clasifTxt(r); }
-  catch(e){ if(box) box.textContent += ` (clasificador propio: ${String(e.message||e).slice(0,60)})`; }
+  catch(e){ if(box) box.textContent += ` (clasificador propio: ${errTxt(e).slice(0,60)})`; }
   return reco;
 }
 // v48: un clasificador propio más, con el mismo mecanismo (cerebro.fotos.<nombre> trae url/etiquetas/entrada; la app lo baja con señal y lo corre sin señal)
