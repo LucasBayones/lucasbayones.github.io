@@ -380,7 +380,7 @@ main,.screen>*,.card>*,.kpi>*,.hoja>*,.hoja .card>*{min-width:0}          /* nin
 .kpi .q{font-size:12px;color:var(--muted);line-height:1.3}
 .kpi .e{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .kpi.bajo{--acento:var(--ok)} .kpi.medio{--acento:var(--warn)} .kpi.alto{--acento:var(--bad)} .kpi.sin{--acento:var(--muted)} .kpi.ocre{--acento:var(--ocre)} .kpi.azul{--acento:var(--blue)}
-/* Pregúntele al teléfono: la tarjeta fuerte de Inicio */
+/* Pregúntale a EG Agro: la tarjeta fuerte de Inicio */
 #hoy-razon{background:linear-gradient(135deg,var(--cab-osc),var(--cab));color:#fff;border:0}
 #hoy-razon .eyebrow,#hoy-razon .muted,#hoy-razon .note,#hoy-razon .small{color:rgba(255,255,255,.78)}
 #hoy-razon #rz-q{font:inherit;padding:12px 14px;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:15px}
@@ -714,6 +714,24 @@ a.opv-btn{line-height:32px}
 .prep-fila .e{flex:none;max-width:46%;text-align:right;font-variant-numeric:tabular-nums} .prep-fila .e.ok{color:var(--ok);font-weight:600} .prep-fila .e.mal{color:var(--warn)}
 #ss-avanzado{border-top:1px solid var(--line);margin-top:14px;padding-top:10px} #ss-avanzado > summary{margin-bottom:6px}
 @media (prefers-reduced-motion: reduce){ .dial-arco .valor{transition:none} }
+
+/* v66.1 · Pregúntale a EG Agro: un solo campo */
+#hoy-razon{gap:8px;padding:10px}
+.rz-caja{display:flex;align-items:center;gap:6px;border:1px solid var(--card-borde,var(--line));border-radius:999px;background:var(--surface-2);padding:4px 4px 4px 14px}
+.rz-chispa{color:var(--accent);font-size:15px;flex:none}
+#hoy-razon .rz-caja #rz-q{flex:1 1 0;width:0;min-width:0;border:0;background:transparent;padding:10px 2px;font:inherit;font-size:16px;color:var(--fg);outline:none;border-radius:0}
+.rz-ir{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink,#fff);font-size:19px;font-weight:700;line-height:1}
+.rz-ir:disabled{opacity:.45}
+#hoy-razon #rz-a{padding:12px 14px} #hoy-razon #rz-estado{margin:0 8px 2px}
+
+/* v67 */
+.lot-des{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--lote-borde,var(--line));background:var(--lote-bg,var(--surface-2));color:var(--lote-fg,var(--fg));border-radius:14px;padding:4px 10px}
+.lot-des-n{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.lot-des select{flex:1 1 auto;min-width:0;width:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:16px;padding:8px 0;outline:none;text-overflow:ellipsis}
+.lot-des select option{color:#111;background:#fff}
+#vi-tipo .chip[data-auto][aria-pressed="false"]{display:none}
+.tiles .tile.ancha{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:78px;gap:14px;padding:12px 18px}
+.tiles .tile.ancha .ic svg{width:38px;height:38px}
 </style>
 </head>
 <body>
@@ -757,12 +775,10 @@ a.opv-btn{line-height:32px}
     <div class="chips-sem" id="hoy-sem"></div>
   </div>
   <div class="card" id="hoy-razon" hidden>
-    <div class="row between"><span class="eyebrow">Pregúntele al teléfono</span><span class="tag-lite">sin señal también</span></div>
-    <p class="small muted" id="rz-estado"></p>
-    <div class="row" style="gap:8px;flex-wrap:nowrap"><input id="rz-q" type="text" placeholder="¿Cuándo me conviene regar?" style="flex:1;min-width:0" disabled><button class="btn acc" id="rz-ask" disabled>Preguntar</button></div>
-    <div class="chips mini" id="rz-sug"><button class="chip">¿Qué tengo que revisar hoy?</button><button class="chip">¿Cómo van las plagas?</button><button class="chip">¿Puedo aplicar esta semana?</button><button class="chip">¿Qué registré últimamente?</button></div>
+    <div class="rz-caja"><span class="rz-chispa" aria-hidden="true">✦</span><input id="rz-q" type="text" enterkeyhint="send" autocomplete="off" placeholder="Pregúntale a EG Agro" aria-label="Pregúntale a EG Agro"><button class="rz-ir" id="rz-ask" aria-label="Preguntar">↑</button></div>
     <div id="rz-a" hidden></div>
-    <p class="note">Un modelo chico que vive en su teléfono, solo con los datos de su lote; cada número se verifica y nunca sugiere productos ni dosis. Con señal, el motor y su agrónomo son los que mandan.</p>
+    <p class="small muted" id="rz-estado" hidden></p>
+    <p class="small muted" id="rz-aviso" hidden></p>
   </div>
   <div class="card" id="hoy-receta" hidden>
     <div id="hoy-receta-body"></div>
@@ -812,8 +828,9 @@ a.opv-btn{line-height:32px}
       <button class="tile ambar" data-flow="polin" id="opt-polin"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path id="petalo" d="M12 9.6C9.8 8 9.8 4.2 12 2.4c2.2 1.8 2.2 5.600 0 7.200z"/><use href="#petalo" transform="rotate(72 12 12)"/><use href="#petalo" transform="rotate(144 12 12)"/><use href="#petalo" transform="rotate(216 12 12)"/><use href="#petalo" transform="rotate(288 12 12)"/></svg></span><b>Polinización</b><small>flores con marca · por sector</small></button>
       <button class="tile azul" data-flow="regue"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><b>Riego</b><small>horas · método</small></button>
       <button class="tile" data-flow="aplique"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8v4l3 3v11H5V10l3-3z"/><path d="M9 14h6"/></svg></span><b>Aplicación</b><small>foto de la etiqueta</small></button>
-      <button class="tile ocre" data-flow="lectura"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="1.8"/><path d="M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M5.8 3.8a8.8 8.8 0 0 0 0 12.4M18.2 3.8a8.8 8.8 0 0 1 0 12.4M12 11.8V21"/></svg></span><b>Sensores</b><small>tensiómetro · trampa · sonda</small></button>
-      <button class="tile" data-flow="vi"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C7 12 4 9 4 4c5 0 8 3 8 8zM12 12c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg></span><b>Cultivo</b><small>enfermedad · daño · etapa</small></button>
+      <button class="tile ocre" data-flow="lectura"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="1.8"/><path d="M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M5.8 3.8a8.8 8.8 0 0 0 0 12.4M18.2 3.8a8.8 8.8 0 0 1 0 12.4M12 11.8V21"/></svg></span><b>Sensores</b><small>tensiómetro · sonda · báscula</small></button>
+      <button class="tile" data-flow="vi"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C7 12 4 9 4 4c5 0 8 3 8 8zM12 12c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg></span><b>Cultivo</b><small>enfermedad · plaga · daño</small></button>
+      <button class="tile ancha" data-flow="feno" id="opt-feno"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5zM12 14c0-2.5-1.8-4-4.5-4 0 2.5 1.8 4 4.5 4z"/><path d="M5 21h14"/></svg></span><b>Fenología</b><small>qué etapa empezó · fecha · nave y surco</small></button>
     </div>
     <div class="lastreg" id="lastreg" style="margin-top:4px"></div>
   </div>
@@ -1070,6 +1087,8 @@ a.opv-btn{line-height:32px}
     <div class="prep-lista" id="pp-lista"></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><button class="btn acc" id="pp-btn" hidden></button><button class="btn sec" id="pp-pausa" hidden>Pausar</button><button class="btn sec" id="pp-quitar" hidden>Quitar los modelos</button><button class="inline-link" id="pp-diag">Copiar diagnóstico</button></div>
     <p class="note">La app baja sola, una sola vez, lo que este teléfono necesita para trabajar sin señal: entender las notas de voz, dar una primera sospecha con la foto o el video de una plaga, leer la página de la libreta y responder preguntas con los datos del lote. Con Wi‑Fi no pregunta; con datos móviles, o donde el teléfono no dice qué red usa (iPhone), pide un toque. En iPhone hay que abrir la app desde su icono en la pantalla de inicio: en Safari, y más en una ventana privada, lo bajado no queda guardado. El modelo de razonamiento es uno solo, el de Engram (afinado con datos sintéticos: ninguna nota real de productor); corre en iPhone 15 Pro o más nuevo con iOS 26 y en Android con procesador gráfico compatible. Donde no corre, lo demás funciona igual. Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota y cada foto, y su agrónomo confirma. PRELIMINAR.</p>
+    <label class="row" style="gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="ss-rig" checked> <span class="small" style="font-weight:600">Con señal, que responda el RIG</span></label>
+    <p class="note" id="ss-rig-nota">Lo que escribe en «Pregúntale a EG Agro» y los datos de ese lote van al RIG de EG Agro, que usa un servicio externo de modelos de lenguaje para redactar la respuesta con más contexto. Sin señal, o si lo apaga acá, responde el teléfono. En los dos casos: nunca productos ni dosis.</p>
     <details id="ss-avanzado" hidden><summary>Avanzado · modelo por modelo (solo el equipo)</summary>
     <p class="small" id="ss-caidas" hidden style="color:var(--warn)"></p>
     <p class="small" id="ss-gpu-ios" hidden><button class="inline-link" id="ss-gpu-ios-btn"></button></p>
@@ -1107,7 +1126,7 @@ a.opv-btn{line-height:32px}
     <p class="small" id="ss-razon-prueba" hidden></p>
     <p class="note">Descárguelo desde la app instalada en la pantalla de inicio (no desde el navegador: son memorias separadas). Corre en el procesador gráfico del teléfono (WebGPU, con el motor WebLLM, que sube los pesos por tandas): iPhone 15 Pro o más nuevo con iOS 26, Android con Chrome al día y procesador gráfico compatible, y computadoras con Chrome. Sin procesador gráfico no hay razonador en el teléfono (el camino por WASM pide demasiada memoria y suele cerrar la app): las notas se entienden por reglas, sin señal, y el motor las entiende con señal. Si el sistema cierra la app mientras carga, la app lo recuerda y no vuelve a intentarlo sola. Después de descargar, toque <b>Probar</b>: si responde, ya funciona sin señal.</p>
     <p class="note" id="ss-razon-propio-nota" hidden>El <b>modelo propio de Engram</b> es el mismo Qwen2.5 1.5B, afinado en el RIG para las tres cosas que hace aquí (entender notas, responder con los datos del lote, resumir recorridos), con datos sintéticos: ninguna nota real de productor. Pesa lo mismo y corre igual; cambia lo que sabe hacer.</p>
-    <p class="note">Un modelo de lenguaje chico que vive en el teléfono: entiende las notas de voz y de libreta en registros (mejor que las reglas), resume el recorrido de plagas y responde preguntas sobre el lote con lo que la app tiene guardado (Hoy → "Pregúntele al teléfono"). Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota con el modelo grande y mide el acuerdo: así se sabe cuánto confiar en el teléfono. PRELIMINAR.</p>
+    <p class="note">Un modelo de lenguaje chico que vive en el teléfono: entiende las notas de voz y de libreta en registros (mejor que las reglas), resume el recorrido de plagas y responde preguntas sobre el lote con lo que la app tiene guardado (Hoy → "Pregúntale a EG Agro"). Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota con el modelo grande y mide el acuerdo: así se sabe cuánto confiar en el teléfono. PRELIMINAR.</p>
     </details>
     <h3 class="small" style="margin-top:6px">Mapa del lote para el campo</h3>
     <div class="kv" id="ss-mapa-kv"></div>
@@ -1369,11 +1388,13 @@ a.opv-btn{line-height:32px}
       <div class="flow" id="flow-vi" hidden>
         <div class="card">
           <span class="eyebrow">¿Qué vio?</span>
-          <div class="chips" id="vi-tipo"><button class="chip" aria-pressed="true">enfermedad</button><button class="chip" aria-pressed="false">plaga</button><button class="chip" aria-pressed="false">helada</button><button class="chip" aria-pressed="false">granizo</button><button class="chip" aria-pressed="false">falta de agua</button><button class="chip" aria-pressed="false">encharcamiento</button><button class="chip" aria-pressed="false">fenología</button></div>
+          <div class="chips" id="vi-tipo"><button class="chip" aria-pressed="true">enfermedad</button><button class="chip" aria-pressed="false">plaga</button><button class="chip" aria-pressed="false">helada</button><button class="chip" aria-pressed="false">granizo</button><button class="chip" aria-pressed="false">falta de agua</button><button class="chip" aria-pressed="false">encharcamiento</button><button class="chip" aria-pressed="false" data-auto="1">fenología</button></div>
           <span class="eyebrow">¿Dónde?</span>
           <div class="chips" id="vi-donde"><button class="chip" aria-pressed="true">un manchón</button><button class="chip" aria-pressed="false">la orilla</button><button class="chip" aria-pressed="false">toda la parcela</button></div>
           <span class="eyebrow">Severidad (0 nada · 5 pérdida total)</span>
           <div class="seg" id="vi-sev"><button aria-pressed="false">0</button><button aria-pressed="false">1</button><button aria-pressed="true">2</button><button aria-pressed="false">3</button><button aria-pressed="false">4</button><button aria-pressed="false">5</button></div>
+          <div class="field" id="vi-nombre-campo" style="margin-top:12px"><label for="vi-nombre">¿Cómo le dicen? (opcional)</label><input id="vi-nombre" maxlength="60" autocomplete="off" placeholder="el nombre que usan en su empresa"></div>
+          <div class="grid2" style="margin-top:12px"><div class="field"><label for="vi-nave">Nave o sector (opcional)</label><input id="vi-nave" maxlength="24" autocomplete="off" placeholder="Nave 3"></div><div class="field"><label for="vi-surco">Surco o cama (opcional)</label><input id="vi-surco" maxlength="24" autocomplete="off" placeholder="14"></div></div>
         </div>
         <label class="photo sin-caja" for="vi-input" style="padding:12px"><b>Foto (opcional)</b><span class="small muted">Con fecha y lugar. Alimenta la detección de daño y la lectura del satélite.</span><input class="hiddeninput" id="vi-input" type="file" accept="image/*" capture="environment"></label>
         <label class="inline-link sin-caja" for="vi-gal" style="justify-self:center;cursor:pointer;text-align:center;display:block">o elegir una foto de la galería<input class="hiddeninput" id="vi-gal" type="file" accept="image/*"></label>
@@ -1382,6 +1403,18 @@ a.opv-btn{line-height:32px}
         <p class="note ay" id="vi-nota">Queda como sospecha: un agrónomo la confirma. La app no diagnostica.</p>
         <button class="optrow" data-flow="enf" id="opt-enf"><span class="oi"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="12" r="2.2"/></svg></span><span><b>Enfermedades por surco</b><span class="s">Nave y surco, plantas afectadas. Virus y cáncer bacteriano, con su aviso</span></span><span class="chev">›</span></button>
         <button class="optrow" data-flow="visita" id="opt-visita"><span class="oi"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Visita técnica</b><span class="s">El formulario completo del cultivo (visitador o agrónomo)</span></span><span class="chev">›</span></button>
+      </div>
+
+      <div class="flow" id="flow-feno" hidden>
+        <div class="card">
+          <span class="eyebrow">¿Qué etapa empezó?</span>
+          <div class="chips" id="fe-evento"><button class="chip" aria-pressed="false">trasplante o siembra</button><button class="chip" aria-pressed="false">emergencia</button><button class="chip" aria-pressed="false">primeras flores</button><button class="chip" aria-pressed="false">plena floración</button><button class="chip" aria-pressed="false">cuaje</button><button class="chip" aria-pressed="false">primer corte</button><button class="chip" aria-pressed="false">fin de ciclo</button></div>
+          <div class="grid2" style="margin-top:12px"><div class="field"><label for="fe-fecha">Fecha</label><input id="fe-fecha" type="date"></div><div class="field"><label for="fe-surco">Surco o cama (opcional)</label><input id="fe-surco" maxlength="24" autocomplete="off" placeholder="14"></div></div>
+          <span class="eyebrow">¿Dónde? (opcional)</span>
+          <div class="chips" id="fe-lugar"></div>
+          <div class="field" style="margin-top:12px"><label for="fe-nota">Nota (opcional)</label><input id="fe-nota" maxlength="120" autocomplete="off" placeholder="variedad, racimo, lo que vio"></div>
+        </div>
+        <p class="note ay">La fecha en que el cultivo cambia de etapa calibra el calendario de su lote: vale oro para el motor. La medición semanal de plantas marcadas (altura, entrenudos, racimos) llega en una próxima versión, con la definición de su agrónomo.</p>
       </div>
 
       <div class="flow" id="flow-enf" hidden>
@@ -1478,6 +1511,7 @@ a.opv-btn{line-height:32px}
             <span class="eyebrow">Plaga</span>
             <div class="chips" id="pl-plagas"></div>
             <p class="small muted" id="pl-donde"></p>
+            <div id="pl-trampas"></div>
           </div>
           <div class="card">
             <span class="eyebrow">El recorrido</span>
@@ -1532,7 +1566,7 @@ a.opv-btn{line-height:32px}
         <div class="card">
           <div class="field"><label for="se-nombre">Nombre</label><input id="se-nombre" placeholder="p. ej. Tensiómetro 30 cm surco 12"></div>
           <div class="grid2">
-            <div class="field"><label for="se-tipo">Tipo</label><select id="se-tipo"><option value="tensiometro">tensiómetro</option><option value="sonda_humedad">sonda de humedad</option><option value="estacion">estación meteorológica</option><option value="termometro">termómetro de suelo</option><option value="pluviometro">pluviómetro</option><option value="trampa">trampa (amarilla / feromona)</option><option value="otro">otro</option></select></div>
+            <div class="field"><label for="se-tipo">Tipo</label><select id="se-tipo"><option value="tensiometro">tensiómetro</option><option value="sonda_humedad">sonda de humedad</option><option value="estacion">estación meteorológica</option><option value="termometro">termómetro de suelo</option><option value="pluviometro">pluviómetro</option><option value="trampa">trampa (amarilla / feromona)</option><option value="bascula">báscula</option><option value="lisimetro">lisímetro (drenaje)</option><option value="otro">otro</option></select></div>
             <div class="field"><label for="se-unidad">Unidad</label><input id="se-unidad" value="cb"></div>
           </div>
           <div class="grid2">
@@ -1692,6 +1726,7 @@ a.opv-btn{line-height:32px}
       <button class="btn acc" id="ap-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="rg-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="vi-save" hidden>Guardar en la bitácora</button>
+      <button class="btn acc" id="fe-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="enf-save" hidden disabled>Elija qué encontró</button>
       <button class="btn acc" id="vis-save" hidden>Guardar la visita</button>
       <button class="btn acc" id="lib-interp" hidden>Interpretar las líneas</button>
@@ -1831,10 +1866,15 @@ let hoyISO = "2026-10-16";                              // en modo nube: la fech
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // ---------------------------------------------------------------- render: selector y pantallas
+const LOT_DES_MIN = 5;                                    // v67: con cinco lotes o más, lista desplegable
 function renderLotSel(){
+  if(LOTES.length >= LOT_DES_MIN){
+    $("#lotsel").innerHTML = `<label class="lot-des"><span class="lot-des-n">${LOTES.length} lotes</span><select id="lot-des" aria-label="Elegir lote">${LOTES.map((x,i)=>`<option value="${i}"${i===lotIdx ? " selected" : ""}>${alertasDe(x).some(alertaNueva) ? "● " : ""}${esc(x.nombre)} · ${esc(nombreCultivo(x.cultivo))}${opDueno(x) ? " · de " + esc(opDueno(x)) : ""}</option>`).join("")}</select></label>`
+      + (MODO==="nube" ? `<button class="lot-chip add" data-flow="nuevolote" style="display:flex;align-items:center">+ Nuevo</button>` : ""); return; }
   $("#lotsel").innerHTML = LOTES.map((l,i)=>`<button class="lot-chip" role="tab" aria-pressed="${i===lotIdx}" data-lot="${i}">${esc(l.nombre)}${alertasDe(l).some(alertaNueva) ? `<i class="ndot" title="alerta sin ver"></i>` : ""}<small>${esc(nombreCultivo(l.cultivo))} · ${esc(opDueno(l) ? "de " + opDueno(l) : (l.region || "zona por definir"))}</small></button>`).join("")
     + (MODO==="nube" ? `<button class="lot-chip add" data-flow="nuevolote">+ Nuevo lote<small>crear otro</small></button>` : "");
 }
+$("#lotsel").addEventListener("change", e=>{ const s = e.target.closest("#lot-des"); if(!s) return; const i = parseInt(s.value, 10); if(i >= 0 && i < LOTES.length && i !== lotIdx){ lotIdx = i; renderAll(); } });
 function renderHoy(){
   try{ waAviso(); }catch(e){}
   const l = LOTES[lotIdx];
@@ -3450,7 +3490,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "66 · 10 dic 2026";
+const APP_VERSION = "68 · 11 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3633,7 +3673,7 @@ function sueloKPI(l){
   const tens = ss.filter(s=>s.tipo==="tensiometro"), sondas = ss.filter(s=>s.tipo==="sonda_humedad");
   const s = tens[0] || sondas[0] || ss[0]; const x = ultimaLectura(s); const t = lecturaTxt(s, x, l);
   if(!x) return {cls:"ocre", n:"—", q:`${s.nombre} · sin lectura`, e:"Suelo"};
-  const niv = s.tipo==="tensiometro" ? tensioNivel(x.valor, l) : null; const u = s.unidad || (SENSOR_TIPOS[s.tipo]||{}).unidad || "";
+  const niv = s.tipo==="tensiometro" ? tensioNivel(x.valor, l) : null; const u = s.unidad || (SENSOR_TIPOS[seClase(s)]||{}).unidad || "";
   return {cls: niv ? (niv.k==="sin" ? "ocre" : niv.k) : "ocre", n:`${Number(x.valor).toLocaleString("es-MX",{maximumFractionDigits:1})}<small>${esc(u)}</small>`, q:`${s.nombre}${s.profundidad_cm && !new RegExp(s.profundidad_cm + " ?cm").test(s.nombre) ? ` ${s.profundidad_cm} cm` : ""} · ${t.txt.replace(/^.*?·\s*/, "")}`.slice(0,60), e: s.tipo==="tensiometro" ? "Suelo" : "Sensor"};
 }
 function verdorKPI(l){ const v = l && l.verdor; if(!v || !v.ultimo) return null; return {cls:"bajo", n:`${Number(v.ultimo.mediana).toFixed(2)}`, q:`verdor (NDVI) · ${fmtD(v.ultimo.fecha)} · ${v.ultimo.etiqueta||""}`, e:"Verdor"}; }
@@ -3752,8 +3792,8 @@ $("#verdor-btn").addEventListener("click", ()=>toggleVerdor());
 
 // ---------------------------------------------------------------- registrar: flujos
 const ULTIMOS = [{p:"Fungicida preventivo", d:"2", u:"kg/ha", t:"fungicida"},{p:"Fertilizante foliar", d:"3", u:"L/ha", t:"fertilizante"},{p:"Insecticida (paratrioza)", d:"0.5", u:"L/ha", t:"insecticida"}];
-const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización", enf:"Enfermedades"};
-const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save", enf:"enf-save"};
+const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización", enf:"Enfermedades", feno:"Fenología"};
+const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save", enf:"enf-save", feno:"fe-save"};
 const FLOWS = Object.keys(TITULOS);
 let sheetOpen = null, ignorePop = false, sheetTimer = null;
 // ---------------------------------------------------------------- v57: voz, libreta y video dentro de cada registro (ya no hay botón «Contar»)
@@ -3816,8 +3856,10 @@ function openFlow(name, btn){
   if(name==="visita"){ visRender(); }
   if(name==="plagas"){ plIniciar(); }
   if(name==="enf"){ enfIniciar(); }
-  if(name==="sensor"){ seIniciar(); $("#le-save").disabled = false; }
-  if(name==="lectura"){ leIniciar(); }
+  if(name==="sensor"){ seIniciar(); $("#le-save").disabled = false; if(btn && btn.dataset && SENSOR_TIPOS[btn.dataset.sePre]){ $("#se-tipo").value = btn.dataset.sePre; $("#se-tipo").dispatchEvent(new Event("change")); } }   // v67: «+ trampa» desde Plagas
+  if(name==="lectura"){ if(btn && btn.dataset && btn.dataset.lesPre) lePre = btn.dataset.lesPre; leIniciar(); }
+  if(name==="vi" && btn){ viAbrir(btn); }
+  if(name==="feno"){ feIniciar(); }
   if(name==="polin"){ poIniciar(); }
   if(name==="voz"){ const nn = $("#voz-local-nota"); if(nn) nn.textContent = vozlDisponible() ? "Con el modelo de voz en el teléfono, la nota se entiende aquí mismo, sin señal; el motor la vuelve a oír cuando haya señal. Revise lo que oyó antes de guardar." : (navigator.onLine ? "La nota se transcribe en el motor en minutos y vuelve aquí para que la revise. Para entenderla sin señal: Ajustes → Sin señal → descargar el modelo de voz." : "Sin señal: la nota se guarda en el teléfono y el motor la transcribe cuando vuelva la señal. Para entenderla aquí mismo otra vez: Ajustes → Sin señal → descargar el modelo de voz (con wifi)."); }
   const sh = $("#sheet"); clearTimeout(sheetTimer); sh.hidden = false; $("#sheet-body").scrollTop = 0;
@@ -3857,8 +3899,18 @@ function onChip(chip){
   if(chip.closest("#flow-enf")){ enfChip(chip); return; }     // v63
   if(chip.dataset.ptipo){ const c = chip.closest(".prop"); if(c){ const p = libProps[+c.dataset.i]; p.tipo = chip.dataset.ptipo; p.dudas = []; delete p.nota; withDefaults(p); renderLibRows(); } return; }
   if(chip.dataset.ult!==undefined){ const u = ULTIMOS[parseInt(chip.dataset.ult,10)]; $("#ap-prod").value = u.p; $("#ap-dosis").value = u.d; $("#ap-unidad").value = u.u; $("#ap-tipo").value = u.t; }
-  if(chip.parentElement.id==="vi-tipo"){ const t = chip.textContent; $("#vi-nota").textContent = t==="enfermedad"||t==="plaga" ? "Queda como sospecha: un agrónomo la confirma. La app no diagnostica." : t==="fenología" ? "Las fechas de emergencia, floración o senescencia calibran la etapa de su lote: valen oro." : "Con la fecha y el lugar, el evento se cruza con el pronóstico que se emitió: así se mide si avisamos a tiempo."; }
+  if(chip.parentElement.id==="vi-tipo"){ const t = chip.textContent; $("#vi-nota").textContent = t==="enfermedad"||t==="plaga" ? "Queda como sospecha: un agrónomo la confirma. La app no diagnostica." : t==="fenología" ? "Las fechas de emergencia, floración o senescencia calibran la etapa de su lote: valen oro." : "Con la fecha y el lugar, el evento se cruza con el pronóstico que se emitió: así se mide si avisamos a tiempo."; viCampos(); }
 }
+// v67: «Vi algo» con el nombre que usan en la empresa (lo que no está en el catálogo), nave y surco. Todo opcional; se guarda en los datos del registro.
+function campoCorto(v, n){ return String(v == null ? "" : v).replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }
+function viTipo(){ return ($$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true") || {}).textContent || ""; }
+function viCampos(){ const t = viTipo(); const c = $("#vi-nombre-campo"); if(c) c.hidden = !/^(plaga|enfermedad)$/.test(t); }
+function viAbrir(btn){ ["vi-nombre","vi-nave","vi-surco"].forEach(id=>{ const e = $("#"+id); if(e) e.value = ""; });
+  const pre = btn && btn.dataset ? btn.dataset.viPre : ""; if(pre){ const chip = $$("#vi-tipo .chip").find(c=>c.textContent===pre); if(chip){ $$("#vi-tipo .chip").forEach(c=>c.setAttribute("aria-pressed", String(c===chip))); onChip(chip); } }
+  viCampos(); if(pre==="plaga") setTimeout(()=>{ try{ $("#vi-nombre").focus(); }catch(e){} }, 350); }
+function viExtra(){ const t = viTipo(); const nom = /^(plaga|enfermedad)$/.test(t) ? campoCorto($("#vi-nombre").value, 60) : "", nave = campoCorto($("#vi-nave").value, 24), surco = campoCorto($("#vi-surco").value, 24);
+  const d = {}; if(nom) d.nombre_local = nom; if(nave) d.nave = nave; if(surco) d.surco = surco;
+  return {datos: d, txt: (nom ? ` · «${nom}»` : "") + (nave ? ` · ${/^(nave|sector|invernadero|bloque)/i.test(nave) ? nave : "nave " + nave}` : "") + (surco ? ` · surco ${surco}` : "")}; }
 function addLog(t, txt, f, src, datos, archivo){
   const l = LOTES[lotIdx]; if(l.sin){ toast("Primero cree un lote (botón + arriba)"); return; }
   if(subDe && subDe.ctx){ datos = Object.assign({}, datos||{}, {contexto: subDe.ctx}); if(t==="voz" || t==="video") txt = String(txt).replace(/^(Nota de voz|Video)/, "$1 (" + TEMA_TXT[subDe.ctx.tema].toLowerCase() + ")"); }   // v57
@@ -3870,7 +3922,18 @@ function archivoDe(input, bucket){ const f = input && input.files && input.files
 $("#ap-save").addEventListener("click", ()=>{ const p=$("#ap-prod").value.trim(); if(!p){ toast("Escriba el producto o elija uno de los últimos"); $("#ap-prod").focus(); return; } const d=$("#ap-dosis").value.trim(); addLog("aplique", `${$("#ap-tipo").value}: ${p}${d?` · ${d} ${$("#ap-unidad").value}`:""}`, $("#ap-fecha").value||hoyISO, undefined, {producto:p, dosis:d, unidad:$("#ap-unidad").value, clase:$("#ap-tipo").value}, archivoDe($("#etq-input"), "fotos")); afterSave("Aplicación guardada en la bitácora"); });
 $("#rg-horas").addEventListener("input", e=>{ $("#rg-horas-v").textContent = e.target.value; });
 $("#rg-save").addEventListener("click", ()=>{ const met = $$("#rg-met .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; addLog("regue", `Riego ${met} · ${$("#rg-horas").value} h`, $("#rg-fecha").value||hoyISO, undefined, {horas:$("#rg-horas").value, metodo:met}); afterSave("Riego guardado en la bitácora"); });
-$("#vi-save").addEventListener("click", ()=>{ const t = $$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const d = $$("#vi-donde .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const s = $$("#vi-sev button").find(c=>c.getAttribute("aria-pressed")==="true").textContent; addLog("vi", `${t[0].toUpperCase()+t.slice(1)} · ${d} · severidad ${s}${$("#vi-preview").hidden?"":" · con foto"}${viReco && viReco.plaga ? ` · teléfono: ${plNombre(LOTES[lotIdx], viReco.plaga)} ${Math.round(viReco.confianza*100)} %` : ""}`, hoyISO, undefined, {que:t, donde:d, sev:s, ...(viReco ? {telefono:{reconocimiento:viReco}} : {})}, archivoDe($("#vi-input"), "fotos")); viReco = null; afterSave(t==="enfermedad"||t==="plaga" ? "Guardado como sospecha; su agrónomo lo verá" : "Observación guardada en la bitácora"); });
+// v67: Fenología. Se guarda como una observación de «fenología» (lo que el motor ya entiende), con la etapa, la fecha real, la nave y el surco.
+const FE_TODO = "todo el lote";
+function feIniciar(){ const l = LOTES[lotIdx]; let g = null; try{ g = G(); }catch(e){} const lugares = [...new Set(((g && g.parcelas) || []).map(pc=>String(pc.nombre||"").trim()).filter(Boolean).concat([FE_TODO]))];
+  $("#fe-lugar").innerHTML = lugares.map(n=>`<button class="chip" aria-pressed="${n===FE_TODO}">${esc(n)}</button>`).join("");
+  $$("#fe-evento .chip").forEach(c=>c.setAttribute("aria-pressed","false")); $("#fe-fecha").value = hoyISO; $("#fe-fecha").max = hoyISO; $("#fe-surco").value = ""; $("#fe-nota").value = ""; }
+$("#fe-save").addEventListener("click", ()=>{ const ev = ($$("#fe-evento .chip").find(c=>c.getAttribute("aria-pressed")==="true") || {}).textContent; if(!ev){ toast("Elija qué etapa empezó"); return; }
+  const fecha = $("#fe-fecha").value || hoyISO; if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha > hoyISO){ toast("La fecha no puede ser futura"); return; }
+  const nave = ($$("#fe-lugar .chip").find(c=>c.getAttribute("aria-pressed")==="true") || {}).textContent || "", surco = campoCorto($("#fe-surco").value, 24), nota = campoCorto($("#fe-nota").value, 120);
+  const donde = [nave && nave !== FE_TODO ? nave : "", surco ? "surco " + surco : ""].filter(Boolean).join(", ");
+  addLog("vi", `Fenología: ${ev}${donde ? " · " + donde : ""}${nota ? " · " + nota : ""}`, fecha, undefined, {que:"fenología", evento: ev, donde:"toda la parcela", sev:"0", ...(nave && nave !== FE_TODO ? {nave} : {}), ...(surco ? {surco} : {}), ...(nota ? {nota} : {})});
+  afterSave("Fenología guardada: " + ev); });
+$("#vi-save").addEventListener("click", ()=>{ const t = $$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const d = $$("#vi-donde .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const s = $$("#vi-sev button").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const ex = viExtra(); addLog("vi", `${t[0].toUpperCase()+t.slice(1)} · ${d} · severidad ${s}${ex.txt}${$("#vi-preview").hidden?"":" · con foto"}${viReco && viReco.plaga ? ` · teléfono: ${plNombre(LOTES[lotIdx], viReco.plaga)} ${Math.round(viReco.confianza*100)} %` : ""}`, hoyISO, undefined, {que:t, donde:d, sev:s, ...ex.datos, ...(viReco ? {telefono:{reconocimiento:viReco}} : {})}, archivoDe($("#vi-input"), "fotos")); viReco = null; afterSave(t==="enfermedad"||t==="plaga" ? "Guardado como sospecha; su agrónomo lo verá" : "Observación guardada en la bitácora"); });
 function previewPhoto(input, target, afterTxt){
   const f = input.files && input.files[0]; if(!f) return;
   const url = URL.createObjectURL(f); target.hidden = false;
@@ -4403,8 +4466,15 @@ let pl = null, plPre = null, plMap = null, plCapas = [], plGeoWatch = null, plPo
 function plIniciar(){
   const l = LOTES[lotIdx]; const lista = plLista(l);
   pl = {plaga: plPre && lista.some(p=>p.clave===plPre) ? plPre : (lista[0] ? lista[0].clave : null), puntos: [], hechos: [], actual: null, foto: null}; plPre = null;
-  $("#pl-plagas").innerHTML = lista.length ? lista.map(p=>`<button class="chip" aria-pressed="${p.clave===pl.plaga}" data-plp="${esc(p.clave)}">${esc(p.nombre)}</button>`).join("") : `<p class="note">El catálogo todavía no tiene a ${esc(nombreCultivo(l.cultivo))}.</p>`;
+  $("#pl-plagas").innerHTML = lista.length ? lista.map(p=>`<button class="chip" aria-pressed="${p.clave===pl.plaga}" data-plp="${esc(p.clave)}">${esc(p.nombre)}</button>`).join("") + `<button class="chip" data-flow="vi" data-vi-pre="plaga" style="border-style:dashed" id="pl-otra">+ otra</button>` : `<p class="note">El catálogo todavía no tiene a ${esc(nombreCultivo(l.cultivo))}.</p><button class="chip" data-flow="vi" data-vi-pre="plaga" style="border-style:dashed" id="pl-otra">+ anotar lo que vio</button>`;
+  plTrampas();
   plPuntosArmar(); plPaso("ruta"); plGeoIniciar();
+}
+function plTrampas(){                                        // v67: las trampas se cuentan desde Plagas (son sensores de tipo «trampa»: los mismos datos de antes)
+  const box = $("#pl-trampas"); if(!box) return; const l = LOTES[lotIdx]; let ts = []; try{ ts = sensoresDe(l).filter(s=>s.tipo==="trampa"); }catch(e){} const vis = opEsVisitador();
+  const mas = vis ? "" : `<button class="chip" data-flow="sensor" data-se-pre="trampa" style="border-style:dashed">${ts.length ? "+ trampa" : "+ Agregar una trampa"}</button>`;
+  box.innerHTML = `<span class="eyebrow" style="display:block;margin-top:14px">Trampas del lote</span><div class="chips" id="pl-trampas-lista">` + ts.map(s=>{ const x = ultimaLectura(s); return `<button class="chip" aria-pressed="false" data-flow="lectura" data-les-pre="${esc(s.id)}">${esc(s.nombre)}${x && x.valor != null ? ` · ${esc(x.valor)} ${esc(s.unidad || "adultos")}` : " · sin conteo"}</button>`; }).join("") + mas + `</div>`
+    + (ts.length ? `<p class="small muted" style="margin:6px 0 0">Toque una trampa para anotar su conteo, a mano o con foto.</p>` : (vis ? `<p class="small muted" style="margin:6px 0 0">Este lote no tiene trampas dadas de alta.</p>` : ""));
 }
 function plPuntosArmar(){ const l = LOTES[lotIdx]; const poly = plPoly(l); const cfg = plCfg(l, pl.plaga); const mons = plMonitoreosLote(l, pl.plaga).filter(m=>(m.nivel_final||m.nivel_motor||0) >= 2).slice(0,6); const e = plEstado(l, pl.plaga);
   pl.puntos = poly ? ((e && !e.local && e.puntos_muestreo && e.puntos_muestreo.length) ? e.puntos_muestreo : plPuntos(poly, {plaga:cfg, detecciones: mons.map(m=>({lat:m.lat, lon:m.lon, nivel:m.nivel_final||m.nivel_motor, fecha:m.fecha}))})) : []; pl.hechos = []; pl.actual = null; }
@@ -4538,7 +4608,9 @@ $("#pl-save").addEventListener("click", ()=>{ if(!pl) return; if(pl.paso==="ruta
 // Tensiómetros, sondas, estaciones y trampas ubicados con el GPS del teléfono; lecturas a mano, por foto del instrumento (el motor la lee con
 // señal) o por CSV del datalogger. Semáforo del tensiómetro por rangos PRELIMINARES (el agrónomo los ajusta por suelo y cultivo). Nunca productos ni dosis.
 let SENSORES = [], LECTURAS = [], POLINIZACION = [], sensLocal = [];
-const SENSOR_TIPOS = {tensiometro:{txt:"tensiómetro", unidad:"cb"}, sonda_humedad:{txt:"sonda de humedad", unidad:"%"}, estacion:{txt:"estación meteorológica", unidad:"°C"}, termometro:{txt:"termómetro de suelo", unidad:"°C"}, pluviometro:{txt:"pluviómetro", unidad:"mm"}, trampa:{txt:"trampa (amarilla / feromona)", unidad:"adultos"}, otro:{txt:"otro", unidad:""}};
+const SENSOR_TIPOS = {tensiometro:{txt:"tensiómetro", unidad:"cb"}, sonda_humedad:{txt:"sonda de humedad", unidad:"%"}, estacion:{txt:"estación meteorológica", unidad:"°C"}, termometro:{txt:"termómetro de suelo", unidad:"°C"}, pluviometro:{txt:"pluviómetro", unidad:"mm"}, trampa:{txt:"trampa (amarilla / feromona)", unidad:"adultos"}, bascula:{txt:"báscula", unidad:"kg", nube:"otro", marca:"[báscula]"}, lisimetro:{txt:"lisímetro (drenaje)", unidad:"L", nube:"otro", marca:"[lisímetro]"}, otro:{txt:"otro", unidad:""}};
+// v67: báscula y lisímetro. La nube todavía no los tiene como tipo (llegan con el esquema v32): viajan como «otro» con una marca al principio de las notas.
+function seClase(s){ if(!s) return "otro"; if(s.tipo !== "otro") return s.tipo; const n = String(s.notas || ""); return n.startsWith("[báscula]") ? "bascula" : n.startsWith("[lisímetro]") ? "lisimetro" : "otro"; }
 const TENSIO_UMBRAL = {default:[10, 30, 60], tomate:[8, 25, 50], papa:[8, 25, 45], maiz:[10, 35, 70], brocoli:[8, 25, 50]};   // cb: saturado · bien · regar pronto · seco (PRELIMINAR)
 function tensioNivel(v, l){ const u = TENSIO_UMBRAL[plCultivoClave(l)||""] || TENSIO_UMBRAL.default; if(v==null || isNaN(+v)) return {k:"sin", t:"sin lectura"}; v = +v; if(v < u[0]) return {k:"medio", t:"saturado"}; if(v < u[1]) return {k:"bajo", t:"bien"}; if(v < u[2]) return {k:"medio", t:"regar pronto"}; return {k:"alto", t:"seco"}; }
 function sensoresDe(l){ const lid = l.uuid||l.id; return (SENSORES||[]).filter(s=>s.lote_id===lid && s.activo!==false); }
@@ -4546,13 +4618,13 @@ function ultimaLectura(s){ return (LECTURAS||[]).filter(x=>x.sensor_id===s.id &&
 function lecturaTxt(s, x, l){ if(!x) return {txt:"sin lectura", k:"sin"}; const cuando = fmtDT ? fmtDT(x.fecha) : String(x.fecha).slice(0,16); if(s.tipo==="tensiometro"){ const n = tensioNivel(x.valor, l); return {txt:`${x.valor} ${x.unidad||s.unidad||"cb"} · ${n.t} · ${cuando}${x.fuente==="foto" ? " · leído de la foto" : x.fuente==="csv" ? " · datalogger" : ""}`, k:n.k}; } return {txt:`${x.valor} ${x.unidad||s.unidad||""} · ${cuando}${x.fuente==="foto" ? " · leído de la foto" : x.fuente==="csv" ? " · datalogger" : ""}`, k:"sin"}; }
 function renderSensoresHoy(){
   const card = $("#hoy-sensores"); if(!card) return; const l = LOTES[lotIdx]; const ss = sensoresDe(l); card.hidden = !ss.length || !!l.sin; if(card.hidden) return;
-  $("#hoy-sensores-list").innerHTML = ss.slice(0,6).map(s=>{ const x = ultimaLectura(s); const t = lecturaTxt(s, x, l); return `<div class="sem-item"><span class="dot ${t.k==="sin" ? "" : t.k}" style="${t.k==="sin" ? "background:var(--line)" : ""}"></span><div><b>${esc(s.nombre)}</b><span>${esc((SENSOR_TIPOS[s.tipo]||{}).txt||s.tipo)}${s.profundidad_cm ? ` · ${s.profundidad_cm} cm` : ""} · ${esc(t.txt)}</span></div>${t.k!=="sin" ? `<span class="lvl ${t.k}">${esc(tensioNivel(x && x.valor, l).t)}</span>` : ""}</div>`; }).join("");
+  $("#hoy-sensores-list").innerHTML = ss.slice(0,6).map(s=>{ const x = ultimaLectura(s); const t = lecturaTxt(s, x, l); return `<div class="sem-item"><span class="dot ${t.k==="sin" ? "" : t.k}" style="${t.k==="sin" ? "background:var(--line)" : ""}"></span><div><b>${esc(s.nombre)}</b><span>${esc((SENSOR_TIPOS[seClase(s)]||{}).txt||s.tipo)}${s.profundidad_cm ? ` · ${s.profundidad_cm} cm` : ""} · ${esc(t.txt)}</span></div>${t.k!=="sin" ? `<span class="lvl ${t.k}">${esc(tensioNivel(x && x.valor, l).t)}</span>` : ""}</div>`; }).join("");
 }
 let seMap = null, seCapas = [];
 function renderSensoresMas(){
   const card = $("#mas-sensores"); if(!card || card.hidden) return; const l = LOTES[lotIdx]; const ss = sensoresDe(l);
   $("#se-lista").innerHTML = ss.length ? ss.map(s=>{ const x = ultimaLectura(s); const t = lecturaTxt(s, x, l); const n = (LECTURAS||[]).filter(y=>y.sensor_id===s.id).length; const pendFoto = (LECTURAS||[]).some(y=>y.sensor_id===s.id && y.valor==null && y.foto);
-    return `<div class="sem-item" style="grid-template-columns:12px 1fr auto"><span class="dot ${t.k==="sin" ? "" : t.k}" style="${t.k==="sin" ? "background:var(--line)" : ""}"></span><div><b>${esc(s.nombre)}</b><span>${esc((SENSOR_TIPOS[s.tipo]||{}).txt||s.tipo)}${s.marca ? ` ${esc(s.marca)}` : ""}${s.profundidad_cm ? ` · ${s.profundidad_cm} cm` : ""}${s.digital ? " · digital" : ""}<br>${esc(t.txt)}${pendFoto ? " · foto por leer en el motor" : ""} · ${n} lectura${n===1?"":"s"}</span></div><div style="display:grid;gap:4px"><button class="btn sec sm" data-lect="${esc(s.id)}">Anotar</button>${s.digital ? `<button class="btn sec sm" data-csv="${esc(s.id)}">CSV</button>` : ""}</div></div>`; }).join("")
+    return `<div class="sem-item" style="grid-template-columns:12px 1fr auto"><span class="dot ${t.k==="sin" ? "" : t.k}" style="${t.k==="sin" ? "background:var(--line)" : ""}"></span><div><b>${esc(s.nombre)}</b><span>${esc((SENSOR_TIPOS[seClase(s)]||{}).txt||s.tipo)}${s.marca ? ` ${esc(s.marca)}` : ""}${s.profundidad_cm ? ` · ${s.profundidad_cm} cm` : ""}${s.digital ? " · digital" : ""}<br>${esc(t.txt)}${pendFoto ? " · foto por leer en el motor" : ""} · ${n} lectura${n===1?"":"s"}</span></div><div style="display:grid;gap:4px"><button class="btn sec sm" data-lect="${esc(s.id)}">Anotar</button>${s.digital ? `<button class="btn sec sm" data-csv="${esc(s.id)}">CSV</button>` : ""}</div></div>`; }).join("")
     : `<p class="note">Sin sensores en este lote. Agregue el primero: tipo, nombre y la ubicación la toma del GPS del teléfono (párese junto al instrumento).</p>`;
   const poly = plPoly(l); if(poly && ss.some(s=>s.lat!=null)){ $("#se-map").hidden = false; try{ seDibujar(poly, ss, l); }catch(e){} } else $("#se-map").hidden = true;
   const sel = $("#se-csv-sensor"); sel.innerHTML = ss.filter(s=>s.digital).map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join(""); $("#se-csv-wrap").hidden = !ss.some(s=>s.digital);
@@ -4560,7 +4632,7 @@ function renderSensoresMas(){
 function seDibujar(poly, ss, l){
   if(!seMap){ seMap = L.map("se-map", {zoomControl:true, attributionControl:false}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19}).addTo(seMap); }
   seCapas.forEach(c=>seMap.removeLayer(c)); seCapas = []; const pg = L.polygon(poly, {color:"#F0B848", weight:2, fill:false}).addTo(seMap); seCapas.push(pg);
-  ss.forEach(s=>{ if(s.lat==null) return; const x = ultimaLectura(s); const t = lecturaTxt(s, x, l); const col = {bajo:"#17955A", medio:"#F2B04E", alto:"#D63B2F", sin:"#9AA5B1"}[t.k]; const ic = {tensiometro:"T", sonda_humedad:"S", estacion:"E", termometro:"°", pluviometro:"P", trampa:"✕", otro:"•"}[s.tipo]||"•";
+  ss.forEach(s=>{ if(s.lat==null) return; const x = ultimaLectura(s); const t = lecturaTxt(s, x, l); const col = {bajo:"#17955A", medio:"#F2B04E", alto:"#D63B2F", sin:"#9AA5B1"}[t.k]; const ic = {tensiometro:"T", sonda_humedad:"S", estacion:"E", termometro:"°", pluviometro:"P", trampa:"✕", bascula:"B", lisimetro:"L", otro:"•"}[seClase(s)]||"•";
     const m = L.marker([s.lat, s.lon], {icon: L.divIcon({className:"", html:`<div class="plpt" style="background:${col};color:#fff;border-color:#fff">${ic}</div>`, iconSize:[22,22], iconAnchor:[11,11]})}).addTo(seMap); m.bindPopup(`<b>${esc(s.nombre)}</b><br>${esc(t.txt)}`); seCapas.push(m); });
   const b = L.featureGroup(seCapas).getBounds(); seMap.fitBounds(b.isValid() ? b : pg.getBounds(), {padding:[16,16]}); setTimeout(()=>{ seMap.invalidateSize(); seMap.fitBounds(b.isValid() ? b : pg.getBounds(), {padding:[16,16]}); }, 250);
 }
@@ -4576,10 +4648,10 @@ function seGuardar(){
   const l = LOTES[lotIdx]; const nombre = $("#se-nombre").value.trim(); if(!nombre){ toast("Póngale nombre al sensor"); $("#se-nombre").focus(); return; }
   let lat = seGeo ? seGeo.lat : null, lon = seGeo ? seGeo.lon : null; const man = $("#se-coord").value.trim(); if(man){ const m = man.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/); if(m){ lat = +m[1]; lon = +m[2]; } }
   if(lat==null){ const poly = plPoly(l); if(poly){ lat = poly.reduce((a,p)=>a+p[0],0)/poly.length; lon = poly.reduce((a,p)=>a+p[1],0)/poly.length; toast("Sin GPS: queda en el centro del lote; corríjalo luego"); } }
-  const cid = uuid(); const fila = {_tabla:"sensores", cliente_id:cid, lote_id:l.uuid||l.id, usuario: sesion && sesion.user ? sesion.user.id : null, nombre, tipo:$("#se-tipo").value, marca:$("#se-marca").value.trim()||null, profundidad_cm: $("#se-prof").value ? +$("#se-prof").value : null, unidad:$("#se-unidad").value.trim()||null, lat, lon, precision_m: seGeo ? Math.round(seGeo.acc) : null, digital: $("#se-digital").checked, activo:true, notas:$("#se-notas").value.trim()||null};
+  const cid = uuid(); const fila = {_tabla:"sensores", cliente_id:cid, lote_id:l.uuid||l.id, usuario: sesion && sesion.user ? sesion.user.id : null, nombre, tipo:(SENSOR_TIPOS[$("#se-tipo").value]||{}).nube || $("#se-tipo").value, marca:$("#se-marca").value.trim()||null, profundidad_cm: $("#se-prof").value ? +$("#se-prof").value : null, unidad:$("#se-unidad").value.trim()||null, lat, lon, precision_m: seGeo ? Math.round(seGeo.acc) : null, digital: $("#se-digital").checked, activo:true, notas: (((SENSOR_TIPOS[$("#se-tipo").value]||{}).marca || "") + ((SENSOR_TIPOS[$("#se-tipo").value]||{}).marca && $("#se-notas").value.trim() ? " " : "") + $("#se-notas").value.trim()) || null};
   const local = {...fila, id:"local-"+cid}; delete local._tabla; SENSORES.push(local); sensLocal.push(local);
   if(MODO==="nube" && l.nube){ const arch = seFoto ? {bucket:"fotos", ext:extDe(seFoto), blob:seFoto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); }
-  addLog("sensor", `Sensor nuevo: ${nombre} (${(SENSOR_TIPOS[fila.tipo]||{}).txt||fila.tipo}${fila.profundidad_cm ? `, ${fila.profundidad_cm} cm` : ""})${lat!=null ? ` · ubicado` : ""}`, hoyISO, undefined, {sensor_cid:cid, tipo:fila.tipo});
+  addLog("sensor", `Sensor nuevo: ${nombre} (${(SENSOR_TIPOS[seClase(fila)]||{}).txt||fila.tipo}${fila.profundidad_cm ? `, ${fila.profundidad_cm} cm` : ""})${lat!=null ? ` · ubicado` : ""}`, hoyISO, undefined, {sensor_cid:cid, tipo:fila.tipo});
   cacheGuardar(); renderSensoresHoy(); afterSave("Sensor guardado" + (lat!=null ? " con su ubicación" : ""));
 }
 // --- anotar una lectura
@@ -4602,7 +4674,7 @@ function leGeo(ss){                                               // v51: el ins
   }, ()=>{ if(mio===leGeoToken) box.hidden = true; }, {enableHighAccuracy:true, timeout:8000, maximumAge:15000});
 }
 function leSensor(){ const b = $$("#le-sensores .chip").find(x=>x.getAttribute("aria-pressed")==="true"); return b ? (SENSORES||[]).find(s=>s.id===b.dataset.les) : null; }
-function leUnidad(){ const s = leSensor(); $("#le-unidad").textContent = s ? (s.unidad || (SENSOR_TIPOS[s.tipo]||{}).unidad || "") : ""; const x = s ? ultimaLectura(s) : null; $("#le-ultima").textContent = s ? (x ? `Última: ${lecturaTxt(s, x, LOTES[lotIdx]).txt}` : "Sin lecturas todavía.") : ""; }
+function leUnidad(){ const s = leSensor(); $("#le-unidad").textContent = s ? (s.unidad || (SENSOR_TIPOS[seClase(s)]||{}).unidad || "") : ""; const x = s ? ultimaLectura(s) : null; $("#le-ultima").textContent = s ? (x ? `Última: ${lecturaTxt(s, x, LOTES[lotIdx]).txt}` : "Sin lecturas todavía.") : ""; }
 $("#le-sensores").addEventListener("click", e=>{ const b = e.target.closest("[data-les]"); if(!b) return; leManual = true; $$("#le-sensores .chip").forEach(x=>x.setAttribute("aria-pressed", String(x===b))); leUnidad(); });
 $("#le-foto-input").addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; if(!f) return; leFoto = f; const u = URL.createObjectURL(f); $("#le-foto-prev").hidden = false; $("#le-foto-prev").innerHTML = `<img src="${u}" style="max-width:100%;border-radius:10px">`; if(typeof leAnalizar==="function") leAnalizar(f); });
 function leGuardar(){
@@ -4610,7 +4682,7 @@ function leGuardar(){
   if(String(s.id).startsWith("local-")){ toast("Este sensor todavía no subió a la nube: espere la señal y vuelva a intentar"); return; }
   const fecha = new Date(`${$("#le-fecha").value || hoyISO}T${$("#le-hora").value || "12:00"}:00`); const cid = uuid();
   const tel = leTel ? Object.fromEntries(Object.entries(leTel).filter(([k])=>k!=="dataURL")) : null;   // v33: lo que propuso el teléfono (trampa / aguja / pantalla)
-  const fila = {_tabla:"lecturas_sensor", cliente_id:cid, sensor_id:s.id, lote_id:l.uuid||l.id, usuario: sesion && sesion.user ? sesion.user.id : null, fecha: isNaN(fecha) ? new Date().toISOString() : fecha.toISOString(), valor: v==="" ? null : +v, unidad: s.unidad || (SENSOR_TIPOS[s.tipo]||{}).unidad || null, fuente: v==="" ? "foto" : (tel && leFoto && tel.valor!=null && Math.abs(+v - tel.valor) < 1e-9) ? "foto_telefono" : "manual"};
+  const fila = {_tabla:"lecturas_sensor", cliente_id:cid, sensor_id:s.id, lote_id:l.uuid||l.id, usuario: sesion && sesion.user ? sesion.user.id : null, fecha: isNaN(fecha) ? new Date().toISOString() : fecha.toISOString(), valor: v==="" ? null : +v, unidad: s.unidad || (SENSOR_TIPOS[seClase(s)]||{}).unidad || null, fuente: v==="" ? "foto" : (tel && leFoto && tel.valor!=null && Math.abs(+v - tel.valor) < 1e-9) ? "foto_telefono" : "manual"};
   const local = {...fila, id:"local-"+cid}; delete local._tabla; LECTURAS.unshift(local);
   if(MODO==="nube" && l.nube){ const arch = leFoto ? {bucket:"fotos", ext:extDe(leFoto), blob:leFoto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); }
   const t = v==="" ? "foto del instrumento: el motor la lee con señal" : `${v} ${fila.unidad||""}${s.tipo==="tensiometro" ? " · " + tensioNivel(+v, l).t : ""}`;
@@ -4787,16 +4859,16 @@ function pcRender(){ const box = $("#po-clima"); if(!box) return; const f = pcDe
   const lista = (pcTodas ? ps : ps.slice(0, 3)).map(pcProp).join("");
   const html = `<div class="row between"><span class="eyebrow">Horas de vuelo</span><em class="tag">preliminar · ${calib}</em></div><div class="pc-dias">${celdas}</div>`
     + (linea ? `<p class="small" style="margin:0 0 4px">${linea}</p>` : "")
-    + (ub ? `<p class="small" style="margin:0 0 4px">Lugares sugeridos: ${ub.puntos.length} · círculos punteados en el mapa.${sel ? " " + esc(pcLugarTxt(sel)) + "." : ""}</p>` : "")
+    + (ub ? `<p class="small" style="margin:0 0 4px" id="pc-lugares">Lugares sugeridos para colmenas: ${ub.puntos.length} · <button class="inline-link" type="button" data-pc-lugares>${pcVerLugares ? "quitarlos del mapa" : "verlos en el mapa"}</button>${pcVerLugares ? " (círculos punteados)." : "."}${pcVerLugares && sel ? " " + esc(pcLugarTxt(sel)) + "." : ""}</p>` : "")
     + avisos.slice(0, 3).map(a=>`<p class="small muted pc-aviso" style="margin:0 0 4px">${esc(a)}</p>`).join("")
     + (ps.length ? `<div style="margin-top:10px"><span class="eyebrow">Propuestas${f.emitida===hoyISO ? "" : " del " + esc(fmtD(String(f.emitida)))} · para decidir con el técnico</span></div>${lista}${ps.length > 3 ? `<button class="inline-link" type="button" data-pc-todas>${pcTodas ? "ver menos" : "ver las " + ps.length}</button>` : ""}` : "")
     + `<p class="note ay">«Horas de vuelo»: horas con luz y entre 10 y 28 °C adentro de la estructura, estimadas con el pronóstico de la zona (${esc(f.emitida===hoyISO ? "de hoy" : "del " + fmtD(f.emitida))}). Sin termómetro adentro es un estimado sin calibrar. Entre 28 y 32 °C vuelan menos; desde 32 °C se detienen. Toque una propuesta para ver por qué.${ub && Array.isArray(ub.supuestos) ? " Lugares sugeridos: " + esc(ub.supuestos.join(" ")) : ""} PRELIMINAR.</p>`;
   box.hidden = false; if(box.__html !== html){ box.__html = html; box.innerHTML = html; } }
 // v60: lugares sugeridos dentro del lote (resumen.ubicaciones de la misma fila). El RIG los reparte por superficie y marcas, sobre el eje largo de cada parcela.
-let pcSel = null;
+let pcSel = null, pcVerLugares = false;   // v67: los lugares sugeridos para colmenas se dibujan solo si la persona los pide
 function pcUb(l){ const f = pcDe(l), ub = f && f.resumen && f.resumen.ubicaciones; return ub && Array.isArray(ub.puntos) && ub.puntos.length ? ub : null; }
 function pcLugarTxt(pt){ return `Lugar ${pt.n}: ${pt.unidad}, ${pt.tramo}` + (pt.colmena ? ` · ${pt.colmena} a ${pt.dist_m} m${pt.lejos ? " (lejos)" : ""}` : " · libre"); }
-function pcLugares(){ if(!poMap) return; const ub = pcUb(LOTES[lotIdx]); if(!ub) return;
+function pcLugares(){ if(!poMap || !pcVerLugares) return; const ub = pcUb(LOTES[lotIdx]); if(!ub) return;
   ub.puntos.forEach(pt=>{ if(pt==null || !isFinite(+pt.lat) || !isFinite(+pt.lon)) return;
     const m = L.marker([+pt.lat, +pt.lon], {icon: L.divIcon({className:"", html:`<div class="cosug${pt.colmena && !pt.lejos ? " ok" : ""}">${esc(pt.n)}</div>`, iconSize:[22,22], iconAnchor:[11,32]}), zIndexOffset:300}).addTo(poMap);          // un globito con la punta en el lugar: los puntos del recorrido caen en el centro de cada parcela y lo taparían
     m.on("click", ()=>{ pcSel = pt.n; pcRender(); toast(pcLugarTxt(pt) + " · preliminar"); }); poCapas.push(m); }); }
@@ -4804,7 +4876,7 @@ function pcLugarCerca(pos){ const el = $("#co-sug-lugar"); if(!el) return; const
   const ps = ub.puntos.filter(x=>x && isFinite(+x.lat) && isFinite(+x.lon)), libres = ps.filter(x=>!x.colmena), c = (libres.length ? libres : ps).slice().sort((a,b)=>plDist(pos,{lat:+a.lat,lon:+a.lon})-plDist(pos,{lat:+b.lat,lon:+b.lon}))[0];
   if(!c){ el.hidden = true; return; } const q = {lat:+c.lat, lon:+c.lon};
   el.hidden = false; el.textContent = `Lugar sugerido${libres.length ? " libre" : ""} más cercano: n.º ${c.n}, a ${Math.round(plDist(pos, q))} m al ${plRumbo(pos, q)} (${c.unidad}, ${c.tramo}).`; }
-function pcToque(e){ const t = e.target.closest("[data-pc-todas]"); if(t){ pcTodas = !pcTodas; pcRender(); return; } const pr = e.target.closest(".pc-prop"); if(!pr) return; const ul = pr.querySelector(".pc-mas"); if(!ul) return; const k = pr.dataset.k; if(pcAbiertas.has(k)) pcAbiertas.delete(k); else pcAbiertas.add(k); ul.hidden = !pcAbiertas.has(k); pr.setAttribute("aria-expanded", String(pcAbiertas.has(k))); }
+function pcToque(e){ const lg = e.target.closest("[data-pc-lugares]"); if(lg){ pcVerLugares = !pcVerLugares; if(!pcVerLugares) pcSel = null; pcRender(); try{ poRutaRender(); }catch(x){} return; } const t = e.target.closest("[data-pc-todas]"); if(t){ pcTodas = !pcTodas; pcRender(); return; } const pr = e.target.closest(".pc-prop"); if(!pr) return; const ul = pr.querySelector(".pc-mas"); if(!ul) return; const k = pr.dataset.k; if(pcAbiertas.has(k)) pcAbiertas.delete(k); else pcAbiertas.add(k); ul.hidden = !pcAbiertas.has(k); pr.setAttribute("aria-expanded", String(pcAbiertas.has(k))); }
 ["#po-clima", "#co-propuestas"].forEach(q=>{ $(q).addEventListener("click", pcToque); $(q).addEventListener("keydown", e=>{ if((e.key==="Enter" || e.key===" ") && e.target.classList && e.target.classList.contains("pc-prop")){ e.preventDefault(); pcToque(e); } }); });
 pcLeer();
 function poPendientes(){ const h = new Set(po.hechos.map(x=>x.punto_id)); let pend = po.puntos.filter(p=>!h.has(p.id)); if(plPos) pend = pend.slice().sort((a,b)=>plDist(plPos,a)-plDist(plPos,b)); return pend; }
@@ -4970,7 +5042,7 @@ async function fotolCargar(){
   }catch(e){ fotol.estado = "error"; fotol.error = errorCarga(e).slice(0,160); fotol.pipe = null; }
   renderSinSenal(); return fotol.estado==="listo";
 }
-async function fotolAsegurar(){ if(fotol.estado==="listo" && fotol.pipe) return true; if(!fotolConf().listo) return false; return fotolCargar(); }
+async function fotolAsegurar(){ if(fotol.estado==="listo" && fotol.pipe) return true; if(!fotolConf().listo) return false; return ortConReintento(fotol, "fotos", fotolCargar); }
 const CROP_EN = {tomate:"tomato", brocoli:"broccoli", maiz:"corn", papa:"potato", soja:"soybean", trigo:"wheat", aguacate:"avocado", girasol:"sunflower", cebada:"barley", sorgo:"sorghum"};
 function fotolEtiquetas(l){
   const c = plCultivoClave(l); const crop = CROP_EN[c] || "crop"; const out = [];
@@ -5049,22 +5121,35 @@ async function fotolVideo(file, l){
 }
 // ganchos: "Vi algo" (plaga/enfermedad), foto del punto de monitoreo y video
 let viReco = null, plReco = null, vidReco = null;
+function fotolErrorTxt(e, video){ const m = String(e && e.message || e); const que = video ? "el video" : "la foto", lo = video ? "lo" : "la";
+  return esErrorMemoria(m) ? `El teléfono se quedó sin memoria para mirar ${que}. Cierre la app del todo y vuelva a abrirla; ${que} se guarda igual y el motor ${lo} lee con señal.` : `No se pudo mirar ${que} en el teléfono (${m.slice(0, 60)}); el motor ${lo} lee con señal.`; }
+async function fotolSoloPropio(fuente, e, extra){              // v66.1: sin modelo general queda el clasificador propio (chico, entrenado en el RIG)
+  if(typeof clasifAnexar!=="function" || !clasifDisponible() || !fuente) throw e;
+  const r = Object.assign({plaga:null, estadio:null, general:null, confianza:0, top:[], modelo:"clasificador propio · teléfono (el modelo general no cargó)", preliminar:true, sin_general: String(e && e.message || e).slice(0, 120)}, extra || {});
+  await clasifAnexar(r, fuente, null); if(!r.propio) throw e; diagAnotar(null, `fotos: el modelo general no cargó (${r.sin_general.slice(0, 80)}); respondió el clasificador propio`); return r;
+}
+async function fotolConRespaldo(fr, l){
+  let r; try{ r = await fotolClasificar(fr, l); }catch(e){ return fotolSoloPropio(fr, e); }
+  if(typeof clasifAnexar==="function") await clasifAnexar(r, fr, null); return r;
+}
 async function fotolEnVi(){
   viReco = null; const f = $("#vi-input").files && $("#vi-input").files[0]; const box = $("#vi-reco"); if(!box) return; box.hidden = true; box.textContent = "";
   const que = ($$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true")||{}).textContent || ""; if(!f || !/plaga|enfermedad/.test(que)) return;
   if(!fotolDisponible()){ box.hidden = false; box.textContent = "El teléfono no mira esta foto: el modelo de fotos no está descargado (Ajustes → Sin señal, con wifi, ~150 MB). Con señal, el motor la lee igual."; return; }   // v39.1
   box.hidden = false; box.textContent = "Mirando la foto en el teléfono…";
-  try{ const fr = await fotoReducida(f, 1280); viReco = await fotolClasificar(fr, LOTES[lotIdx]); if(typeof clasifAnexar==="function") await clasifAnexar(viReco, fr, null); box.innerHTML = veredictoHTML(viReco, LOTES[lotIdx], {}); }catch(e){ box.textContent = "No se pudo mirar en el teléfono (" + String(e.message||e).slice(0,60) + "); el motor la lee con señal."; }
+  try{ const fr = await fotoReducida(f, 1280); viReco = await fotolConRespaldo(fr, LOTES[lotIdx]); box.innerHTML = veredictoHTML(viReco, LOTES[lotIdx], {}); }catch(e){ box.textContent = fotolErrorTxt(e, false); }
 }
 async function fotolEnPunto(f){
   plReco = null; const box = $("#pl-foto-reco"); if(!box) return; box.hidden = true; if(!f) return; if(!fotolDisponible()){ box.hidden = false; box.textContent = "El teléfono no mira esta foto: el modelo de fotos no está descargado (Ajustes → Sin señal, con wifi). Con señal, el motor la lee igual."; return; }
   box.hidden = false; box.textContent = "Mirando la foto en el teléfono…";
-  try{ const fr = await fotoReducida(f, 1280); plReco = await fotolClasificar(fr, LOTES[lotIdx]); if(typeof clasifAnexar==="function") await clasifAnexar(plReco, fr, null); box.innerHTML = veredictoHTML(plReco, LOTES[lotIdx], {contando: pl ? pl.plaga : null}); }catch(e){ box.textContent = "No se pudo mirar en el teléfono (" + String(e.message||e).slice(0,60) + ")."; }
+  try{ const fr = await fotoReducida(f, 1280); plReco = await fotolConRespaldo(fr, LOTES[lotIdx]); box.innerHTML = veredictoHTML(plReco, LOTES[lotIdx], {contando: pl ? pl.plaga : null}); }catch(e){ box.textContent = fotolErrorTxt(e, false); }
 }
 async function fotolEnVideo(f){
   vidReco = null; const box = $("#vid-reco"); if(!box) return; box.hidden = true; if(!f || !fotolDisponible()) return;
   box.hidden = false; box.textContent = "Mirando 3 cuadros del video en el teléfono…";
-  try{ vidReco = await fotolVideo(f, LOTES[lotIdx]); if(typeof clasifAnexar==="function" && vidReco.cuadro) await clasifAnexar(vidReco, vidReco.cuadro, null); box.innerHTML = veredictoHTML(vidReco, LOTES[lotIdx], {}); }catch(e){ box.textContent = "No se pudo mirar el video en el teléfono (" + String(e.message||e).slice(0,60) + "); el motor lo lee con señal."; }
+  try{ try{ vidReco = await fotolVideo(f, LOTES[lotIdx]); if(typeof clasifAnexar==="function" && vidReco.cuadro) await clasifAnexar(vidReco, vidReco.cuadro, null); }
+      catch(e){ const cu = await cuadrosDeVideo(f, 3).catch(()=>[]); const medio = cu[Math.floor(cu.length/2)] || null; vidReco = await fotolSoloPropio(medio, e, {cuadro: medio, modelo:"clasificador propio · teléfono (video; el modelo general no cargó)"}); }
+    box.innerHTML = veredictoHTML(vidReco, LOTES[lotIdx], {}); }catch(e){ box.textContent = fotolErrorTxt(e, true); }
 }
 $("#ss-foto-cargar").addEventListener("click", fotolCargar);
 $("#ss-foto-quitar").addEventListener("click", async ()=>{ try{ localStorage.removeItem(FOTOL_KEY); }catch(e){} fotol = {estado:"no", progreso:0, pipe:null, error:null, archivo:""}; renderSinSenal(); toast("Modelo de fotos quitado (la caché se limpia con el de voz)"); });
@@ -5133,12 +5218,26 @@ function errorCarga(e){                                        // v39.1: "Load f
   const m = (e && e.message ? e.message : String(e)); if(/Load failed|Failed to fetch|NetworkError|network error|net::/i.test(m) && !navigator.onLine) return "sin señal y el modelo no está descargado en este teléfono: bájelo con wifi en Ajustes → Sin señal";
   if(/Load failed|Failed to fetch|NetworkError/i.test(m)) return "no se pudo bajar el modelo (" + m.slice(0,60) + "): revise la señal e intente de nuevo"; return m; }
 // v41: hilo aparte para los modelos ORT. wkModelos() lo crea y carga la biblioteca; wkRpc manda una orden y espera; wkTerminar lo mata (memoria devuelta).
-let wk = null, wkId = 0, wkPend = {};
+let wk = null, wkId = 0, wkPend = {}; var wkCreados = 0, wkReusos = 0;
+// v66.1: en iPhone cada hilo nuevo de modelos reserva memoria que el sistema tarda en devolver; tras varios cambios de modelo el motor ya no arranca
+// ("no available backend found… RangeError: Out of memory"). Ahora voz, fotos y libreta se turnan en UN hilo (se sueltan y se cargan en el mismo);
+// el hilo solo se termina para el modelo de razonamiento y al acabar la preparación. ?hilo=nuevo vuelve a lo anterior (para diagnosticar); ?hilo=reusar lo saca.
+try{ const qh = new URLSearchParams(location.search).get("hilo"); if(qh==="nuevo") localStorage.setItem("engram-campo-hilo", "nuevo"); else if(qh==="reusar") localStorage.removeItem("engram-campo-hilo"); }catch(e){}
+function ortReusar(excepto){ try{ return esIPhone() && ["voz","fotos","libreta"].includes(excepto) && localStorage.getItem("engram-campo-hilo")!=="nuevo"; }catch(e){ return false; } }
+function esErrorMemoria(t){ return /out of memory|no available backend|RangeError|bad_alloc|memory access|sin memoria/i.test(String(t || "")); }
+async function ortConReintento(st, nombre, cargar){
+  let ok = await cargar(); if(ok || !esErrorMemoria(st.error) || window.__prepPausa) return ok;
+  for(const ms of [1500, 4000]){
+    diagAnotar(null, `${nombre}: sin memoria al cargar (${String(st.error).slice(0, 90)}) · hilos creados ${wkCreados}; se suelta todo y se reintenta en ${ms/1000} s`);
+    try{ wkTerminar("sin memoria: se prueba en un hilo nuevo"); }catch(e){} try{ if(razl.engine && !razl.ocupado && !(razl.enUso > 0)) await razlDescargarMotor("sin memoria para " + nombre); }catch(e){}
+    await new Promise(r=>setTimeout(r, ms)); st.estado = "no"; st.error = null; ok = await cargar(); if(ok || !esErrorMemoria(st.error)) return ok; }
+  return ok;
+}
 function usarWorker(){ return !window.ENGRAM_TJS_FAKE && typeof Worker !== "undefined" && !window.__sinWorker; }
 function wkRpc(msg, prog, transfer){ return new Promise((ok, no)=>{ if(!wk) return no(new Error("hilo de modelos no iniciado")); const id = ++wkId; wkPend[id] = {ok, no, prog}; try{ wk.postMessage(Object.assign({id}, msg), transfer || []); }catch(e){ delete wkPend[id]; no(e); } }); }
 async function wkModelos(){
   if(wk) return wk;
-  const w = new Worker(new URL("worker_modelos.js", location.href).href, {type:"module"}); wk = w;
+  const w = new Worker(new URL("worker_modelos.js", location.href).href, {type:"module"}); wk = w; wkCreados++;
   w.onmessage = e => { const m = e.data || {}; const p = wkPend[m.id]; if(!p) return; if(m.tipo==="progreso"){ try{ p.prog && p.prog(m.p); }catch(x){} return; } delete wkPend[m.id]; if(m.tipo==="ok") p.ok(m.r); else p.no(new Error(m.error || "error en el hilo de modelos")); };
   w.onerror = e => { diagAnotar(null, "hilo de modelos: " + String(e && e.message || "error").slice(0,120)); };
   try{ const bases = ["lib/", "../lib/"].map(b=>new URL(b, location.href).href); const r = await wkRpc({cmd:"lib", bases, cdn: TJS_CDN, ortDist: ORT_DIST_CDN}); vozl.lib = r.lib; vozl.libUrl = r.url; diagAnotar(null, `hilo de modelos iniciado · biblioteca ${r.lib}`); }
@@ -5160,7 +5259,11 @@ async function cargarPipeline(que, cmd, modelo, device, dtype, prog){           
 async function aBlob(fuente){ if(typeof fuente==="string"){ const r = await fetch(fuente); return r.blob(); } return fuente; }
 async function ortLiberar(excepto){                             // v39: un solo modelo ORT (voz, fotos o libreta) en memoria a la vez; los demás quedan descargados y se recargan de la caché al usarlos
   const libres = [];
-  if(wk){ const habia = [vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean); wkTerminar("para cargar " + excepto); if(habia.length) libres.push(...habia); }   // v41: el hilo se termina entero (memoria devuelta) y se vuelve a crear
+  if(wk){ const habia = [vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean); if(ortReusar(excepto)){ let ok = false; try{ await Promise.race([wkRpc({cmd:"liberar"}), new Promise((_, no)=>setTimeout(()=>no(new Error("sin respuesta")), 8000))]); ok = true; }catch(e){}
+      if(ok){ vozl.pipe = null; if(vozl.estado==="listo") vozl.estado = "no"; try{ fotol.pipe = null; if(fotol.estado==="listo") fotol.estado = "no"; }catch(e){} try{ ocrl.model = null; if(ocrl.estado==="listo") ocrl.estado = "no"; }catch(e){} wkReusos++; diagAnotar(null, `hilo de modelos reutilizado para ${excepto} (se soltó ${habia.join(", ") || "nada"})`); }
+      else wkTerminar("para cargar " + excepto + " (no respondió al soltar)"); }
+    else wkTerminar("para cargar " + excepto);
+    if(habia.length) libres.push(...habia); }   // v41: el hilo se termina entero (memoria devuelta) y se vuelve a crear · v66.1: en iPhone se reutiliza
   if(excepto!=="voz" && vozl.pipe){ try{ await vozl.pipe.dispose(); }catch(e){} vozl.pipe = null; if(vozl.estado==="listo") vozl.estado = "no"; libres.push("voz"); }
   if(excepto!=="fotos" && typeof fotol!=="undefined" && fotol.pipe){ try{ await fotol.pipe.dispose(); }catch(e){} fotol.pipe = null; if(fotol.estado==="listo") fotol.estado = "no"; libres.push("fotos"); }
   if(excepto!=="libreta" && typeof ocrl!=="undefined" && ocrl.model){ try{ await ocrl.model.dispose(); }catch(e){} ocrl.model = null; if(ocrl.estado==="listo") ocrl.estado = "no"; libres.push("libreta"); }
@@ -5187,7 +5290,7 @@ async function vozlCargar(modelo){
 function vozlDisponible(){ return vozl.estado==="listo" || !!vozlConf().listo; }               // descargado alguna vez (en caché) o ya cargado en memoria
 async function vozlAsegurar(){ if(vozl.estado==="listo" && vozl.pipe) return true; const c = vozlConf(); if(!c.listo) return false; let modelo = c.modelo || "base";
   if(modelo==="small" && caidaDe("voz", VOZL_MODELOS.small.id)){ modelo = "base"; diagAnotar(vozl.diag, "el modelo mejor tumbó la app en este teléfono: se usa el básico"); try{ toast("El modelo de voz «mejor» se quedó sin memoria en este teléfono: se usa el básico (si no está descargado, bájelo con wifi)"); }catch(e){} }   // v44
-  return vozlCargar(modelo); }
+  return ortConReintento(vozl, "voz", ()=>vozlCargar(modelo)); }
 async function blobAFloat32(blob, ms){
   const ab = await blob.arrayBuffer(); const AC = window.AudioContext || window.webkitAudioContext; let ac;
   try{ ac = new AC({sampleRate:16000}); }catch(e){ ac = new AC(); }
@@ -5415,7 +5518,7 @@ async function razlCargarWebLLM(m, avisarProg){
         try{ await engine.unload(); }catch(e){} engine = null; await new Promise(r_=>setTimeout(r_, 800));
         engine = await crear(); }
       razl.ajuste = ajuste; diagAnotar(razl.diag, ajuste ? `memoria: ventana de contexto ${ajuste.context_window_size}` : "memoria: valores de fábrica de la biblioteca");
-      cargaFin(); razl.engine = engine; razl.pipe = null; razl.motor = "webllm"; razl.dtype = id.includes("q4f32") ? "q4f32_1" : "q4f16_1"; razl.mlc = id; diagAnotar(razl.diag, `cargado con webllm (${id})${primera ? " · recargado desde caché" : ""}`); return true;
+      cargaFin(); razl.engine = engine; razl.gpuDev = window.__gpuUltimo || null; razl.muerto = false; razl.creado = Date.now(); razl.pipe = null; razl.motor = "webllm"; razl.dtype = id.includes("q4f32") ? "q4f32_1" : "q4f16_1"; razl.mlc = id; diagAnotar(razl.diag, `cargado con webllm (${id})${primera ? " · recargado desde caché" : ""}`); return true;
     }catch(e){ cargaFin(); const msg = (e && e.message ? e.message : String(e)); diagAnotar(razl.diag, `webllm ${id}: ${msg.slice(0, 220)}`); razl.engine = null; razl.webllmError = msg.slice(0, 240) + (razl.urlFallida ? ` (archivo: ${String(razl.urlFallida).split("/").pop().slice(0, 60)})` : ""); if(!/f16|feature|shader/i.test(msg)) return false; }
   }
   return false;
@@ -5425,20 +5528,63 @@ function razlIntentos(m){                                     // v37: primero lo
   const gpu = !!navigator.gpu && window.__gpuOK !== false && !motorCaido("webgpu") && (!esIPhone() || (gpuIOSActivo() && window.__gpuOK === true));
   const li = []; if(gpu) li.push(["webgpu","q4f16"], ["webgpu","q4"]); if(!m.gpu) li.push(["wasm","q8"], ["wasm","q4"]); return li;
 }
-let razl = { estado:"no", progreso:0, pipe:null, modelo:null, motor:null, error:null, archivo:"", ocupado:false, ultimo:null };
+let razl = { estado:"no", progreso:0, pipe:null, modelo:null, motor:null, error:null, archivo:"", ocupado:false, ultimo:null, enUso:0, muerto:false }; gpuVigilar();
 function razlConf(){ try{ return JSON.parse(localStorage.getItem(RAZL_KEY)) || {}; }catch(e){ return {}; } }
 function razlGuardarConf(c){ try{ localStorage.setItem(RAZL_KEY, JSON.stringify(c)); }catch(e){} }
 function razlDisponible(){ return razl.estado==="listo" || !!razlConf().listo; }
 function razlResidente(){ return razl.estado==="listo" && !!(razl.engine || razl.pipe); }   // v46: ya cargado en memoria (no solo descargado)
 function razlNombre(){ const c = razlConf(); const k = razl.modelo || c.modelo || "qwen05"; if(k==="propio") razlSincronizarPropio(); const m = RAZL_MODELOS[k]; return m ? m.txt.split(" · ")[0] : "modelo del teléfono"; }
-async function razlDescargarMotor(motivo){                   // v40: un solo motor de lenguaje en la GPU; se vuelve a cargar de la caché cuando haga falta
-  if(razl.engine){ try{ await razl.engine.unload(); }catch(e){} razl.engine = null; if(razl.estado==="listo") razl.estado = "no"; diagAnotar(razl.diag, `razonador descargado de la GPU (${motivo})`); return true; }
+// v66.1: el motor de lenguaje puede morir sin avisar (el teléfono le quita el procesador gráfico al mandar la app al fondo, o se queda sin memoria).
+// Reglas: (1) nadie lo descarga mientras responde; (2) una sola carga a la vez; (3) si falla al responder se tira, se carga de nuevo y se reintenta
+// una vez; (4) si el navegador avisa que perdió el gráfico, el motor se da por muerto y la próxima pregunta lo carga de nuevo.
+function gpuVigilar(){
+  try{ if(window.__gpuVigilado) return; window.__gpuVigilado = true;
+    window.__gpuAnotar = d => { try{ if(!d || !d.lost || !d.lost.then) return; window.__gpuUltimo = d;
+      d.lost.then(info=>{ try{ if(d !== razl.gpuDev || !razl.engine) return; const reason = String(info && info.reason || "?"), msg = String(info && info.message || "").slice(0, 100);
+        razl.muerto = true; diagAnotar(null, `razonamiento: el teléfono le quitó el procesador gráfico al modelo (${reason}${msg ? ": " + msg : ""}); se carga de nuevo en la próxima pregunta`); }catch(e){} }, ()=>{}); }catch(e){} };
+    if(typeof GPUAdapter !== "undefined" && GPUAdapter.prototype && typeof GPUAdapter.prototype.requestDevice === "function"){ const f0 = GPUAdapter.prototype.requestDevice;
+      GPUAdapter.prototype.requestDevice = function(){ const p = f0.apply(this, arguments); try{ p.then(d=>window.__gpuAnotar(d), ()=>{}); }catch(e){} return p; }; }
+  }catch(e){}
+}
+function razlTocarUso(d){ razl.enUso = Math.max(0, (razl.enUso || 0) + d); }
+function razlErrorPrevio(msg){ const e = new Error(msg); e.previo = true; return e; }
+async function razlMatarMotor(motivo){                        // tira el motor sin esperar a nadie (lo llama quien lo estaba usando, cuando falló)
+  const e = razl.engine; razl.engine = null; razl.gpuDev = null; razl.muerto = false; if(razl.estado==="listo") razl.estado = "no";
+  if(e){ try{ await Promise.race([Promise.resolve().then(()=>e.unload()), new Promise(r=>setTimeout(r, 4000))]); }catch(x){} }
+  diagAnotar(null, `razonamiento: motor soltado (${motivo})`); return !!e;
+}
+async function razlDescargarMotor(motivo, sinEsperar){       // v40: un solo motor de lenguaje en la GPU · v66.1: espera a que termine la respuesta en curso
+  if(!sinEsperar && (razl.engine || razl.pipe)){ let n = 0; while((razl.ocupado || razl.enUso > 0) && n++ < 240) await new Promise(r=>setTimeout(r, 500)); }
+  if(razl.engine){ const e = razl.engine; razl.engine = null; razl.gpuDev = null; razl.muerto = false; if(razl.estado==="listo") razl.estado = "no"; try{ await Promise.race([Promise.resolve().then(()=>e.unload()), new Promise(r=>setTimeout(r, 6000))]); }catch(x){} diagAnotar(razl.diag, `razonador descargado de la GPU (${motivo})`); return true; }
   if(razl.pipe){ try{ await razl.pipe.dispose(); }catch(e){} razl.pipe = null; if(razl.estado==="listo") razl.estado = "no"; return true; }
   return false;
 }
-async function razlCargar(modelo){
+async function razlCargar(modelo){                              // v66.1: una sola carga a la vez (dos pedidos juntos se pisaban: uno se quedaba con un motor ya descargado)
+  if(razl.cargaP){ const mismo = razl.cargaModelo === modelo; let r = false; try{ r = await razl.cargaP; }catch(e){} if(mismo) return r; }
+  const p = razlCargar0(modelo); razl.cargaP = p; razl.cargaModelo = modelo;
+  try{ return await p; } finally{ if(razl.cargaP === p){ razl.cargaP = null; razl.cargaModelo = null; } }
+}
+async function razlBajar(modelo){                               // v66.1: la preparación BAJA el modelo y no lo carga en el gráfico (se carga al preguntar). null = este navegador no deja: queda el camino de siempre
+  const m = RAZL_MODELOS[modelo]; if(!m || !m.mlc || typeof caches === "undefined" || window.__sinPrecarga) return null;
+  if(razl.cargaP){ try{ await razl.cargaP; }catch(e){} }
+  if(razl.engine && razl.estado==="listo" && razl.modelo===modelo) return true;
+  razl.estado = "cargando"; razl.progreso = 0; razl.error = null; razl.modelo = modelo; razl.diag = []; diagAnotar(razl.diag, `razón (solo bajar): ${m.id}`); renderSinSenal();
+  const p = (async ()=>{
+    try{ const lib = await webllmLib(); let appConfig = null;
+      if(m.propio){ const lista = (lib.prebuiltAppConfig && lib.prebuiltAppConfig.model_list) || []; const base = lista.find(x=>x.model_id===m.base); if(!base || !base.model_lib) throw new Error(`la biblioteca base ${m.base} no está en esta versión de WebLLM`);
+        appConfig = Object.assign({}, lib.prebuiltAppConfig, {model_list: [Object.assign({}, base, {model: m.url, model_id: m.mlc})]}); }
+      const ok = await webllmPrecargar(lib, m.mlc, appConfig, (pr, txt)=>{ razl.progreso = pr; razl.archivo = txt; renderSinSenal(); }, razl.diag);
+      if(!ok){ razl.estado = "no"; return null; }
+      razl.estado = "no"; razl.progreso = 100; razlGuardarConf({modelo, listo:true, motor:"webllm", dtype: m.mlc.includes("q4f32") ? "q4f32_1" : "q4f16_1", fecha: new Date().toISOString(), solo_bajado:true}); guardadoPermanente();
+      diagAnotar(null, `razonamiento: modelo bajado y guardado (${m.mlc}); se carga al preguntar`); return true;
+    }catch(e){ razl.estado = "error"; razl.error = errorCarga(e).slice(0, 300); return false; }
+    finally{ try{ renderSinSenal(); renderRazonHoy(); }catch(e){} }
+  })();
+  razl.cargaP = p; razl.cargaModelo = modelo + ":bajar"; try{ return await p; } finally{ if(razl.cargaP === p){ razl.cargaP = null; razl.cargaModelo = null; } }
+}
+async function razlCargar0(modelo){
   if(modelo==="propio" && !razlSincronizarPropio()){ toast("El modelo propio todavía no está publicado por el motor: se usa Qwen2.5 1.5B"); modelo = "qwen15"; }
-  const m = RAZL_MODELOS[modelo] || RAZL_MODELOS.qwen05; razl.webllmError = null; await razlDescargarMotor("para cargar " + (m.txt||modelo)); if(esIPhone() && wk) wkTerminar("para cargar el razonador en iPhone"); razl.estado = "cargando"; razl.progreso = 0; razl.error = null; razl.modelo = modelo; razl.motor = vozlMotor(); renderSinSenal();
+  const m = RAZL_MODELOS[modelo] || RAZL_MODELOS.qwen05; razl.webllmError = null; await razlDescargarMotor("para cargar " + (m.txt||modelo), razl.enUso > 0 && !razl.ocupado); if(esIPhone() && wk) wkTerminar("para cargar el razonador en iPhone"); razl.estado = "cargando"; razl.progreso = 0; razl.error = null; razl.modelo = modelo; razl.motor = vozlMotor(); renderSinSenal();
   razl.diag = []; diagAnotar(razl.diag, `razón: ${m.id} · ${navigator.userAgent.slice(0,80)} · gpu:${window.__gpuOK} · gpu iPhone:${gpuIOSActivo()}`);
   try{
     let tjs = null;                                                     // v43: transformers.js solo se carga si hace falta el camino ORT (WebLLM no la usa)
@@ -5467,11 +5613,26 @@ async function razlProbar(){                                 // v32.1: "Probar":
   renderSinSenal();
 }
 function razlDiagTexto(){ const c = razlConf(); const e = window.__espacio; let inst = "?"; try{ inst = (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "instalada" : "navegador"; }catch(x){}
-  return [`EG Agro ${APP_VERSION} · ${inst}`, prepDiagLinea(), `conf: ${JSON.stringify(c)}`, `estado: ${razl.estado} · motor ${razl.motor||"?"} · ventana: ${razl.ajuste ? razl.ajuste.context_window_size : "fábrica"} · error: ${razl.error||"-"}`, `biblioteca: ${vozl.lib||"no cargada"} (${vozl.libUrl||"-"}) · gpu: ${window.__gpuOK} · gpu iPhone activado: ${gpuIOSActivo()} · memoria: ${navigator.deviceMemory||"?"} GB · núcleos: ${navigator.hardwareConcurrency||"?"} · espacio: ${e ? Math.round(e.usado/1048576) + " de " + Math.round(e.cuota/1048576) + " MB" : "?"} · permanente: ${window.__persistido}`, `ua: ${navigator.userAgent.slice(0,120)} · webllm cargado: ${!!window.__webllm} · motor razón: ${razl.motor||"-"}/${razl.dtype||"-"} · hilo de modelos: ${wk ? "vivo" : "no"} · cargados: ${[vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean).join(",") || "ninguno"}`, `caídas: ${caidas().length ? caidas().slice(-4).map(caidaTxt).join(" || ") : "ninguna"}`, `voz: ${JSON.stringify(vozlConf())} · fotos: ${localStorage.getItem(FOTOL_KEY)||"{}"} · libreta: ${JSON.stringify(ocrlConf())} · clasificador: ${localStorage.getItem(CLASIF_KEY)||"{}"}`].concat(razl.diag || []).concat(vozl.diag || []).concat(["--- historial guardado (sobrevive a las caídas):"], diagGuardado().slice(-18)).join("\n"); }
-async function razlAsegurar(){ if(razl.estado==="listo" && (razl.pipe || razl.engine)) return true; const c = razlConf(); if(!c.listo) return false; return razlCargar(c.modelo || "qwen05"); }
-async function razlGenerar(messages, max, avisar, opts){
-  if(!(await razlAsegurar())) throw new Error(razl.error || "modelo de razonamiento no disponible");
-  if(razl.ocupado) throw new Error("el modelo del teléfono está ocupado con otra pregunta");
+  return [`EG Agro ${APP_VERSION} · ${inst}`, prepDiagLinea(), `conf: ${JSON.stringify(c)}`, `estado: ${razl.estado} · motor ${razl.motor||"?"} · ventana: ${razl.ajuste ? razl.ajuste.context_window_size : "fábrica"} · error: ${razl.error||"-"}`, `biblioteca: ${vozl.lib||"no cargada"} (${vozl.libUrl||"-"}) · gpu: ${window.__gpuOK} · gpu iPhone activado: ${gpuIOSActivo()} · memoria: ${navigator.deviceMemory||"?"} GB · núcleos: ${navigator.hardwareConcurrency||"?"} · espacio: ${e ? Math.round(e.usado/1048576) + " de " + Math.round(e.cuota/1048576) + " MB" : "?"} · permanente: ${window.__persistido}`, `ua: ${navigator.userAgent.slice(0,120)} · webllm cargado: ${!!window.__webllm} · motor razón: ${razl.motor||"-"}/${razl.dtype||"-"} · hilo de modelos: ${wk ? "vivo" : "no"} (creados ${wkCreados}, reutilizado ${wkReusos}) · cargados: ${[vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean).join(",") || "ninguno"}`, `caídas: ${caidas().length ? caidas().slice(-4).map(caidaTxt).join(" || ") : "ninguna"}`, `voz: ${JSON.stringify(vozlConf())} · fotos: ${localStorage.getItem(FOTOL_KEY)||"{}"} · libreta: ${JSON.stringify(ocrlConf())} · clasificador: ${localStorage.getItem(CLASIF_KEY)||"{}"}`].concat(razl.diag || []).concat(vozl.diag || []).concat(["--- historial guardado (sobrevive a las caídas):"], diagGuardado().slice(-18)).join("\n"); }
+async function razlAsegurar(){ if(razl.muerto && razl.engine) await razlMatarMotor("el teléfono le quitó el procesador gráfico"); if(razl.estado==="listo" && (razl.pipe || razl.engine)) return true; const c = razlConf(); if(!c.listo) return false; return razlCargar(c.modelo || "qwen05"); }
+async function razlGenerar(messages, max, avisar, opts){     // v66.1: si el motor falla al responder, se tira, se vuelve a cargar y se reintenta UNA vez
+  razlTocarUso(+1);
+  try{
+    try{ return await razlGenerar0(messages, max, avisar, opts); }
+    catch(e){
+      if((e && e.previo) || !razl.engine) throw e;                 // "ocupado" o "no cargó" no son fallas del motor al responder; el camino sin WebLLM no se reintenta
+      const msg = String(e && e.message || e); const edad = razl.creado ? Math.round((Date.now() - razl.creado)/1000) : null;
+      diagAnotar(null, `razonamiento: falló al responder (${msg.slice(0, 140)})${edad != null ? " · motor cargado hace " + edad + " s" : ""}${razl.muerto ? " · gráfico perdido" : ""} · visible ${document.visibilityState}; se carga de nuevo y se reintenta`);
+      await razlMatarMotor("falló al responder"); if(avisar) avisar("El modelo se trabó: cargándolo de nuevo…");
+      await new Promise(r=>setTimeout(r, esIPhone() ? 1500 : 300));
+      try{ const r = await razlGenerar0(messages, max, avisar, opts); diagAnotar(null, "razonamiento: el segundo intento respondió"); return r; }
+      catch(e2){ const m2 = String(e2 && e2.message || e2); diagAnotar(null, `razonamiento: el segundo intento también falló (${m2.slice(0, 140)})`); if(razl.engine) await razlMatarMotor("falló dos veces"); const err = new Error(m2); err.motorCaido = true; err.primero = msg; throw err; }
+    }
+  } finally{ razlTocarUso(-1); try{ renderRazonHoy(); }catch(e){} }
+}
+async function razlGenerar0(messages, max, avisar, opts){
+  if(!(await razlAsegurar())) throw razlErrorPrevio(razl.error || "modelo de razonamiento no disponible");
+  if(razl.ocupado) throw razlErrorPrevio("el modelo del teléfono está ocupado con otra pregunta");
   razl.ocupado = true; const t0 = Date.now(); let n = 0;
   try{
     if(razl.engine){                                            // v38: WebLLM (API estilo chat.completions, con streaming); con opts.json, la gramática obliga a JSON válido
@@ -5507,7 +5668,7 @@ function razlCompuerta(texto, hechos){                        // ningún número
   razlNumeros(texto).forEach(n=>{ if(!ok.has(n) && !faltan.includes(n)) faltan.push(n); });
   return {ok: !faltan.length, faltan};
 }
-const RAZL_PROD_RE = /\b(dosis|l\/ha|kg\/ha|ml\/ha|g\/ha|ml\/l|g\/l|cc\/l|litros? por|kilos? por|gramos? por|aplique|aplicar|aplicación de|asperj|fumig|insecticida|fungicida|acaricida|herbicida|nematicida|bactericida|producto comercial|ingrediente activo|mezcla de tanque)\b/i;
+const RAZL_PROD_RE = /\b(dosis|l\/ha|kg\/ha|ml\/ha|g\/ha|ml\/l|g\/l|cc\/l|litros? por|kilos? por|gramos? por|aplique|aplicar|aplicación de|asperj\w*|fumig\w*|insecticida|fungicida|acaricida|herbicida|nematicida|bactericida|producto comercial|ingrediente activo|mezcla de tanque)\b/i;
 function razlSinProductos(texto){                              // ninguna frase con productos ni dosis: esa parte la decide el agrónomo (receta firmada)
   const prods = (typeof PRODUCTOS !== "undefined" ? (PRODUCTOS||[]) : []).map(p=>String(p.nombre_comercial||"").trim()).filter(x=>x.length>3);
   const frases = String(texto||"").split(/(?<=[.!?])\s+/); let quitadas = 0;
@@ -5608,26 +5769,101 @@ async function razlResumenRecorrido(hechos, avisar){
   const r = await razlRedactar("Resuma el recorrido de plagas en 2 frases para el productor: nivel del lote, dónde está la presión y qué revisar la próxima vez.", hechos, 120, avisar);
   return r.texto || "";
 }
-// --- pantalla Hoy: "Pregúntele al teléfono"
+// --- v68: con señal responde el RIG (tabla `preguntas`, esquema v32). Si el RIG no la toma en unos segundos, responde el teléfono como siempre.
+const RIG_KEY = "engram-campo-rig-preg"; let RIG_ESPERA_TOMA = 9000, RIG_ESPERA_RESP = 45000, RIG_PASO = 1200, rigLatidoT = 0; const RIG_DESCANSO = 10*60000, RIG_SIN_TABLA = 6*3600000, RIG_LATIDO_MAX = 4*60000, RIG_LATIDO_CADA = 60000;
+function rigEst(){ try{ const x = JSON.parse(localStorage.getItem(RIG_KEY) || "{}"); return x && typeof x==="object" && !Array.isArray(x) ? x : {}; }catch(e){ return {}; } }
+function rigGuardar(fn){ const x = rigEst(); try{ fn(x); localStorage.setItem(RIG_KEY, JSON.stringify(x)); }catch(e){} return x; }
+function rigPosible(){                                          // ¿vale la pena preguntarle al RIG ahora?
+  const l = LOTES[lotIdx], e = rigEst(), ahora = Date.now();
+  return MODO==="nube" && !!sesion && navigator.onLine!==false && !!(l && l.uuid) && !e.apagado && !(e.sin > ahora) && !(e.sin_tabla > ahora);
+}
+async function rigVivo(){                                        // ¿está escuchando el RIG? Su programa deja la hora en estado_rig.preguntas_latido cada 40 s mientras está prendido
+  if(Date.now() - rigLatidoT > RIG_LATIDO_CADA){                //   -> true · false (apagado, dormido o sin prender) · "sin_esquema" (la nube todavía no tiene el esquema v32) · null (no se pudo saber)
+    try{ const r = await db("GET", "estado_rig", {select: "preguntas_latido"}); rigLatidoT = Date.now(); estadoRig = Object.assign({}, estadoRig || {}, {preguntas_latido: r && r[0] ? (r[0].preguntas_latido || null) : null}); }
+    catch(e){ const m = String(e && e.message || e); if((e && e.status===400) || /42703|PGRST204/.test(m)){ rigGuardar(x=>{ x.sin_tabla = Date.now() + RIG_SIN_TABLA; }); return "sin_esquema"; } return null; }
+  }
+  const t = estadoRig && estadoRig.preguntas_latido ? new Date(estadoRig.preguntas_latido).getTime() : NaN;
+  return !isNaN(t) && Math.abs(Date.now() - t) < RIG_LATIDO_MAX;
+}
+function rigHechos(){                                           // lo que el teléfono sabe del lote, por si el RIG todavía no lo procesó (la nube admite hasta 16 KB)
+  let h; try{ h = razlHechos(); }catch(e){ return null; }
+  for(const k of [null, "ultimos_registros", "ventana_aplicacion", "sensores", "plagas"]){ if(k) delete h[k]; try{ if(new Blob([JSON.stringify(h)]).size <= 12000) return h; }catch(e){ return null; } }
+  return null;
+}
+const rigPausa = ms=>new Promise(r=>setTimeout(r, ms));
+async function rigPreguntar(pregunta, avisar){                  // -> {texto, nota, rig:true} si respondió el RIG · {no: motivo} si sigue el teléfono
+  const l = LOTES[lotIdx], t0 = Date.now(); let fila = null;
+  try{ const r = await db("POST", "preguntas", null, {lote_id: l.uuid, pregunta: String(pregunta).slice(0, 600), hechos: rigHechos()}, "return=representation"); fila = r && r[0]; }
+  catch(e){ const m = String(e && e.message || e);
+    if((e && e.status===404) || /PGRST205|42P01/.test(m)){ rigGuardar(x=>{ x.sin_tabla = Date.now() + RIG_SIN_TABLA; }); return {no:"sin_tabla"}; }
+    if(/tope_dia|máximo de preguntas/.test(m)) return {no:"tope"};
+    if(/muy_seguido|una pregunta por vez/.test(m)) return {no:"seguido"};
+    return {no:"error"}; }
+  if(!fila || !fila.id) return {no:"error"};
+  let tomada = false;
+  for(;;){
+    await rigPausa(RIG_PASO); let x = null;
+    try{ const r = await db("GET", "preguntas", {id: "eq." + fila.id, select: "estado,respuesta,motivo,modelo"}); x = r && r[0]; }catch(e){ if(navigator.onLine===false) return {no:"sin_senal"}; }
+    const dt = Date.now() - t0;
+    if(x){
+      if(x.estado==="respondida" && x.respuesta){
+        const sp = razlSinProductos(String(x.respuesta).slice(0, 4000)); if(!sp.texto) return {no:"compuerta"};   // la misma revisión del teléfono, por si acaso
+        rigGuardar(y=>{ delete y.sin; });
+        return {texto: sp.texto, rig: true, nota: `${esEquipo() ? String(x.modelo || "RIG").slice(0, 80) : "RIG de EG Agro"} · ${Math.max(1, Math.round(dt/1000))} s · PRELIMINAR` + (sp.quitadas ? ` · ${sp.quitadas} frase${sp.quitadas===1?"":"s"} sobre productos o dosis omitida${sp.quitadas===1?"":"s"} (eso lo decide su agrónomo)` : "")};
+      }
+      if(x.estado==="rechazada" || x.estado==="vencida" || x.estado==="respondida") return {no:"rechazada", motivo: String(x.motivo || "").slice(0, 160)};
+      if(x.estado==="tomada" && !tomada){ tomada = true; if(avisar) avisar("El RIG está pensando…"); }
+    }
+    if(!tomada && dt > RIG_ESPERA_TOMA){ rigGuardar(y=>{ y.sin = Date.now() + RIG_DESCANSO; }); return {no:"no_escucha"}; }
+    if(dt > RIG_ESPERA_RESP) return {no:"tarda"};
+  }
+}
+function rigPorque(x){                                          // por qué terminó respondiendo el teléfono (media frase, o nada)
+  const n = x && x.no; return n==="no_escucha" ? "el RIG no está escuchando ahora" : n==="tarda" ? "el RIG tardó demasiado" : n==="tope" ? "llegó al máximo de preguntas al RIG por hoy" : n==="rechazada" ? ("el RIG no pudo responder" + (x.motivo ? " (" + x.motivo + ")" : "")) : n==="compuerta" ? "la respuesta del RIG no pasó la revisión del teléfono" : "";
+}
+function rigAviso(){                                            // una sola vez por teléfono: adónde va la pregunta
+  const el = $("#rz-aviso"); if(!el || rigEst().visto) return;
+  el.textContent = "Con señal, su pregunta y los datos de este lote van al RIG de EG Agro, que usa un servicio externo de modelos de lenguaje para redactar la respuesta. Sin señal responde el teléfono. Se apaga en Ajustes → Sin señal."; el.hidden = false;
+  rigGuardar(x=>{ x.visto = new Date().toISOString(); });
+}
+// --- pantalla Hoy: "Pregúntale a EG Agro"
 function renderRazonHoy(){
   try{ prepPintarSuave(); }catch(e){}
   const card = $("#hoy-razon"); if(!card) return; const l = LOTES[lotIdx]; card.hidden = !!(l && l.sin) || MODO!=="nube"; if(card.hidden) return;
-  const disp = razlDisponible(); $("#rz-q").disabled = !!razl.ocupado; $("#rz-ask").disabled = !!razl.ocupado;   // v66: sin modelo también responde (lo que consta, sin redactar)
-  $("#rz-estado").textContent = razl.estado==="cargando" ? `Cargando el modelo… ${razl.progreso} %` : razl.estado==="error" ? "El modelo no cargó: " + (razl.error||"").slice(0,120) + " (Ajustes → Sin señal → Copiar diagnóstico)" : razl.estado==="listo" ? `${razlNombre()} en este teléfono · sin internet · PRELIMINAR` : disp ? `${razlNombre()} descargado: la primera pregunta tarda unos segundos más mientras se carga en memoria.` : (caidaDe("razon") && !webllmPosible(RAZL_MODELOS.qwen05) ? "El modelo de razonamiento no cabe en este teléfono (cerró la app al cargar): las notas se entienden por reglas sin señal y con el motor cuando hay señal." : prepFraseRazon() + " Mientras tanto, la respuesta es lo que consta de su lote, sin redactar.");
+  const disp = razlDisponible(); $("#rz-q").disabled = !!razl.ocupado; $("#rz-ask").disabled = !!razl.ocupado || !!window.__rzPreguntando;   // v66: sin modelo también responde (lo que consta, sin redactar)
+  const rzE = $("#rz-estado"); rzE.textContent = razl.estado==="cargando" ? (razlConf().listo ? `Cargando el modelo en el teléfono… ${razl.progreso} %` : `Bajando el modelo al teléfono… ${razl.progreso} %`) : razl.estado==="error" ? "El modelo del teléfono no cargó: " + (razl.error||"").slice(0,120) + " (Ajustes → Sin señal → Copiar diagnóstico). Igual puede preguntar: responde con lo que consta de su lote." : (razl.estado==="listo" || disp) ? "" : (caidaDe("razon") && !webllmPosible(RAZL_MODELOS.qwen05) ? "El modelo de razonamiento no cabe en este teléfono (cerró la app al cargar): las notas se entienden por reglas sin señal y con el motor cuando hay señal." : prepFraseRazon() + " Mientras tanto, la respuesta es lo que consta de su lote, sin redactar.");
+  rzE.hidden = !rzE.textContent;
+}
+function rzRespaldoHTML(e){                                     // v66.1: si el modelo no pudo, igual hay respuesta: lo que consta del lote, sin redactar (misma compuerta de productos)
+  const msg = String(e && e.message || e).slice(0, 160);
+  if(/ocupado con otra pregunta/.test(msg)) return `<p class="small muted">El teléfono todavía está respondiendo la pregunta anterior: espere a que termine.</p>`;
+  let plano = ""; try{ plano = razlSinProductos(razlResumenPlano(razlHechos())).texto; }catch(x){}
+  return `<p>${esc(plano || "Todavía no hay datos del motor para este lote en el teléfono.")}</p><p class="small muted">El modelo del teléfono no pudo redactar la respuesta esta vez: se muestra lo que consta de su lote. ${e && e.motorCaido ? "Si se repite, cierre la app del todo y vuelva a abrirla. " : ""}PRELIMINAR. Nada de esto recomienda productos ni dosis.</p><details class="small muted"><summary style="cursor:pointer">detalle técnico</summary>${esc(msg)}</details>`;
 }
 $("#rz-ask").addEventListener("click", async ()=>{
-  const q = $("#rz-q").value.trim(); if(!q) return; if(!razlDisponible()){ prepResponderSinModelo(); return; }   // v66
-  const out = $("#rz-a"); out.hidden = false; out.innerHTML = `<p class="small muted" id="rz-hint">Pensando en el teléfono…</p>`;
-  $("#rz-ask").disabled = true;
-  try{ const r = await razlPreguntar(q, m=>{ const h = $("#rz-hint"); if(h) h.textContent = m; });
-    out.innerHTML = `<p>${esc(r.texto)}</p><p class="small muted">${esc(r.nota)}. Nada de esto recomienda productos ni dosis.</p>`;
-  }catch(e){ out.innerHTML = `<p class="small muted">No se pudo responder en el teléfono (${esc(String(e.message||e).slice(0,100))}).</p>`; }
-  $("#rz-ask").disabled = false;
+  const q = $("#rz-q").value.trim(); if(!q || window.__rzPreguntando) return;
+  const conRig = rigPosible(); if(!conRig && !razlDisponible()){ prepResponderSinModelo(); return; }   // v66 · v68: con señal, primero el RIG
+  const out = $("#rz-a"); out.hidden = false; out.innerHTML = `<p class="small muted" id="rz-hint">${conRig ? "Preguntándole al RIG…" : "Pensando en el teléfono…"}</p>`;
+  const avisar = m=>{ const h = $("#rz-hint"); if(h) h.textContent = m; };
+  window.__rzPreguntando = true; $("#rz-ask").disabled = true;
+  try{
+    let r = null, porque = "";
+    if(conRig){ const vivo = await rigVivo();                    // con el RIG apagado o dormido no se manda nada ni se espera
+      if(vivo === true){ rigAviso(); const x = await rigPreguntar(q, avisar); if(x && x.texto) r = x; else porque = rigPorque(x); }
+      else if(vivo === false) porque = "el RIG no está disponible ahora"; }
+    if(!r && !razlDisponible()){                                 // sin RIG y sin modelo en el teléfono: lo que consta del lote
+      prepResponderSinModelo(); if(porque){ const p = document.createElement("p"); p.className = "small muted"; p.textContent = "Con señal respondería el RIG, pero " + porque + "."; out.appendChild(p); }
+    }else{
+      if(!r){ avisar("Pensando en el teléfono…"); r = await razlPreguntar(q, avisar); if(porque) r.nota += " · respondió el teléfono porque " + porque; }
+      out.innerHTML = `<p>${esc(r.texto)}</p><p class="small muted">${esc(r.nota)}. Nada de esto recomienda productos ni dosis.</p>`;
+    }
+  }catch(e){ out.innerHTML = rzRespaldoHTML(e); }                // v66.1: nunca un error pelado
+  window.__rzPreguntando = false; $("#rz-ask").disabled = false; try{ renderRazonHoy(); }catch(e){}
 });
 $("#rz-q").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#rz-ask").click(); } });
-$$("#rz-sug button").forEach(b=>b.addEventListener("click", ()=>{ $("#rz-q").value = b.textContent; $("#rz-ask").click(); }));
 // --- pantalla Más -> Sin señal: tarjeta del modelo de razonamiento
 function renderRazonSinSenal(){
+  { const sr = $("#ss-rig"); if(sr) sr.checked = !rigEst().apagado; }
   const kvEl = $("#ss-razon-kv"); if(!kvEl) return; const c = razlConf(); { const pp = razlSincronizarPropio(); const nt = $("#ss-razon-propio-nota"); if(nt) nt.hidden = !pp; }
   const est = razl.estado==="listo" ? `listo (${RAZL_MODELOS[razl.modelo||"qwen05"].txt}, ${razl.motor})` : razl.estado==="cargando" ? `descargando… ${razl.progreso} %${razl.archivo ? " · " + razl.archivo : ""}` : razl.estado==="error" ? "error" : c.listo ? `descargado (${(RAZL_MODELOS[c.modelo||"qwen05"]||{}).txt}); se carga al usarlo` : "no descargado";
   const filas = [["Modelo de razonamiento", est]]; if(c.fecha) filas.push(["Descargado el", fmtD(c.fecha.slice(0,10))]); if(razl.ultimo) filas.push(["Última respuesta", `${razl.ultimo.segundos} s`]);
@@ -5642,7 +5878,7 @@ $("#ss-razon-probar").addEventListener("click", razlProbar);
 $("#ss-razon-diag").addEventListener("click", async ()=>{ const t = razlDiagTexto(); try{ await navigator.clipboard.writeText(t); toast("Diagnóstico copiado: péguelo en el chat"); }catch(e){ prompt("Copie este diagnóstico:", t); } });
 $$("#ss-razon-btns button[data-razl]").forEach(b=>b.addEventListener("click", ()=>razlCargar(b.dataset.razl)));
 window.__engramRazl = {hechos: razlHechos, compuerta: razlCompuerta, sinProductos: razlSinProductos, json: razlJSON};   // para depurar en el teléfono (consola)
-window.__engramMotor = {audioPorReproduccion, motor: vozlMotor, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx]};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
+window.__engramMotor = {rig: {posible: rigPosible, est: rigEst, guardar: rigGuardar, hechos: rigHechos, porque: rigPorque, vivo: rigVivo, olvidarLatido: ()=>{ rigLatidoT = 0; }, tiempos: (a, b, c)=>{ RIG_ESPERA_TOMA = a; RIG_ESPERA_RESP = b; RIG_PASO = c; }}, sinProductos: razlSinProductos, audioPorReproduccion, motor: vozlMotor, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx], diagGuardado, descargarMotor: razlDescargarMotor, cargar: razlCargar, bajar: razlBajar, vozAsegurar: vozlAsegurar, fotosAsegurar: fotolAsegurar, libretaAsegurar: ocrlAsegurar, rpc: wkRpc, hilos: ()=>({creados: wkCreados, reusos: wkReusos, vivo: !!wk}), conRespaldo: fotolConRespaldo, veredicto: veredictoHTML, errorFoto: fotolErrorTxt};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
 $("#ss-razon-quitar").addEventListener("click", async ()=>{ razlGuardarConf({}); const eng = razl.engine; razl = {estado:"no", progreso:0, pipe:null, engine:null, modelo:null, motor:null, error:null, archivo:"", ocupado:false, ultimo:null}; renderSinSenal(); renderRazonHoy();
   try{ if(eng && eng.unload) await eng.unload(); }catch(e){}
   try{ const lib = window.__webllm || (navigator.onLine ? await webllmLib() : null); if(lib && lib.deleteModelAllInfoInCache){ for(const k of Object.keys(RAZL_MODELOS)){ try{ await lib.deleteModelAllInfoInCache(RAZL_MODELOS[k].mlc); }catch(e){} } } }catch(e){}   // v38: pesos de WebLLM fuera de la caché
@@ -5674,7 +5910,7 @@ async function ocrlCargar(){
   }catch(e){ ocrl.estado = "error"; ocrl.error = errorCarga(e).slice(0, 160); ocrl.model = null; }
   renderSinSenal(); return ocrl.estado==="listo";
 }
-async function ocrlAsegurar(){ if(ocrl.estado==="listo" && ocrl.model) return true; if(!ocrlConf().listo) return false; return ocrlCargar(); }
+async function ocrlAsegurar(){ if(ocrl.estado==="listo" && ocrl.model) return true; if(!ocrlConf().listo) return false; return ortConReintento(ocrl, "libreta", ocrlCargar); }
 function ocrlLineas(boxes, labels){                         // cajas (x1,y1,…,x4,y4) + textos -> renglones: misma fila si el centro vertical cae dentro del renglón
   const items = (labels||[]).map((t,i)=>{ const b = boxes[i] || []; const xs = [b[0],b[2],b[4],b[6]].filter(v=>v!=null), ys = [b[1],b[3],b[5],b[7]].filter(v=>v!=null);
     return {t: String(t||"").replace(/<[^>]+>/g, "").trim(), yc: ys.length ? ys.reduce((a,v)=>a+v,0)/ys.length : i*20, h: ys.length ? Math.max(...ys)-Math.min(...ys) : 16, x: xs.length ? Math.min(...xs) : 0}; }).filter(o=>o.t);
@@ -6277,7 +6513,7 @@ const PREP_PASOS = [
     publicado: ()=>!!razlPropioSpec(), puede: ()=>!!navigator.gpu && window.__gpuOK !== false,
     listo: ()=>{ const m = razlSincronizarPropio(); if(!m) return false; const c = razlConf(), pc = prepConf(); return !!c.listo && c.modelo==="propio" && (!pc.razonId || pc.razonId===m.mlc); },
     estado: ()=>razl.estado, progreso: ()=>razl.progreso, error: ()=>razl.error, limpiar: ()=>{ if(razl.estado==="error"){ razl.estado = "no"; razl.error = null; } },
-    cargar: async ()=>{ const m = razlSincronizarPropio(); if(!m) return false; const ok = await razlCargar("propio"); if(ok) await prepTrasRazon(m); return ok; } }
+    cargar: async ()=>{ const m = razlSincronizarPropio(); if(!m) return false; let ok = await razlBajar("propio"); if(ok === null) ok = await razlCargar("propio"); if(ok) await prepTrasRazon(m); return ok; } }
 ];
 async function prepBorrarPesos(url){ let n = 0; try{ const base = webllmUrlModelo(url); for(const nm of ["webllm/model", "webllm/config"]){ const c = await caches.open(nm); for(const req of await c.keys()){ if(req.url.startsWith(base)){ await c.delete(req); n++; } } } diagAnotar(null, `preparación: pesos borrados de ${String(url).split("/").pop()} (${n} archivos)`); }catch(e){} return n; }
 async function prepTrasRazon(m){
@@ -6315,7 +6551,7 @@ function prepGlobal(){
   else { estado = "por_arrancar"; arrancar = true; }
   return Object.assign(r, {estado, arrancar, red});
 }
-function prepOcupado(){ try{ if(document.visibilityState!=="visible") return true; if(razl.ocupado) return true; if(typeof ccAbierta==="function" && ccAbierta()) return true; if(typeof recStream!=="undefined" && recStream) return true; if(localStorage.getItem(CARGA_KEY)) return true; }catch(e){} return false; }
+function prepOcupado(){ try{ if(document.visibilityState!=="visible") return true; if(razl.ocupado || razl.enUso > 0 || window.__rzPreguntando) return true; if(typeof ccAbierta==="function" && ccAbierta()) return true; if(typeof recStream!=="undefined" && recStream) return true; if(localStorage.getItem(CARGA_KEY)) return true; }catch(e){} return false; }
 function prepSiguiente(forzar){                                    // en cada corrida, cada modelo se intenta una vez: lo que falla no frena a los que siguen
   for(const p of PREP_PASOS){ if(prep.intentados.has(p.clave)) continue; const e = prepEstadoDe(p);
     if(e==="espera" || e==="fallo" || (forzar && (e==="caida" || e==="tope"))){ prep.intentados.add(p.clave); return p; } }
@@ -6463,7 +6699,7 @@ function prepPintar(){
   const av = $("#ss-avanzado"); if(av) av.hidden = !esEquipo();
 }
 function prepDiagLinea(){ try{ return `preparación: ${prepGlobal().estado} · red ${prepRed()} · instalada ${prepInstalada()} · ${PREP_PASOS.map(p=>p.clave + "=" + prepEstadoDe(p)).join(" ")} · ${JSON.stringify(prepConf())}`; }catch(e){ return "preparación: ?"; } }
-// --- «Pregúntele al teléfono» sin modelo: nunca mudo. Dice por qué falta y muestra lo que consta del lote, sin redactar (misma compuerta de productos).
+// --- «Pregúntale a EG Agro» sin modelo: nunca mudo. Dice por qué falta y muestra lo que consta del lote, sin redactar (misma compuerta de productos).
 function prepFraseRazon(){
   try{ const g = prepGlobal(), f = g.filas.find(x=>x.p.clave==="razon");
     if(f.e==="bajando") return `El modelo de razonamiento se está bajando a este teléfono (${f.p.progreso() || 0} %).`;
@@ -6492,6 +6728,7 @@ $("#hp-ver").addEventListener("click", ()=>{ showMas("mas-sinsenal"); });   // (
 $("#pp-pausa").addEventListener("click", prepPausar);
 $("#pp-quitar").addEventListener("click", ()=>{ prepQuitar().catch(()=>{}); });
 $("#pp-diag").addEventListener("click", ()=>{ $("#ss-razon-diag").click(); });
+$("#ss-rig").addEventListener("change", e=>{ rigGuardar(x=>{ if(e.target.checked){ delete x.apagado; delete x.sin; delete x.sin_tabla; } else x.apagado = true; }); rigLatidoT = 0; });
 $("#hp-cerrar").addEventListener("click", ()=>{ prepCambiar(c=>{ c.despues = new Date().toISOString(); }); prepPintar(); });
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="hidden"){ prep.ocultoN++; return; } prepPantalla(); if(!prep.corriendo) setTimeout(()=>prepRevisar("volvió a la app"), 800); });
 window.addEventListener("online", ()=>{ setTimeout(()=>prepRevisar("volvió la señal"), 1500); }); window.addEventListener("offline", ()=>{ try{ prepPintar(); }catch(e){} });
