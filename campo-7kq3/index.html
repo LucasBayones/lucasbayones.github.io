@@ -12,6 +12,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EG Agro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* v68.2 · ¿corre dentro de la app nativa de iPhone? La cáscara agrega «EGAgroNativa» al agente del navegador; el puente de Capacitor también lo dice.
+   Ahí la app ya es «la instalada» (lo bajado queda guardado) y la página no se agranda sola al tocar un campo de texto. En el navegador no cambia nada. */
+(function(){ var n = false, c = 0;
+  try{ n = /EGAgroNativa/.test(navigator.userAgent) || !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()); }catch(e){}
+  try{ c = (+sessionStorage.getItem("engram-campo-cargas") || 0) + 1; sessionStorage.setItem("engram-campo-cargas", String(c)); }catch(e){}
+  window.__egNativa = n; window.__egCargas = c;
+  if(n){ try{ document.documentElement.classList.add("nativa"); var m = document.querySelector('meta[name="viewport"]'); if(m) m.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"); }catch(e){} }
+})();
+</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -222,6 +232,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .sheet-foot{flex:none;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:1px solid var(--line)}
 .sheet-foot .btn{width:100%;font-size:17px;padding:15px 16px}
 body.noscroll{overflow:hidden}
+html.nativa .solo-web{display:none}   /* v68.2 */
 @media (min-width:700px){ .sheet{align-items:center} .sheet .panel{height:calc(100% - 48px);border-radius:28px;overflow:hidden} }
 .bigbtn{transition:transform .08s, background .2s, border-color .2s} .bigbtn:active{transform:scale(.985)}
 .bigbtn.done{background:var(--ok-bg);border-color:var(--ok)} .bigbtn.done .ic{background:var(--ok);color:#fff}
@@ -1086,7 +1097,7 @@ a.opv-btn{line-height:32px}
     <div class="progress" id="pp-prog" hidden><i></i></div>
     <div class="prep-lista" id="pp-lista"></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><button class="btn acc" id="pp-btn" hidden></button><button class="btn sec" id="pp-pausa" hidden>Pausar</button><button class="btn sec" id="pp-quitar" hidden>Quitar los modelos</button><button class="inline-link" id="pp-diag">Copiar diagnóstico</button></div>
-    <p class="note">La app baja sola, una sola vez, lo que este teléfono necesita para trabajar sin señal: entender las notas de voz, dar una primera sospecha con la foto o el video de una plaga, leer la página de la libreta y responder preguntas con los datos del lote. Con Wi‑Fi no pregunta; con datos móviles, o donde el teléfono no dice qué red usa (iPhone), pide un toque. En iPhone hay que abrir la app desde su icono en la pantalla de inicio: en Safari, y más en una ventana privada, lo bajado no queda guardado. El modelo de razonamiento es uno solo, el de Engram (afinado con datos sintéticos: ninguna nota real de productor); corre en iPhone 15 Pro o más nuevo con iOS 26 y en Android con procesador gráfico compatible. Donde no corre, lo demás funciona igual. Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota y cada foto, y su agrónomo confirma. PRELIMINAR.</p>
+    <p class="note">La app baja sola, una sola vez, lo que este teléfono necesita para trabajar sin señal: entender las notas de voz, dar una primera sospecha con la foto o el video de una plaga, leer la página de la libreta y responder preguntas con los datos del lote. Con Wi‑Fi no pregunta; con datos móviles, o donde el teléfono no dice qué red usa (iPhone), pide un toque. <span class="solo-web">En iPhone hay que abrir la app desde su icono en la pantalla de inicio: en Safari, y más en una ventana privada, lo bajado no queda guardado. </span>El modelo de razonamiento es uno solo, el de Engram (afinado con datos sintéticos: ninguna nota real de productor); corre en iPhone 15 Pro o más nuevo con iOS 26 y en Android con procesador gráfico compatible. Donde no corre, lo demás funciona igual. Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota y cada foto, y su agrónomo confirma. PRELIMINAR.</p>
     <label class="row" style="gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="ss-rig" checked> <span class="small" style="font-weight:600">Con señal, que responda el RIG</span></label>
     <p class="note" id="ss-rig-nota">Lo que escribe en «Pregúntale a EG Agro» y los datos de ese lote van al RIG de EG Agro, que usa un servicio externo de modelos de lenguaje para redactar la respuesta con más contexto. Sin señal, o si lo apaga acá, responde el teléfono. En los dos casos: nunca productos ni dosis.</p>
     <details id="ss-avanzado" hidden><summary>Avanzado · modelo por modelo (solo el equipo)</summary>
@@ -1124,7 +1135,7 @@ a.opv-btn{line-height:32px}
     <p class="small muted" id="ss-razon-txt"></p>
     <div class="row" id="ss-razon-btns" style="gap:8px;flex-wrap:wrap"><button class="btn acc" data-razl="qwen05">Descargar Qwen2.5 0.5B (~300 MB)</button><button class="btn sec" data-razl="qwen15">Qwen2.5 1.5B (~900 MB)</button><button class="btn sec" data-razl="qwen15f32">Qwen2.5 1.5B estable · f32 (~1 GB)</button><button class="btn sec" data-razl="qwen3_17">Qwen3 1.7B · nuevo (~1.1 GB)</button><button class="btn sec" id="ss-razon-probar" hidden>Probar</button><button class="btn sec" id="ss-razon-quitar" hidden>Quitar</button><button class="inline-link" id="ss-razon-diag" hidden>Copiar diagnóstico</button></div>
     <p class="small" id="ss-razon-prueba" hidden></p>
-    <p class="note">Descárguelo desde la app instalada en la pantalla de inicio (no desde el navegador: son memorias separadas). Corre en el procesador gráfico del teléfono (WebGPU, con el motor WebLLM, que sube los pesos por tandas): iPhone 15 Pro o más nuevo con iOS 26, Android con Chrome al día y procesador gráfico compatible, y computadoras con Chrome. Sin procesador gráfico no hay razonador en el teléfono (el camino por WASM pide demasiada memoria y suele cerrar la app): las notas se entienden por reglas, sin señal, y el motor las entiende con señal. Si el sistema cierra la app mientras carga, la app lo recuerda y no vuelve a intentarlo sola. Después de descargar, toque <b>Probar</b>: si responde, ya funciona sin señal.</p>
+    <p class="note"><span class="solo-web">Descárguelo desde la app instalada en la pantalla de inicio (no desde el navegador: son memorias separadas). </span>Corre en el procesador gráfico del teléfono (WebGPU, con el motor WebLLM, que sube los pesos por tandas): iPhone 15 Pro o más nuevo con iOS 26, Android con Chrome al día y procesador gráfico compatible, y computadoras con Chrome. Sin procesador gráfico no hay razonador en el teléfono (el camino por WASM pide demasiada memoria y suele cerrar la app): las notas se entienden por reglas, sin señal, y el motor las entiende con señal. Si el sistema cierra la app mientras carga, la app lo recuerda y no vuelve a intentarlo sola. Después de descargar, toque <b>Probar</b>: si responde, ya funciona sin señal.</p>
     <p class="note" id="ss-razon-propio-nota" hidden>El <b>modelo propio de Engram</b> es el mismo Qwen2.5 1.5B, afinado en el RIG para las tres cosas que hace aquí (entender notas, responder con los datos del lote, resumir recorridos), con datos sintéticos: ninguna nota real de productor. Pesa lo mismo y corre igual; cambia lo que sabe hacer.</p>
     <p class="note">Un modelo de lenguaje chico que vive en el teléfono: entiende las notas de voz y de libreta en registros (mejor que las reglas), resume el recorrido de plagas y responde preguntas sobre el lote con lo que la app tiene guardado (Hoy → "Pregúntale a EG Agro"). Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota con el modelo grande y mide el acuerdo: así se sabe cuánto confiar en el teléfono. PRELIMINAR.</p>
     </details>
@@ -1792,6 +1803,7 @@ a.opv-btn{line-height:32px}
 <script>
 (function(){
 "use strict";
+function esNativa(){ try{ return window.__egNativa === true || /EGAgroNativa/.test(navigator.userAgent) || !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()); }catch(e){ return false; } }   // v68.2: dentro de la app nativa de iPhone (la cáscara)
 function errTxt(e){ return String((e && e.message) || e || "sin detalle"); }   // v68.1: un error puede venir vacío (Safari rechaza con null cuando no puede leer un audio)
 // v55 · errores de la app: se anotan en el teléfono apenas ocurren (también si la app no llega a arrancar) y salen hacia el equipo cuando hay sesión y señal
 const PROB_KEY = "engram-campo-problemas-v1";
@@ -1802,7 +1814,7 @@ function probError(texto, extra){
     if(c.some(x => x.tipo === "error" && x.texto === texto && ahora - x.t < 6*3600000)) return;                 // el mismo error, una vez cada seis horas
     if(c.filter(x => x.tipo === "error" && ahora - x.t < 86400000).length >= 12) return;                         // y como mucho doce distintos por día
     let pantalla = ""; try{ const sc = document.querySelector("section.screen:not([hidden])"); pantalla = sc ? sc.id.replace(/^s-/, "") : ""; const m = document.querySelector("#s-mas > .card:not([hidden])"); if(pantalla === "mas" && m) pantalla += "/" + m.id.replace(/^mas-/, ""); }catch(e){}
-    c.push({t: ahora, tipo: "error", texto, detalle: Object.assign({pantalla, en_linea: navigator.onLine, telefono: navigator.userAgent.slice(0, 160), ventana: window.innerWidth + "x" + window.innerHeight}, extra || {}), enviado: false}); probGuardar(c);
+    c.push({t: ahora, tipo: "error", texto, detalle: Object.assign({pantalla, en_linea: navigator.onLine, telefono: navigator.userAgent.slice(0, 160), ventana: window.innerWidth + "x" + window.innerHeight}, esNativa() ? {nativa: true, cargas: window.__egCargas || null} : {}, extra || {}), enviado: false}); probGuardar(c);
     setTimeout(() => { try{ problemasEnviar(); }catch(e){} }, 1500); }catch(e){}
 }
 window.addEventListener("error", e => { if(!e || !e.message) return; const f = String(e.filename || ""); if(f && f.indexOf(location.origin) !== 0) return;      // solo lo de la propia app
@@ -1985,7 +1997,7 @@ function problemaAvisar(texto){
   let diag = []; try{ diag = (JSON.parse(localStorage.getItem(DIAG_KEY)) || []).slice(-8); }catch(e){}
   c.push({t: Date.now(), tipo: "reporte", texto, lote_id: l && l.nube && l.uuid ? l.uuid : null, version: APP_VERSION, enviado: false,
           detalle: {pantalla: "mas/problema", lote: l && !l.sin ? l.nombre : null, en_linea: navigator.onLine, telefono: navigator.userAgent.slice(0, 160), ventana: window.innerWidth + "x" + window.innerHeight, modo: MODO,
-                    instalada: !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches), notas_tecnicas: diag, caidas: caidas().slice(-3).map(caidaTxt)}});
+                    instalada: !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches), nativa: esNativa(), cargas: window.__egCargas || null, notas_tecnicas: diag, caidas: caidas().slice(-3).map(caidaTxt)}});
   probGuardar(c); problemasEnviar(); return true;
 }
 window.addEventListener("online", () => { problemasEnviar(); });
@@ -3117,21 +3129,21 @@ $("#wa-guardar").addEventListener("click", async ()=>{
 });
 // --- avisos al teléfono (Web Push): la suscripción se guarda en suscripciones_push; el RIG firma y manda con su llave VAPID (la pública viene en el latido)
 function b64aU8(b64){ const pad = "=".repeat((4 - b64.length % 4) % 4); const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...raw].map(c=>c.charCodeAt(0))); }
-function avSoporte(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+function avSoporte(){ return !esNativa() && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }   // v68.2: en la app nativa los avisos web no andan (se rehacen en nativo)
 function avEnInicio(){ return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
 async function avSuscripcionActual(){ try{ const reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); }catch(e){ return null; } }
 async function renderAvisos(){
   const sop = avSoporte(), llave = estadoRig && estadoRig.detalle && estadoRig.detalle.vapid_public;
   const sub = sop ? await avSuscripcionActual() : null; const perm = sop ? Notification.permission : "unsupported";
   const esIOS = /iPhone|iPad/.test(navigator.userAgent);
-  let estado = !sop ? (esIOS && !avEnInicio() ? "Este iPhone todavía no tiene la app en la pantalla de inicio: agréguela y ábrala desde ahí para activar los avisos." : "Este navegador no soporta avisos.")
+  let estado = !sop ? (esNativa() ? "En la app de iPhone los avisos con la app cerrada todavía no están: llegan en una próxima versión. Las alertas se ven igual al abrirla, en la campana." : esIOS && !avEnInicio() ? "Este iPhone todavía no tiene la app en la pantalla de inicio: agréguela y ábrala desde ahí para activar los avisos." : "Este navegador no soporta avisos.")
     : MODO!=="nube" ? "Con sesión se activan los avisos."
     : !llave ? "El motor todavía no publicó su llave de avisos (llega con la próxima corrida nocturna)."
     : perm==="denied" ? "Los avisos están bloqueados en los ajustes del teléfono para esta app."
     : sub ? "Avisos activados en este teléfono." : "Avisos no activados en este teléfono.";
   $("#av-estado").textContent = estado;
   $("#av-activar").hidden = !(sop && MODO==="nube" && llave && !sub && perm!=="denied"); $("#av-desactivar").hidden = !(sop && sub);
-  $("#av-nota").hidden = !(esIOS && !avEnInicio());
+  $("#av-nota").hidden = esNativa() || !(esIOS && !avEnInicio());
   const lista = (AVISOS||[]).slice(0,20);
   $("#av-list").innerHTML = lista.length ? lista.map(a=>`<div class="log-item"><span class="d">${esc(fmtD(String(a.enviado_en||"").slice(0,10)))}</span><span><b>${esc(a.titulo)}</b>${a.cuerpo?`<br><span class="small muted">${esc(a.cuerpo)}</span>`:""}<em class="tag">${esc(a.tipo==="cola"?"cola":a.tipo==="revision"?"agrónomo":a.tipo==="wa_alerta"?"WhatsApp":a.tipo==="wa_reporte"?"PDF por WhatsApp":a.tipo)}</em></span></div>`).join("") : `<p class="note">Todavía no hay avisos.</p>`;
 }
@@ -3140,7 +3152,7 @@ $("#av-activar").addEventListener("click", async ()=>{
     const perm = await Notification.requestPermission(); if(perm!=="granted"){ toast("Sin permiso no se puede avisar"); renderAvisos(); return; }
     const reg = await navigator.serviceWorker.ready; const llave = estadoRig.detalle.vapid_public;
     const sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey: b64aU8(llave)});
-    const j = sub.toJSON(); const disp = (esIOSFn()? "iPhone" : /Android/.test(navigator.userAgent) ? "Android" : "navegador") + " · " + (avEnInicio() ? "app instalada" : "navegador");
+    const j = sub.toJSON(); const disp = (esIOSFn()? "iPhone" : /Android/.test(navigator.userAgent) ? "Android" : "navegador") + " · " + (esNativa() ? "app nativa" : avEnInicio() ? "app instalada" : "navegador");
     await db("POST","suscripciones_push",{on_conflict:"endpoint"},{usuario:sesion.user.id, endpoint:j.endpoint, p256dh:j.keys.p256dh, auth:j.keys.auth, dispositivo:disp, activa:true},"resolution=merge-duplicates,return=minimal");
     toast("Avisos activados: en unos 10 minutos llega el de bienvenida"); renderAvisos();
   }catch(e){ toast("No se pudo activar: " + String(e && e.message || e).slice(0,100)); }
@@ -3491,7 +3503,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "68.1 · 11 dic 2026";
+const APP_VERSION = "68.2 · 14 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -5613,7 +5625,7 @@ async function razlProbar(){                                 // v32.1: "Probar":
   catch(e){ el.textContent = "No funcionó: " + errTxt(e).slice(0,200); }
   renderSinSenal();
 }
-function razlDiagTexto(){ const c = razlConf(); const e = window.__espacio; let inst = "?"; try{ inst = (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "instalada" : "navegador"; }catch(x){}
+function razlDiagTexto(){ const c = razlConf(); const e = window.__espacio; let inst = "?"; try{ inst = esNativa() ? "nativa · cargas de esta sesión: " + (window.__egCargas || "?") : (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "instalada" : "navegador"; }catch(x){}
   return [`EG Agro ${APP_VERSION} · ${inst}`, prepDiagLinea(), `conf: ${JSON.stringify(c)}`, `estado: ${razl.estado} · motor ${razl.motor||"?"} · ventana: ${razl.ajuste ? razl.ajuste.context_window_size : "fábrica"} · error: ${razl.error||"-"}`, `biblioteca: ${vozl.lib||"no cargada"} (${vozl.libUrl||"-"}) · gpu: ${window.__gpuOK} · gpu iPhone activado: ${gpuIOSActivo()} · memoria: ${navigator.deviceMemory||"?"} GB · núcleos: ${navigator.hardwareConcurrency||"?"} · espacio: ${e ? Math.round(e.usado/1048576) + " de " + Math.round(e.cuota/1048576) + " MB" : "?"} · permanente: ${window.__persistido}`, `ua: ${navigator.userAgent.slice(0,120)} · webllm cargado: ${!!window.__webllm} · motor razón: ${razl.motor||"-"}/${razl.dtype||"-"} · hilo de modelos: ${wk ? "vivo" : "no"} (creados ${wkCreados}, reutilizado ${wkReusos}) · cargados: ${[vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean).join(",") || "ninguno"}`, `caídas: ${caidas().length ? caidas().slice(-4).map(caidaTxt).join(" || ") : "ninguna"}`, `voz: ${JSON.stringify(vozlConf())} · fotos: ${localStorage.getItem(FOTOL_KEY)||"{}"} · libreta: ${JSON.stringify(ocrlConf())} · clasificador: ${localStorage.getItem(CLASIF_KEY)||"{}"}`].concat(razl.diag || []).concat(vozl.diag || []).concat(["--- historial guardado (sobrevive a las caídas):"], diagGuardado().slice(-18)).join("\n"); }
 async function razlAsegurar(){ if(razl.muerto && razl.engine) await razlMatarMotor("el teléfono le quitó el procesador gráfico"); if(razl.estado==="listo" && (razl.pipe || razl.engine)) return true; const c = razlConf(); if(!c.listo) return false; return razlCargar(c.modelo || "qwen05"); }
 async function razlGenerar(messages, max, avisar, opts){     // v66.1: si el motor falla al responder, se tira, se vuelve a cargar y se reintenta UNA vez
@@ -6482,7 +6494,7 @@ let prepQuitarT = 0;
 function prepConf(){ try{ return JSON.parse(localStorage.getItem(PREP_KEY)) || {}; }catch(e){ return {}; } }
 function prepCambiar(fn){ const c = prepConf(); try{ fn(c); localStorage.setItem(PREP_KEY, JSON.stringify(c)); }catch(e){} return c; }
 function prepDormir(ms){ return new Promise(r=>setTimeout(r, ms)); }
-function prepInstalada(){ try{ return navigator.standalone === true || ["standalone","fullscreen","minimal-ui"].some(m=>matchMedia(`(display-mode: ${m})`).matches); }catch(e){ return false; } }
+function prepInstalada(){ try{ return esNativa() || navigator.standalone === true || ["standalone","fullscreen","minimal-ui"].some(m=>matchMedia(`(display-mode: ${m})`).matches); }catch(e){ return false; } }
 function prepEsMovil(){ try{ return esIPhone() || /Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 0 && matchMedia("(pointer: coarse)").matches); }catch(e){ return false; } }
 function prepRed(){ try{ const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if(!c) return "no_se"; if(c.saveData) return "ahorro"; if(c.type==="wifi" || c.type==="ethernet") return "wifi"; if(c.type==="cellular") return "datos"; return "no_se"; }catch(e){ return "no_se"; } }
 function prepPermisoVale(pc){ const t = pc && pc.permiso ? Date.parse(pc.permiso) : NaN; return isFinite(t) && Date.now() - t >= 0 && Date.now() - t < PREP_VALE_H*3600e3; }
@@ -6666,7 +6678,7 @@ function prepVista(){
   else if(g.estado==="sin_espacio"){
     const e = prep.espacio; const libres = e ? Math.max(0, Math.round((e.cuota - e.usado)/1048576)) : 0;
     v.titulo = "A este teléfono le falta espacio para los modelos";
-    v.txt = `Hacen falta ${prepMbTxt(g.mb)} y el navegador dice que quedan ${prepMbTxt(libres)}. Libere espacio (fotos, videos, apps) y vuelva a abrir la app. En una ventana privada o de incógnito el espacio es mucho menor: use la app instalada.`;
+    v.txt = `Hacen falta ${prepMbTxt(g.mb)} y ${esNativa() ? "el teléfono" : "el navegador"} dice que quedan ${prepMbTxt(libres)}. Libere espacio (fotos, videos, apps) y vuelva a abrir la app.${esNativa() ? "" : " En una ventana privada o de incógnito el espacio es mucho menor: use la app instalada."}`;
     v.btn = "Intentar igual"; v.accion = ()=>prepPermitir(false); v.enHoy = true; }
   else if(g.estado==="trabado"){
     v.titulo = "No se pudo terminar de preparar el teléfono";
