@@ -1118,7 +1118,7 @@ a.opv-btn{line-height:32px}
     <div class="progress" id="ss-foto-prog" hidden><i></i></div>
     <p class="small muted" id="ss-foto-txt"></p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn acc" id="ss-foto-cargar">Descargar modelo de fotos (~150 MB)</button><button class="btn sec" id="ss-foto-quitar" hidden>Quitar</button></div>
-    <p class="note">Con él, al tomar una foto de plaga (Vi algo, punto de monitoreo) o un video, el teléfono da una sospecha al instante —"parece mosquita blanca (adultos), 62 %"— sin internet. Es PRELIMINAR (reconocimiento general, sin entrenar con sus fotos todavía): el motor lo lee con el modelo grande con señal y su agrónomo confirma; con lo confirmado el modelo mejora.</p>
+    <p class="note">Con él, al tomar una foto de plaga (Vi algo, punto de monitoreo) o un video, el teléfono mira la foto sin internet. Solo nombra una plaga cuando sus dos modelos (el general y el clasificador propio) coinciden; si no, dice que no la reconoce. Es PRELIMINAR y sin calibrar: el motor la lee con el modelo grande con señal y su agrónomo confirma; con lo confirmado se mide cuánto acierta el teléfono.</p>
     <h3 class="small" style="margin-top:6px">Clasificador propio (entrenado en su RIG)</h3>
     <div class="kv" id="ss-clasif-kv"></div>
     <p class="small muted" id="ss-clasif-txt"></p>
@@ -3503,7 +3503,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "68.2 · 14 dic 2026";
+const APP_VERSION = "68.3 · 14 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3897,7 +3897,7 @@ window.addEventListener("popstate", ()=>{
 });
 function resetFlows(){
   plGeoParar(); coParar(); pl = null; po = null; if(ccAbierta()){ ccParar(); $("#cc").hidden = true; } ccReiniciar();
-  $("#etq-preview").hidden = true; $("#etq-preview").innerHTML=""; $("#vi-preview").hidden = true; $("#vi-preview").innerHTML=""; $("#ap-prod").value=""; $("#ap-dosis").value="";
+  $("#etq-preview").hidden = true; $("#etq-preview").innerHTML=""; $("#vi-preview").hidden = true; $("#vi-preview").innerHTML=""; try{ viReco = null; const br = $("#vi-reco"); if(br){ br.hidden = true; br.textContent = ""; } }catch(e){} $("#ap-prod").value=""; $("#ap-dosis").value="";
   libReset(); vozReset(); vidReset(); enfReset();
 }
 function showNewEntry(delay){      // lleva la vista a la bitácora y resalta el registro nuevo (cuando la subpantalla ya salió)
@@ -3946,7 +3946,7 @@ $("#fe-save").addEventListener("click", ()=>{ const ev = ($$("#fe-evento .chip")
   const donde = [nave && nave !== FE_TODO ? nave : "", surco ? "surco " + surco : ""].filter(Boolean).join(", ");
   addLog("vi", `Fenología: ${ev}${donde ? " · " + donde : ""}${nota ? " · " + nota : ""}`, fecha, undefined, {que:"fenología", evento: ev, donde:"toda la parcela", sev:"0", ...(nave && nave !== FE_TODO ? {nave} : {}), ...(surco ? {surco} : {}), ...(nota ? {nota} : {})});
   afterSave("Fenología guardada: " + ev); });
-$("#vi-save").addEventListener("click", ()=>{ const t = $$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const d = $$("#vi-donde .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const s = $$("#vi-sev button").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const ex = viExtra(); addLog("vi", `${t[0].toUpperCase()+t.slice(1)} · ${d} · severidad ${s}${ex.txt}${$("#vi-preview").hidden?"":" · con foto"}${viReco && viReco.plaga ? ` · teléfono: ${plNombre(LOTES[lotIdx], viReco.plaga)} ${Math.round(viReco.confianza*100)} %` : ""}`, hoyISO, undefined, {que:t, donde:d, sev:s, ...ex.datos, ...(viReco ? {telefono:{reconocimiento:viReco}} : {})}, archivoDe($("#vi-input"), "fotos")); viReco = null; afterSave(t==="enfermedad"||t==="plaga" ? "Guardado como sospecha; su agrónomo lo verá" : "Observación guardada en la bitácora"); });
+$("#vi-save").addEventListener("click", ()=>{ const t = $$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const d = $$("#vi-donde .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const s = $$("#vi-sev button").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const ex = viExtra(); addLog("vi", `${t[0].toUpperCase()+t.slice(1)} · ${d} · severidad ${s}${ex.txt}${$("#vi-preview").hidden?"":" · con foto"}${verResumen(viReco, LOTES[lotIdx])}`, hoyISO, undefined, {que:t, donde:d, sev:s, ...ex.datos, ...(viReco ? {telefono:{reconocimiento:viReco}} : {})}, archivoDe($("#vi-input"), "fotos")); viReco = null; afterSave(t==="enfermedad"||t==="plaga" ? "Guardado como sospecha; su agrónomo lo verá" : "Observación guardada en la bitácora"); });
 function previewPhoto(input, target, afterTxt){
   const f = input.files && input.files[0]; if(!f) return;
   const url = URL.createObjectURL(f); target.hidden = false;
@@ -4531,7 +4531,7 @@ function plPuntoRender(){
   const meds = Object.entries(cfg.medidas||{}).sort((a,b)=>(a[1].informativa?1:0)-(b[1].informativa?1:0));
   $("#pl-medidas").innerHTML = meds.map(([k,m])=>{ const mt = (PLAGAS.medidas||{})[k] || {}; return `<div class="field"><label>${esc(mt.txt||k)}${m.informativa ? " <span class='tag'>informativo</span>" : ""} <span class="small muted">· bajo ≥ ${m.umbrales[0]}, medio ≥ ${m.umbrales[1]}, alto ≥ ${m.umbrales[2]}</span></label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-plm="${k}" data-d="-1">−</button><input data-plk="${k}" inputmode="decimal" placeholder="0" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-plm="${k}" data-d="1">+</button></div><div class="note">${esc(mt.como||"")}</div></div>`; }).join("")
     + `<div class="grid2"><div class="field"><label>Hojas o plantas revisadas</label><input data-plk="_n" inputmode="numeric" value="10"></div><div class="field"><label>Estadio que más vio</label><select data-plk="_estadio">${(cfg.estadios||[]).map(e=>`<option>${esc(e)}</option>`).join("")}<option>ninguno</option></select></div></div>`;
-  $$("#pl-nivel button").forEach(b=>b.setAttribute("aria-pressed","false")); pl.foto = null; plTelTrampa = null; npReset("pl"); { const b = $("#pl-foto-trampa"); if(b){ b.hidden = true; b.innerHTML = ""; } } $("#pl-foto-prev").hidden = true; $("#pl-foto-prev").innerHTML = ""; $("#pl-foto-input").value = "";
+  $$("#pl-nivel button").forEach(b=>b.setAttribute("aria-pressed","false")); pl.foto = null; plTelTrampa = null; try{ plReco = null; const br = $("#pl-foto-reco"); if(br){ br.hidden = true; br.textContent = ""; } }catch(e){} npReset("pl"); { const b = $("#pl-foto-trampa"); if(b){ b.hidden = true; b.innerHTML = ""; } } $("#pl-foto-prev").hidden = true; $("#pl-foto-prev").innerHTML = ""; $("#pl-foto-input").value = "";
   plMotorRender();
 }
 function plConteos(){ const c = {}; $$("#pl-medidas [data-plk]").forEach(i=>{ const k = i.dataset.plk; if(k.startsWith("_")){ c[k] = i.value; return; } const v = String(i.value||"").replace(",","."); if(v!=="" && !isNaN(+v)) c[k] = +v; }); return c; }
@@ -4572,7 +4572,7 @@ async function npGrabar(pref){ const n = notaPunto[pref] || (notaPunto[pref] = {
   n.t0 = Date.now(); n.rec.ondataavailable = e=>{ if(e.data && e.data.size) partes.push(e.data); };
   n.rec.onstop = async ()=>{ try{ n.stream.getTracks().forEach(t=>t.stop()); }catch(e){} n.stream = null; n.dur = Math.round((Date.now() - n.t0) / 1000); n.blob = new Blob(partes, {type: (n.rec && n.rec.mimeType) || tipo || "audio/webm"}); n.transcrito = false;
     b.textContent = "🎙 Grabar otra"; b.classList.remove("on"); const au = $(`#${pref}-nota-audio`); if(au){ au.src = URL.createObjectURL(n.blob); au.hidden = false; }
-    if(typeof vozlDisponible==="function" && vozlDisponible()){ b.disabled = true; try{ const r = await vozlTranscribir(n.blob, avisar); const ta = $(`#${pref}-nota`); if(r && r.texto){ ta.value = (ta.value ? ta.value.trim() + " " : "") + r.texto; n.transcrito = true; } avisar(r && r.texto ? `Oído en el teléfono (${r.segundos} s): corrija lo que haga falta.` : "No se oyó nada claro: el audio se guarda y el motor lo oye con señal."); }
+    if(typeof vozlDisponible==="function" && vozlDisponible()){ b.disabled = true; try{ const r = await vozlTranscribir(n.blob, avisar); const ta = $(`#${pref}-nota`); if(r && r.texto){ ta.value = (ta.value ? ta.value.trim() + " " : "") + r.texto; n.transcrito = true; } avisar(r && r.texto ? `Oído en el teléfono (${r.segundos} s): corrija lo que haga falta.${vozCambiosTxt(r.cambios)}` : "No se oyó nada claro: el audio se guarda y el motor lo oye con señal."); }
       catch(e){ avisar("No se pudo transcribir aquí (" + String(e && e.message || e).slice(0, 60) + "): el audio se guarda y el motor lo oye con señal."); } b.disabled = false; }
     else avisar(`Audio de ${n.dur} s guardado.`); };
   n.rec.start(250); b.textContent = "■ Detener"; b.classList.add("on"); avisar("Grabando… toque para detener."); }
@@ -5057,6 +5057,20 @@ async function fotolCargar(){
 }
 async function fotolAsegurar(){ if(fotol.estado==="listo" && fotol.pipe) return true; if(!fotolConf().listo) return false; return ortConReintento(fotol, "fotos", fotolCargar); }
 const CROP_EN = {tomate:"tomato", brocoli:"broccoli", maiz:"corn", papa:"potato", soja:"soybean", trigo:"wheat", aguacate:"avocado", girasol:"sunflower", cebada:"barley", sorgo:"sorghum"};
+// v68.3: clases generales del modelo general, con varias frases por clase (vale la mejor de cada una). Son el freno: si lo que más se parece a la
+// foto es una hoja sana, una mano o un objeto, el teléfono no nombra ninguna plaga.
+const FOTOL_GENERALES = {
+  hoja_sana: ["a healthy green leaf with no insects or damage", "the clean underside of a green leaf held in a hand", "healthy green leaves of a crop plant"],
+  planta: ["healthy crop plants in a greenhouse seen from a distance", "rows of crop plants in a field"],
+  trampa: ["a yellow or blue sticky trap covered with small insects"],
+  suelo: ["bare soil or ground"],
+  fruto: ["a fruit or vegetable with no visible pest"],
+  persona: ["a person", "an empty human hand"],
+  otro: ["a person, tool, vehicle or object, not a plant", "a laptop computer on a desk", "a room indoors with furniture", "a sheet of paper or a screen with text"] };
+function fotolGrupos(lista){                                   // una voz por plaga y por clase general (su mejor frase), para que tener más frases no pese más; suma 1
+  const G = {}; (lista||[]).forEach(t=>{ const k = t && t.plaga ? "p:" + t.plaga : t && t.general ? "g:" + t.general : null; if(!k) return; const sc = +t.score || 0; if(!G[k] || sc > G[k].score) G[k] = {plaga:t.plaga||null, general:t.general||null, estadio:t.estadio||null, score:sc}; });
+  const v = Object.values(G); const sum = v.reduce((a,g)=>a+g.score, 0) || 1; return v.map(g=>({...g, score:+(g.score/sum).toFixed(3)})).sort((a,b)=>b.score-a.score).slice(0,6);
+}
 function fotolEtiquetas(l){
   const c = plCultivoClave(l); const crop = CROP_EN[c] || "crop"; const out = [];
   if(c) Object.entries(PLAGAS.cultivos[c].plagas).forEach(([k,p])=>{ const en = p.en || p.nombre; const est = p.estadios || [];
@@ -5067,7 +5081,7 @@ function fotolEtiquetas(l){
     if(tiene("adulto")) out.push({txt:`adult ${en} on a ${crop} plant`, plaga:k, estadio:"adulto"});
     if(tiene("lesión") || tiene("lesion") || p.tipo==="enfermedad") out.push({txt:`${en} lesions on a ${crop} leaf`, plaga:k, estadio:"lesion"});
     if(!est.length && p.tipo!=="enfermedad") out.push({txt:`${en} on a ${crop} plant`, plaga:k, estadio:null}); });
-  Object.entries(PLAGAS.clases_generales||{}).forEach(([k,txt])=>out.push({txt, plaga:null, estadio:null, general:k}));
+  Object.entries(FOTOL_GENERALES).forEach(([k, frases])=>frases.forEach(txt=>out.push({txt, plaga:null, estadio:null, general:k})));
   return out;
 }
 async function fotoReducida(file, max){                          // v39: la foto de 12 MP se reduce antes de mirarla en el teléfono (memoria); la original sigue yendo a la nube
@@ -5091,28 +5105,46 @@ async function fotolClasificar2(fuente, l){
   let top = (res||[]).map(r=>{ const e = et.find(x=>x.txt===r.label) || {}; return {plaga:e.plaga||null, estadio:e.estadio||null, general:e.general||null, score:+(r.score||0)}; });
   let conPrior = false; top.forEach(t=>{ const pr = t.plaga ? cerebroPrior(l, t.plaga) : null; if(pr!=null){ t.score = t.score * (0.7 + 0.6*pr); conPrior = true; } });   // v34: lo que el agrónomo confirmó en esta red inclina la sospecha
   if(conPrior){ const sum = top.reduce((a,t)=>a+t.score, 0) || 1; top.forEach(t=>{ t.score = t.score/sum; }); top.sort((a,b)=>b.score-a.score); }
-  top = top.slice(0,4).map(t=>({...t, score:+t.score.toFixed(3)}));
+  const grupos = fotolGrupos(top); top = top.slice(0,4).map(t=>({...t, score:+t.score.toFixed(3)}));
   const mejor = top[0] || {}; const porPlaga = {}; top.forEach(t=>{ if(t.plaga) porPlaga[t.plaga] = (porPlaga[t.plaga]||0) + t.score; });
-  return {plaga: mejor.plaga, estadio: mejor.estadio, general: mejor.general, confianza: mejor.score, top, modelo:"clip-vit-base-patch32 · teléfono" + (conPrior ? " + priors del cerebro" : ""), cerebro: conPrior ? (CEREBRO && CEREBRO.version) : null, segundos: Math.round((Date.now()-t0)/100)/10, preliminar:true};
+  return {plaga: mejor.plaga, estadio: mejor.estadio, general: mejor.general, confianza: mejor.score, top, grupos, modelo:"clip-vit-base-patch32 · teléfono" + (conPrior ? " + priors del cerebro" : ""), cerebro: conPrior ? (CEREBRO && CEREBRO.version) : null, segundos: Math.round((Date.now()-t0)/100)/10, preliminar:true};
 }
-const GENERAL_TXT = {hoja_sana:"una hoja sana", trampa:"una trampa", suelo:"suelo", fruto:"un fruto sin plaga", otro:"algo que no es planta"};
+const GENERAL_TXT = {hoja_sana:"una hoja sana", planta:"plantas vistas de lejos (acérquese a una hoja)", trampa:"una trampa", suelo:"suelo", fruto:"un fruto sin plaga", persona:"una persona o una mano", otro:"algo que no es planta"};
 const ESTADIO_TXT = {huevo:"huevos", ninfa:"ninfas", larva:"larvas", adulto:"adultos", lesion:"lesiones"};
-function veredictoHTML(r, l, ctx){                       // v46: una frase, con lo seguro adelante y el resto plegado en "detalles"
-  if(!r) return ""; ctx = ctx || {}; const p = r.propio; const top = r.top || []; const t0 = top[0] || null;
-  const nomGen = t => t.plaga ? plNombre(l, t.plaga) + (t.estadio ? ` (${ESTADIO_TXT[t.estadio]||t.estadio})` : "") : (GENERAL_TXT[t.general] || t.general || "?");
+// v68.3 · QUÉ PUEDE AFIRMAR EL TELÉFONO. El clasificador propio solo conoce plagas: no sabe decir «aquí no hay plaga» y nunca se midió con fotos de
+// campo (ante una hoja sana o una laptop igual elige una, y con número alto). Por eso ya no habla solo: el teléfono nombra una plaga únicamente cuando
+// el modelo general, por su lado, ve ESA MISMA plaga. Si el modelo general ve otra cosa (hoja sana, una mano, un objeto), manda eso; si ve una hoja
+// sana y el clasificador insiste con una plaga, no se afirma ni una cosa ni la otra. Los porcentajes no están calibrados: salen de la frase y quedan en
+// «detalles», en el registro (para medir el acuerdo con el motor y el agrónomo) y en el diagnóstico.
+const VER_UMBRAL = {general:0.40, plaga:0.40, propio:0.50}, VER_NO_PLANTA = new Set(["otro","persona","suelo","trampa"]);
+function veredictoDe(r, l){
+  if(!r) return {tipo:"nada", motivo:"sin_resultado"};
+  const p = r.propio || null; const g = (r.grupos && r.grupos.length) ? r.grupos : fotolGrupos(r.top || []); const g0 = g[0] || null; const insiste = !!(p && p.confianza >= VER_UMBRAL.propio);
+  if(!g0) return {tipo:"nada", motivo: p ? "solo_clasificador" : "sin_modelos"};
+  if(g0.general){ if(g0.score < VER_UMBRAL.general) return {tipo:"nada", motivo:"general_dudoso"};
+    if(insiste && !VER_NO_PLANTA.has(g0.general)) return {tipo:"nada", motivo:"no_coinciden", propio:p.plaga, general:g0.general};
+    return {tipo:"general", general:g0.general}; }
+  if(g0.score < VER_UMBRAL.plaga) return {tipo:"nada", motivo:"sin_confianza"};
+  if(!p) return {tipo:"nada", motivo:"solo_general", sospecha:g0.plaga};
+  if(p.plaga !== g0.plaga || !insiste) return {tipo:"nada", motivo:"no_coinciden", propio:p.plaga, sospecha:g0.plaga};
+  return {tipo:"plaga", clave:g0.plaga, estadio:g0.estadio || null, motivo:"coinciden"};
+}
+function verResumen(r, l){ const v = r ? (r.veredicto || veredictoDe(r, l)) : null; return v && v.tipo==="plaga" ? ` · teléfono: se parece a ${plNombre(l, v.clave)}` : ""; }   // lo que va al renglón de la bitácora
+function veredictoHTML(r, l, ctx){                       // v46: una frase, con lo seguro adelante y el resto plegado en "detalles" · v68.3: la frase sale de veredictoDe
+  if(!r) return ""; ctx = ctx || {}; const v = r.veredicto = veredictoDe(r, l); const p = r.propio; const g = (r.grupos && r.grupos.length) ? r.grupos : fotolGrupos(r.top || []);
+  const nomG = t => t.plaga ? plNombre(l, t.plaga) : (GENERAL_TXT[t.general] || t.general || "?").replace(/ \(.*$/, "");
   const det = [];
   if(p && p.top) det.push(`clasificador propio ${p.version||""}: ${p.top.slice(0,3).map(t=>`${t.nombre || plNombre(l, t.clave||t.plaga)} ${Math.round(t.score*100)} %`).join(" · ")}`);
-  if(top.length) det.push(`modelo general: ${top.slice(0,3).map(t=>`${nomGen(t)} ${Math.round(t.score*100)} %`).join(" · ")}`);
+  if(g.length) det.push(`modelo general: ${g.slice(0,3).map(t=>`${nomG(t)} ${Math.round(t.score*100)} %`).join(" · ")}`);
   if(r.segundos!=null) det.push(`${r.segundos} s en el teléfono`);
+  try{ diagAnotar(null, `fotos: ${v.tipo}${v.motivo ? " (" + v.motivo + ")" : ""} · propio ${p ? p.plaga + " " + Math.round(p.confianza*100) : "no"} · general ${g[0] ? (g[0].plaga || g[0].general) + " " + Math.round(g[0].score*100) : "no"}`); }catch(e){}
   let principal = "", clave = null;
-  if(p && p.confianza >= 0.70){ principal = `<b>${esc(plNombre(l, p.plaga))}</b> · ${Math.round(p.confianza*100)} %`; clave = p.plaga; }
-  else if(p && p.confianza >= 0.40){ const s2 = p.top && p.top[1]; principal = `posiblemente <b>${esc(plNombre(l, p.plaga))}</b> (${Math.round(p.confianza*100)} %)${s2 && s2.score >= 0.25 ? ` o ${esc(s2.nombre || plNombre(l, s2.clave))} (${Math.round(s2.score*100)} %)` : ""}`; clave = p.plaga; }
-  else if(t0 && t0.general && t0.score >= 0.45){ principal = `no veo una plaga: parece ${esc(GENERAL_TXT[t0.general] || t0.general)}`; }
-  else if(t0 && t0.plaga && t0.score >= 0.50){ principal = `puede ser <b>${esc(nomGen(t0))}</b> (${Math.round(t0.score*100)} %, modelo general)`; clave = t0.plaga; }
-  else { principal = "no reconozco una plaga con confianza"; det.length = 0; }                    // v47: sin reconocimiento no hay porcentajes que mostrar (ruido)
+  if(v.tipo==="plaga"){ clave = v.clave; principal = `se parece a <b>${esc(plNombre(l, v.clave))}${v.estadio ? ` (${esc(ESTADIO_TXT[v.estadio]||v.estadio)})` : ""}</b> (sus dos modelos coinciden)`; }
+  else if(v.tipo==="general"){ principal = `no veo una plaga: parece ${esc(GENERAL_TXT[v.general] || v.general)}`; det.length = 0; }
+  else { principal = "no reconozco una plaga con confianza"; det.length = 0; }                    // v47: sin reconocimiento no hay porcentajes que mostrar (ruido) · v68.3: tampoco cuando no es una plaga
   const aviso = ctx.contando && clave && clave !== ctx.contando ? ` <b>Ojo:</b> usted está contando ${esc(plNombre(l, ctx.contando))}.` : "";
   const donde = r.cuadros ? ` en ${r.cuadros} cuadros del video` : "";
-  return `El teléfono ve${donde}: ${principal}.${aviso} <span class="muted">PRELIMINAR; el motor y su agrónomo confirman.</span>` + (det.length ? ` <details class="small muted" style="display:inline-block"><summary style="cursor:pointer">detalles</summary>${esc(det.join(" · "))}</details>` : "");
+  return `El teléfono ve${donde}: ${principal}.${aviso} <span class="muted">PRELIMINAR; el motor y su agrónomo confirman.</span>` + (det.length ? ` <details class="small muted" style="display:inline-block"><summary style="cursor:pointer">detalles</summary>sin calibrar · ${esc(det.join(" · "))}</details>` : "");
 }
 function fotolTexto(r, l){
   if(!r) return ""; const nombre = r.plaga ? plNombre(l, r.plaga) : ({hoja_sana:"una hoja sana", trampa:"una trampa", suelo:"suelo", fruto:"un fruto sin plaga", otro:"algo que no es planta"})[r.general] || "no se distingue";
@@ -5130,7 +5162,7 @@ async function fotolVideo(file, l){
   const cuadros = await cuadrosDeVideo(file, 3); const res = []; for(const c of cuadros){ try{ res.push(await fotolClasificar(c, l)); }catch(e){ throw e; } }
   const acum = {}; res.forEach(r=>r.top.forEach(t=>{ const k = (t.plaga||("gen:"+t.general)) + "|" + (t.estadio||""); acum[k] = Math.max(acum[k]||0, t.score); }));
   const orden = Object.entries(acum).sort((a,b)=>b[1]-a[1]).map(([k,s])=>{ const [p, e] = k.split("|"); return p.startsWith("gen:") ? {plaga:null, general:p.slice(4), estadio:null, score:+s.toFixed(3)} : {plaga:p, estadio:e||null, general:null, score:+s.toFixed(3)}; });
-  const m = orden[0] || {}; return {plaga:m.plaga||null, estadio:m.estadio||null, general:m.general||null, confianza:m.score||0, top:orden.slice(0,4), cuadros:cuadros.length, cuadro: cuadros[Math.floor(cuadros.length/2)] || null, modelo:"clip-vit-base-patch32 · teléfono (video)", segundos: +res.reduce((a,r)=>a+r.segundos,0).toFixed(1), preliminar:true};
+  const m = orden[0] || {}; return {plaga:m.plaga||null, estadio:m.estadio||null, general:m.general||null, confianza:m.score||0, top:orden.slice(0,4), grupos: fotolGrupos(orden), cuadros:cuadros.length, cuadro: cuadros[Math.floor(cuadros.length/2)] || null, modelo:"clip-vit-base-patch32 · teléfono (video)", segundos: +res.reduce((a,r)=>a+r.segundos,0).toFixed(1), preliminar:true};
 }
 // ganchos: "Vi algo" (plaga/enfermedad), foto del punto de monitoreo y video
 let viReco = null, plReco = null, vidReco = null;
@@ -5304,17 +5336,89 @@ function vozlDisponible(){ return vozl.estado==="listo" || !!vozlConf().listo; }
 async function vozlAsegurar(){ if(vozl.estado==="listo" && vozl.pipe) return true; const c = vozlConf(); if(!c.listo) return false; let modelo = c.modelo || "base";
   if(modelo==="small" && caidaDe("voz", VOZL_MODELOS.small.id)){ modelo = "base"; diagAnotar(vozl.diag, "el modelo mejor tumbó la app en este teléfono: se usa el básico"); try{ toast("El modelo de voz «mejor» se quedó sin memoria en este teléfono: se usa el básico (si no está descargado, bájelo con wifi)"); }catch(e){} }   // v44
   return ortConReintento(vozl, "voz", ()=>vozlCargar(modelo)); }
+// v68.3: el audio de un video del iPhone (.mov/.mp4) viene dentro del contenedor y el navegador del iPhone no lo separa (decodeAudioData lo rechaza).
+// Aquí se saca la pista de audio AAC tal cual, sin recodificar, y a cada trozo se le pone su cabecera ADTS: eso sí lo decodifica el teléfono.
+// Devuelve null si el archivo no es un MP4/MOV con una pista AAC corriente (entonces todo sigue como antes).
+function aacDeMp4(buf){
+  const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf); const dv = new DataView(u.buffer, u.byteOffset, u.byteLength); const N = u.length;
+  const tipo = q => String.fromCharCode(u[q+4], u[q+5], u[q+6], u[q+7]);
+  const cajas = (ini, fin) => { const out = []; let q = ini; while(q + 8 <= fin){ let tam = dv.getUint32(q), cab = 8; if(tam === 1){ if(q + 16 > fin) break; tam = dv.getUint32(q+8)*4294967296 + dv.getUint32(q+12); cab = 16; } else if(tam === 0) tam = fin - q; if(tam < cab || q + tam > fin) break; out.push({t: tipo(q), ini: q + cab, fin: q + tam}); q += tam; } return out; };
+  const hija = (c, t) => cajas(c.ini, c.fin).find(x=>x.t===t);
+  const moov = cajas(0, N).find(x=>x.t==="moov"); if(!moov) return null;
+  for(const trak of cajas(moov.ini, moov.fin).filter(x=>x.t==="trak")){
+    const mdia = hija(trak, "mdia"); const hdlr = mdia && hija(mdia, "hdlr"); if(!hdlr || hdlr.fin - hdlr.ini < 12 || tipo(hdlr.ini + 4) !== "soun") continue;
+    const minf = hija(mdia, "minf"); const stbl = minf && hija(minf, "stbl"); if(!stbl) continue;
+    const stsd = hija(stbl, "stsd"), stsz = hija(stbl, "stsz"), stsc = hija(stbl, "stsc"), stco = hija(stbl, "stco"), co64 = hija(stbl, "co64"); if(!stsd || !stsz || !stsc || !(stco || co64) || stsd.fin - stsd.ini < 16 || tipo(stsd.ini + 8) !== "mp4a") continue;
+    let e = -1; for(let q = stsd.ini + 16; q + 4 <= stsd.fin; q++){ if(u[q]===0x65 && u[q+1]===0x73 && u[q+2]===0x64 && u[q+3]===0x73){ e = q + 4; break; } } if(e < 0) continue;
+    let q = e + 4; const desc = () => { const tag = u[q++]; let len = 0, b, k = 0; do{ b = u[q++]; len = (len << 7) | (b & 0x7f); }while((b & 0x80) && ++k < 4); return {tag, len}; };
+    let d = desc(); if(d.tag !== 3) continue; q += 2; const fl = u[q++]; if(fl & 0x80) q += 2; if(fl & 0x40) q += 1 + u[q]; if(fl & 0x20) q += 2;
+    d = desc(); if(d.tag !== 4) continue; const oti = u[q]; q += 13; if(oti !== 0x40 && oti !== 0x66 && oti !== 0x67 && oti !== 0x68) continue;
+    d = desc(); if(d.tag !== 5 || d.len < 2 || q + 2 > stsd.fin) continue; let aot = u[q] >> 3; const fi = ((u[q] & 7) << 1) | (u[q+1] >> 7), ch = (u[q+1] >> 3) & 15;
+    if(aot === 5 || aot === 29) aot = 2; if(aot < 1 || aot > 4 || fi > 12 || ch < 1 || ch > 7) continue;
+    const zs = stsz.ini + 4; const uni = dv.getUint32(zs), ns = dv.getUint32(zs + 4); if(!ns || (!uni && zs + 8 + 4*ns > stsz.fin)) continue; const tam = i => uni || dv.getUint32(zs + 8 + 4*i);
+    const tc = stco || co64; const nc = dv.getUint32(tc.ini + 4); const off = i => stco ? dv.getUint32(stco.ini + 8 + 4*i) : dv.getUint32(co64.ini + 8 + 8*i)*4294967296 + dv.getUint32(co64.ini + 12 + 8*i);
+    const ne = dv.getUint32(stsc.ini + 4); if(!ne || !nc) continue; const sc = []; for(let i=0;i<ne;i++) sc.push([dv.getUint32(stsc.ini + 8 + 12*i), dv.getUint32(stsc.ini + 12 + 12*i)]);
+    let total = 0; for(let i=0;i<ns;i++) total += tam(i) + 7; const out = new Uint8Array(total); let o = 0, sm = 0, mal = false;
+    for(let c=0, k=0; c<nc && sm<ns && !mal; c++){ while(k + 1 < ne && sc[k+1][0] <= c + 1) k++; let pos = off(c);
+      for(let j=0; j<sc[k][1] && sm<ns; j++, sm++){ const t = tam(sm), L = t + 7; if(pos + t > N || L > 8191){ mal = true; break; }
+        out[o] = 0xFF; out[o+1] = 0xF1; out[o+2] = ((aot-1) << 6) | (fi << 2) | (ch >> 2); out[o+3] = ((ch & 3) << 6) | (L >> 11); out[o+4] = (L >> 3) & 0xFF; out[o+5] = ((L & 7) << 5) | 0x1F; out[o+6] = 0xFC;
+        out.set(u.subarray(pos, pos + t), o + 7); o += L; pos += t; } }
+    if(mal || sm !== ns) continue;
+    return {adts: out, trozos: ns, hz: [96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350][fi], canales: ch};
+  }
+  return null;
+}
 async function blobAFloat32(blob, ms){
   const ab = await blob.arrayBuffer(); const AC = window.AudioContext || window.webkitAudioContext; let ac;
   try{ ac = new AC({sampleRate:16000}); }catch(e){ ac = new AC(); }
-  const buf = await Promise.race([new Promise((ok, no0)=>{ const no = e => no0(e || new Error("el teléfono no pudo leer el audio de este archivo")); try{ const r = ac.decodeAudioData(ab, ok, no); if(r && r.then) r.then(ok, no); }catch(e){ no(e); } })   /* v68.1: Safari rechaza con null */,
-                                  new Promise((_, no)=>setTimeout(()=>{ try{ ac.close(); }catch(e){} no(new Error("no pude separar el audio de este archivo (formato)")); }, ms || 30000))]);   // v46: antes podía quedarse en "Preparando el audio…" para siempre
+  const decod = datos => { let reloj = null; return Promise.race([new Promise((ok, no0)=>{ const no = e => no0(e || new Error("el teléfono no pudo leer el audio de este archivo")); try{ const r = ac.decodeAudioData(datos, ok, no); if(r && r.then) r.then(ok, no); }catch(e){ no(e); } })   /* v68.1: Safari rechaza con null */,
+                                  new Promise((_, no)=>{ reloj = setTimeout(()=>no(new Error("no pude separar el audio de este archivo (formato)")), ms || 30000); })]).finally(()=>clearTimeout(reloj)); };   // v46: antes podía quedarse en "Preparando el audio…" para siempre
+  let buf = null;
+  if(/^video\//.test(blob.type || "") || /\.(mov|mp4|m4v|3gp)$/i.test(blob.name || "")){                  // v68.3: de un video, primero la pista de audio sacada del contenedor
+    let x = null; try{ x = aacDeMp4(ab); }catch(e){ x = null; }
+    if(x){ try{ buf = await decod(x.adts.buffer); diagAnotar(vozl.diag, `video: pista de audio AAC separada del contenedor (${x.trozos} trozos, ${x.hz} Hz, ${x.canales} canal${x.canales===1?"":"es"})`); }catch(e){ buf = null; diagAnotar(vozl.diag, `video: la pista AAC separada no se pudo decodificar (${errTxt(e).slice(0,60)})`); } }
+  }
+  try{ if(!buf) buf = await decod(ab); }catch(e){ try{ ac.close(); }catch(e2){} throw e; }
   let data = buf.getChannelData(0);
   if(buf.numberOfChannels > 1){ const n = buf.length, out = new Float32Array(n); for(let c=0;c<buf.numberOfChannels;c++){ const d = buf.getChannelData(c); for(let i=0;i<n;i++) out[i] += d[i]/buf.numberOfChannels; } data = out; }
   if(buf.sampleRate !== 16000){ const ratio = buf.sampleRate/16000, n = Math.floor(data.length/ratio), out = new Float32Array(n); for(let i=0;i<n;i++){ const x = i*ratio, i0 = Math.floor(x), f = x-i0; out[i] = data[i0]*(1-f) + (data[Math.min(i0+1, data.length-1)]||0)*f; } data = out; }
   try{ ac.close(); }catch(e){}
   return data;
 }
+// v68.3: lo que el oído del teléfono parte o escribe parecido («para triosa», «usano al filer») se compara POR SONIDO con los nombres del catálogo de
+// plagas. Igual sonido: se corrige. Casi igual: solo en nombres largos. Nunca toca palabras corrientes, y siempre dice qué cambió (la persona corrige).
+const VOZ_VOCAB_EXTRA = ["paratrioza", "psílido", "gusano alfiler", "palomilla de la papa", "mosquita blanca", "minador de la hoja", "araña roja", "tizón tardío", "tizón temprano", "cenicilla", "gusano cogollero", "gusano elotero", "gallina ciega", "chicharrita", "nematodos", "tensiómetro", "abejorros", "polinización"];
+const VOZ_COMUN = new Set("de del la el los las en un una unos unas y e o u a al con por para sin sobre entre que se lo le su sus mi mis es son hay vi veo vio vimos ver tambien pero mas muy ya no si como cuando donde punto puntos".split(" "));
+function fonEs(s){                                             // clave de sonido del español de América: h muda, b=v, s=z=c(e,i), k=c=qu, y=ll, j=g(e,i), sin letras dobles ni espacios
+  return normTxt(String(s||"")).replace(/[^a-z]/g, "").replace(/ch/g, "C").replace(/h/g, "").replace(/qu(?=[ei])/g, "k").replace(/gu(?=[ei])/g, "G").replace(/g(?=[ei])/g, "j").replace(/G/g, "g")
+    .replace(/c(?=[ei])/g, "s").replace(/[cqk]/g, "k").replace(/z/g, "s").replace(/v/g, "b").replace(/ll/g, "y").replace(/x/g, "ks").replace(/w/g, "u").replace(/^ps/, "s").replace(/y(?![aeiou])/g, "i").replace(/([a-z])\1+/g, "$1").replace(/C/g, "ch");
+}
+let VOZ_TERMINOS = null;
+function vozTerminos(){
+  if(VOZ_TERMINOS) return VOZ_TERMINOS; const vistos = new Set(), out = [];
+  const add = t => { t = String(t||"").trim().toLowerCase(); const k = fonEs(t); if(t.length < 5 || k.length < 6 || vistos.has(k)) return; vistos.add(k); out.push({txt:t, k}); };
+  try{ Object.values(PLAGAS.cultivos||{}).forEach(c=>Object.values(c.plagas||{}).forEach(pp=>String(pp.nombre||"").split(/[()]| y /).forEach(add))); }catch(e){}
+  VOZ_VOCAB_EXTRA.forEach(add); return VOZ_TERMINOS = out;
+}
+function vozVocab(texto){
+  const T = vozTerminos(); const partes = String(texto||"").split(/(\s+)/); const idx = []; partes.forEach((x, i)=>{ if(x && !/^\s+$/.test(x)) idx.push(i); });
+  const LET = "A-Za-zÁÉÍÓÚÜÑáéíóúüñ"; const reP = new RegExp(`^([^${LET}]*)(.*?)([^${LET}]*)$`); const pal = idx.map(i=>{ const m = partes[i].match(reP); return {pre:m[1], w:m[2], post:m[3]}; });
+  const cand = [];
+  for(let i=0;i<pal.length;i++){ for(let nn=1; nn<=4 && i+nn<=pal.length; nn++){ const ws = pal.slice(i, i+nn); if(ws.some((x, j)=>!x.w || (j < nn-1 && x.post) || (j > 0 && x.pre))) break;   // sin signos en el medio
+      const junto = ws.map(x=>x.w).join(" "), k = fonEs(junto), llano = normTxt(junto); if(k.length < 6) continue; const corrientes = ws.every(x=>VOZ_COMUN.has(normTxt(x.w)) || VOCAB_STOP.has(normTxt(x.w)));
+      for(const t of T){ if(Math.abs(k.length - t.k.length) > 2) continue; if(llano === normTxt(t.txt)){ cand.push({i, n:nn, d:-1, t}); continue; }
+        const d = k === t.k ? 0 : distEdicion(k, t.k); if(d > (t.k.length >= 13 ? 2 : t.k.length >= 10 ? 1 : 0)) continue;
+        if(d > 0 && (corrientes || (nn === 1 && VOCAB_SET.has(llano)))) continue;                                         // palabras corrientes o que ya son del vocabulario: no se tocan
+        if(nn === 1 && VOCAB_STOP.has(llano)) continue;
+        cand.push({i, n:nn, d, t}); } } }
+  cand.sort((a,b)=>a.d - b.d || a.n - b.n || a.i - b.i); const usado = new Uint8Array(pal.length), cambios = [];
+  for(const c of cand){ let libre = true; for(let j=c.i; j<c.i+c.n; j++) if(usado[j]) libre = false; if(!libre) continue; for(let j=c.i; j<c.i+c.n; j++) usado[j] = 1; if(c.d < 0) continue;
+    const prim = pal[c.i], ult = pal[c.i+c.n-1]; const de = pal.slice(c.i, c.i+c.n).map(x=>x.w).join(" "); let a = c.t.txt; if(c.i === 0 && /^[A-ZÁÉÍÓÚÑ]/.test(prim.w)) a = a[0].toUpperCase() + a.slice(1);
+    partes[idx[c.i]] = prim.pre + a + ult.post; for(let j=c.i+1; j<c.i+c.n; j++){ partes[idx[j]] = ""; partes[idx[j]-1] = ""; }
+    cambios.push([de, c.t.txt]); }
+  return {texto: partes.join("").replace(/[ \t]{2,}/g, " ").trim(), cambios};
+}
+function vozCambiosTxt(c){ return c && c.length ? " Por el vocabulario del campo puse " + c.map(x=>`${x[1]} (oí «${x[0]}»)`).join(" y ") + "." : ""; }
 function chunksALineas(chunks, texto){
   const frases = []; (chunks||[]).forEach(c=>{ const t = String(c.text||"").trim(); if(t) frases.push(t); });
   if(!frases.length && texto) frases.push(...String(texto).split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean));
@@ -5331,7 +5435,9 @@ async function vozlTranscribir(blob, avisar, opts){
   avisar(`Audio listo (${dur} s): transcribiendo en el teléfono…${enHilo ? "" : " (la pantalla puede quedarse quieta un momento)"}`);
   const tick = setInterval(()=>avisar(`Transcribiendo en el teléfono… ${Math.round((Date.now()-t0)/1000)} s`), 500); const g = usoGuard("voz", (VOZL_MODELOS[vozl.modelo]||VOZL_MODELOS.base).id, vozl.motor, `transcribiendo ${dur} s de audio`);
   try{ const opts = {language:"spanish", task:"transcribe", chunk_length_s:30, stride_length_s:5, return_timestamps:true}; const out = vozl.pipe && vozl.pipe.worker ? await wkRpc({cmd:"transcribir", audio, opts}, null, [audio.buffer]) : await vozl.pipe(audio, opts);
-    const texto = String((out && out.text) || "").trim(); return {texto, lineas: chunksALineas(out && out.chunks, texto), segundos: Math.round((Date.now()-t0)/1000)}; }
+    const oido = String((out && out.text) || "").trim(); const cv = vozVocab(oido); const lineas = chunksALineas(out && out.chunks, oido).map(l_=>{ const c_ = vozVocab(l_.texto); return c_.cambios.length ? {...l_, texto: c_.texto, confianza: Math.min(l_.confianza, .75), dudas: c_.cambios.map(x=>`oí «${x[0]}» y puse ${x[1]}`)} : l_; });
+    if(cv.cambios.length) diagAnotar(vozl.diag, `voz: vocabulario del campo: ${cv.cambios.map(x=>x[0] + " → " + x[1]).join("; ").slice(0,150)}`);
+    return {texto: cv.texto, oido, cambios: cv.cambios, lineas, segundos: Math.round((Date.now()-t0)/1000)}; }
   finally{ clearInterval(tick); usoFin(g); }
 }
 async function vozlEntender(blob, dur){
@@ -5343,7 +5449,7 @@ async function vozlEntender(blob, dur){
     openFlow("libreta", null); libReset();
     libFuente = "voz-local"; libTrans = null; libFile = null; libSim = false; libEdited = false; libModelo = vozlPend.modelo;
     libLines = normLines(r.lineas); libProps = []; libUnparsed = []; libLinesOrig = JSON.parse(JSON.stringify(libLines)); libPropsOrig = [];
-    $("#sheet-title").textContent = "Nota de voz"; $("#lib-banner").textContent = `Lo que oí en el teléfono, sin señal (${r.segundos} s). Corrija lo que no coincida con lo que dijo y luego "Interpretar". El motor la vuelve a oír cuando haya señal.`;
+    $("#sheet-title").textContent = "Nota de voz"; $("#lib-banner").textContent = `Lo que oí en el teléfono, sin señal (${r.segundos} s). Corrija lo que no coincida con lo que dijo y luego "Interpretar". El motor la vuelve a oír cuando haya señal.${vozCambiosTxt(r.cambios)}`;
     $("#lib-fuente-sum").textContent = "Escuchar la nota"; $("#lib-img2").hidden = true; const au = $("#lib-audio"); au.hidden = false; au.src = URL.createObjectURL(blob);
     $("#lib-leido-eyebrow").textContent = "Lo que oí (en el teléfono)"; $("#lib-leido-ayuda").textContent = "Transcripción hecha en este teléfono, sin internet. Corrija cualquier palabra mal oída antes de interpretar.";
     renderLibLines(); libShow("trans");
@@ -5934,6 +6040,7 @@ function ocrlLineas(boxes, labels){                         // cajas (x1,y1,…,
   return filas.map(f=>({texto: f.items.sort((a,b)=>a.x-b.x).map(o=>o.t).join(" ").replace(/\s+/g," ").trim(), confianza: .75, dudas: []})).filter(l=>l.texto);
 }
 async function ocrlLeer(file, avisar){
+  if(window.ENGRAM_OCR_FAKE) return window.ENGRAM_OCR_FAKE(file);                       // v68.3: costura de prueba (como ENGRAM_TJS_FAKE): el lector no se puede bajar en la prueba
   avisar("Cargando el lector de libreta en el teléfono…"); if(!(await ocrlAsegurar())) throw new Error(ocrl.error || "lector de libreta no disponible");
   const t0 = Date.now(); avisar("Leyendo la página en el teléfono…"); const task = "<OCR_WITH_REGION>";
   const tick = setInterval(()=>avisar(`Leyendo la página en el teléfono… ${Math.round((Date.now()-t0)/1000)} s`), 500);
@@ -5943,13 +6050,34 @@ async function ocrlLeer(file, avisar){
     ocrl.ultimo = {segundos: Math.round((Date.now()-t0)/1000), lineas: lineas.length}; return {lineas, segundos: ocrl.ultimo.segundos, modelo: `florence-2-base · teléfono (${ocrl.motor})`};
   } finally { clearInterval(tick); }
 }
+// v68.3: sin señal el lector del teléfono (Florence-2) no lee bien la letra de mano y a veces devuelve renglones que no son palabras. Se mide qué parte de
+// lo leído son palabras (español corriente o del campo); si es muy poca, no se presenta como lectura: se dice, y lo leído queda a un toque.
+const ES_COMUNES = new Set(("de la el en y a los las del se con por un una para no que es al lo su le mas pero sin sobre este esta ya o fue ha hay muy bien mal entre desde hasta cada todo toda hoy ayer manana dia dias semana mes ano hora horas lunes martes miercoles jueves viernes sabado domingo " +
+  "lote lotes parcela surco surcos cama camas fila hilera nave planta plantas hoja hojas tallo fruto frutos flor flores raiz suelo agua riego rego regar lluvia helada granizo viento sol calor frio humedad " +
+  "plaga plagas enfermedad dano mancha manchas adulto adultos ninfa ninfas huevo huevos larva larvas trampa trampas conteo nivel bajo medio alto nada poco mucho " +
+  "aplicacion aplique aplicar dosis litros litro kilos kilo gramos bultos fertilizante fertilizacion siembra sembrar cosecha cosechar corte poda deshierbe labor jornal jornales peones tractor bomba " +
+  "norte sur este oeste orilla centro esquina cabecera lado arriba abajo izquierda derecha total nota notas revisar reviso visto vi ver falta listo hecho pendiente").split(" "));
+const LEG_MIN = 0.34;
+function legibilidad(lineas){                                 // parte de las palabras leídas que son palabras; null si hay muy poco para juzgar
+  const pal = []; (lineas||[]).forEach(l_=>String(l_ && l_.texto != null ? l_.texto : l_ || "").split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/).forEach(w=>{ if(w.length >= 2) pal.push(normTxt(w)); }));
+  if(pal.length < 6) return null; const raiz = w => w.replace(/(es|s)$/, ""); const delCampo = new Set(vozTerminos().flatMap(t=>normTxt(t.txt).split(" ")));
+  const sabe = w => ES_COMUNES.has(w) || VOCAB_SET.has(w) || VOCAB_STOP.has(w) || delCampo.has(w);
+  return +(pal.filter(w=>sabe(w) || sabe(raiz(w))).length / pal.length).toFixed(2);
+}
+let libTelOculto = null;
 async function libStartLocal(file){                         // la foto de la libreta sin lector (sin señal o sin lector configurado): el teléfono lee
   const hint = m => { $("#lib-banner").textContent = m; };
   libProps = []; libUnparsed = []; libEdited = false; $("#lib-bar").style.width = "0"; libShow("reading"); libProgress([[200,"Leyendo la página en el teléfono…",20],[3000,"Armando los renglones…",60]]);
   try{
     const r = await ocrlLeer(file, hint); libTimers.forEach(clearTimeout); $("#lib-bar").style.width = "100%";
-    libSim = false; libFuente = "libreta"; libModelo = r.modelo; libLines = r.lineas.length ? normLines(r.lineas) : [{texto:"", confianza:1, dudas:[]}]; libLinesOrig = JSON.parse(JSON.stringify(libLines)); libPropsOrig = [];
-    $("#lib-banner").textContent = r.lineas.length ? `Leído en el teléfono, sin señal (${r.segundos} s, PRELIMINAR): ${r.lineas.length} renglón${r.lineas.length===1?"":"es"}. Compare con la página y corrija lo que no coincida; con señal el motor la vuelve a leer.` : "El teléfono no encontró renglones legibles (letra muy apretada o poca luz). Escriba las líneas tal como están en la página.";
+    const leg = r.lineas.length ? legibilidad(r.lineas) : null; const dudosa = leg != null && leg < LEG_MIN; libTelOculto = dudosa ? normLines(r.lineas) : null;
+    libSim = false; libFuente = "libreta"; libModelo = r.modelo; libLines = (r.lineas.length && !dudosa) ? normLines(r.lineas) : [{texto:"", confianza:1, dudas:[]}]; libLinesOrig = JSON.parse(JSON.stringify(libLines)); libPropsOrig = [];
+    const bn = $("#lib-banner");
+    if(dudosa){ diagAnotar(null, `libreta: lectura sin señal dudosa (${r.lineas.length} renglones, ${Math.round(leg*100)} % de palabras)`);
+      bn.textContent = `Sin señal, el teléfono no logró leer esta letra: de los ${r.lineas.length} renglones que leyó, casi nada son palabras. Con señal el motor la lee bien: vuelva a escanear la página cuando tenga señal, o escriba aquí las líneas tal como están. `;
+      const b = document.createElement("button"); b.className = "btn sec sm"; b.id = "lib-ver-tel"; b.type = "button"; b.textContent = "Mostrar igual lo que leyó"; b.style.cssText = "display:block;margin-top:8px"; bn.appendChild(b);
+      b.addEventListener("click", ()=>{ if(!libTelOculto) return; libLines = libTelOculto; libTelOculto = null; libLinesOrig = JSON.parse(JSON.stringify(libLines)); bn.textContent = `Lo que leyó el teléfono, sin señal (${r.segundos} s, PRELIMINAR): lectura dudosa. Compare con la página y corrija; con señal el motor la vuelve a leer.`; renderLibLines(); }); }
+    else bn.textContent = r.lineas.length ? `Leído en el teléfono, sin señal (${r.segundos} s, PRELIMINAR): ${r.lineas.length} rengl${r.lineas.length===1?"ón":"ones"}. Compare con la página y corrija lo que no coincida; con señal el motor la vuelve a leer.` : "El teléfono no encontró renglones legibles (letra muy apretada o poca luz). Escriba las líneas tal como están en la página.";
   }catch(e){ libTimers.forEach(clearTimeout); libSim = true; libLines = [{texto:"", confianza:1, dudas:[]}]; $("#lib-banner").textContent = "No se pudo leer en el teléfono (" + String(errorCarga(e)||e).slice(0,80) + "). Escriba las líneas tal como están en la página; la interpretación se hace aquí."; }
   $("#lib-leido-eyebrow").textContent = "Lo que leí (en el teléfono)"; renderLibLines(); libShow("trans");
 }
@@ -6071,14 +6199,12 @@ async function trampaContar(file){
   const fAm = nAm/n, fAz = nAz/n, fVe = nVe/n;
   const fondo = (fAm >= .25 && fAm > fAz && fVe < .2) ? "amarillo" : (fAz >= .25 && fVe < .2) ? "azul" : fVe >= .2 ? "hoja" : "otro";
   if(fondo === "hoja" || fondo === "otro"){
-    // manchas oscuras dentro de lo verde: posible daño, hongo o suciedad (no es un conteo de trampa)
-    let manchas = 0, dataURL = null;
-    if(fondo === "hoja"){ const fg = new Uint8Array(n); for(let i=0;i<n;i++){ if(hsvV[i] < .3 && !(hsvH[i] > 66 && hsvH[i] <= 165 && hsvS[i] > .3 && hsvV[i] > .2)) fg[i] = 1; }
-      const escala = w/1024; const comps = componentes(abrir3(fg, w, h), w, h, Math.max(6, 8*escala), n*0.05); manchas = comps.length;
-      dataURL = dibujar(c, ctx=>{ ctx.strokeStyle = "#ffd60a"; ctx.lineWidth = 2; comps.forEach(b_=>{ const r = Math.max(5, Math.sqrt(b_.area)); ctx.beginPath(); ctx.arc(b_.cx, b_.cy, r+3, 0, 2*Math.PI); ctx.stroke(); }); }); }
-    return {conteo:null, fondo, manchas_hoja: fondo === "hoja" ? manchas : null, cobertura_pct: Math.round(Math.max(fAm, fAz)*100), confianza: 0, modelo:"visión clásica · teléfono", preliminar:true, dataURL,
-            motivo: fondo === "hoja" ? "parece una hoja, no una trampa" : "no se distingue una trampa amarilla o azul que llene la foto",
-            nota: fondo === "hoja" ? `Esto parece una hoja, no una trampa: no cuento insectos de trampa. Veo ${manchas} mancha${manchas===1?"":"s"} oscura${manchas===1?"":"s"} en la hoja (pueden ser daño, hongos o suciedad; el agrónomo confirma). Si es una trampa, acérquese y que el fondo amarillo o azul llene la foto.`
+    // v68.3: el conteo de «manchas oscuras en la hoja» queda APAGADO. Contaba como manchas las sombras entre las hojas (173 en una foto de plantas de
+    // chile sin una sola mancha) y, aun en primer plano, un umbral de color no distingue una lesión de un hueco oscuro. No hay todavía fotos confirmadas
+    // con qué medirlo: el teléfono no da un número que no puede sostener. La foto se guarda y el motor la lee con señal.
+    return {conteo:null, fondo, manchas_hoja:null, cobertura_pct: Math.round(Math.max(fAm, fAz)*100), confianza: 0, modelo:"visión clásica · teléfono", preliminar:true, dataURL:null,
+            motivo: fondo === "hoja" ? "parece una hoja o una planta, no una trampa" : "no se distingue una trampa amarilla o azul que llene la foto",
+            nota: fondo === "hoja" ? "Esto parece una hoja o una planta, no una trampa: no cuento insectos de trampa. Si es una trampa, acérquese y que el fondo amarillo o azul llene la foto."
                                     : "No se distingue una trampa amarilla o azul que llene la foto: acérquese y que la trampa ocupe casi todo el cuadro."};
   }
   const hueFondo = fondo === "amarillo" ? 54 : 222;
@@ -6381,7 +6507,8 @@ async function plAnalizarTrampa(f){
   catch(e){ box.innerHTML = `<p class="small muted">No se pudo contar en el teléfono (${esc(errTxt(e).slice(0,80))}).</p>`; }
 }
 $("#pl-foto-trampa").addEventListener("click", e=>{ const u = e.target.closest("[data-usar]"); if(u && plTelTrampa && plTelTrampa.conteo!=null){ const inp = $(`#pl-medidas input[data-plk="${plTelTrampa.medida}"]`); if(inp){ inp.value = String(plTelTrampa.conteo); inp.dispatchEvent(new Event("input")); toast("Conteo de la trampa tomado de la foto: revíselo"); } } });
-window.__engramVision = {trampaContar, agujaLeer, floresEstimar, dilatar, erosionar, valorDeAngulo, anguloHorario, anguloDeValor, agujaCentro, agujaCubo, agujaDial, agujaRadioCara, umbralTinta, cadenaMarcas, valorEnEscala, veredictoHTML, AGUJA_DEF};
+window.__engramVision = {trampaContar, agujaLeer, floresEstimar, dilatar, erosionar, valorDeAngulo, anguloHorario, anguloDeValor, agujaCentro, agujaCubo, agujaDial, agujaRadioCara, umbralTinta, cadenaMarcas, valorEnEscala, veredictoHTML, veredictoDe, verResumen, fotolGrupos, fotolEtiquetas, vozVocab, vozCambiosTxt, fonEs, legibilidad, aacDeMp4, audioDe: blobAFloat32, libLocal: libStartLocal, abrir: openFlow, cerrar: ()=>closeSheet(true), resetFlows, vidReset,
+  fotos: {ver: ()=>({pl: plReco, vi: viReco, vid: vidReco}), poner: (a_, b_)=>{ viReco = a_; vidReco = b_; }}, punto: ()=>pl ? {paso: pl.paso, actual: pl.actual ? pl.actual.id : null, puntos: (pl.puntos||[]).length, plaga: pl.plaga, hechos: pl.hechos} : null, AGUJA_DEF};
 window.__engramLib = {show: libShow, lineas: ()=>libLines, fuente: f=>{ libFuente = f; }, interpretar: libInterpretar, razon: ()=>libRazon, reglas: interpretLines, corregir: corregirVocab};   // v46: ganchos de prueba de la libreta (consola)
 // ---------------------------------------------------------------- clasificador propio en el teléfono (ONNX entrenado en el RIG) · visión v1 · PRELIMINAR
 // El cerebro (tabla `cerebro`, fotos.clasificador) dice si hay un clasificador propio publicado: su URL (modelos/plagas_v1.onnx en la misma carpeta
@@ -6750,11 +6877,11 @@ window.__engramPrep = {estado: ()=>prepGlobal().estado, vista: prepVista, conf: 
 window.__engramClasif = {predecir: clasifPredecir, spec: clasifSpec, flores: clasifFlores};
 // ---------------------------------------------------------------- video
 let vidFile = null, vidURL = null;
-$("#vid-input").addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; if(!f) return; vidFile = f; Promise.resolve(fotolEnVideo(f)).catch(()=>{}).then(()=>{ if(typeof vozlEnVideo==="function" && vidFile===f) vozlEnVideo(f); }); /* v50: uno después del otro (comparten el hilo de modelos) */ if(vidURL) URL.revokeObjectURL(vidURL); vidURL = URL.createObjectURL(f); $("#vid-preview").hidden = false; $("#vid-preview").innerHTML = `<video src="${vidURL}" controls playsinline muted></video><p class="small muted" style="margin-top:6px">${(f.size/1048576).toFixed(1)} MB · con fecha y lugar.</p>`; $("#vid-save").disabled = false; $("#vid-drop").querySelector("b").textContent = "Filmar otro"; });
-function vidReset(){ vidFile = null; vidVoz = null; { const b = $("#vid-voz"); if(b){ b.hidden = true; b.textContent = ""; } } if(vidURL){ URL.revokeObjectURL(vidURL); vidURL = null; } $("#vid-preview").hidden = true; $("#vid-preview").innerHTML = ""; $("#vid-input").value = ""; $("#vid-save").disabled = true; $("#vid-drop").querySelector("b").textContent = "Filmar"; }
+$("#vid-input").addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; if(!f) return; vidFile = f; Promise.resolve(fotolEnVideo(f)).catch(()=>{}).then(async ()=>{ if(vidFile!==f) return; let cu = vidReco && vidReco.cuadro; if(!cu){ try{ cu = (await cuadrosDeVideo(f, 1))[0]; }catch(e){ cu = null; } } const vv = $("#vid-preview video"); if(vv && cu && vidFile===f) vv.poster = cu; }).catch(()=>{}).then(()=>{ if(typeof vozlEnVideo==="function" && vidFile===f) vozlEnVideo(f); }); /* v50: uno después del otro (comparten el hilo de modelos) */ if(vidURL) URL.revokeObjectURL(vidURL); vidURL = URL.createObjectURL(f); $("#vid-preview").hidden = false; $("#vid-preview").innerHTML = `<video src="${vidURL}" controls playsinline muted preload="metadata"></video><p class="small muted" style="margin-top:6px">${(f.size/1048576).toFixed(1)} MB · con fecha y lugar.</p>`; $("#vid-save").disabled = false; $("#vid-drop").querySelector("b").textContent = "Filmar otro"; });
+function vidReset(){ vidFile = null; vidVoz = null; try{ vidReco = null; const br = $("#vid-reco"); if(br){ br.hidden = true; br.textContent = ""; } }catch(e){} { const b = $("#vid-voz"); if(b){ b.hidden = true; b.textContent = ""; } } if(vidURL){ URL.revokeObjectURL(vidURL); vidURL = null; } $("#vid-preview").hidden = true; $("#vid-preview").innerHTML = ""; $("#vid-input").value = ""; $("#vid-save").disabled = true; $("#vid-drop").querySelector("b").textContent = "Filmar"; }
 $("#vid-save").addEventListener("click", ()=>{ if(!vidFile) return; const t = $$("#vid-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent;
   const tel = Object.assign({}, vidReco ? {reconocimiento: vidReco} : {}, vidVoz ? (vidVoz.fallo ? {voz: {fallo: vidVoz.fallo}} : {voz: {texto: vidVoz.texto, lineas: vidVoz.lineas, modelo: vidVoz.modelo, segundos: vidVoz.segundos}}) : {});
-  const item = addLog("video", `Video · ${t} · ${(vidFile.size/1048576).toFixed(1)} MB${vidReco && vidReco.plaga ? ` · teléfono: ${plNombre(LOTES[lotIdx], vidReco.plaga)} ${Math.round(vidReco.confianza*100)} %` : " · el motor lo mira con señal"}${vidVoz ? " · con lo dicho" : ""}`, hoyISO, "video", {muestra:t, mb:+(vidFile.size/1048576).toFixed(1), ...(Object.keys(tel).length ? {telefono: tel} : {})}, {bucket:"videos", ext: extDe(vidFile), blob: vidFile}); vidReco = null;
+  const item = addLog("video", `Video · ${t} · ${(vidFile.size/1048576).toFixed(1)} MB${verResumen(vidReco, LOTES[lotIdx]) || " · el motor lo mira con señal"}${vidVoz ? " · con lo dicho" : ""}`, hoyISO, "video", {muestra:t, mb:+(vidFile.size/1048576).toFixed(1), ...(Object.keys(tel).length ? {telefono: tel} : {})}, {bucket:"videos", ext: extDe(vidFile), blob: vidFile}); vidReco = null;
   const voz = vidVoz && vidVoz.lineas && vidVoz.lineas.length ? vidVoz : null; afterSave(voz ? "Video guardado; ahora lo que dijo" : (vidVoz && vidVoz.fallo && navigator.onLine) ? "Video guardado; el motor escucha el audio y le avisa en Recorrer" : "Video guardado en la bitácora");
   if(voz) setTimeout(()=>vidlRevisar(item && item.cid, voz), 450); });
 
