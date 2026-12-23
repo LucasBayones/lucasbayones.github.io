@@ -1097,7 +1097,7 @@ a.opv-btn{line-height:32px}
     <div class="progress" id="pp-prog" hidden><i></i></div>
     <div class="prep-lista" id="pp-lista"></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><button class="btn acc" id="pp-btn" hidden></button><button class="btn sec" id="pp-pausa" hidden>Pausar</button><button class="btn sec" id="pp-quitar" hidden>Quitar los modelos</button><button class="inline-link" id="pp-diag">Copiar diagnóstico</button></div>
-    <p class="note">La app baja sola, una sola vez, lo que este teléfono necesita para trabajar sin señal: entender las notas de voz, dar una primera sospecha con la foto o el video de una plaga, leer la página de la libreta y responder preguntas con los datos del lote. Con Wi‑Fi no pregunta; con datos móviles, o donde el teléfono no dice qué red usa (iPhone), pide un toque. <span class="solo-web">En iPhone hay que abrir la app desde su icono en la pantalla de inicio: en Safari, y más en una ventana privada, lo bajado no queda guardado. </span>El modelo de razonamiento es uno solo, el de Engram (afinado con datos sintéticos: ninguna nota real de productor); corre en iPhone 15 Pro o más nuevo con iOS 26 y en Android con procesador gráfico compatible. Donde no corre, lo demás funciona igual. Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota y cada foto, y su agrónomo confirma. PRELIMINAR.</p>
+    <p class="note">La app baja sola, una sola vez, lo que este teléfono necesita para trabajar sin señal: entender las notas de voz, dar una primera sospecha con la foto o el video de una plaga, leer la página de la libreta y responder preguntas con los datos del lote. Con Wi‑Fi no pregunta; con datos móviles, o donde el teléfono no dice qué red usa (iPhone), pide un toque. <span class="solo-web">En iPhone hay que abrir la app desde su icono en la pantalla de inicio: en Safari, y más en una ventana privada, lo bajado no queda guardado. </span>El modelo de razonamiento es uno solo, el de Engram (afinado con datos sintéticos: ninguna nota real de productor); corre en iPhone 15 Pro o más nuevo con iOS 26 y en Android con procesador gráfico compatible y 8 GB de memoria o más. Donde no corre, lo demás funciona igual. Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota y cada foto, y su agrónomo confirma. PRELIMINAR.</p>
     <label class="row" style="gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="ss-rig" checked> <span class="small" style="font-weight:600">Con señal, que responda el RIG</span></label>
     <p class="note" id="ss-rig-nota">Lo que escribe en «Pregúntale a EG Agro» y los datos de ese lote van al RIG de EG Agro, que usa un servicio externo de modelos de lenguaje para redactar la respuesta con más contexto. Sin señal, o si lo apaga acá, responde el teléfono. En los dos casos: nunca productos ni dosis.</p>
     <details id="ss-avanzado" hidden><summary>Avanzado · modelo por modelo (solo el equipo)</summary>
@@ -1135,7 +1135,7 @@ a.opv-btn{line-height:32px}
     <p class="small muted" id="ss-razon-txt"></p>
     <div class="row" id="ss-razon-btns" style="gap:8px;flex-wrap:wrap"><button class="btn acc" data-razl="qwen05">Descargar Qwen2.5 0.5B (~300 MB)</button><button class="btn sec" data-razl="qwen15">Qwen2.5 1.5B (~900 MB)</button><button class="btn sec" data-razl="qwen15f32">Qwen2.5 1.5B estable · f32 (~1 GB)</button><button class="btn sec" data-razl="qwen3_17">Qwen3 1.7B · nuevo (~1.1 GB)</button><button class="btn sec" id="ss-razon-probar" hidden>Probar</button><button class="btn sec" id="ss-razon-quitar" hidden>Quitar</button><button class="inline-link" id="ss-razon-diag" hidden>Copiar diagnóstico</button></div>
     <p class="small" id="ss-razon-prueba" hidden></p>
-    <p class="note"><span class="solo-web">Descárguelo desde la app instalada en la pantalla de inicio (no desde el navegador: son memorias separadas). </span>Corre en el procesador gráfico del teléfono (WebGPU, con el motor WebLLM, que sube los pesos por tandas): iPhone 15 Pro o más nuevo con iOS 26, Android con Chrome al día y procesador gráfico compatible, y computadoras con Chrome. Sin procesador gráfico no hay razonador en el teléfono (el camino por WASM pide demasiada memoria y suele cerrar la app): las notas se entienden por reglas, sin señal, y el motor las entiende con señal. Si el sistema cierra la app mientras carga, la app lo recuerda y no vuelve a intentarlo sola. Después de descargar, toque <b>Probar</b>: si responde, ya funciona sin señal.</p>
+    <p class="note"><span class="solo-web">Descárguelo desde la app instalada en la pantalla de inicio (no desde el navegador: son memorias separadas). </span>Corre en el procesador gráfico del teléfono (WebGPU, con el motor WebLLM, que sube los pesos por tandas): iPhone 15 Pro o más nuevo con iOS 26, Android con Chrome al día, procesador gráfico compatible y 8 GB de memoria o más, y computadoras con Chrome. Sin procesador gráfico no hay razonador en el teléfono (el camino por WASM pide demasiada memoria y suele cerrar la app): las notas se entienden por reglas, sin señal, y el motor las entiende con señal. Si el sistema cierra la app mientras carga, la app lo recuerda y no vuelve a intentarlo sola. Después de descargar, toque <b>Probar</b>: si responde, ya funciona sin señal.</p>
     <p class="note" id="ss-razon-propio-nota" hidden>El <b>modelo propio de Engram</b> es el mismo Qwen2.5 1.5B, afinado en el RIG para las tres cosas que hace aquí (entender notas, responder con los datos del lote, resumir recorridos), con datos sintéticos: ninguna nota real de productor. Pesa lo mismo y corre igual; cambia lo que sabe hacer.</p>
     <p class="note">Un modelo de lenguaje chico que vive en el teléfono: entiende las notas de voz y de libreta en registros (mejor que las reglas), resume el recorrido de plagas y responde preguntas sobre el lote con lo que la app tiene guardado (Hoy → "Pregúntale a EG Agro"). Dos compuertas siempre: ningún número que no esté en los datos y nunca productos ni dosis. Con señal, el motor vuelve a entender cada nota con el modelo grande y mide el acuerdo: así se sabe cuánto confiar en el teléfono. PRELIMINAR.</p>
     </details>
@@ -3136,7 +3136,7 @@ async function renderAvisos(){
   const sop = avSoporte(), llave = estadoRig && estadoRig.detalle && estadoRig.detalle.vapid_public;
   const sub = sop ? await avSuscripcionActual() : null; const perm = sop ? Notification.permission : "unsupported";
   const esIOS = /iPhone|iPad/.test(navigator.userAgent);
-  let estado = !sop ? (esNativa() ? "En la app de iPhone los avisos con la app cerrada todavía no están: llegan en una próxima versión. Las alertas se ven igual al abrirla, en la campana." : esIOS && !avEnInicio() ? "Este iPhone todavía no tiene la app en la pantalla de inicio: agréguela y ábrala desde ahí para activar los avisos." : "Este navegador no soporta avisos.")
+  let estado = !sop ? (esNativa() ? `En la app de ${esIOS ? "iPhone" : "Android"} los avisos con la app cerrada todavía no están: llegan en una próxima versión. Las alertas se ven igual al abrirla, en la campana.` : esIOS && !avEnInicio() ? "Este iPhone todavía no tiene la app en la pantalla de inicio: agréguela y ábrala desde ahí para activar los avisos." : "Este navegador no soporta avisos.")
     : MODO!=="nube" ? "Con sesión se activan los avisos."
     : !llave ? "El motor todavía no publicó su llave de avisos (llega con la próxima corrida nocturna)."
     : perm==="denied" ? "Los avisos están bloqueados en los ajustes del teléfono para esta app."
@@ -3503,7 +3503,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "68.3 · 14 dic 2026";
+const APP_VERSION = "68.4 · 22 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -5219,7 +5219,17 @@ function vozlConf(){ try{ return JSON.parse(localStorage.getItem(VOZL_KEY)) || {
 function vozlGuardarConf(c){ try{ localStorage.setItem(VOZL_KEY, JSON.stringify(c)); }catch(e){} }
 function esIPhone(){ return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints > 1); }
 function gpuIOSActivo(){ try{ return localStorage.getItem(GPU_IOS_KEY)==="1"; }catch(e){ return false; } }
-function vozlMotor(){ if(!navigator.gpu || window.__gpuOK === false || motorCaido("webgpu")) return "wasm"; if(esIPhone()) return (gpuIOSActivo() && window.__gpuOK === true) ? "webgpu" : "wasm"; return "webgpu"; }   // v37: en iPhone, WASM salvo que el usuario active el gráfico (experimental); el gráfico se apaga solo si tumbó la app
+// v68.4: «teléfono de entrada» = Android que informa menos de 8 GB de memoria (navigator.deviceMemory llega hasta 8). En el Acer del 16 dic el
+// gráfico no pudo crear ningún modelo y el segundo intento cerró la página. Ahí voz, fotos y libreta van directo al procesador común, como en
+// iPhone, y el modelo de razonamiento no se ofrece. El interruptor «usar el gráfico (experimental)» levanta las dos cosas.
+function memGB(){ try{ const m = Number(navigator.deviceMemory); return isFinite(m) && m > 0 ? m : null; }catch(e){ return null; } }
+function esAndroid(){ try{ return /Android/i.test(navigator.userAgent) && !esIPhone(); }catch(e){ return false; } }
+function telEntrada(){ const m = memGB(); return esAndroid() && m !== null && m < 8; }
+function gpuAPedido(){ return esIPhone() || telEntrada(); }
+function razlCabe(){ return !telEntrada() || gpuIOSActivo(); }
+const RAZL_NO_CABE = "Este teléfono informa menos de 8 GB de memoria: el modelo de razonamiento no se carga aquí. Con señal responde el motor.";
+function razlPorQueNo(){ return (!!navigator.gpu && window.__gpuOK !== false && !razlCabe()) ? "informa menos de 8 GB de memoria" : "le falta un procesador gráfico compatible"; }
+function vozlMotor(){ if(!navigator.gpu || window.__gpuOK === false || motorCaido("webgpu")) return "wasm"; if(gpuAPedido()) return (gpuIOSActivo() && window.__gpuOK === true) ? "webgpu" : "wasm"; return "webgpu"; }   // v37: en iPhone, WASM salvo que el usuario active el gráfico (experimental); el gráfico se apaga solo si tumbó la app
 function motoresEnCascada(){ const m = vozlMotor(); return m==="webgpu" ? ["webgpu","wasm"] : ["wasm"]; }
 async function guardadoPermanente(){ try{ if(navigator.storage && navigator.storage.persist){ const ya = await navigator.storage.persisted(); return ya || await navigator.storage.persist(); } }catch(e){} return null; }
 async function espacioModelos(){ try{ if(navigator.storage && navigator.storage.estimate){ const e = await navigator.storage.estimate(); return {usado: e.usage||0, cuota: e.quota||0}; } }catch(e){} return null; }
@@ -5245,6 +5255,12 @@ function cargaProgreso(p){                                      // v37.1: la ano
     c.fase = p.status; c.archivo = arch; if(p.status==="progress") c.progreso = prog; if(p.status==="done") c.progreso = 100; localStorage.setItem(CARGA_KEY, JSON.stringify(c)); }catch(e){}
 }
 (function(){ try{ const c = JSON.parse(localStorage.getItem(CARGA_KEY)); if(c && c.que){ localStorage.removeItem(CARGA_KEY); if(!c.descartar){ const l = caidas(); l.push(Object.assign({}, c, {caida: new Date().toISOString()})); localStorage.setItem(CAIDAS_KEY, JSON.stringify(l.slice(-12))); if(!c.oculta) window.__caidaReciente = c; } } }catch(e){} })();   // v39: las de segundo plano (cámara, otra app) también se anotan, marcadas; una recarga a mano se descarta
+(function caidasMigrar684(){ try{ if(esIPhone()) return;        // v68.4: fuera de iPhone, las caídas de voz, fotos y libreta con el procesador común las causaba el hilo usado dos veces
+  const vieja = c => !!c && ["voz","fotos","libreta"].includes(c.que) && c.device==="wasm" && parseFloat(String(c.app||"0")) < 68.4;
+  const l = caidas(), q = l.filter(c=>!vieja(c)); if(q.length === l.length) return;
+  localStorage.setItem(CAIDAS_KEY, JSON.stringify(q)); window.__mig684 = l.length - q.length; if(vieja(window.__caidaReciente)) window.__caidaReciente = null;
+  diagAnotar(null, `68.4: ${l.length - q.length} caída(s) de voz, fotos o libreta de la versión anterior, olvidadas: ahora cada intento va en un hilo limpio`);
+}catch(e){} })();
 function cargaMarcar(campo, valor){ try{ const c = JSON.parse(localStorage.getItem(CARGA_KEY)); if(!c) return; c[campo] = !!valor; localStorage.setItem(CARGA_KEY, JSON.stringify(c)); }catch(e){} }
 document.addEventListener("visibilitychange", ()=>cargaMarcar("oculta", document.visibilityState==="hidden")); window.addEventListener("pagehide", ()=>cargaMarcar("descartar", true));
 function caidaTxt(c){ const fase = c.fase==="usando" ? `al usarlo (${c.archivo||"trabajando"}, ${c.segundos!=null ? c.segundos + " s" : "?"})` : c.fase==="done" || c.fase==="ready" ? "ya bajado, al cargarlo en memoria" : c.fase==="progress" ? `bajando ${c.archivo||""} al ${c.progreso||0} %` : c.fase ? c.fase : "al empezar"; return `${({voz:"modelo de voz", fotos:"modelo de fotos", libreta:"lector de libreta", razon:"modelo de razonamiento", clasificador:"clasificador propio"})[c.que] || c.que} · ${(c.modelo||"").split("/").pop()} · ${c.device||"?"}${c.dtype ? "/" + (typeof c.dtype==="string" ? c.dtype : "mixto") : ""} · ${fase}${c.oculta ? " · en segundo plano (cámara u otra app abierta)" : ""} · ${(c.caida||c.t||"").slice(0,16).replace("T"," ")}`; }
@@ -5263,7 +5279,7 @@ function errorCarga(e){                                        // v39.1: "Load f
   const m = (e && e.message ? e.message : String(e)); if(/Load failed|Failed to fetch|NetworkError|network error|net::/i.test(m) && !navigator.onLine) return "sin señal y el modelo no está descargado en este teléfono: bájelo con wifi en Ajustes → Sin señal";
   if(/Load failed|Failed to fetch|NetworkError/i.test(m)) return "no se pudo bajar el modelo (" + m.slice(0,60) + "): revise la señal e intente de nuevo"; return m; }
 // v41: hilo aparte para los modelos ORT. wkModelos() lo crea y carga la biblioteca; wkRpc manda una orden y espera; wkTerminar lo mata (memoria devuelta).
-let wk = null, wkId = 0, wkPend = {}; var wkCreados = 0, wkReusos = 0;
+let wk = null, wkId = 0, wkPend = {}; var wkCreados = 0, wkReusos = 0, wkCargas = 0, wkLimpios = 0;   // v68.4: wkCargas = intentos de carga que ya vio ESTE hilo
 // v66.1: en iPhone cada hilo nuevo de modelos reserva memoria que el sistema tarda en devolver; tras varios cambios de modelo el motor ya no arranca
 // ("no available backend found… RangeError: Out of memory"). Ahora voz, fotos y libreta se turnan en UN hilo (se sueltan y se cargan en el mismo);
 // el hilo solo se termina para el modelo de razonamiento y al acabar la preparación. ?hilo=nuevo vuelve a lo anterior (para diagnosticar); ?hilo=reusar lo saca.
@@ -5282,7 +5298,7 @@ function usarWorker(){ return !window.ENGRAM_TJS_FAKE && typeof Worker !== "unde
 function wkRpc(msg, prog, transfer){ return new Promise((ok, no)=>{ if(!wk) return no(new Error("hilo de modelos no iniciado")); const id = ++wkId; wkPend[id] = {ok, no, prog}; try{ wk.postMessage(Object.assign({id}, msg), transfer || []); }catch(e){ delete wkPend[id]; no(e); } }); }
 async function wkModelos(){
   if(wk) return wk;
-  const w = new Worker(new URL("worker_modelos.js", location.href).href, {type:"module"}); wk = w; wkCreados++;
+  const w = new Worker(new URL("worker_modelos.js", location.href).href, {type:"module"}); wk = w; wkCreados++; wkCargas = 0;
   w.onmessage = e => { const m = e.data || {}; const p = wkPend[m.id]; if(!p) return; if(m.tipo==="progreso"){ try{ p.prog && p.prog(m.p); }catch(x){} return; } delete wkPend[m.id]; if(m.tipo==="ok") p.ok(m.r); else p.no(new Error(m.error || "error en el hilo de modelos")); };
   w.onerror = e => { diagAnotar(null, "hilo de modelos: " + String(e && e.message || "error").slice(0,120)); };
   try{ const bases = ["lib/", "../lib/"].map(b=>new URL(b, location.href).href); const r = await wkRpc({cmd:"lib", bases, cdn: TJS_CDN, ortDist: ORT_DIST_CDN}); vozl.lib = r.lib; vozl.libUrl = r.url; diagAnotar(null, `hilo de modelos iniciado · biblioteca ${r.lib}`); }
@@ -5295,7 +5311,11 @@ function wkTerminar(motivo){
   diagAnotar(null, `hilo de modelos terminado (${motivo||""}): memoria devuelta`); return true;
 }
 async function cargarPipeline(que, cmd, modelo, device, dtype, prog){                 // en el hilo aparte si se puede; si no, en el principal (camino anterior)
-  if(usarWorker()){ await wkModelos(); const bin = await wkRpc({cmd:"binario", device}); diagAnotar(null, `${que}: ${bin}`); await wkRpc({cmd, modelo, device, dtype}, prog); return {worker:true, modelo, device}; }
+  if(usarWorker()){
+    // v68.4: fuera de iPhone, un intento = un hilo recién creado. El motor ONNX se inicia una sola vez por hilo (queda con el binario del primer
+    // intento) y no devuelve la memoria de un intento fallido: el segundo intento en el mismo hilo era el que cerraba la página en Android.
+    if(wk && wkCargas > 0 && !esIPhone()){ wkLimpios++; wkTerminar(`otro intento de ${que} con ${device}: hilo limpio`); }
+    await wkModelos(); wkCargas++; const bin = await wkRpc({cmd:"binario", device}); diagAnotar(null, `${que}: ${bin}`); await wkRpc({cmd, modelo, device, dtype}, prog); return {worker:true, modelo, device}; }
   const tjs = await vozlLib();
   if(que==="voz") return tjs.pipeline("automatic-speech-recognition", modelo, {device, dtype, progress_callback: prog});
   if(que==="fotos") return tjs.pipeline("zero-shot-image-classification", modelo, {device, dtype, progress_callback: prog});
@@ -5473,7 +5493,7 @@ function renderSinSenal(){
   const est = vozl.estado==="listo" ? `listo (${VOZL_MODELOS[vozl.modelo||"base"].txt}, ${vozl.motor})` : vozl.estado==="cargando" ? `descargando… ${vozl.progreso} %${vozl.archivo ? " · " + vozl.archivo : ""}` : vozl.estado==="error" ? "error" : c.listo ? `descargado (${VOZL_MODELOS[c.modelo||"base"].txt}); se carga al usarlo` : "no descargado";
   filas.push(["Modelo de voz", est]); if(c.fecha) filas.push(["Descargado el", fmtD(c.fecha.slice(0,10))]); filas.push(["Motor del teléfono", vozlMotor()==="webgpu" ? "gráfico (WebGPU)" : "procesador (WASM)" + (motorCaido("webgpu") ? " · el gráfico tumbó la app: apagado" : navigator.gpu && esIPhone() && !gpuIOSActivo() ? " · el gráfico del iPhone está apagado (experimental)" : "")]); if(vozl.lib) filas.push(["Biblioteca", vozl.lib==="local" ? "en la app (sin señal)" : vozl.lib==="cdn" ? "del CDN (necesita señal la primera vez)" : "en la raíz del sitio (sin señal)"]);
   { const ct = caidasTxt(); const el = $("#ss-caidas"); el.hidden = !ct; el.innerHTML = ct ? esc(ct) + ' <button class="inline-link" id="ss-caidas-olvidar">Olvidar las caídas y permitir reintentos</button>' : ""; if(ct) $("#ss-caidas-olvidar").addEventListener("click", ()=>{ caidasOlvidar(); renderSinSenal(); renderRazonHoy(); toast("Caídas olvidadas: los modelos se pueden volver a intentar"); }); }
-  { const g = $("#ss-gpu-ios"); const mostrar = esIPhone() && !!navigator.gpu && !motorCaido("webgpu"); g.hidden = !mostrar; if(mostrar) $("#ss-gpu-ios-btn").textContent = gpuIOSActivo() ? "Dejar de usar el gráfico para voz, fotos y libreta en este iPhone" : "Usar el gráfico también para voz, fotos y libreta en este iPhone (experimental)"; }
+  { const g = $("#ss-gpu-ios"); const mostrar = gpuAPedido() && !!navigator.gpu && !motorCaido("webgpu"); g.hidden = !mostrar; if(mostrar) $("#ss-gpu-ios-btn").textContent = esIPhone() ? (gpuIOSActivo() ? "Dejar de usar el gráfico para voz, fotos y libreta en este iPhone" : "Usar el gráfico también para voz, fotos y libreta en este iPhone (experimental)") : (gpuIOSActivo() ? "Dejar de usar el procesador gráfico en este teléfono" : "Usar el procesador gráfico en este teléfono (experimental: informa menos de 8 GB de memoria y la app puede cerrarse sola)"); }
   filas.push(["Cerebro del motor", cerebroTxt()]);
   if(window.__espacio) filas.push(["Espacio para modelos", `${Math.round(window.__espacio.usado/1048576)} MB usados de ${Math.round(window.__espacio.cuota/1048576)} MB${window.__persistido===true ? " · guardado permanente" : window.__persistido===false ? " · el sistema puede borrarlos si falta espacio" : ""}`]);
   $("#ss-voz-kv").innerHTML = kv(filas);
@@ -5650,7 +5670,7 @@ function razlIntentos(m){                                     // v37: primero lo
 let razl = { estado:"no", progreso:0, pipe:null, modelo:null, motor:null, error:null, archivo:"", ocupado:false, ultimo:null, enUso:0, muerto:false }; gpuVigilar();
 function razlConf(){ try{ return JSON.parse(localStorage.getItem(RAZL_KEY)) || {}; }catch(e){ return {}; } }
 function razlGuardarConf(c){ try{ localStorage.setItem(RAZL_KEY, JSON.stringify(c)); }catch(e){} }
-function razlDisponible(){ return razl.estado==="listo" || !!razlConf().listo; }
+function razlDisponible(){ return razlCabe() && (razl.estado==="listo" || !!razlConf().listo); }   // v68.4: en un teléfono de entrada, como si no estuviera
 function razlResidente(){ return razl.estado==="listo" && !!(razl.engine || razl.pipe); }   // v46: ya cargado en memoria (no solo descargado)
 function razlNombre(){ const c = razlConf(); const k = razl.modelo || c.modelo || "qwen05"; if(k==="propio") razlSincronizarPropio(); const m = RAZL_MODELOS[k]; return m ? m.txt.split(" · ")[0] : "modelo del teléfono"; }
 // v66.1: el motor de lenguaje puede morir sin avisar (el teléfono le quita el procesador gráfico al mandar la app al fondo, o se queda sin memoria).
@@ -5685,6 +5705,7 @@ async function razlCargar(modelo){                              // v66.1: una so
 }
 async function razlBajar(modelo){                               // v66.1: la preparación BAJA el modelo y no lo carga en el gráfico (se carga al preguntar). null = este navegador no deja: queda el camino de siempre
   const m = RAZL_MODELOS[modelo]; if(!m || !m.mlc || typeof caches === "undefined" || window.__sinPrecarga) return null;
+  if(!razlCabe()){ razl.estado = "error"; razl.error = RAZL_NO_CABE; diagAnotar(null, "razón: no se baja (teléfono de entrada)"); try{ renderSinSenal(); }catch(e){} return false; }   // v68.4
   if(razl.cargaP){ try{ await razl.cargaP; }catch(e){} }
   if(razl.engine && razl.estado==="listo" && razl.modelo===modelo) return true;
   razl.estado = "cargando"; razl.progreso = 0; razl.error = null; razl.modelo = modelo; razl.diag = []; diagAnotar(razl.diag, `razón (solo bajar): ${m.id}`); renderSinSenal();
@@ -5702,6 +5723,7 @@ async function razlBajar(modelo){                               // v66.1: la pre
   razl.cargaP = p; razl.cargaModelo = modelo + ":bajar"; try{ return await p; } finally{ if(razl.cargaP === p){ razl.cargaP = null; razl.cargaModelo = null; } }
 }
 async function razlCargar0(modelo){
+  if(!razlCabe()){ razl.estado = "error"; razl.error = RAZL_NO_CABE; razl.modelo = modelo; diagAnotar(null, "razón: no se carga (teléfono de entrada)"); try{ renderSinSenal(); }catch(e){} return false; }   // v68.4
   if(modelo==="propio" && !razlSincronizarPropio()){ toast("El modelo propio todavía no está publicado por el motor: se usa Qwen2.5 1.5B"); modelo = "qwen15"; }
   const m = RAZL_MODELOS[modelo] || RAZL_MODELOS.qwen05; razl.webllmError = null; await razlDescargarMotor("para cargar " + (m.txt||modelo), razl.enUso > 0 && !razl.ocupado); if(esIPhone() && wk) wkTerminar("para cargar el razonador en iPhone"); razl.estado = "cargando"; razl.progreso = 0; razl.error = null; razl.modelo = modelo; razl.motor = vozlMotor(); renderSinSenal();
   razl.diag = []; diagAnotar(razl.diag, `razón: ${m.id} · ${navigator.userAgent.slice(0,80)} · gpu:${window.__gpuOK} · gpu iPhone:${gpuIOSActivo()}`);
@@ -5732,8 +5754,8 @@ async function razlProbar(){                                 // v32.1: "Probar":
   renderSinSenal();
 }
 function razlDiagTexto(){ const c = razlConf(); const e = window.__espacio; let inst = "?"; try{ inst = esNativa() ? "nativa · cargas de esta sesión: " + (window.__egCargas || "?") : (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "instalada" : "navegador"; }catch(x){}
-  return [`EG Agro ${APP_VERSION} · ${inst}`, prepDiagLinea(), `conf: ${JSON.stringify(c)}`, `estado: ${razl.estado} · motor ${razl.motor||"?"} · ventana: ${razl.ajuste ? razl.ajuste.context_window_size : "fábrica"} · error: ${razl.error||"-"}`, `biblioteca: ${vozl.lib||"no cargada"} (${vozl.libUrl||"-"}) · gpu: ${window.__gpuOK} · gpu iPhone activado: ${gpuIOSActivo()} · memoria: ${navigator.deviceMemory||"?"} GB · núcleos: ${navigator.hardwareConcurrency||"?"} · espacio: ${e ? Math.round(e.usado/1048576) + " de " + Math.round(e.cuota/1048576) + " MB" : "?"} · permanente: ${window.__persistido}`, `ua: ${navigator.userAgent.slice(0,120)} · webllm cargado: ${!!window.__webllm} · motor razón: ${razl.motor||"-"}/${razl.dtype||"-"} · hilo de modelos: ${wk ? "vivo" : "no"} (creados ${wkCreados}, reutilizado ${wkReusos}) · cargados: ${[vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean).join(",") || "ninguno"}`, `caídas: ${caidas().length ? caidas().slice(-4).map(caidaTxt).join(" || ") : "ninguna"}`, `voz: ${JSON.stringify(vozlConf())} · fotos: ${localStorage.getItem(FOTOL_KEY)||"{}"} · libreta: ${JSON.stringify(ocrlConf())} · clasificador: ${localStorage.getItem(CLASIF_KEY)||"{}"}`].concat(razl.diag || []).concat(vozl.diag || []).concat(["--- historial guardado (sobrevive a las caídas):"], diagGuardado().slice(-18)).join("\n"); }
-async function razlAsegurar(){ if(razl.muerto && razl.engine) await razlMatarMotor("el teléfono le quitó el procesador gráfico"); if(razl.estado==="listo" && (razl.pipe || razl.engine)) return true; const c = razlConf(); if(!c.listo) return false; return razlCargar(c.modelo || "qwen05"); }
+  return [`EG Agro ${APP_VERSION} · ${inst}`, prepDiagLinea(), `conf: ${JSON.stringify(c)}`, `estado: ${razl.estado} · motor ${razl.motor||"?"} · ventana: ${razl.ajuste ? razl.ajuste.context_window_size : "fábrica"} · error: ${razl.error||"-"}`, `biblioteca: ${vozl.lib||"no cargada"} (${vozl.libUrl||"-"}) · gpu: ${window.__gpuOK} · gpu iPhone activado: ${gpuIOSActivo()} · memoria: ${navigator.deviceMemory||"?"} GB · núcleos: ${navigator.hardwareConcurrency||"?"} · motor de voz, fotos y libreta: ${vozlMotor()}${telEntrada() ? (gpuIOSActivo() ? " (teléfono de entrada, gráfico activado a mano)" : " (teléfono de entrada: directo al procesador común)") : ""} · hilos limpios: ${wkLimpios} · espacio: ${e ? Math.round(e.usado/1048576) + " de " + Math.round(e.cuota/1048576) + " MB" : "?"} · permanente: ${window.__persistido}`, `ua: ${navigator.userAgent.slice(0,120)} · webllm cargado: ${!!window.__webllm} · motor razón: ${razl.motor||"-"}/${razl.dtype||"-"} · hilo de modelos: ${wk ? "vivo" : "no"} (creados ${wkCreados}, reutilizado ${wkReusos}) · cargados: ${[vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean).join(",") || "ninguno"}`, `caídas: ${caidas().length ? caidas().slice(-4).map(caidaTxt).join(" || ") : "ninguna"}`, `voz: ${JSON.stringify(vozlConf())} · fotos: ${localStorage.getItem(FOTOL_KEY)||"{}"} · libreta: ${JSON.stringify(ocrlConf())} · clasificador: ${localStorage.getItem(CLASIF_KEY)||"{}"}`].concat(razl.diag || []).concat(vozl.diag || []).concat(["--- historial guardado (sobrevive a las caídas):"], diagGuardado().slice(-18)).join("\n"); }
+async function razlAsegurar(){ if(razl.muerto && razl.engine) await razlMatarMotor("el teléfono le quitó el procesador gráfico"); if(razl.estado==="listo" && (razl.pipe || razl.engine)) return true; if(!razlCabe()) return false; const c = razlConf(); if(!c.listo) return false; return razlCargar(c.modelo || "qwen05"); }
 async function razlGenerar(messages, max, avisar, opts){     // v66.1: si el motor falla al responder, se tira, se vuelve a cargar y se reintenta UNA vez
   razlTocarUso(+1);
   try{
@@ -5997,7 +6019,7 @@ $("#ss-razon-probar").addEventListener("click", razlProbar);
 $("#ss-razon-diag").addEventListener("click", async ()=>{ const t = razlDiagTexto(); try{ await navigator.clipboard.writeText(t); toast("Diagnóstico copiado: péguelo en el chat"); }catch(e){ prompt("Copie este diagnóstico:", t); } });
 $$("#ss-razon-btns button[data-razl]").forEach(b=>b.addEventListener("click", ()=>razlCargar(b.dataset.razl)));
 window.__engramRazl = {hechos: razlHechos, compuerta: razlCompuerta, sinProductos: razlSinProductos, json: razlJSON};   // para depurar en el teléfono (consola)
-window.__engramMotor = {errTxt, rig: {posible: rigPosible, est: rigEst, guardar: rigGuardar, hechos: rigHechos, porque: rigPorque, vivo: rigVivo, olvidarLatido: ()=>{ rigLatidoT = 0; }, tiempos: (a, b, c)=>{ RIG_ESPERA_TOMA = a; RIG_ESPERA_RESP = b; RIG_PASO = c; }}, sinProductos: razlSinProductos, audioPorReproduccion, motor: vozlMotor, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx], diagGuardado, descargarMotor: razlDescargarMotor, cargar: razlCargar, bajar: razlBajar, vozAsegurar: vozlAsegurar, fotosAsegurar: fotolAsegurar, libretaAsegurar: ocrlAsegurar, rpc: wkRpc, hilos: ()=>({creados: wkCreados, reusos: wkReusos, vivo: !!wk}), conRespaldo: fotolConRespaldo, veredicto: veredictoHTML, errorFoto: fotolErrorTxt};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
+window.__engramMotor = {errTxt, rig: {posible: rigPosible, est: rigEst, guardar: rigGuardar, hechos: rigHechos, porque: rigPorque, vivo: rigVivo, olvidarLatido: ()=>{ rigLatidoT = 0; }, tiempos: (a, b, c)=>{ RIG_ESPERA_TOMA = a; RIG_ESPERA_RESP = b; RIG_PASO = c; }}, sinProductos: razlSinProductos, audioPorReproduccion, motor: vozlMotor, entrada: telEntrada, cabe: razlCabe, memoria: memGB, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx], diagGuardado, descargarMotor: razlDescargarMotor, cargar: razlCargar, bajar: razlBajar, asegurar: razlAsegurar, vozAsegurar: vozlAsegurar, fotosAsegurar: fotolAsegurar, libretaAsegurar: ocrlAsegurar, rpc: wkRpc, hilos: ()=>({creados: wkCreados, reusos: wkReusos, vivo: !!wk, cargas: wkCargas, limpios: wkLimpios}), conRespaldo: fotolConRespaldo, veredicto: veredictoHTML, errorFoto: fotolErrorTxt};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
 $("#ss-razon-quitar").addEventListener("click", async ()=>{ razlGuardarConf({}); const eng = razl.engine; razl = {estado:"no", progreso:0, pipe:null, engine:null, modelo:null, motor:null, error:null, archivo:"", ocupado:false, ultimo:null}; renderSinSenal(); renderRazonHoy();
   try{ if(eng && eng.unload) await eng.unload(); }catch(e){}
   try{ const lib = window.__webllm || (navigator.onLine ? await webllmLib() : null); if(lib && lib.deleteModelAllInfoInCache){ for(const k of Object.keys(RAZL_MODELOS)){ try{ await lib.deleteModelAllInfoInCache(RAZL_MODELOS[k].mlc); }catch(e){} } } }catch(e){}   // v38: pesos de WebLLM fuera de la caché
@@ -6618,6 +6640,19 @@ const PREP_KEY = "engram-campo-prep-v1", PREP_CHICO_MB = 30, PREP_VALE_H = 12, P
 window.__modelosTodos = (()=>{ try{ const q = new URLSearchParams(location.search).get("modelos"); if(q==="todos") localStorage.setItem("engram-campo-modelos-todos", "1"); else if(q) localStorage.removeItem("engram-campo-modelos-todos"); return localStorage.getItem("engram-campo-modelos-todos")==="1"; }catch(e){ return false; } })();
 let prep = { tPintar:0, tPend:0, tReintento:0, intentados:null, corriendo:false, paso:null, pausa:false, espacio:null, wake:null, conPantalla:false, ocultoN:0, cortes:0, avisado:false, miradaCaida:false };
 let prepQuitarT = 0;
+// v68.4: quien llega de una versión anterior con caídas que ya no valen, o un teléfono de entrada la primera vez, arranca la preparación de cero:
+// sin los intentos del día ni la pausa por caídas. Y en el teléfono de entrada, si el modelo de razonamiento había quedado descargado, se quita.
+async function razlSoltarSiNoCabe(){ try{ if(razlCabe()) return false; const c = razlConf(); if(!c.listo) return false;
+  razlGuardarConf(Object.assign({}, c, {listo:false})); prepCambiar(x=>{ delete x.razonId; delete x.razonUrl; });
+  let n = 0; for(const nm of ["webllm/model", "webllm/config", "webllm/wasm"]){ try{ if(await caches.delete(nm)) n++; }catch(e){} }
+  diagAnotar(null, `68.4: el modelo de razonamiento se quitó de este teléfono (menos de 8 GB de memoria; ${n} cajones borrados): con señal responde el motor`);
+  try{ renderSinSenal(); renderRazonHoy(); prepPintar(); }catch(e){} return true; }catch(e){ return false; } }
+(function prepMigrar684(){ try{ if(esIPhone()) return; const pc = prepConf(); const primera = telEntrada() && !pc.mig684; if(!primera && !(window.__mig684 > 0)) return;
+  const habia = !!(pc.intentos || pc.caidasPrep || pc.pausaPor==="caidas");
+  prepCambiar(c=>{ if(telEntrada()) c.mig684 = true; delete c.intentos; delete c.caidasPrep; if(c.pausaPor==="caidas"){ delete c.pausa; delete c.pausaPor; } });
+  if(habia) diagAnotar(null, "68.4: intentos del día y pausa por caídas de la versión anterior, olvidados");
+  if(primera) setTimeout(()=>{ razlSoltarSiNoCabe(); }, 1200);
+}catch(e){} })();
 function prepConf(){ try{ return JSON.parse(localStorage.getItem(PREP_KEY)) || {}; }catch(e){ return {}; } }
 function prepCambiar(fn){ const c = prepConf(); try{ fn(c); localStorage.setItem(PREP_KEY, JSON.stringify(c)); }catch(e){} return c; }
 function prepDormir(ms){ return new Promise(r=>setTimeout(r, ms)); }
@@ -6650,8 +6685,8 @@ const PREP_PASOS = [
     cargar: ()=>ocrlCargar() },
   { clave:"razon", nombre:"Razonamiento", para:"responder preguntas con los datos del lote (modelo de Engram)", que:"razon", modelos: ()=>{ const m = RAZL_MODELOS.propio; return m ? [m.mlc] : ["-"]; }, quedan: ()=>{ const m = RAZL_MODELOS.propio; return !m || !caidaDe("razon", m.mlc, "webllm"); },
     mb: ()=>{ const m = razlSincronizarPropio(); return m ? (m.mb || 900) : 900; },
-    publicado: ()=>!!razlPropioSpec(), puede: ()=>!!navigator.gpu && window.__gpuOK !== false,
-    listo: ()=>{ const m = razlSincronizarPropio(); if(!m) return false; const c = razlConf(), pc = prepConf(); return !!c.listo && c.modelo==="propio" && (!pc.razonId || pc.razonId===m.mlc); },
+    publicado: ()=>!!razlPropioSpec(), puede: ()=>!!navigator.gpu && window.__gpuOK !== false && razlCabe(),
+    listo: ()=>{ const m = razlSincronizarPropio(); if(!m || !razlCabe()) return false; const c = razlConf(), pc = prepConf(); return !!c.listo && c.modelo==="propio" && (!pc.razonId || pc.razonId===m.mlc); },
     estado: ()=>razl.estado, progreso: ()=>razl.progreso, error: ()=>razl.error, limpiar: ()=>{ if(razl.estado==="error"){ razl.estado = "no"; razl.error = null; } },
     cargar: async ()=>{ const m = razlSincronizarPropio(); if(!m) return false; let ok = await razlBajar("propio"); if(ok === null) ok = await razlCargar("propio"); if(ok) await prepTrasRazon(m); return ok; } }
 ];
@@ -6784,7 +6819,7 @@ function prepVista(){
   if(g.estado==="sin_sesion") v.titulo = "Entre con su correo y la app prepara el teléfono sola.";
   else if(g.estado==="listo"){
     v.titulo = g.listos ? "Este teléfono ya trabaja sin señal." : "Todavía no hay nada para bajar a este teléfono.";
-    v.txt = sinRazon && sinRazon.e==="no_puede" ? "Sin el modelo de razonamiento: este teléfono no lo puede correr (le falta un procesador gráfico compatible). Lo demás funciona igual y, con señal, responde el motor."
+    v.txt = sinRazon && sinRazon.e==="no_puede" ? `Sin el modelo de razonamiento: este teléfono no lo puede correr (${razlPorQueNo()}). Lo demás funciona igual y, con señal, responde el motor.`
           : sinRazon ? "El modelo de razonamiento todavía no lo publicó el motor: se baja solo cuando esté." : "Todo quedó guardado; cada modelo se carga al usarlo."; }
   else if(g.estado==="corriendo"){
     const f = g.filas.find(x=>x.p.clave===prep.paso) || g.filas.find(x=>x.e==="bajando"); const pr = f ? f.p.progreso() : null;
@@ -6844,7 +6879,7 @@ function prepFraseRazon(){
   try{ const g = prepGlobal(), f = g.filas.find(x=>x.p.clave==="razon");
     if(f.e==="bajando") return `El modelo de razonamiento se está bajando a este teléfono (${f.p.progreso() || 0} %).`;
     if(f.e==="no_hay") return "El modelo de razonamiento todavía no está publicado por el motor.";
-    if(f.e==="no_puede") return "Este teléfono no puede correr el modelo de razonamiento (le falta un procesador gráfico compatible).";
+    if(f.e==="no_puede") return `Este teléfono no puede correr el modelo de razonamiento (${razlPorQueNo()}).`;
     if(f.e==="caida") return "El modelo de razonamiento no cupo en este teléfono (la app se cerró al cargarlo).";
     if(g.estado==="sin_sesion") return "Entre con su correo y la app baja sola el modelo de razonamiento.";
     if(g.estado==="instalar") return "El modelo de razonamiento se baja cuando la app está instalada en la pantalla de inicio.";
