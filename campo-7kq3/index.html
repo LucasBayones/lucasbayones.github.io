@@ -233,6 +233,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .sheet-foot .btn{width:100%;font-size:17px;padding:15px 16px}
 body.noscroll{overflow:hidden}
 html.nativa .solo-web{display:none}   /* v68.2 */
+html.nativa-android body::after{content:"";position:fixed;inset:auto 0 0;height:env(safe-area-inset-bottom,0px);background:var(--bar);z-index:5;pointer-events:none}   /* v68.5: los tres botones de Android van sobre una franja lisa, no sobre el contenido */
 @media (min-width:700px){ .sheet{align-items:center} .sheet .panel{height:calc(100% - 48px);border-radius:28px;overflow:hidden} }
 .bigbtn{transition:transform .08s, background .2s, border-color .2s} .bigbtn:active{transform:scale(.985)}
 .bigbtn.done{background:var(--ok-bg);border-color:var(--ok)} .bigbtn.done .ic{background:var(--ok);color:#fff}
@@ -1876,6 +1877,11 @@ function seedLog(){ return [ {lote:"L-001", f:"2026-09-18", t:"cosecha", txt:"Re
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 let hoyISO = "2026-10-16";                              // en modo nube: la fecha real de hoy
+/* v68.5 · segunda puerta: un «<» pegado a una letra, «/», «!» o «?» (así empieza una etiqueta) pasa a «‹» en todo lo que llega de la nube y en la copia guardada.
+   Cada texto se sigue filtrando al dibujarlo (esc); esto cubre lo que a alguien se le escape. «T < 5» y «<5 mm» quedan igual. */
+const sinEtiquetas = t => typeof t === "string" && t.indexOf("<") >= 0 ? t.replace(/<(?=[a-z\/!?])/gi, "‹") : t;
+// v68.5 · el borde de un lote o de una parcela, solo si es una lista de tres o más puntos [lat, lon] con números posibles
+function bordeSano(p){ if(!Array.isArray(p)) return null; const o = []; for(const q of p){ if(!Array.isArray(q) || q[0]===null || q[1]===null || q[0]==="" || q[1]==="") return null; const a = Number(q[0]), b = Number(q[1]); if(!isFinite(a) || !isFinite(b) || Math.abs(a) > 90 || Math.abs(b) > 180) return null; o.push([a, b]); } return o.length >= 3 ? o : null; }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // ---------------------------------------------------------------- render: selector y pantallas
@@ -1892,7 +1898,7 @@ function renderHoy(){
   try{ waAviso(); }catch(e){}
   const l = LOTES[lotIdx];
   $("#hoy-nivel").textContent = l.nivel==="sin" ? "Sin reporte" : "Riesgo " + l.nivel; $("#hoy-nivel").className = "lvl " + l.nivel;
-  $("#hoy-etapa").textContent = l.etapaTxt;
+  $("#hoy-etapa").textContent = etapaBonita(l.etapaTxt, l.cultivo);
   { const orden = {alto:3, medio:2, bajo:1}; const sem = l.sem.slice().sort((a,b)=>(orden[b.v]||0)-(orden[a.v]||0));
     $("#hoy-sem").innerHTML = sem.length ? sem.map(s=>`<span class="semchip"><i class="${esc(s.v)}"></i>${esc(s.k)} <b class="${esc(s.v)}">${esc(s.v)}</b></span>`).join("") : `<p class="note" style="margin:0">${esc(l.semVacio || "Sin semáforo todavía.")}</p>`;
     $("#hj-sem-list").innerHTML = sem.length ? sem.map(s=>`<div class="sem-item"><span class="dot ${s.v}"></span><div><b>${esc(s.k)}</b><span>${esc(s.t)}</span></div><span class="lvl ${s.v}">${s.v}</span></div>`).join("") : `<p class="note">${esc(l.semVacio || "Sin semáforo todavía.")}</p>`;
@@ -2636,7 +2642,7 @@ async function db(method, tabla, params, body, prefer, _otra){
     if(x==="falla") throw errSinIngreso(401);
     if(sesion) cerrarSesion(true); throw new Error("sesión vencida"); }
   if(!r.ok){ let t2 = ""; try{ t2 = await r.text(); }catch(e){} const err = new Error(`${method} ${tabla} ${r.status}: ${t2.slice(0,200)}`); err.status = r.status; throw err; }
-  const txt = await r.text(); return txt ? JSON.parse(txt) : null;
+  const txt = sinEtiquetas(await r.text()); return txt ? JSON.parse(txt) : null;
 }
 async function subirArchivo(bucket, ruta, blob){
   const t = await token();
@@ -2682,8 +2688,8 @@ function lotDesdeNube(f, rep){
 function armarLotes(filas, reps, parcs){
   const porLote = {}; (reps||[]).forEach(r=>{ porLote[r.lote_id] = r; });
   LOTES = filas.length ? filas.map(f=>lotDesdeNube(f, porLote[f.id])) : [loteVacio()];
-  filas.forEach(f=>{ const g = geo[f.id] || (geo[f.id] = {pin:null, poly:null, confirmado:false, parcelas:[]}); if(!g.parcelas) g.parcelas = []; if(f.lat!=null && f.lon!=null) g.pin = {lat:f.lat, lon:f.lon}; if(f.poligono && f.poligono.length>=3){ g.poly = f.poligono; g.confirmado = true; } });
-  (parcs||[]).forEach(pc=>{ const g = geo[pc.lote_id]; if(!g) return; const ex = g.parcelas.find(x=>x.uuid===pc.id); if(ex){ ex.nombre = pc.nombre; ex.poly = pc.poligono || ex.poly; } else g.parcelas.push({uuid:pc.id, nombre:pc.nombre, poly:pc.poligono}); });
+  filas.forEach(f=>{ const g = geo[f.id] || (geo[f.id] = {pin:null, poly:null, confirmado:false, parcelas:[]}); if(!g.parcelas) g.parcelas = []; if(f.lat!=null && f.lon!=null) g.pin = {lat:f.lat, lon:f.lon}; const bs = bordeSano(f.poligono); if(bs){ g.poly = bs; g.confirmado = true; } });
+  (parcs||[]).forEach(pc=>{ const g = geo[pc.lote_id]; if(!g) return; const ex = g.parcelas.find(x=>x.uuid===pc.id); if(ex){ ex.nombre = pc.nombre; ex.poly = bordeSano(pc.poligono) || ex.poly; } else g.parcelas.push({uuid:pc.id, nombre:pc.nombre, poly:bordeSano(pc.poligono)}); });
   geoSave(); if(lotIdx >= LOTES.length) lotIdx = 0;
 }
 let ultimoCache = {};
@@ -2730,7 +2736,7 @@ async function cargarLotes(){
   armarLotes(filas||[], reps||[], parcs||[]);
   await cargarOperaciones();                                               // v61: empresa, jerarquía y visitas (esquema v27); sin él, no cambia nada
 }
-function cargarLotesCache(){ try{ const c = JSON.parse(localStorage.getItem(CACHE_KEY)); if(!c) return false; perfil = c.perfil || null; estadoRig = c.estadoRig || null; ALERTAS = c.alertas || []; TRANSCRIPCIONES = (c.trans || []).filter(t=>!pendTrans[t.id]); PERFILES_CULTIVO = c.pcs || []; FORMULARIOS = c.fms || {}; PLANILLAS = c.pls || []; REVISIONES = c.revs || []; PERFILES_RED = c.pred || []; REPORTES_PDF = c.rpdf || []; WA_MENSAJES = c.wam || []; TEMPORADAS = c.tems || []; MONITOREOS = c.mons || []; PLAGAS_ESTADO = c.pest || []; RECONOCIMIENTOS = c.recos || []; SENSORES = c.sens || []; LECTURAS = c.lects || []; POLINIZACION = c.polin || []; VENTANAS = c.vents || []; RECETAS = c.recs || []; PRODUCTOS = c.prods || []; AVISOS_VOZ = c.avz || []; CEREBRO = c.cerebro || null; $("#btn-panel").hidden = !esEquipo(); ultimoCache = {filas:c.filas, reps:c.reps, parcs:c.parcs}; armarLotes(c.filas||[], c.reps||[], c.parcs||[]); return true; }catch(e){ return false; } }
+function cargarLotesCache(){ try{ const c = JSON.parse(sinEtiquetas(localStorage.getItem(CACHE_KEY))); if(!c) return false; perfil = c.perfil || null; estadoRig = c.estadoRig || null; ALERTAS = c.alertas || []; TRANSCRIPCIONES = (c.trans || []).filter(t=>!pendTrans[t.id]); PERFILES_CULTIVO = c.pcs || []; FORMULARIOS = c.fms || {}; PLANILLAS = c.pls || []; REVISIONES = c.revs || []; PERFILES_RED = c.pred || []; REPORTES_PDF = c.rpdf || []; WA_MENSAJES = c.wam || []; TEMPORADAS = c.tems || []; MONITOREOS = c.mons || []; PLAGAS_ESTADO = c.pest || []; RECONOCIMIENTOS = c.recos || []; SENSORES = c.sens || []; LECTURAS = c.lects || []; POLINIZACION = c.polin || []; VENTANAS = c.vents || []; RECETAS = c.recs || []; PRODUCTOS = c.prods || []; AVISOS_VOZ = c.avz || []; CEREBRO = c.cerebro || null; $("#btn-panel").hidden = !esEquipo(); ultimoCache = {filas:c.filas, reps:c.reps, parcs:c.parcs}; armarLotes(c.filas||[], c.reps||[], c.parcs||[]); return true; }catch(e){ return false; } }
 function latidoTxt(){ if(!estadoRig || !estadoRig.ultima_corrida) return "sin corrida registrada todavía"; const d = new Date(estadoRig.ultima_corrida); const hace = (Date.now()-d.getTime())/3600000; const det = estadoRig.detalle || {}; return `${d.toLocaleDateString("es-MX",{day:"numeric",month:"short"})} ${d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}${hace > 30 ? " · ¡hace más de un día!" : ""}${det.regiones ? ` · ${det.regiones} regiones` : ""}${det.lotes!=null ? ` · ${det.lotes} lote${det.lotes===1?"":"s"}` : ""}${det.alertas_vigentes!=null ? ` · ${det.alertas_vigentes} alerta${det.alertas_vigentes===1?"":"s"}` : ""}`; }
 async function cargarRegistros(){
   const filas = await db("GET","registros",{select:"id,lote_id,usuario,fecha,tipo,texto,fuente,archivo,cliente_id,datos", order:"fecha.desc,creado_en.desc", limit:"500"});
@@ -2965,10 +2971,25 @@ try{ const cx = navigator.connection || navigator.mozConnection || navigator.web
 // --- v65 · piel: automática (sigue al teléfono), día o noche
 var PIEL_KEY = "engram-campo-piel-v1";
 function pielLeer(){ try{ var v = localStorage.getItem(PIEL_KEY); return v === "light" || v === "dark" ? v : "auto"; }catch(e){ return "auto"; } }
+/* v68.5 · dentro de la app nativa: arriba la franja es azul oscura con las dos pieles, así que la hora y la batería van siempre en claro. En Android, los
+   tres botones de abajo siguen a la piel; si el teléfono no dibuja la página de borde a borde, las dos franjas son del fondo oscuro de la cáscara: todo en claro. */
+function pielOscura(){ var v = document.documentElement.getAttribute("data-theme"); if(v === "dark") return true; if(v === "light") return false; try{ return matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){ return false; } }
+function margenArriba(){ try{ var d = document.createElement("div"); d.style.cssText = "position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden"; document.body.appendChild(d); var h = d.getBoundingClientRect().height; d.remove(); return h; }catch(e){ return 0; } }
+function barrasNativas(){
+  try{ if(!esNativa()) return false; var and = /Android/i.test(navigator.userAgent); if(and) document.documentElement.classList.add("nativa-android");
+    var b = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars; if(!b || typeof b.setStyle !== "function") return false;
+    var pide = function(bar, style){ try{ var r = b.setStyle({bar:bar, style:style}); if(r && r.catch) r.catch(function(){}); }catch(e){} };
+    pide("StatusBar", "DARK"); if(and) pide("NavigationBar", pielOscura() || !(margenArriba() > 0) ? "DARK" : "LIGHT"); return true;
+  }catch(e){ return false; }
+}
+try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ barrasNativas(); }); }catch(e){}
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") barrasNativas(); });
+[500, 2500].forEach(function(t){ setTimeout(barrasNativas, t); });      // los márgenes del teléfono llegan un momento después de que la página se dibuja
 function pielAplicar(v){
   var r = document.documentElement; if(v === "light" || v === "dark") r.setAttribute("data-theme", v); else r.removeAttribute("data-theme");
   $$("[data-piel]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.piel === v)); });
   $$('meta[name="theme-color"]').forEach(function(m){ var osc = v === "dark" || (v !== "light" && /dark/.test(m.getAttribute("media") || "")); m.setAttribute("content", osc ? "#0C1526" : "#F2F5F8"); });
+  barrasNativas();
 }
 document.addEventListener("click", function(ev){ var b = ev.target.closest("[data-piel]"); if(!b) return; var v = b.dataset.piel === "light" || b.dataset.piel === "dark" ? b.dataset.piel : "auto";
   try{ if(v === "auto") localStorage.removeItem(PIEL_KEY); else localStorage.setItem(PIEL_KEY, v); }catch(e){} pielAplicar(v); });
@@ -2980,7 +3001,7 @@ function renderSync(){
   if(MODO!=="nube"){ el.hidden = true; if(nota) nota.hidden = false; return; }
   el.hidden = false; if(nota) nota.hidden = true;
   const n = colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length;
-  el.innerHTML = !navigator.onLine ? `<i class="off"></i>Sin señal: ${n} cambio${n===1?"":"s"} guardado${n===1?"":"s"} en el teléfono; suben solos al volver la señal.` : n ? `<i class="pend"></i>${n} cambio${n===1?"":"s"} por subir…` : `<i></i>Sincronizado con la nube${perfil && perfil.nombre ? ` · ${perfil.nombre}` : ""}${estadoRig && estadoRig.ultima_corrida ? ` · motor: corrida del ${latidoTxt().split(" · ")[0].replace(/\.$/, "")}` : "."}`;
+  el.innerHTML = !navigator.onLine ? `<i class="off"></i>Sin señal: ${n} cambio${n===1?"":"s"} guardado${n===1?"":"s"} en el teléfono; suben solos al volver la señal.` : n ? `<i class="pend"></i>${n} cambio${n===1?"":"s"} por subir…` : `<i></i>Sincronizado con la nube${perfil && perfil.nombre ? ` · ${esc(perfil.nombre)}` : ""}${estadoRig && estadoRig.ultima_corrida ? ` · motor: corrida del ${latidoTxt().split(" · ")[0].replace(/\.$/, "")}` : "."}`;
 }
 window.addEventListener("online", ()=>{ vaciarCola(); }); window.addEventListener("offline", renderSync);
 
@@ -3503,7 +3524,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "68.4 · 22 dic 2026";
+const APP_VERSION = "68.5 · 23 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -4427,6 +4448,8 @@ function plMapa(poly, obs, clima, cfg, hoy, dias, vientoDir){
 function plClima(l){ const out = []; const hoy = new Date(hoyISO+"T12:00:00"); (l.dias||[]).forEach((d,i)=>{ const tmax = d.tm!=null ? +d.tm : 26; out.push({fecha: localISO(new Date(hoy.getTime()+(i+1)*86400000)), tmin: Math.max(0, tmax-12), tmax, lluvia: (d.ll||0) >= 50 ? 10 : 0, hr: 60}); }); return out; }
 function plPoly(l){ const g = (typeof G==="function" && LOTES[lotIdx]===l) ? G() : (geo && geo[l.id]); if(g && g.poly && g.poly.length >= 3) return g.poly; const lat = g && g.pin ? g.pin.lat : l.lat, lon = g && g.pin ? g.pin.lon : l.lon; if(lat==null || lon==null) return null; const d = 0.0012; return [[lat-d, lon-d],[lat-d, lon+d],[lat+d, lon+d],[lat+d, lon-d]]; }
 function plDiasSiembra(l){ if(!l.siembra) return null; return Math.round((new Date(hoyISO+"T12:00:00") - new Date(l.siembra+"T12:00:00"))/86400000); }
+const ETAPA_ES = {prefloracion:"prefloración", floracion:"floración", tuberizacion:"tuberización", brotacion:"brotación", fructificacion:"fructificación", encanado:"encañado", espigado_antesis:"espigado y antesis", llenado_grano:"llenado de grano", formacion_vainas:"formación de vainas", boton_floral:"botón floral", floracion_cuaje:"floración y cuaje", llenado_fruto:"llenado de fruto", crecimiento_fruto:"crecimiento del fruto"};
+function etapaBonita(t, cultivo){ return String(t||"").replace(/(etapa:\s*)([a-z]+(?:_[a-z]+)*)/i, (m, a, k)=>a + (k==="llenado" ? ({papa:"llenado de tubérculos", maiz:"llenado de grano", trigo:"llenado de grano"}[cultivo] || k) : (ETAPA_ES[k] || k.replace(/_/g, " ")))); }      // v68.5
 function plEtapa(l){ const m = String(l.etapaTxt||"").match(/etapa:\s*([a-záéíóúñ_ ]+)/i); return m ? m[1].trim() : ""; }
 function plMonitoreosLote(l, plaga){ return (MONITOREOS||[]).filter(m=>m.lote_id===(l.uuid||l.id) && (!plaga || m.plaga===plaga)); }
 function plEstadoLote(l, plaga){ const lid = l.uuid||l.id; return (PLAGAS_ESTADO||[]).filter(e=>e.lote_id===lid && e.plaga===plaga).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)))[0] || null; }
@@ -4965,7 +4988,7 @@ $("#sem-ventana-dias").addEventListener("click", e=>{ const b = e.target.closest
 // --- receta firmada (productor) y marcar aplicada
 function recetasDe(l){ const lid = l.uuid||l.id; return (RECETAS||[]).filter(r=>r.lote_id===lid).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))); }
 function recetaHTML(r, l, conAcciones){
-  const lineas = (r.lineas||[]).map(x=>`<div class="sem-item" style="grid-template-columns:1fr"><div><b>${esc(x.nombre||"producto")}</b>${x.ingrediente ? ` <span class="small muted">(${esc(x.ingrediente)})</span>` : ""}<span>${x.dosis!=null ? `${x.dosis} ${esc(x.unidad||"")}` : "dosis por definir"}${x.agua_l_ha ? ` en ${x.agua_l_ha} L/ha de agua` : ""}${x.intervalo_seguridad_d!=null ? ` · ${x.intervalo_seguridad_d} d a cosecha` : ""}${x.reentrada_h!=null ? ` · reentrada ${x.reentrada_h} h` : ""}${x.observaciones ? `<br>${esc(x.observaciones)}` : ""}</span></div></div>`).join("");
+  const lineas = (r.lineas||[]).map(x=>`<div class="sem-item" style="grid-template-columns:1fr"><div><b>${esc(x.nombre||"producto")}</b>${x.ingrediente ? ` <span class="small muted">(${esc(x.ingrediente)})</span>` : ""}<span>${x.dosis!=null ? `${esc(x.dosis)} ${esc(x.unidad||"")}` : "dosis por definir"}${x.agua_l_ha ? ` en ${esc(x.agua_l_ha)} L/ha de agua` : ""}${x.intervalo_seguridad_d!=null ? ` · ${esc(x.intervalo_seguridad_d)} d a cosecha` : ""}${x.reentrada_h!=null ? ` · reentrada ${esc(x.reentrada_h)} h` : ""}${x.observaciones ? `<br>${esc(x.observaciones)}` : ""}</span></div></div>`).join("");
   const vent = r.ventana && r.ventana.fecha ? `Ventana: ${fmtD(r.ventana.fecha)} (${VENT_TXT[r.ventana.nivel]||r.ventana.nivel}${r.ventana.mejor_hora ? `, ${r.ventana.mejor_hora}` : ""})` : r.ventana ? "Ventana: ninguno de los próximos días es apto; esperar" : "";
   return `<div class="row between"><span class="eyebrow">${r.estado==="aplicada" ? "Receta aplicada" : "Receta firmada"}</span><span class="small muted">${esc(fmtD(r.fecha))}${r.plaga ? ` · ${esc(plNombre(l, r.plaga))}` : ""}${r.nivel!=null ? ` · nivel ${NIVEL_TXT[r.nivel]}` : ""}</span></div>
     ${r.motivo ? `<p class="small muted">${esc(r.motivo)}</p>` : ""}<div class="sem">${lineas || `<p class="note">Sin líneas.</p>`}</div>${vent ? `<p class="small">${esc(vent)}</p>` : ""}${r.condiciones ? `<p class="note">${esc(r.condiciones)}</p>` : ""}
@@ -5232,6 +5255,12 @@ function razlPorQueNo(){ return (!!navigator.gpu && window.__gpuOK !== false && 
 function vozlMotor(){ if(!navigator.gpu || window.__gpuOK === false || motorCaido("webgpu")) return "wasm"; if(gpuAPedido()) return (gpuIOSActivo() && window.__gpuOK === true) ? "webgpu" : "wasm"; return "webgpu"; }   // v37: en iPhone, WASM salvo que el usuario active el gráfico (experimental); el gráfico se apaga solo si tumbó la app
 function motoresEnCascada(){ const m = vozlMotor(); return m==="webgpu" ? ["webgpu","wasm"] : ["wasm"]; }
 async function guardadoPermanente(){ try{ if(navigator.storage && navigator.storage.persist){ const ya = await navigator.storage.persisted(); return ya || await navigator.storage.persist(); } }catch(e){} return null; }
+/* v68.5 · cuánto ocupa cada cajón guardado, por el tamaño que declara cada archivo (para el diagnóstico). Como mucho una vez cada 20 s y sin frenar nada. */
+let cajonesT = 0;
+async function cajonesMirar(){ if(typeof caches === "undefined" || Date.now() - cajonesT < 20000) return; cajonesT = Date.now(); const o = [];
+  try{ for(const nm of await caches.keys()){ const c = await caches.open(nm), ks = await c.keys(); let b = 0, sin = 0; for(const k of ks.slice(0, 300)){ const r = await c.match(k), t = r ? Number(r.headers.get("content-length")) : 0; if(t > 0) b += t; else sin++; } o.push({nm, n: ks.length, b, sin}); } window.__cajones = o.sort((x, y)=>y.b - x.b); }catch(e){} }
+function cajonesTxt(){ const o = window.__cajones; return o ? (o.map(x=>`${x.nm} ${Math.round(x.b/1048576)} MB en ${x.n} archivo${x.n===1?"":"s"}${x.sin ? ` (${x.sin} sin tamaño)` : ""}`).join(" · ") || "ninguno") : "sin mirar (abra Ajustes → Sin señal)"; }
+setTimeout(cajonesMirar, 9000);
 async function espacioModelos(){ try{ if(navigator.storage && navigator.storage.estimate){ const e = await navigator.storage.estimate(); return {usado: e.usage||0, cuota: e.quota||0}; } }catch(e){} return null; }
 (async ()=>{ try{ window.__gpuOK = !!(navigator.gpu && await navigator.gpu.requestAdapter()); }catch(e){ window.__gpuOK = false; } })();   // v32.1: si el adaptador no existe, todo va por WASM
 // v37: memoria de caídas. Antes de cada carga pesada la app anota qué intenta (modelo, motor, variante). Si el sistema del teléfono la cierra por falta
@@ -5497,7 +5526,7 @@ function renderSinSenal(){
   filas.push(["Cerebro del motor", cerebroTxt()]);
   if(window.__espacio) filas.push(["Espacio para modelos", `${Math.round(window.__espacio.usado/1048576)} MB usados de ${Math.round(window.__espacio.cuota/1048576)} MB${window.__persistido===true ? " · guardado permanente" : window.__persistido===false ? " · el sistema puede borrarlos si falta espacio" : ""}`]);
   $("#ss-voz-kv").innerHTML = kv(filas);
-  espacioModelos().then(e=>{ if(e && (!window.__espacio || Math.abs(e.usado-window.__espacio.usado) > 1e6)){ window.__espacio = e; renderSinSenal(); } else if(e) window.__espacio = e; }); if(window.__persistido===undefined){ window.__persistido = null; (navigator.storage && navigator.storage.persisted ? navigator.storage.persisted() : Promise.resolve(null)).then(v=>{ window.__persistido = v; }).catch(()=>{}); }
+  cajonesMirar(); espacioModelos().then(e=>{ if(e && (!window.__espacio || Math.abs(e.usado-window.__espacio.usado) > 1e6)){ window.__espacio = e; renderSinSenal(); } else if(e) window.__espacio = e; }); if(window.__persistido===undefined){ window.__persistido = null; (navigator.storage && navigator.storage.persisted ? navigator.storage.persisted() : Promise.resolve(null)).then(v=>{ window.__persistido = v; }).catch(()=>{}); }
   const pr = $("#ss-voz-prog"); pr.hidden = vozl.estado!=="cargando"; pr.querySelector("i").style.width = vozl.progreso + "%";
   $("#ss-voz-txt").textContent = vozl.estado==="error" ? "No se pudo cargar: " + vozl.error + (navigator.onLine ? "" : " (sin señal: el modelo se baja con wifi)") : vozl.estado==="listo" ? "Las notas de voz se entienden en este teléfono. Grabe en Recorrer: dentro de cada registro, el micrófono de arriba." : c.listo ? "Listo para usarse sin señal." : "Con wifi, descargue el modelo una vez.";
   $("#ss-voz-base").disabled = vozl.estado==="cargando"; $("#ss-voz-small").disabled = vozl.estado==="cargando"; $("#ss-voz-quitar").hidden = !c.listo;
@@ -5753,8 +5782,8 @@ async function razlProbar(){                                 // v32.1: "Probar":
   catch(e){ el.textContent = "No funcionó: " + errTxt(e).slice(0,200); }
   renderSinSenal();
 }
-function razlDiagTexto(){ const c = razlConf(); const e = window.__espacio; let inst = "?"; try{ inst = esNativa() ? "nativa · cargas de esta sesión: " + (window.__egCargas || "?") : (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "instalada" : "navegador"; }catch(x){}
-  return [`EG Agro ${APP_VERSION} · ${inst}`, prepDiagLinea(), `conf: ${JSON.stringify(c)}`, `estado: ${razl.estado} · motor ${razl.motor||"?"} · ventana: ${razl.ajuste ? razl.ajuste.context_window_size : "fábrica"} · error: ${razl.error||"-"}`, `biblioteca: ${vozl.lib||"no cargada"} (${vozl.libUrl||"-"}) · gpu: ${window.__gpuOK} · gpu iPhone activado: ${gpuIOSActivo()} · memoria: ${navigator.deviceMemory||"?"} GB · núcleos: ${navigator.hardwareConcurrency||"?"} · motor de voz, fotos y libreta: ${vozlMotor()}${telEntrada() ? (gpuIOSActivo() ? " (teléfono de entrada, gráfico activado a mano)" : " (teléfono de entrada: directo al procesador común)") : ""} · hilos limpios: ${wkLimpios} · espacio: ${e ? Math.round(e.usado/1048576) + " de " + Math.round(e.cuota/1048576) + " MB" : "?"} · permanente: ${window.__persistido}`, `ua: ${navigator.userAgent.slice(0,120)} · webllm cargado: ${!!window.__webllm} · motor razón: ${razl.motor||"-"}/${razl.dtype||"-"} · hilo de modelos: ${wk ? "vivo" : "no"} (creados ${wkCreados}, reutilizado ${wkReusos}) · cargados: ${[vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean).join(",") || "ninguno"}`, `caídas: ${caidas().length ? caidas().slice(-4).map(caidaTxt).join(" || ") : "ninguna"}`, `voz: ${JSON.stringify(vozlConf())} · fotos: ${localStorage.getItem(FOTOL_KEY)||"{}"} · libreta: ${JSON.stringify(ocrlConf())} · clasificador: ${localStorage.getItem(CLASIF_KEY)||"{}"}`].concat(razl.diag || []).concat(vozl.diag || []).concat(["--- historial guardado (sobrevive a las caídas):"], diagGuardado().slice(-18)).join("\n"); }
+function razlDiagTexto(){ const c = razlConf(); const e = window.__espacio; let inst = "?"; try{ inst = esNativa() ? `nativa (cáscara ${(navigator.userAgent.match(/EGAgroNativa\/([\d.]+)/) || [])[1] || "?"}) · cargas de esta sesión: ` + (window.__egCargas || "?") : (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "instalada" : "navegador"; }catch(x){}
+  return [`EG Agro ${APP_VERSION} · ${inst}`, prepDiagLinea(), `conf: ${JSON.stringify(c)}`, `estado: ${razl.estado} · motor ${razl.motor||"?"} · ventana: ${razl.ajuste ? razl.ajuste.context_window_size : "fábrica"} · error: ${razl.error||"-"}`, `biblioteca: ${vozl.lib||"no cargada"} (${vozl.libUrl||"-"}) · gpu: ${window.__gpuOK} · gpu iPhone activado: ${gpuIOSActivo()} · memoria: ${navigator.deviceMemory||"?"} GB · núcleos: ${navigator.hardwareConcurrency||"?"} · motor de voz, fotos y libreta: ${vozlMotor()}${telEntrada() ? (gpuIOSActivo() ? " (teléfono de entrada, gráfico activado a mano)" : " (teléfono de entrada: directo al procesador común)") : ""} · hilos limpios: ${wkLimpios} · espacio: ${e ? Math.round(e.usado/1048576) + " de " + Math.round(e.cuota/1048576) + " MB" : "?"} · permanente: ${window.__persistido}`, `cajones: ${cajonesTxt()}`, `ua: ${navigator.userAgent.slice(0,120)} · webllm cargado: ${!!window.__webllm} · motor razón: ${razl.motor||"-"}/${razl.dtype||"-"} · hilo de modelos: ${wk ? "vivo" : "no"} (creados ${wkCreados}, reutilizado ${wkReusos}) · cargados: ${[vozl.pipe && "voz", (typeof fotol!=="undefined" && fotol.pipe) && "fotos", (typeof ocrl!=="undefined" && ocrl.model) && "libreta"].filter(Boolean).join(",") || "ninguno"}`, `caídas: ${caidas().length ? caidas().slice(-4).map(caidaTxt).join(" || ") : "ninguna"}`, `voz: ${JSON.stringify(vozlConf())} · fotos: ${localStorage.getItem(FOTOL_KEY)||"{}"} · libreta: ${JSON.stringify(ocrlConf())} · clasificador: ${localStorage.getItem(CLASIF_KEY)||"{}"}`].concat(razl.diag || []).concat(vozl.diag || []).concat(["--- historial guardado (sobrevive a las caídas):"], diagGuardado().slice(-18)).join("\n"); }
 async function razlAsegurar(){ if(razl.muerto && razl.engine) await razlMatarMotor("el teléfono le quitó el procesador gráfico"); if(razl.estado==="listo" && (razl.pipe || razl.engine)) return true; if(!razlCabe()) return false; const c = razlConf(); if(!c.listo) return false; return razlCargar(c.modelo || "qwen05"); }
 async function razlGenerar(messages, max, avisar, opts){     // v66.1: si el motor falla al responder, se tira, se vuelve a cargar y se reintenta UNA vez
   razlTocarUso(+1);
@@ -6019,7 +6048,7 @@ $("#ss-razon-probar").addEventListener("click", razlProbar);
 $("#ss-razon-diag").addEventListener("click", async ()=>{ const t = razlDiagTexto(); try{ await navigator.clipboard.writeText(t); toast("Diagnóstico copiado: péguelo en el chat"); }catch(e){ prompt("Copie este diagnóstico:", t); } });
 $$("#ss-razon-btns button[data-razl]").forEach(b=>b.addEventListener("click", ()=>razlCargar(b.dataset.razl)));
 window.__engramRazl = {hechos: razlHechos, compuerta: razlCompuerta, sinProductos: razlSinProductos, json: razlJSON};   // para depurar en el teléfono (consola)
-window.__engramMotor = {errTxt, rig: {posible: rigPosible, est: rigEst, guardar: rigGuardar, hechos: rigHechos, porque: rigPorque, vivo: rigVivo, olvidarLatido: ()=>{ rigLatidoT = 0; }, tiempos: (a, b, c)=>{ RIG_ESPERA_TOMA = a; RIG_ESPERA_RESP = b; RIG_PASO = c; }}, sinProductos: razlSinProductos, audioPorReproduccion, motor: vozlMotor, entrada: telEntrada, cabe: razlCabe, memoria: memGB, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx], diagGuardado, descargarMotor: razlDescargarMotor, cargar: razlCargar, bajar: razlBajar, asegurar: razlAsegurar, vozAsegurar: vozlAsegurar, fotosAsegurar: fotolAsegurar, libretaAsegurar: ocrlAsegurar, rpc: wkRpc, hilos: ()=>({creados: wkCreados, reusos: wkReusos, vivo: !!wk, cargas: wkCargas, limpios: wkLimpios}), conRespaldo: fotolConRespaldo, veredicto: veredictoHTML, errorFoto: fotolErrorTxt};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
+window.__engramMotor = {errTxt, rig: {posible: rigPosible, est: rigEst, guardar: rigGuardar, hechos: rigHechos, porque: rigPorque, vivo: rigVivo, olvidarLatido: ()=>{ rigLatidoT = 0; }, tiempos: (a, b, c)=>{ RIG_ESPERA_TOMA = a; RIG_ESPERA_RESP = b; RIG_PASO = c; }}, sinProductos: razlSinProductos, audioPorReproduccion, motor: vozlMotor, barras: barrasNativas, borde: bordeSano, sinEtiquetas, etapa: etapaBonita, cajones: ()=>{ cajonesT = 0; return cajonesMirar().then(()=>window.__cajones); }, entrada: telEntrada, cabe: razlCabe, memoria: memGB, intentos: razlIntentos, modelos: RAZL_MODELOS, caidas, diag: razlDiagTexto, webllmPosible, generar: razlGenerar, estado: ()=>razl, reducir: fotoReducida, liberar: ortLiberar, hechosTexto: razlHechosTexto, esFormato: razlEsFormatoDatos, redactar: razlRedactar, vozl: ()=>vozl, fotol: ()=>fotol, ocrl: ()=>ocrl, worker: ()=>wk, usarWorker, transcribir: vozlTranscribir, clasificar: fotolClasificar, leer: ocrlLeer, ocrTexto: ocrlTexto, lote: ()=>LOTES[lotIdx], diagGuardado, descargarMotor: razlDescargarMotor, cargar: razlCargar, bajar: razlBajar, asegurar: razlAsegurar, vozAsegurar: vozlAsegurar, fotosAsegurar: fotolAsegurar, libretaAsegurar: ocrlAsegurar, rpc: wkRpc, hilos: ()=>({creados: wkCreados, reusos: wkReusos, vivo: !!wk, cargas: wkCargas, limpios: wkLimpios}), conRespaldo: fotolConRespaldo, veredicto: veredictoHTML, errorFoto: fotolErrorTxt};   // v37: motor elegido, intentos del razonador y caídas (consola/pruebas)
 $("#ss-razon-quitar").addEventListener("click", async ()=>{ razlGuardarConf({}); const eng = razl.engine; razl = {estado:"no", progreso:0, pipe:null, engine:null, modelo:null, motor:null, error:null, archivo:"", ocupado:false, ultimo:null}; renderSinSenal(); renderRazonHoy();
   try{ if(eng && eng.unload) await eng.unload(); }catch(e){}
   try{ const lib = window.__webllm || (navigator.onLine ? await webllmLib() : null); if(lib && lib.deleteModelAllInfoInCache){ for(const k of Object.keys(RAZL_MODELOS)){ try{ await lib.deleteModelAllInfoInCache(RAZL_MODELOS[k].mlc); }catch(e){} } } }catch(e){}   // v38: pesos de WebLLM fuera de la caché
@@ -6642,17 +6671,18 @@ let prep = { tPintar:0, tPend:0, tReintento:0, intentados:null, corriendo:false,
 let prepQuitarT = 0;
 // v68.4: quien llega de una versión anterior con caídas que ya no valen, o un teléfono de entrada la primera vez, arranca la preparación de cero:
 // sin los intentos del día ni la pausa por caídas. Y en el teléfono de entrada, si el modelo de razonamiento había quedado descargado, se quita.
-async function razlSoltarSiNoCabe(){ try{ if(razlCabe()) return false; const c = razlConf(); if(!c.listo) return false;
+async function razlSoltarSiNoCabe(){ try{ if(razlCabe()) return false; const c = razlConf();
+  let n = 0; for(const nm of ["webllm/model", "webllm/config", "webllm/wasm"]){ try{ if(await caches.has(nm) && await caches.delete(nm)) n++; }catch(e){} }      // v68.5: por lo que hay guardado, no por lo que dice la ficha
+  if(!c.listo && !n) return false;
   razlGuardarConf(Object.assign({}, c, {listo:false})); prepCambiar(x=>{ delete x.razonId; delete x.razonUrl; });
-  let n = 0; for(const nm of ["webllm/model", "webllm/config", "webllm/wasm"]){ try{ if(await caches.delete(nm)) n++; }catch(e){} }
   diagAnotar(null, `68.4: el modelo de razonamiento se quitó de este teléfono (menos de 8 GB de memoria; ${n} cajones borrados): con señal responde el motor`);
   try{ renderSinSenal(); renderRazonHoy(); prepPintar(); }catch(e){} return true; }catch(e){ return false; } }
 (function prepMigrar684(){ try{ if(esIPhone()) return; const pc = prepConf(); const primera = telEntrada() && !pc.mig684; if(!primera && !(window.__mig684 > 0)) return;
   const habia = !!(pc.intentos || pc.caidasPrep || pc.pausaPor==="caidas");
   prepCambiar(c=>{ if(telEntrada()) c.mig684 = true; delete c.intentos; delete c.caidasPrep; if(c.pausaPor==="caidas"){ delete c.pausa; delete c.pausaPor; } });
   if(habia) diagAnotar(null, "68.4: intentos del día y pausa por caídas de la versión anterior, olvidados");
-  if(primera) setTimeout(()=>{ razlSoltarSiNoCabe(); }, 1200);
 }catch(e){} })();
+setTimeout(()=>{ if(!razlCabe()) razlSoltarSiNoCabe(); }, 1200);      // v68.5: en cada arranque, solo donde el modelo no corre; si no hay nada guardado, no hace nada
 function prepConf(){ try{ return JSON.parse(localStorage.getItem(PREP_KEY)) || {}; }catch(e){ return {}; } }
 function prepCambiar(fn){ const c = prepConf(); try{ fn(c); localStorage.setItem(PREP_KEY, JSON.stringify(c)); }catch(e){} return c; }
 function prepDormir(ms){ return new Promise(r=>setTimeout(r, ms)); }
