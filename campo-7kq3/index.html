@@ -233,6 +233,11 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .sheet-foot .btn{width:100%;font-size:17px;padding:15px 16px}
 body.noscroll{overflow:hidden}
 html.nativa .solo-web{display:none}   /* v68.2 */
+#aviso-espacio{position:fixed;left:0;right:0;bottom:0;z-index:4000;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#B3261E;color:#fff;font-size:14px;line-height:1.35;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))} #aviso-espacio[hidden]{display:none} #aviso-espacio button{flex:0 0 auto;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600}
+.rech-it{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);margin-top:6px} .rech-it i{color:var(--muted)} .rech-notas{margin-top:8px;color:var(--muted)}
+.pill-private.pend.rech{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.chip-mas{border:1px dashed var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+#hj-polin.solo-polin #hoy-plagas,#hj-polin.solo-plagas #hoy-polin{display:none}
 html.nativa-android body::after{content:"";position:fixed;inset:auto 0 0;height:env(safe-area-inset-bottom,0px);background:var(--bar);z-index:5;pointer-events:none}   /* v68.5: los tres botones de Android van sobre una franja lisa, no sobre el contenido */
 @media (min-width:700px){ .sheet{align-items:center} .sheet .panel{height:calc(100% - 48px);border-radius:28px;overflow:hidden} }
 .bigbtn{transition:transform .08s, background .2s, border-color .2s} .bigbtn:active{transform:scale(.985)}
@@ -749,6 +754,7 @@ a.opv-btn{line-height:32px}
 <body>
 
 <div class="phone">
+<div id="aviso-espacio" role="alert" hidden><span id="aviso-espacio-txt"></span><button type="button" data-espacio="1">Reintentar</button></div>
 <header class="top">
   <div class="brand">
     <div><img class="mark" src="icon.svg" alt=""><div><small>Engram Technologies</small><b>EG Agro</b></div></div>
@@ -868,6 +874,7 @@ a.opv-btn{line-height:32px}
   <div id="opv-lista"></div>
   <div class="syncline" id="opv-sync" style="margin:12px 2px"></div>
   <div class="flores-pend" id="opv-flores" hidden style="margin:0 2px 12px"></div>
+  <div class="flores-pend" id="opv-rech" hidden style="margin:0 2px 12px"></div>
   <p class="note" style="text-align:center"><button class="inline-link" id="opv-actualizar">Actualizar</button> · <button class="inline-link" id="opv-salir">Cerrar sesión</button></p>
   <p class="note" style="text-align:center">EG Agro · PRELIMINAR</p>
 </section>
@@ -1092,6 +1099,7 @@ a.opv-btn{line-height:32px}
       <div class="stat"><div class="v" id="ss-red">—</div><div class="l">señal</div></div>
     </div>
     <div class="flores-pend" id="ss-flores" hidden></div>
+    <div class="flores-pend" id="ss-rech" hidden></div>
     <h3 class="small" style="margin-top:6px">Modelos en el teléfono</h3>
     <p class="small" id="pp-titulo" style="font-weight:600;margin:4px 0"></p>
     <p class="small muted" id="pp-txt" style="margin:0 0 6px"></p>
@@ -1311,6 +1319,7 @@ a.opv-btn{line-height:32px}
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn acc" data-flow="plagas">Monitorear ahora</button><button class="btn sec" data-go="mas-plagas">Ver el mapa ›</button></div>
       <p class="note">El teléfono propone los puntos, cuenta con usted y compara su nivel con el del motor; el mapa de presión dice hacia dónde puede moverse. Funciona sin señal.</p>
     </div>
+    <button class="inline-link" id="hj-polin-otra" data-hoja="plagas" style="justify-self:start">Plagas de este lote ›</button>
   </div>
   <div class="card" id="hj-semaforo" hidden>
     <div class="row between"><span class="eyebrow">Semáforo del lote</span><span class="lvl" id="hj-sem-nivel"></span></div>
@@ -1400,7 +1409,8 @@ a.opv-btn{line-height:32px}
       <div class="flow" id="flow-vi" hidden>
         <div class="card">
           <span class="eyebrow">¿Qué vio?</span>
-          <div class="chips" id="vi-tipo"><button class="chip" aria-pressed="true">enfermedad</button><button class="chip" aria-pressed="false">plaga</button><button class="chip" aria-pressed="false">helada</button><button class="chip" aria-pressed="false">granizo</button><button class="chip" aria-pressed="false">falta de agua</button><button class="chip" aria-pressed="false">encharcamiento</button><button class="chip" aria-pressed="false" data-auto="1">fenología</button></div>
+          <div class="chips" id="vi-tipo"><button class="chip" aria-pressed="true">enfermedad</button><button class="chip" aria-pressed="false">plaga</button><button class="chip" aria-pressed="false">helada</button><button class="chip" aria-pressed="false">granizo</button><button class="chip" aria-pressed="false">falta de agua</button><button class="chip" aria-pressed="false">encharcamiento</button><button class="chip" aria-pressed="false" data-auto="1">fenología</button><button class="chip-mas" type="button" id="vi-mas">+ otra</button></div>
+          <div id="vi-otra-caja" hidden><div class="row" style="flex-wrap:nowrap;gap:8px"><input id="vi-otra" maxlength="40" placeholder="¿Qué vio? Escríbalo como lo llaman ahí"><button class="btn sec sm" type="button" id="vi-otra-ok">Agregar</button></div><div class="small muted" id="vi-otra-lista" style="margin-top:6px"></div></div>
           <span class="eyebrow">¿Dónde?</span>
           <div class="chips" id="vi-donde"><button class="chip" aria-pressed="true">un manchón</button><button class="chip" aria-pressed="false">la orilla</button><button class="chip" aria-pressed="false">toda la parcela</button></div>
           <span class="eyebrow">Severidad (0 nada · 5 pérdida total)</span>
@@ -1508,11 +1518,12 @@ a.opv-btn{line-height:32px}
           <button class="recbtn" id="voz-rec" aria-label="Grabar"><span></span></button>
           <p class="small muted" id="voz-hint">Toque el botón y hable: qué hizo y qué vio, con fechas. "Ayer regué seis horas y vi manchas en la orilla norte."</p>
           <audio id="voz-play" controls hidden style="width:100%"></audio>
+          <label class="inline-link" for="voz-file" id="voz-ya" style="cursor:pointer;text-align:center;display:block">o elegir un audio ya grabado (WhatsApp, grabadora)<input class="hiddeninput" id="voz-file" type="file" accept="audio/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr"></label>
         </div>
         <div class="card" id="voz-fallback" hidden>
           <span class="eyebrow">Micrófono no disponible en esta vista</span>
           <p class="small" id="voz-fallback-txt"></p>
-          <label class="btn sec" for="voz-file" style="text-align:center;cursor:pointer">Elegir una grabación del teléfono<input class="hiddeninput" id="voz-file" type="file" accept="audio/*"></label>
+          <label class="btn sec" for="voz-file" style="text-align:center;cursor:pointer">Elegir una grabación del teléfono</label>
         </div>
         <p class="note" id="voz-local-nota">La nota se transcribe y se convierte en registros que usted revisa antes de guardar, igual que la libreta (etapa 1).</p>
       </div>
@@ -1635,8 +1646,8 @@ a.opv-btn{line-height:32px}
             <div class="row between"><h2 id="po-punto-h" style="font-size:18px"></h2><button class="inline-link" id="po-volver">‹ Ruta</button></div>
             <div id="po-medidas">
               <div class="field" id="po-cam-campo"><button class="btn sec" id="po-cam" type="button">📷 Contar con cámara</button><p class="small muted" style="margin:0">Cada toque guarda la foto de esa flor. Con esas fotos el modelo de EG Agro aprende a contar, en nuestra propia computadora; no se comparten.</p><p class="note ay">Ponga una flor en el cuadro y toque su nivel de marca: la app lleva la cuenta. Si prefiere, cuente a mano con los dos campos de abajo.</p><p class="small" id="po-cam-info" hidden style="margin:0"></p></div>
-              <div class="field"><label>Flores abiertas revisadas</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="flores" data-d="-5">−5</button><input id="po-flores" inputmode="numeric" value="20" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="flores" data-d="5">+5</button></div></div>
-              <div class="field"><label>Con marca de abejorro</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="marca" data-d="-1">−</button><input id="po-marca" inputmode="numeric" placeholder="0" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="marca" data-d="1">+</button></div></div>
+              <div class="field"><label for="po-flores">¿Cuántas flores abiertas miró?</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="flores" data-d="-5" aria-label="cinco flores menos">−5</button><input id="po-flores" inputmode="numeric" value="20" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="flores" data-d="5" aria-label="cinco flores más">+5</button></div><span class="small muted">−5 y +5 cambian la cantidad de a cinco flores.</span></div>
+              <div class="field"><label for="po-marca">¿Cuántas tienen marca de abejorro?</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="marca" data-d="-1">−</button><input id="po-marca" inputmode="numeric" placeholder="0" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="marca" data-d="1">+</button></div></div>
             </div>
             <div id="po-calc"></div>
           </div>
@@ -2296,7 +2307,7 @@ $("#coord-copiar").addEventListener("click", ()=>{ const g = G(); if(!g.poly){ t
 // --- al entrar a la pantalla o cambiar de lote
 function renderLote(){
   const lx = LOTES[lotIdx]; cargarDatosLote();
-  { const v = lx && lx.verdor, img = v && v.imagen; const b = $("#verdor-btn"); if(b) b.hidden = !(img && (img.ruta || img.url) && img.bounds); if(verdorLayer && (!verdorLayer._engramLote || verdorLayer._engramLote !== (lx.uuid||lx.id))) quitarVerdor(); }
+  { const v = lx && !bajoTecho(lx) && lx.verdor, img = v && v.imagen; const b = $("#verdor-btn"); if(b) b.hidden = !(img && (img.ruta || img.url) && img.bounds); if(verdorLayer && (!verdorLayer._engramLote || verdorLayer._engramLote !== (lx.uuid||lx.id))) quitarVerdor(); }
   if(lx.sin){ $("#lote-kv").innerHTML = kv([["Lote", "todavía no hay: cree uno con \"+ Nuevo lote\""]]); $("#poly-kv").innerHTML = ""; $("#parc-list").innerHTML = ""; if(map && !$("#s-lote").hidden){ map.setView([23.6, -102.5], 5); if(lotPoly){ map.removeLayer(lotPoly); lotPoly = null; } if(pinMarker){ map.removeLayer(pinMarker); pinMarker = null; } renderRes(); } return; }
   renderLoteKV(); renderPolyKV(); renderParcelas();
   { const g = G(); const c = $("#circle-ctl"); if(c){ c.hidden = (g.forma!=="circulo" && g.forma!=="semicirculo") || !g.poly; if(!c.hidden){ $("#circle-r").value = g.radio || 200; $("#circle-r-v").textContent = g.radio || 200; $("#circle-ha").textContent = `${(Math.PI*(g.radio||200)**2/10000).toFixed(1)} ha`; } } }
@@ -2352,7 +2363,7 @@ const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xx
 const localISO = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const DIAS_L = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"], MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 function fechaLarga(iso){ const [y,m,d] = iso.split("-").map(Number); const dt = new Date(y, m-1, d); const s = `${DIAS_L[dt.getDay()]} ${d} de ${MESES_L[m-1]} de ${y}`; return s[0].toUpperCase()+s.slice(1); }
-function extDe(f){ const n = (f && f.name || "").toLowerCase(); const m = n.match(/\.([a-z0-9]{2,5})$/); if(m) return m[1]; const t = (f && f.type) || ""; return ({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","audio/webm":"webm","audio/mp4":"m4a","audio/ogg":"ogg","audio/mpeg":"mp3","audio/wav":"wav"})[t.split(";")[0]] || "bin"; }
+function extDe(f){ const n = (f && f.name || "").toLowerCase(); const m = n.match(/\.([a-z0-9]{2,5})$/); if(m) return m[1]; const t = (f && f.type) || ""; return ({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","audio/webm":"webm","audio/mp4":"m4a","audio/ogg":"ogg","audio/mpeg":"mp3","audio/wav":"wav","audio/aac":"aac","audio/opus":"opus","audio/amr":"amr","audio/x-m4a":"m4a"})[t.split(";")[0]] || "bin"; }
 
 // --- sesión (Auth de Supabase)
 function sesCargar(){ try{ sesion = JSON.parse(localStorage.getItem(SES_KEY)); }catch(e){ sesion = null; } }
@@ -2481,7 +2492,7 @@ function opVisRender(){
   cont.innerHTML = vs.map(v=>{ const l = opLote(v), est = opEstado(v), lo = opLocal(v.id), dia = opDia(v.fecha), tareas = (v.tareas||[]).filter(t=>OP_TAREAS[t]), id = esc(v.id); if(dia!=="mañana") n++;
     const cab = `<div class="opv-n">${esc(dia==="mañana" ? "Mañana" : dia==="ayer" ? "De ayer, sin terminar" : hoyN > 1 ? `Visita ${n} de ${hoyN}` : "Hoy")}</div><div class="opv-lote">${esc(l ? l.nombre : "Lote")}</div><p class="opv-que">Qué hacer: ${tareas.map(t=>`<b>${esc(OP_TAREAS[t].t)}</b>`).join(" · ")}</p>`;
     if(est==="hecha" || est==="incompleta"){ const reg = lo.registros!=null ? lo.registros : v.registros, fin = lo.terminada_el || v.terminada_el, mot = lo.motivo || v.motivo;
-      return `<div class="card opv ${est==="hecha" ? "ok" : "mal"}" data-opv="${id}">${cab}<p class="${est==="hecha" ? "opv-ok" : "opv-mal"}">${est==="hecha" ? "✓ Terminada" : "Quedó incompleta"}${fin ? " a las " + esc(opHora(fin)) : ""}${reg!=null ? ` · ${esc(reg)} registro${reg===1?"":"s"}` : ""}${est==="incompleta" && mot ? ": " + esc(mot) : ""}</p></div>`; }
+      return `<div class="card opv ${est==="hecha" ? "ok" : "mal"}" data-opv="${id}">${cab}<p class="${est==="hecha" ? "opv-ok" : "opv-mal"}">${est==="hecha" ? "✓ Terminada" : "Quedó incompleta"}${fin ? " a las " + esc(opHora(fin)) : ""}${reg!=null ? ` · ${esc(reg)} registro${reg===1?"":"s"}` : ""}${est==="incompleta" && mot ? ": " + esc(mot) : ""}</p>${opFaltaSubir(v)}</div>`; }
     if(dia==="mañana") return `<div class="card opv" data-opv="${id}">${cab}<p class="opv-dist" style="margin:0">Es para mañana.</p></div>`;
     if(!l) return `<div class="card opv" data-opv="${id}">${cab}<p class="opv-dist" style="margin:0">El lote todavía no llegó a este teléfono. Toque «Actualizar» cuando tenga señal.</p></div>`;
     const c = opCentro(l), mapa = c ? `<a class="btn sec opv-btn" data-opv-mapa="${id}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.lat.toFixed(6) + "," + c.lon.toFixed(6))}" target="_blank" rel="noopener">CÓMO LLEGAR</a>` : "";
@@ -2494,6 +2505,8 @@ function opVisRender(){
   }).join("");
   opSyncPintar(); opUbicar();
 }
+function opFaltaSubir(v){ const n = colaCargar().filter(q=>q.lote_id===v.lote_id).length + floresMias().filter(q=>q.lote_id===v.lote_id).length;          // v68.6: «terminada» y «todo subido» son dos cosas distintas
+  return `<p class="opv-dist" data-opv-sube="${n}" style="margin:4px 0 0">${n ? `Falta${n===1?"":"n"} subir ${n}: están guardados en este teléfono.` : "Todo subido."}</p>`; }
 function opDatos(v){ const lo = opLocal(v.id), por = {}; (v.tareas||[]).forEach(t=>{ por[t] = lo.cuenta[t] || 0; }); return {registros: Object.values(por).reduce((a,b)=>a+b, 0), por_tarea: por}; }
 async function opEvento(v, tipo, datos){
   const pos = await opPosAhora(), ahora = new Date().toISOString(), lo = opLocal(v.id);
@@ -2641,13 +2654,14 @@ async function db(method, tabla, params, body, prefer, _otra){
     if(x==="ok" && sesion) return db(method, tabla, params, body, prefer, true);
     if(x==="falla") throw errSinIngreso(401);
     if(sesion) cerrarSesion(true); throw new Error("sesión vencida"); }
-  if(!r.ok){ let t2 = ""; try{ t2 = await r.text(); }catch(e){} const err = new Error(`${method} ${tabla} ${r.status}: ${t2.slice(0,200)}`); err.status = r.status; throw err; }
+  if(!r.ok){ let t2 = ""; try{ t2 = await r.text(); }catch(e){} const err = new Error(`${method} ${tabla} ${r.status}: ${t2.slice(0,200)}`); err.status = r.status; err.codigo = (t2.match(/"code"\s*:\s*"([^"]{1,20})"/) || [])[1] || ""; err.detalle = t2.slice(0,400); throw err; }
   const txt = sinEtiquetas(await r.text()); return txt ? JSON.parse(txt) : null;
 }
 async function subirArchivo(bucket, ruta, blob){
   const t = await token();
   const r = await fetch(`${NUBE.url}/storage/v1/object/${bucket}/${ruta}`, {method:"POST", headers:{"apikey": NUBE.anon, "Authorization": "Bearer " + t, "Content-Type": blob.type || "application/octet-stream", "x-upsert": "true"}, body: blob});
-  if(!r.ok) throw new Error(`storage ${r.status}`); return `${bucket}/${ruta}`;
+  if(!r.ok){ let t2 = ""; try{ t2 = (await r.text()).slice(0,300); }catch(e){} const err = new Error(`storage ${r.status}`); err.status = +((t2.match(/"statusCode"\s*:\s*"?(\d{3})/) || [])[1] || r.status); err.detalle = t2; throw err; }
+  return `${bucket}/${ruta}`;
 }
 
 // --- lotes y reportes -> el modelo que ya usan las pantallas
@@ -2659,7 +2673,9 @@ function lotDesdeNube(f, rep){
   if(c && hoy){
     l.nivel = hoy.nivel || "bajo";
     l.etapaTxt = (f.fecha_siembra ? `Siembra del ${fmtD(f.fecha_siembra)}${hoy.dia!=null ? ` · día ${hoy.dia}` : ""} · ` : "") + (hoy.etapa || "");
-    l.sem = (hoy.semaforo||[]).map(s=>({k:s.k, v:s.nivel, t:s.t})); l.acciones = (hoy.acciones||[]).map(a=>({a:a.a, p:a.p, c:a.c}));
+    l.sem = (hoy.semaforo||[]).map(s=>({k:s.k, v:s.nivel, t:/\bNone\b/.test(String(s.t||"")) ? (String(s.t).split(/[.;]\s*/).filter(x=>x && !/\bNone\b/.test(x)).join("; ") || "Faltan datos del pronóstico para este peligro.") : s.t, p:s.p, d:s.d})); l.acciones = (hoy.acciones||[]).map(a=>({a:a.a, p:a.p, c:a.c}));
+    if(!l.sem.length){ l.sinPron = true; l.nivel = "sin"; l.semVacio = "Sin pronóstico para la zona: hoy no se puede evaluar el riesgo."; }          // v68.6
+    if(!l.sem.length || l.sem.some(x=>x.v && x.v!=="bajo")){ const peor = l.sem.slice().sort((a,b)=>({alto:3, medio:2, bajo:1}[b.v]||0) - ({alto:3, medio:2, bajo:1}[a.v]||0))[0]; l.acciones = l.acciones.filter(a=>!/^semana tranquila/i.test(String(a.a||""))); if(!l.acciones.length) l.acciones = [peor ? {a:`Riesgo ${peor.v}: ${peor.k}`, p:peor.t||"", c:"media"} : {a:"Hoy no hay pronóstico para este lote", p:"Registre lo que vea: cuando vuelva el pronóstico, el riesgo se calcula de nuevo.", c:"alta"}]; }
     l.nota = `${hoy.nota || ""} Reporte emitido el ${fmtD(rep.emitido)}.`.trim();
     if(c.verdor) l.verdor = c.verdor;
     if(c.perfil) l.perfilRep = c.perfil;
@@ -2686,6 +2702,7 @@ function lotDesdeNube(f, rep){
   return l;
 }
 function armarLotes(filas, reps, parcs){
+  filas = (filas||[]).map(f=>f && pendLotes[f.id] ? {...f, ...pendLotes[f.id]} : f);      // v68.6: un cambio que todavía no subió no se pierde de vista al reabrir
   const porLote = {}; (reps||[]).forEach(r=>{ porLote[r.lote_id] = r; });
   LOTES = filas.length ? filas.map(f=>lotDesdeNube(f, porLote[f.id])) : [loteVacio()];
   filas.forEach(f=>{ const g = geo[f.id] || (geo[f.id] = {pin:null, poly:null, confirmado:false, parcelas:[]}); if(!g.parcelas) g.parcelas = []; if(f.lat!=null && f.lon!=null) g.pin = {lat:f.lat, lon:f.lon}; const bs = bordeSano(f.poligono); if(bs){ g.poly = bs; g.confirmado = true; } });
@@ -2693,7 +2710,9 @@ function armarLotes(filas, reps, parcs){
   geoSave(); if(lotIdx >= LOTES.length) lotIdx = 0;
 }
 let ultimoCache = {};
-function cacheGuardar(){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify({...ultimoCache, perfil, estadoRig, alertas: ALERTAS, trans: TRANSCRIPCIONES, pcs: PERFILES_CULTIVO, fms: FORMULARIOS, pls: PLANILLAS, revs: REVISIONES, pred: PERFILES_RED, rpdf: REPORTES_PDF, wam: WA_MENSAJES, tems: TEMPORADAS, mons: MONITOREOS, pest: PLAGAS_ESTADO, recos: RECONOCIMIENTOS, sens: SENSORES, lects: LECTURAS, polin: POLINIZACION, vents: VENTANAS, recs: RECETAS, prods: PRODUCTOS, avz: AVISOS_VOZ, cerebro: CEREBRO})); }catch(e){} }
+const CACHE_SOBRA = [[], ["lects","recos","wam","rpdf","trans","tems"], ["lects","recos","wam","rpdf","trans","tems","mons","polin","revs","pls","avz","prods"]];
+function cacheGuardar(){ const todo = {...ultimoCache, perfil, estadoRig, alertas: ALERTAS, trans: TRANSCRIPCIONES, pcs: PERFILES_CULTIVO, fms: FORMULARIOS, pls: PLANILLAS, revs: REVISIONES, pred: PERFILES_RED, rpdf: REPORTES_PDF, wam: WA_MENSAJES, tems: TEMPORADAS, mons: MONITOREOS, pest: PLAGAS_ESTADO, recos: RECONOCIMIENTOS, sens: SENSORES, lects: LECTURAS, polin: POLINIZACION, vents: VENTANAS, recs: RECETAS, prods: PRODUCTOS, avz: AVISOS_VOZ, cerebro: CEREBRO};
+  for(const fuera of CACHE_SOBRA){ const c = {...todo}; fuera.forEach(k=>{ delete c[k]; }); try{ localStorage.setItem(CACHE_KEY, JSON.stringify(c)); return fuera.length; }catch(e){} } return -1; }      // v68.6: antes, si no entraba entera, no se guardaba nada
 async function cargarLotes(){
   const desde = localISO(new Date(Date.now() - 14*86400000));
   const [filas, reps, perf, parcs, est, als, trs, pcs, fms, pls, revs, avs, rpdf, wam, tems, mons, pest, recos, sens, lects, polin, vents, recs, prods] = await Promise.all([
@@ -2727,7 +2746,7 @@ async function cargarLotes(){
   ALERTAS = (als || []).map(a=>({...a, ...(pend[a.id] || {})}));                 // lo respondido sin señal manda sobre lo que trae la nube
   TRANSCRIPCIONES = opPropias(trs || [], filas).filter(t=>!pendTrans[t.id]);                       // las ya revisadas sin señal no vuelven a aparecer
   PERFILES_CULTIVO = pcs || [];
-  FORMULARIOS = {}; (fms || []).forEach(f=>{ FORMULARIOS[f.cultivo] = f.definicion; }); PLANILLAS = opPropias(pls || [], filas); REVISIONES = revs || []; AVISOS = avs || []; REPORTES_PDF = rpdf || []; WA_MENSAJES = wam || []; TEMPORADAS = tems || []; MONITOREOS = (mons || []).filter(m=>!monsLocal.some(x=>x.cliente_id===m.cliente_id)).concat(monsLocal); PLAGAS_ESTADO = pest || []; RECONOCIMIENTOS = recos || []; SENSORES = (sens || []).filter(x=>!sensLocal.some(y=>y.cliente_id===x.cliente_id)).concat(sensLocal); LECTURAS = lects || []; POLINIZACION = polin || []; VENTANAS = vents || []; RECETAS = recs || []; PRODUCTOS = prods || [];
+  FORMULARIOS = {}; (fms || []).forEach(f=>{ FORMULARIOS[f.cultivo] = f.definicion; }); PLANILLAS = opPropias(pls || [], filas); REVISIONES = revs || []; AVISOS = avs || []; REPORTES_PDF = rpdf || []; WA_MENSAJES = wam || []; TEMPORADAS = tems || []; MONITOREOS = (mons || []).filter(m=>!monsLocal.some(x=>x.cliente_id===m.cliente_id)).concat(monsLocal); PLAGAS_ESTADO = pest || []; RECONOCIMIENTOS = recos || []; SENSORES = (sens || []).filter(x=>!sensLocal.some(y=>y.cliente_id===x.cliente_id)).concat(sensLocal); LECTURAS = lects || []; POLINIZACION = polin || []; VENTANAS = vents || []; RECETAS = recs || []; PRODUCTOS = prods || []; recPendientes();
   try{ AVISOS_VOZ = (await db("GET","transcripciones",{select:"registro_id,acuerdo,aviso,modelo_telefono,texto", aviso:"not.is.null", order:"creado_en.desc", limit:"60"})) || []; }catch(e){}   // v31: cuando el motor oyó distinto que el teléfono
   try{ const cb = await db("GET","cerebro",{select:"version,contenido,generado", id:"eq.1"}); if(cb && cb[0] && cb[0].contenido){ CEREBRO = cb[0].contenido; CEREBRO._bajado = new Date().toISOString(); } }catch(e){}   // v34: lo que el RIG aprendió, para usar sin señal
   if(esEquipo()){ try{ PERFILES_RED = (await db("GET","perfiles",{select:"id,nombre,rol"})) || []; }catch(e){ PERFILES_RED = []; } }
@@ -2736,7 +2755,7 @@ async function cargarLotes(){
   armarLotes(filas||[], reps||[], parcs||[]);
   await cargarOperaciones();                                               // v61: empresa, jerarquía y visitas (esquema v27); sin él, no cambia nada
 }
-function cargarLotesCache(){ try{ const c = JSON.parse(sinEtiquetas(localStorage.getItem(CACHE_KEY))); if(!c) return false; perfil = c.perfil || null; estadoRig = c.estadoRig || null; ALERTAS = c.alertas || []; TRANSCRIPCIONES = (c.trans || []).filter(t=>!pendTrans[t.id]); PERFILES_CULTIVO = c.pcs || []; FORMULARIOS = c.fms || {}; PLANILLAS = c.pls || []; REVISIONES = c.revs || []; PERFILES_RED = c.pred || []; REPORTES_PDF = c.rpdf || []; WA_MENSAJES = c.wam || []; TEMPORADAS = c.tems || []; MONITOREOS = c.mons || []; PLAGAS_ESTADO = c.pest || []; RECONOCIMIENTOS = c.recos || []; SENSORES = c.sens || []; LECTURAS = c.lects || []; POLINIZACION = c.polin || []; VENTANAS = c.vents || []; RECETAS = c.recs || []; PRODUCTOS = c.prods || []; AVISOS_VOZ = c.avz || []; CEREBRO = c.cerebro || null; $("#btn-panel").hidden = !esEquipo(); ultimoCache = {filas:c.filas, reps:c.reps, parcs:c.parcs}; armarLotes(c.filas||[], c.reps||[], c.parcs||[]); return true; }catch(e){ return false; } }
+function cargarLotesCache(){ try{ const c = JSON.parse(sinEtiquetas(localStorage.getItem(CACHE_KEY))); if(!c) return false; perfil = c.perfil || null; estadoRig = c.estadoRig || null; ALERTAS = c.alertas || []; TRANSCRIPCIONES = (c.trans || []).filter(t=>!pendTrans[t.id]); PERFILES_CULTIVO = c.pcs || []; FORMULARIOS = c.fms || {}; PLANILLAS = c.pls || []; REVISIONES = c.revs || []; PERFILES_RED = c.pred || []; REPORTES_PDF = c.rpdf || []; WA_MENSAJES = c.wam || []; TEMPORADAS = c.tems || []; MONITOREOS = c.mons || []; PLAGAS_ESTADO = c.pest || []; RECONOCIMIENTOS = c.recos || []; SENSORES = c.sens || []; LECTURAS = c.lects || []; POLINIZACION = c.polin || []; VENTANAS = c.vents || []; RECETAS = c.recs || []; PRODUCTOS = c.prods || []; recPendientes(); AVISOS_VOZ = c.avz || []; CEREBRO = c.cerebro || null; $("#btn-panel").hidden = !esEquipo(); ultimoCache = {filas:c.filas, reps:c.reps, parcs:c.parcs}; armarLotes(c.filas||[], c.reps||[], c.parcs||[]); return true; }catch(e){ return false; } }
 function latidoTxt(){ if(!estadoRig || !estadoRig.ultima_corrida) return "sin corrida registrada todavía"; const d = new Date(estadoRig.ultima_corrida); const hace = (Date.now()-d.getTime())/3600000; const det = estadoRig.detalle || {}; return `${d.toLocaleDateString("es-MX",{day:"numeric",month:"short"})} ${d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}${hace > 30 ? " · ¡hace más de un día!" : ""}${det.regiones ? ` · ${det.regiones} regiones` : ""}${det.lotes!=null ? ` · ${det.lotes} lote${det.lotes===1?"":"s"}` : ""}${det.alertas_vigentes!=null ? ` · ${det.alertas_vigentes} alerta${det.alertas_vigentes===1?"":"s"}` : ""}`; }
 async function cargarRegistros(){
   const filas = await db("GET","registros",{select:"id,lote_id,usuario,fecha,tipo,texto,fuente,archivo,cliente_id,datos", order:"fecha.desc,creado_en.desc", limit:"500"});
@@ -2750,7 +2769,7 @@ async function crearLote(d){
   const r = await db("POST","lotes",null,fila,"return=representation"); return r[0];
 }
 function pendCargar(){ try{ pendLotes = JSON.parse(localStorage.getItem(PEND_KEY)) || {}; }catch(e){ pendLotes = {}; } }
-function pendGuardar(){ try{ localStorage.setItem(PEND_KEY, JSON.stringify(pendLotes)); }catch(e){} }
+function pendGuardar(){ guardarO(PEND_KEY, "lotes", pendLotes); }
 let patchTimers = {};
 function patchLote(l, campos){                     // cambios del lote (datos, punto, polígono): se suben con retardo corto; sin señal quedan pendientes
   if(MODO!=="nube" || !l || !l.nube || l.sin) return;
@@ -2759,13 +2778,7 @@ function patchLote(l, campos){                     // cambios del lote (datos, p
   pendLotes[l.uuid] = {...(pendLotes[l.uuid]||{}), ...campos}; pendGuardar();
   clearTimeout(patchTimers[l.uuid]); patchTimers[l.uuid] = setTimeout(vaciarPendLotes, 700);
 }
-async function vaciarPendLotes(){
-  if(MODO!=="nube" || !sesion || !navigator.onLine) return;
-  for(const [id, campos] of Object.entries(pendLotes)){
-    try{ await db("PATCH","lotes",{id:"eq."+id}, campos, "return=minimal"); delete pendLotes[id]; pendGuardar(); }catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendLotes[id]; pendGuardar(); toast("La nube rechazó un cambio del lote: " + errTxt(e).slice(0,80)); } }
-  }
-  renderSync();
-}
+function vaciarPendLotes(){ return pendVaciar("lotes", "lotes", ()=>pendLotes, pendGuardar, (id, c)=>{ const l = LOTES.find(x=>x.uuid===id); return `Cambio en el lote ${l ? l.nombre : ""} (${Object.keys(c).join(", ").replace(/_/g," ")})`; }); }
 async function syncParcelas(){
   if(MODO!=="nube") return; const l = LOTES[lotIdx]; if(!l || !l.nube || l.sin) return; const g = G();
   try{
@@ -2775,8 +2788,50 @@ async function syncParcelas(){
 }
 
 // --- cola de registros sin señal (texto en localStorage, archivos en IndexedDB)
-function colaCargar(){ try{ return JSON.parse(localStorage.getItem(COLA_KEY)) || []; }catch(e){ return []; } }
-function colaGuardar(c){ try{ localStorage.setItem(COLA_KEY, JSON.stringify(c)); }catch(e){} }
+// v68.6 · nada se pierde en silencio. Si el teléfono no tiene lugar: primero se suelta la copia de la nube (se vuelve a bajar con señal); si ni así entra, el dato queda en memoria y un aviso fijo lo dice.
+var colaMem = null, sinDisco = {}, archMem = {};
+function guardarLocal(clave, texto){
+  try{ localStorage.setItem(clave, texto); return true; }catch(e){}
+  try{ if(localStorage.getItem(CACHE_KEY)!=null){ localStorage.removeItem(CACHE_KEY); localStorage.setItem(clave, texto); setTimeout(()=>{ try{ cacheGuardar(); }catch(e){} }, 0); return true; } }catch(e){}          // y enseguida vuelve a guardar de la copia lo que entre
+  return false; }
+function guardarO(clave, que, valor){ const bien = guardarLocal(clave, JSON.stringify(valor)); if(bien) delete sinDisco[que]; else sinDisco[que] = 1; avisoEspacio(); return bien; }
+function colaCargar(){ if(colaMem) return JSON.parse(JSON.stringify(colaMem)); try{ return JSON.parse(localStorage.getItem(COLA_KEY)) || []; }catch(e){ return []; } }
+function colaGuardar(c){ const bien = guardarO(COLA_KEY, "cola", c); colaMem = bien ? null : JSON.parse(JSON.stringify(c)); if(!bien) avisoEspacio(); return bien; }
+function avisoEspacio(){ const el = $("#aviso-espacio"); if(!el) return; const fotos = Object.keys(archMem).length, hay = fotos || Object.keys(sinDisco).length; el.hidden = !hay; if(!hay) return;
+  const n = colaMem ? colaMem.length : 0; const que = [n ? `${n} registro${n===1?"":"s"}` : "", fotos ? `${fotos} foto${fotos===1?"":"s"} o audio${fotos===1?"":"s"}` : ""].filter(Boolean).join(" y ") || "lo último que cambió";
+  $("#aviso-espacio-txt").textContent = `Sin lugar en el teléfono: ${que} ${n + fotos === 1 || !(n + fotos) ? "está" : "están"} solo en la memoria. No cierre la app hasta que suba${n + fotos > 1 ? "n" : ""}.`; }
+function espacioReintentar(){ if(colaMem) colaGuardar(colaMem); if(sinDisco.lotes) pendGuardar(); if(sinDisco.alertas) pendAGuardar(); if(sinDisco.notas) pendTGuardar(); if(sinDisco.recetas) pendRGuardar();
+  Promise.all(Object.keys(archMem).map(async cid=>{ try{ await idb.put(archMem[cid]); delete archMem[cid]; }catch(e){} })).then(()=>{ avisoEspacio(); vaciarCola(true); }); }
+async function archPoner(o){ try{ await idb.put(o); delete archMem[o.cid]; return true; }catch(e){ archMem[o.cid] = o; avisoEspacio(); return false; } }
+async function archLeer(cid){ let a = null; try{ a = await idb.get(cid); }catch(e){} return a || archMem[cid] || null; }
+async function archQuitar(cid){ try{ await idb.del(cid); }catch(e){} if(archMem[cid]){ delete archMem[cid]; avisoEspacio(); } }
+// lo que la nube rechaza queda en el teléfono con su motivo; «ya estaba» es solo el mismo registro (misma marca de cliente) repetido
+function yaEstaba(e){ return !!e && e.status===409 && (e.codigo ? e.codigo==="23505" : true) && !/23503/.test(String(e.detalle||"")) && (!/unique constraint/i.test(String(e.detalle||"")) || /cliente/i.test(String(e.detalle||""))); }
+function rechazoFirme(e){ return !!e && [400, 403, 409, 413, 422].includes(e.status); }
+function rechazoTxt(e){ const c = String((e && e.codigo) || ""), st = e && e.status; return st===403 || c==="42501" ? "la nube no le da permiso (¿venció la visita, o el lote es de otra persona?)" : c==="23503" ? "el lote o el sensor al que pertenece ya no está en la nube" : c==="23505" ? "choca con otro dato que ya está en la nube" : st===413 ? "el archivo es demasiado grande" : "un dato no tiene la forma que espera la nube"; }
+const RECH_KEY = "engram-campo-rechazos-v1", RECH_ESPERA_H = 6;
+function rechLeer(){ try{ return JSON.parse(localStorage.getItem(RECH_KEY)) || []; }catch(e){ return []; } }
+function rechAnotar(que, e){ const r = rechLeer(); r.push({t: new Date().toISOString(), que: String(que).slice(0,160), por: typeof e==="string" ? e : rechazoTxt(e)}); guardarLocal(RECH_KEY, JSON.stringify(r.slice(-30))); rechPintar(); }
+let rechQuitar = null;
+function rechPintar(){ const items = MODO==="nube" ? colaCargar().filter(q=>q._rechazo) : [], notas = MODO==="nube" ? rechLeer() : [];
+  ["#ss-rech", "#opv-rech"].forEach(sel=>{ const el = $(sel); if(!el) return; el.hidden = !items.length && !notas.length; if(el.hidden){ el.innerHTML = ""; return; }
+    el.innerHTML = (items.length ? `<b>${items.length===1 ? "Un registro no entró en la nube." : `${items.length} registros no entraron en la nube.`}</b> Sigue${items.length===1?"":"n"} en este teléfono.` + items.slice(0,20).map(q=>`<div class="rech-it"><span>${esc(q.fecha ? fmtD(String(q.fecha).slice(0,10)) : "")} · ${esc(String(q.texto || ({monitoreos:"punto de plagas", polinizacion:"punto de polinización", lecturas_sensor:"lectura de sensor", visita_eventos:"aviso de la visita"})[q._tabla] || q._tabla || "registro").slice(0,80))}<br><i>${esc(q._rechazo.por)}</i></span><button class="inline-link" data-rech-quitar="${esc(q.cliente_id)}">${rechQuitar===q.cliente_id ? "Sí, quitar" : "Quitar"}</button></div>`).join("") + `<button class="btn sec sm" data-rech-reintentar="1">Reintentar</button>` : "")
+      + (notas.length ? `<div class="rech-notas">${notas.slice(-5).reverse().map(n=>`<div>${esc(fmtD(String(n.t).slice(0,10)))} · ${esc(n.que)}: ${esc(n.por)}</div>`).join("")}<button class="inline-link" data-rech-visto="1">Entendido</button></div>` : ""); }); }
+document.addEventListener("click", ev=>{ const b = ev.target.closest("[data-rech-quitar],[data-rech-reintentar],[data-rech-visto],[data-espacio]"); if(!b) return;
+  if(b.dataset.espacio){ espacioReintentar(); return; } if(b.dataset.rechVisto){ guardarLocal(RECH_KEY, "[]"); rechPintar(); return; }
+  if(b.dataset.rechReintentar){ colaGuardar(colaCargar().map(q=>{ delete q._rechazo; return q; })); rechPintar(); renderSync(); vaciarCola(true); return; }
+  const id = b.dataset.rechQuitar; if(rechQuitar!==id){ rechQuitar = id; rechPintar(); return; } rechQuitar = null; colaGuardar(colaCargar().filter(q=>q.cliente_id!==id)); archQuitar(id); rechPintar(); renderSync(); });
+// los cambios sueltos (lote, alerta, nota, receta): de la lista sale solo lo que se mandó y nadie cambió mientras viajaba; de a una tanda por vez
+const pendOcupado = {};
+function pendQuitar(mapa, id, enviado){ const a = mapa[id]; if(!a) return; Object.keys(enviado).forEach(k=>{ if(JSON.stringify(a[k])===JSON.stringify(enviado[k])) delete a[k]; }); if(!Object.keys(a).length) delete mapa[id]; }
+async function pendVaciar(clave, tabla, mapa, guardar, que){
+  if(MODO!=="nube" || !sesion || !navigator.onLine) return; if(pendOcupado[clave]){ pendOcupado[clave] = "otra"; return; }
+  try{ for(let v = 0; v < 6; v++){ pendOcupado[clave] = "si";
+      for(const id of Object.keys(mapa())){ const enviado = JSON.parse(JSON.stringify(mapa()[id] || {})); if(!Object.keys(enviado).length){ delete mapa()[id]; continue; }
+        try{ await db("PATCH", tabla, {id:"eq."+id}, enviado, "return=minimal"); pendQuitar(mapa(), id, enviado); guardar(); }
+        catch(e){ if(rechazoFirme(e) || (e && e.status===404)){ pendQuitar(mapa(), id, enviado); guardar(); rechAnotar(que(id, enviado), e); toast("La nube no aceptó un cambio. El motivo está en Más → Sin señal."); } } }
+      if(pendOcupado[clave]!=="otra") break; }
+  } finally { pendOcupado[clave] = null; } renderSync(); }
 const idb = {
   _db:null,
   open(){ if(this._db) return Promise.resolve(this._db); return new Promise((res, rej)=>{ const q = indexedDB.open("engram-campo", 1); q.onupgradeneeded = ()=>{ q.result.createObjectStore("archivos", {keyPath:"cid"}); }; q.onsuccess = ()=>{ this._db = q.result; res(q.result); }; q.onerror = ()=>rej(q.error); }); },
@@ -2787,31 +2842,34 @@ const idb = {
 async function encolarRegistro(item, archivo){
   if(item && item.lote_id && opSoloVe(LOTES.find(l=>l.uuid===item.lote_id))){ toast("Este lote es de otro productor de su empresa: usted lo ve, no lo cambia."); return; }     // v61: nada queda en la cola sin poder subir
   if(item && opEsVisitador() && !OP_TABLAS_VIS.includes(item._tabla || "registros")){ toast("Eso lo da de alta el productor o la empresa."); return; }     // v62: el visitador no deja en la cola lo que la nube le rechaza
-  opContar(item);
   // el archivo se guarda ANTES de encolar: si no, una subida en curso podía tomar el registro sin su archivo (nota de voz sin audio)
-  if(archivo && archivo.blob){ item.archivo_pendiente = true; try{ await idb.put({cid:item.cliente_id, bucket:archivo.bucket, ext:archivo.ext, blob:archivo.blob}); }catch(e){ delete item.archivo_pendiente; toast("El archivo no se pudo guardar para subir después"); } }
-  const cola = colaCargar(); cola.push(item); colaGuardar(cola);
+  if(archivo && archivo.blob){ item.archivo_pendiente = true; await archPoner({cid:item.cliente_id, bucket:archivo.bucket, ext:archivo.ext, blob:archivo.blob}); }
+  const cola = colaCargar(); if(!cola.some(q=>q.cliente_id===item.cliente_id)) cola.push(item); colaGuardar(cola);
+  opContar(item);                                                   // v68.6: la visita cuenta el registro cuando ya está guardado, no antes
   renderSync(); vaciarCola();
 }
-async function vaciarCola(){
+// v68.6 · la foto viaja achicada: de plagas, enfermedades y flores se conserva más detalle, porque el motor mira recortes de cerca. En el teléfono queda la original hasta que sube
+function fotoTope(item){ const t = (item && item._tabla) || "registros", d = (item && item.datos) || {}; return t==="monitoreos" || t==="polinizacion" || (t==="registros" && (d.rec==="enf" || /^(plaga|enfermedad)$/.test(String(d.que||"")))) ? 3072 : 2048; }
+async function fotoParaNube(blob, tope){ try{ if(!blob || !/^image\/(jpeg|png|webp|heic|heif)/.test(blob.type||"") || blob.size < 700000) return blob; const b = await fotoReducida(blob, tope); return b && b.size > 1000 && b.size < blob.size*0.85 ? b : blob; }catch(e){ return blob; } }
+async function vaciarCola(forzar){
   if(MODO!=="nube" || !sesion || vaciando || !navigator.onLine){ renderSync(); return; }
   vaciando = true;
   try{
     const fallidos = new Set();
     for(let pasada = 0; pasada < 20; pasada++){                  // mientras sigan llegando registros nuevos a la cola, sigue subiendo
-      const pendientes = colaCargar().filter(q=>!fallidos.has(q.cliente_id)); if(!pendientes.length) break;
+      const pendientes = colaCargar().filter(q=>!fallidos.has(q.cliente_id) && (forzar===true || !q._rechazo || Date.now() - q._rechazo.t > RECH_ESPERA_H*3600000)); if(!pendientes.length) break;
       for(const item of pendientes){
         try{
-          if(item.archivo_pendiente){ const a = await idb.get(item.cliente_id); if(a){ item[item._campo_archivo || "archivo"] = await subirArchivo(a.bucket, `${item.lote_id}/${item.cliente_id}.${a.ext}`, a.blob); await idb.del(item.cliente_id); } delete item.archivo_pendiente; colaGuardar(colaCargar().map(q=>q.cliente_id===item.cliente_id ? item : q)); }
-          const fila = {...item}; delete fila.archivo_pendiente; const tabla = fila._tabla || "registros"; delete fila._tabla; delete fila._campo_archivo;
+          if(item.archivo_pendiente){ const a = await archLeer(item.cliente_id); if(a){ const b = a.bucket==="fotos" ? await fotoParaNube(a.blob, fotoTope(item)) : a.blob; item[item._campo_archivo || "archivo"] = await subirArchivo(a.bucket, `${item.lote_id}/${item.cliente_id}.${b!==a.blob ? "jpg" : a.ext}`, b); await archQuitar(item.cliente_id); } else if(item.datos && typeof item.datos==="object"){ item.datos.archivo_perdido = true; } delete item.archivo_pendiente; colaGuardar(colaCargar().map(q=>q.cliente_id===item.cliente_id ? item : q)); }
+          const fila = {...item}; delete fila.archivo_pendiente; const tabla = fila._tabla || "registros"; delete fila._tabla; delete fila._campo_archivo; delete fila._rechazo;
           try{ await db("POST",tabla,null,fila,"return=minimal"); }
-          catch(e){ if(e.status !== 409) throw e; }               // 409 = ya estaba (reintento): se da por subido
+          catch(e){ if(!yaEstaba(e)) throw e; }                   // el mismo registro ya había subido en un intento anterior; otro conflicto NO se da por subido (v68.6)
           colaGuardar(colaCargar().filter(q=>q.cliente_id!==item.cliente_id));
           const le = log.find(x=>x.cid===item.cliente_id); if(le) delete le.pendiente;
-        }catch(e){ fallidos.add(item.cliente_id); if(String(e.message).includes("sesión") || !navigator.onLine) { pasada = 99; break; } }
+        }catch(e){ fallidos.add(item.cliente_id); if(rechazoFirme(e)) colaGuardar(colaCargar().map(q=>q.cliente_id===item.cliente_id ? {...q, _rechazo:{t: Date.now(), por: rechazoTxt(e)}} : q)); if(String(e.message).includes("sesión") || !navigator.onLine) { pasada = 99; break; } }
       }
     }
-    await vaciarPendLotes(); await vaciarPendAlertas(); await vaciarPendTrans();
+    await vaciarPendLotes(); await vaciarPendAlertas(); await vaciarPendTrans(); await vaciarPendRec();
   } finally { vaciando = false; save(); renderLog(); renderSync(); colTrasSubir(); floresVaciar(); }
 }
 // ---------------------------------------------------------------- v64 · CONTAR CON CÁMARA (flores)
@@ -2915,7 +2973,7 @@ async function floresEncolar(filas){
   floresPintar(); floresVaciar();
 }
 async function floresVaciar(forzar){
-  const c0 = MODO==="nube" ? floresMias() : [];
+  const c0 = MODO==="nube" ? floresMias().filter(x=>forzar || !x._rech) : [];          // v68.6: lo que la nube no aceptó espera a que alguien toque «Subir ahora»
   if(!c0.length || floresSubiendo || MODO!=="nube" || !sesion || !navigator.onLine){ floresPintar(); return; }
   if(!forzar && redWifi()!==true && floresEdadH(c0) < CC_ESPERA_H){ floresPintar(); return; }           // sin Wi-Fi esperan; a las 12 horas suben con lo que haya
   floresSubiendo = true; floresFalta = false; floresPintar(); let subidas = 0, seguidas = 0, rech = 0, perd = 0;
@@ -2930,23 +2988,24 @@ async function floresVaciar(forzar){
           const t = await token();
           const r = await fetch(`${NUBE.url}/storage/v1/object/fotos/${item.lote_id}/flores/${item.cliente_id}.jpg`, {method:"POST", headers:{"apikey": NUBE.anon, "Authorization": "Bearer " + t, "Content-Type": "image/jpeg", "x-upsert": "true"}, body: a.blob});
           if(!r.ok){ let cuerpo = ""; try{ cuerpo = (await r.text()).slice(0, 300); }catch(e){}
-            if(r.status===403 || /row-level security|"statusCode":\s*"403"/i.test(cuerpo)){ fin = true; rech++; }            // la nube no la acepta (venció la ventana de la visita, lote ajeno)
+            if(r.status===403 || /row-level security|"statusCode":\s*"403"/i.test(cuerpo)){ fin = "guardar"; rech++; }            // la nube no la acepta (venció la ventana de la visita, lote ajeno)
             else if(!(r.status===409 || /"statusCode":\s*"409"|already exists|Duplicate/i.test(cuerpo))) throw Object.assign(new Error("depósito " + r.status), {para: true}); }      // «ya estaba» = la foto subió en un intento anterior: falta la fila
           if(!fin){
-            const fila = {...item}; delete fila._t;
+            const fila = {...item}; delete fila._t; delete fila._rech;
             try{ await db("POST", "flores_etiquetadas", null, fila, "return=minimal"); subidas++; fin = true; }
             catch(e){
-              if(e.status===409){ subidas++; fin = true; }                                                                    // ya estaba (reintento)
-              else if(e.status===403 || ((e.status===400 || e.status===422) && /violates/i.test(String(e.message)))){ fin = true; rech++; }
+              if(yaEstaba(e)){ subidas++; fin = true; }                                                                    // ya estaba (reintento)
+              else if(e.status===403 || ((e.status===400 || e.status===422) && /violates/i.test(String(e.message)))){ fin = "guardar"; rech++; }
               else { if(e.status===404 || /PGRST20|schema cache|does not exist/i.test(String(e.message))) floresFalta = true; throw Object.assign(e, {para: true}); }
             }
           }
         }
       }catch(e){ seguidas++; if(e.para || seguidas >= 3) break; continue; }
-      if(fin){ seguidas = 0; floresGuardar(floresCola().filter(q=>q.cliente_id!==item.cliente_id)); try{ await idb.del(item.cliente_id); }catch(e){} }
+      if(fin==="guardar"){ seguidas = 0; floresGuardar(floresCola().map(q=>q.cliente_id===item.cliente_id ? {...q, _rech: Date.now()} : q)); }      // v68.6: antes se borraban
+      else if(fin){ seguidas = 0; floresGuardar(floresCola().filter(q=>q.cliente_id!==item.cliente_id)); try{ await idb.del(item.cliente_id); }catch(e){} }
     }
-  } finally { floresSubiendo = false; floresRech += rech + perd; floresPintar(); }
-  if(rech) toast(`La nube no aceptó ${rech} foto${rech===1?"":"s"} de flores (¿venció la visita?)`);
+  } finally { floresSubiendo = false; floresRech += perd; floresPintar(); }
+  if(rech) toast(`La nube no aceptó ${rech} foto${rech===1?"":"s"} de flores (¿venció la visita?). Siguen en el teléfono`);
   else if(perd) toast(`${perd} foto${perd===1?"":"s"} de flores ya no estaba${perd===1?"":"n"} en el teléfono`);
   else if(subidas && !floresMias().length) toast(`Fotos de flores: subieron las ${subidas}`);
 }
@@ -2956,9 +3015,11 @@ function floresPintar(){
   ["#ss-flores", "#opv-flores"].forEach(sel=>{ const el = $(sel); if(!el) return;
     if(!c.length && !floresRech){ el.hidden = true; el.textContent = ""; return; }
     el.hidden = false; el.replaceChildren();
-    if(c.length){ const b = document.createElement("b"); b.textContent = String(c.length); el.append(b, ` foto${c.length===1?"":"s"} de flores por subir (cerca de ${Math.max(1, Math.round(c.length*0.06))} MB): ${cuando}. `);
-      if(navigator.onLine && !floresSubiendo && sesion){ const bt = document.createElement("button"); bt.className = "inline-link"; bt.type = "button"; bt.dataset.floresYa = "1"; bt.textContent = "Subir ahora"; bt.addEventListener("click", ()=>floresVaciar(true)); el.append(bt); } }
-    if(floresRech){ const sp = document.createElement("span"); sp.className = "rech"; sp.textContent = `${floresRech} no ${floresRech===1 ? "subió" : "subieron"}: la nube no las aceptó o el teléfono ya no tenía la foto.`; el.append(sp); } });
+    const rz = c.filter(x=>x._rech).length, esp = c.length - rz;          // v68.6: las que la nube no aceptó se cuentan aparte: esas no suben solas
+    if(esp){ const b = document.createElement("b"); b.textContent = String(esp); el.append(b, ` foto${esp===1?"":"s"} de flores por subir (cerca de ${Math.max(1, Math.round(esp*0.06))} MB): ${cuando}. `); }
+    if(rz){ const sp = document.createElement("span"); sp.className = "rech"; sp.textContent = `${rz} foto${rz===1?"":"s"} de flores no entr${rz===1?"ó":"aron"} en la nube y sigue${rz===1?"":"n"} en este teléfono. Si venció la visita, pida que le asignen otra a ese lote y toque «Subir ahora». `; el.append(sp); }
+    if(c.length){ if(navigator.onLine && !floresSubiendo && sesion){ const bt = document.createElement("button"); bt.className = "inline-link"; bt.type = "button"; bt.dataset.floresYa = "1"; bt.textContent = "Subir ahora"; bt.addEventListener("click", ()=>floresVaciar(true)); el.append(bt); } }
+    if(floresRech){ const sp = document.createElement("span"); sp.className = "rech"; sp.textContent = `${floresRech} no ${floresRech===1 ? "subió" : "subieron"}: el teléfono ya no tenía la foto.`; el.append(sp); } });
 }
 $("#po-cam").addEventListener("click", ccAbrir);
 $("#cc-estadio").addEventListener("click", e=>{ const b = e.target.closest("[data-cce]"); if(!b || !CC_ESTADIOS[b.dataset.cce]) return; cc.estadio = b.dataset.cce; try{ localStorage.setItem("engram-campo-cc-estadio", cc.estadio); }catch(e2){} ccPintar(); });
@@ -2996,11 +3057,11 @@ document.addEventListener("click", function(ev){ var b = ev.target.closest("[dat
 pielAplicar(pielLeer());
 function renderSync(){
   opSyncPintar();
-  { const chip = $("#net-chip"); if(chip){ const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length : 0; chip.className = "pill-private" + (!navigator.onLine ? " off" : n ? " pend" : ""); chip.textContent = !navigator.onLine ? `Sin señal${n ? " · " + n : ""}` : n ? `${n} por subir` : "Preliminar · socios"; } if(!$("#mas-sinsenal").hidden) renderSinSenal(); }
+  { const chip = $("#net-chip"); if(chip){ const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length + Object.keys(pendRec).length : 0; chip.className = "pill-private" + (!navigator.onLine ? " off" : n ? " pend" : ""); rechPintar(); avisoEspacio(); const rz = MODO==="nube" ? colaCargar().filter(q=>q._rechazo).length : 0; chip.classList.toggle("rech", navigator.onLine && rz > 0 && n <= rz); chip.textContent = !navigator.onLine ? `Sin señal${n ? " · " + n : ""}` : n > rz ? `${n - rz} por subir` : rz ? `${rz} no entr${rz===1 ? "ó" : "aron"}` : "Preliminar · socios"; } if(!$("#mas-sinsenal").hidden) renderSinSenal(); }
   const el = $("#sync-estado"), nota = $("#sync-nota"); if(!el) return;
   if(MODO!=="nube"){ el.hidden = true; if(nota) nota.hidden = false; return; }
   el.hidden = false; if(nota) nota.hidden = true;
-  const n = colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length;
+  const n = colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length + Object.keys(pendRec).length;
   el.innerHTML = !navigator.onLine ? `<i class="off"></i>Sin señal: ${n} cambio${n===1?"":"s"} guardado${n===1?"":"s"} en el teléfono; suben solos al volver la señal.` : n ? `<i class="pend"></i>${n} cambio${n===1?"":"s"} por subir…` : `<i></i>Sincronizado con la nube${perfil && perfil.nombre ? ` · ${esc(perfil.nombre)}` : ""}${estadoRig && estadoRig.ultima_corrida ? ` · motor: corrida del ${latidoTxt().split(" · ")[0].replace(/\.$/, "")}` : "."}`;
 }
 window.addEventListener("online", ()=>{ vaciarCola(); }); window.addEventListener("offline", renderSync);
@@ -3012,7 +3073,7 @@ async function guardarLectura(fotoFile, lineasOrig, lineasCorr, propuestos, conf
     encolarRegistro({cliente_id: uuid(), lote_id:l.uuid, usuario:sesion.user.id, foto:null, lineas:lineasOrig, lineas_corregidas:lineasCorr, registros_propuestos:propuestos, registros_confirmados:confirmados, modelo, _tabla:"lecturas_libreta", _campo_archivo:"foto"}, fotoFile ? {bucket:"fotos", ext:extDe(fotoFile), blob:fotoFile} : null); return;
   }
   try{
-    let foto = null; if(fotoFile){ try{ foto = await subirArchivo("fotos", `${l.uuid}/libreta-${uuid()}.${extDe(fotoFile)}`, fotoFile); }catch(e){} }
+    let foto = null; if(fotoFile){ try{ const fb = await fotoParaNube(fotoFile, 2048); foto = await subirArchivo("fotos", `${l.uuid}/libreta-${uuid()}.${fb!==fotoFile ? "jpg" : extDe(fotoFile)}`, fb); }catch(e){} }
     await db("POST","lecturas_libreta",null,{lote_id:l.uuid, usuario:sesion.user.id, foto, lineas:lineasOrig, lineas_corregidas:lineasCorr, registros_propuestos:propuestos, registros_confirmados:confirmados, modelo},"return=minimal");
   }catch(e){ /* la lectura queda en los registros; el respaldo es lo de menos sin señal */ }
 }
@@ -3057,7 +3118,7 @@ $("#login-otra").addEventListener("click", ()=>{ $("#login-paso2").hidden = true
 $("#login-demo").addEventListener("click", ()=>{ mostrarLogin(false); toast("Modo demostración: datos de ejemplo"); });
 
 async function entrarModoNube(){
-  MODO = "nube"; hoyISO = localISO(); pendCargar(); pendACargar(); pendTCargar(); opLeer();
+  MODO = "nube"; hoyISO = localISO(); pendCargar(); pendACargar(); pendTCargar(); pendRCargar(); opLeer();
   try{ log = JSON.parse(localStorage.getItem(LOGN_KEY)) || []; }catch(e){ log = []; }
   let ok = true, sinIng = false;
   try{ await cargarLotes(); await cargarRegistros(); }
@@ -3524,7 +3585,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "68.5 · 23 dic 2026";
+const APP_VERSION = "68.6 · 25 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3571,15 +3632,8 @@ async function responderAlerta(id, r){
   vaciarPendAlertas();
 }
 function pendACargar(){ try{ pendAlertas = JSON.parse(localStorage.getItem(PENDA_KEY)) || {}; }catch(e){ pendAlertas = {}; } }
-function pendAGuardar(){ try{ localStorage.setItem(PENDA_KEY, JSON.stringify(pendAlertas)); }catch(e){} }
-async function vaciarPendAlertas(){
-  if(MODO!=="nube" || !sesion || !navigator.onLine) return;
-  for(const [id, campos] of Object.entries(pendAlertas)){
-    try{ await db("PATCH","alertas",{id:"eq."+id}, campos, "return=minimal"); delete pendAlertas[id]; pendAGuardar(); }
-    catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendAlertas[id]; pendAGuardar(); toast("La nube rechazó la respuesta a una alerta: " + errTxt(e).slice(0,80)); } }
-  }
-  renderSync();
-}
+function pendAGuardar(){ guardarO(PENDA_KEY, "alertas", pendAlertas); }
+function vaciarPendAlertas(){ return pendVaciar("alertas", "alertas", ()=>pendAlertas, pendAGuardar, ()=>"Respuesta a una alerta"); }
 function avisarAlertasNuevas(){                  // una vez por alerta: aviso al abrir la app si llegó algo nuevo desde la última vez
   if(MODO!=="nube") return; let avisadas = []; try{ avisadas = JSON.parse(localStorage.getItem(AVIS_KEY)) || []; }catch(e){}
   const nuevas = ALERTAS.filter(a=>alertaNueva(a) && !avisadas.includes(a.id)); if(!nuevas.length) return;
@@ -3598,7 +3652,7 @@ function cerebroPrior(l, plaga){ if(!CEREBRO || !CEREBRO.fotos || !l) return nul
 function cerebroTxt(){ if(!CEREBRO) return "sin cerebro del motor todavía (se baja con señal)"; const d = new Date(CEREBRO.version); const aj = Object.keys((CEREBRO.plagas||{}).ajuste_umbral||{}).length, red = Object.keys((CEREBRO.plagas||{}).ajuste_red||{}).length, pr = Object.keys((CEREBRO.fotos||{}).priors||{}).length; return `versión ${isNaN(d) ? CEREBRO.version : d.toLocaleDateString("es-MX",{day:"numeric",month:"short"}) + " " + d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})} · umbrales ajustados en ${aj} lote${aj===1?"":"s"}${red ? ` (+${red} de red)` : ""} · priors de fotos para ${pr} cultivo${pr===1?"":"s"}`; }
 const PENDT_KEY = "engram-campo-pend-trans-v1";
 function pendTCargar(){ try{ pendTrans = JSON.parse(localStorage.getItem(PENDT_KEY)) || {}; }catch(e){ pendTrans = {}; } }
-function pendTGuardar(){ try{ localStorage.setItem(PENDT_KEY, JSON.stringify(pendTrans)); }catch(e){} }
+function pendTGuardar(){ guardarO(PENDT_KEY, "notas", pendTrans); }
 function renderVozPend(){
   const card = $("#voz-pend"); if(!card) return;
   const lst = (MODO==="nube" ? TRANSCRIPCIONES : []).filter(t=>t.estado==="lista" || t.estado==="error");
@@ -3630,14 +3684,7 @@ function marcarTranscripcion(id, estado, extra){
   const i = TRANSCRIPCIONES.findIndex(t=>t.id===id); if(i>=0) TRANSCRIPCIONES.splice(i,1); renderVozPend(); cacheGuardar();
   pendTrans[id] = {estado, revisada_en: new Date().toISOString(), revisada_por: sesion && sesion.user ? sesion.user.id : null, ...(extra||{})}; pendTGuardar(); vaciarPendTrans();
 }
-async function vaciarPendTrans(){
-  if(MODO!=="nube" || !sesion || !navigator.onLine) return;
-  for(const [id, campos] of Object.entries(pendTrans)){
-    try{ await db("PATCH","transcripciones",{id:"eq."+id}, campos, "return=minimal"); delete pendTrans[id]; pendTGuardar(); }
-    catch(e){ if(e.status && e.status!==0 && e.status<500 && e.status!==401){ delete pendTrans[id]; pendTGuardar(); toast("La nube rechazó la revisión de una nota: " + errTxt(e).slice(0,80)); } }
-  }
-  renderSync();
-}
+function vaciarPendTrans(){ return pendVaciar("notas", "transcripciones", ()=>pendTrans, pendTGuardar, ()=>"Revisión de una nota de voz"); }
 
 // ---------------------------------------------------------------- navegación
 const SCREENS = ["hoy","semana","registrar","lote","mas","opvisita"];
@@ -3682,25 +3729,27 @@ document.addEventListener("click", ev => {
 
 // ---------------------------------------------------------------- v51 · Inicio: cuatro números con su hoja; hojas; LISTO
 function kpiSet(id, cls, n, q, hoja, e){ const b = $("#"+id); if(!b) return; b.className = "kpi " + (cls||""); const nn = b.querySelector(".n"); nn.innerHTML = n; nn.classList.toggle("txt", /[a-záéíóú]/i.test(nn.textContent.replace(/<[^>]+>/g,"")) && nn.textContent.length > 4); b.querySelector(".q").textContent = q || ""; if(e) b.querySelector(".e").textContent = e; if(hoja) b.dataset.hoja = hoja; }
+function peligroPct(s){ if(!s) return null; if(s.p!=null && !isNaN(+s.p)) return {v:+s.p, d:s.d||""}; const m = String(s.t||"").match(/(\d{1,3})\s*%(?:\s*(?:\([^)]*\)\s*)?el\s+([a-záéíóúñ]+(?:\s+\d{1,2})?))?/i); return m && +m[1] <= 100 ? {v:+m[1], d:m[2]||""} : null; }
 function riesgoKPI(l){
+  if(l && l.sinPron) return {cls:"sin", n:"—", q:"sin pronóstico hoy", txt:"Sin pronóstico para la zona: hoy no se puede evaluar el riesgo de este lote. No quiere decir que sea bajo."};
   if(!l || l.sin || l.nivel==="sin") return {cls:"sin", n:"—", q: l && l.sin ? "cree un lote" : "sin reporte todavía", txt:"Todavía no hay reporte para este lote."};
   const vig = alertasDe(l).filter(a=>a.vigente && !a.ejemplo);
   if(vig.length){ const a = vig[0]; const det = a.detalle || {}; let p = det.probabilidad_max!=null ? +det.probabilidad_max : (det.p_max!=null ? +det.p_max : null); if(p==null){ const m = String(a.mensaje||"").match(/(\d{1,3})\s*%/); if(m) p = +m[1]; } const pct = p==null ? null : Math.round(p <= 1 ? p*100 : p);
     return {cls:a.nivel==="medio" ? "medio" : "alto", n: pct!=null ? `${pct}<small>%</small>` : `<span style="font-size:22px">alerta</span>`, q:`${PELIGRO_TXT[a.peligro]||a.peligro} · alerta vigente${a.inicio ? " · " + fmtD(a.inicio) : ""}`, txt:(a.titulo ? a.titulo + ". " : "") + (a.mensaje||"")}; }
   const orden = {alto:3, medio:2, bajo:1}; const sem = (l.sem||[]).slice().sort((a,b)=>(orden[b.v]||0)-(orden[a.v]||0)); const top = sem[0];
-  const campo = top ? (/tiz|hutton|mildiu/i.test(top.k) ? "tz" : /helad/i.test(top.k) ? "he" : /lluv|agua/i.test(top.k) ? "ll" : /calor|noche/i.test(top.k) ? "ca" : null) : null;
-  let mx = null; (l.dias||[]).forEach(d=>{ if(campo && !isNaN(+d[campo]) && (mx==null || +d[campo] > mx.v)) mx = {v:+d[campo], d:d.d}; });
-  if(top && mx && mx.v > 0) return {cls:top.v, n:`${Math.round(mx.v)}<small>%</small>`, q:`${top.k.toLowerCase()} · ${top.v} · ${mx.d}`, txt:`${top.k}: ${top.t||""}`};
+  const mx = peligroPct(top);                                             // v68.6: antes se buscaba por el nombre en la tabla de la zona, y «falta de agua» mostraba la probabilidad de lluvia
+  if(top && mx && mx.v > 0) return {cls:top.v, n:`${Math.round(mx.v)}<small>%</small>`, q:`${top.k.toLowerCase()} · ${top.v}${mx.d ? " · " + mx.d : ""}`, txt:`${top.k}: ${top.t||""}`};
   if(top) return {cls:top.v, n:`<span style="font-size:22px">${esc(top.k)}</span>`, q:`${top.v} · 7 días`, txt:`${top.k}: ${top.t||""}`};
   return {cls:l.nivel, n:`<span style="font-size:24px">Riesgo ${l.nivel}</span>`, q:"7 días", txt:`Riesgo ${l.nivel} en los próximos 7 días.`};
 }
 function ventanaKPI(l){
   const v = l && !l.sin ? ventanaDe(l) : null; if(!v || !(v.dias||[]).length) return {cls:"sin", n:"—", q:"el motor la calcula cada noche"};
   const D = ["dom","lun","mar","mié","jue","vie","sáb"]; const lab = d => D[new Date(d.fecha+"T12:00:00").getDay()];
-  const aptos = v.dias.filter(d=>d.nivel==="apto"), reg = v.dias.filter(d=>d.nivel==="regular");
-  if(aptos.length){ const ls = aptos.map(lab); let n = ls.length===1 ? ls[0] : (ls.length===2 || (ls.length>2 && aptos.every((d,i)=>!i || (new Date(d.fecha)-new Date(aptos[i-1].fecha))/864e5===1))) ? `${ls[0]}–${ls[ls.length-1]}` : ls.slice(0,3).join(", "); return {cls:"bajo", n, q:`${aptos.length} día${aptos.length===1?"":"s"} apto${aptos.length===1?"":"s"} · ventana del motor`}; }
+  const aptos = v.dias.filter(d=>d.nivel==="apto"), reg = v.dias.filter(d=>d.nivel==="regular"), sinD = v.dias.filter(d=>d.nivel==="sin_dato").length;
+  if(aptos.length){ const ls = aptos.map(lab); const seguidos = aptos.every((d,i)=>!i || Math.round((new Date(d.fecha+"T12:00:00")-new Date(aptos[i-1].fecha+"T12:00:00"))/864e5)===1); let n = ls.length===1 ? ls[0] : seguidos ? `${ls[0]}–${ls[ls.length-1]}` : ls.slice(0,3).join(", ") + (ls.length > 3 ? ` +${ls.length-3}` : ""); return {cls:"bajo", n, q:`${aptos.length} día${aptos.length===1?"":"s"} apto${aptos.length===1?"":"s"}${sinD ? ` · ${sinD} sin dato` : " · ventana del motor"}`}; }          // v68.6: «lun–vie» solo si son seguidos
   if(reg.length) return {cls:"medio", n:reg.slice(0,2).map(lab).join(", "), q:"solo días regulares esta semana"};
-  return {cls:"alto", n:"sin ventana", q:"deriva, lavado o calor toda la semana"};
+  if(sinD===v.dias.length) return {cls:"sin", n:"sin dato", q:"el pronóstico no alcanza para calcularla"};
+  return {cls:"alto", n:"sin ventana", q: sinD ? `ningún día apto · ${sinD} sin dato` : "deriva, lavado o calor toda la semana"};
 }
 function sueloKPI(l){
   if(!l || l.sin) return null; const ss = sensoresDe(l); if(!ss.length) return null;
@@ -3710,17 +3759,18 @@ function sueloKPI(l){
   const niv = s.tipo==="tensiometro" ? tensioNivel(x.valor, l) : null; const u = s.unidad || (SENSOR_TIPOS[seClase(s)]||{}).unidad || "";
   return {cls: niv ? (niv.k==="sin" ? "ocre" : niv.k) : "ocre", n:`${Number(x.valor).toLocaleString("es-MX",{maximumFractionDigits:1})}<small>${esc(u)}</small>`, q:`${s.nombre}${s.profundidad_cm && !new RegExp(s.profundidad_cm + " ?cm").test(s.nombre) ? ` ${s.profundidad_cm} cm` : ""} · ${t.txt.replace(/^.*?·\s*/, "")}`.slice(0,60), e: s.tipo==="tensiometro" ? "Suelo" : "Sensor"};
 }
-function verdorKPI(l){ const v = l && l.verdor; if(!v || !v.ultimo) return null; return {cls:"bajo", n:`${Number(v.ultimo.mediana).toFixed(2)}`, q:`verdor (NDVI) · ${fmtD(v.ultimo.fecha)} · ${v.ultimo.etiqueta||""}`, e:"Verdor"}; }
+function bajoTecho(l){ return !!(l && l.condicion && !/campo abierto/i.test(l.condicion)); }          // v68.6: invernadero, malla sombra, macrotúnel
+function verdorKPI(l){ const v = l && !bajoTecho(l) && l.verdor; if(!v || !v.ultimo) return null; return {cls:"bajo", n:`${Number(v.ultimo.mediana).toFixed(2)}`, q:`verdor (NDVI) · ${fmtD(v.ultimo.fecha)} · ${v.ultimo.etiqueta||""}`, e:"Verdor"}; }
 function polinKPI(l){
   if(!l || l.sin || !poCfg(l)) return null; const u = poUltimo(l);
   if(!u || u.pct==null) return {cls:"medio", n:"—", q:"sin recorrido todavía · toque para empezar", e:"Polinización"};
-  const cls = {bueno:"bajo", regular:"medio", bajo:"alto"}[u.nivel] || "medio"; return {cls, n:`${Math.round(u.pct)}<small>%</small>`, q:`flores con marca · ${fmtD(u.fecha)} · ${u.nivel}`, e:"Polinización"};
+  const cls = {bueno:"bajo", regular:"medio", bajo:"alto"}[u.nivel] || "medio"; return {cls, n:`${Math.round(u.pct)}<small>%</small>`, q:`${u.flores ? `${u.marca} de ${u.flores} flores` : "flores con marca"} · ${fmtD(u.fecha)} · ${u.nivel}`, e:"Polinización"};
 }
 function plagasKPI(l){
   if(!l || l.sin) return null; const lista = plLista(l); if(!lista.length) return null;
   const est = lista.map(p=>({p, e:plEstado(l, p.clave)})).filter(x=>x.e && (x.e.puntos_revisados || x.e.n_observaciones)).sort((a,b)=>(b.e.nivel||0)-(a.e.nivel||0));
   if(!est.length) return {cls:"sin", n:`<span style="font-size:22px">sin recorrido</span>`, q:`${lista.length} plaga${lista.length===1?"":"s"} del catálogo · toque para empezar`, e:"Plagas"};
-  const t = est[0]; return {cls:NIVEL_CLS[t.e.nivel||0], n:`<span style="font-size:22px">${esc(NIVEL_TXT[t.e.nivel||0])}</span>`, q:`${t.p.nombre} · 7 días: ${NIVEL_TXT[t.e.nivel_proy||0]}`, e:"Plagas"};
+  const t = est[0]; return {cls:nivCls(t.e.nivel), n:`<span style="font-size:22px">${esc(nivTxt(t.e.nivel))}</span>`, q:`${t.p.nombre} · 7 días: ${nivTxt(t.e.nivel_proy)}`, e:"Plagas"};
 }
 // v65 · el dial de Hoy: muestra la cifra principal del lote (la misma ficha de siempre, en grande). Con conteo de flores, polinización; si no, el riesgo.
 function pielDial(){
@@ -3749,7 +3799,8 @@ function renderInicio(){
 const HOJAS_IDS = ["riesgo","suelo","polin","hoy","web","ubicacion","semaforo","acciones"];
 function abrirHoja(k){
   if(k==="ventana"){ go("semana"); return; }
-  if(k==="plagas") k = "polin";                                   // la misma hoja trae polinización y plagas: se ve la que tenga datos
+  { const hp = $("#hj-polin"); if(hp && (k==="polin" || k==="plagas")){ hp.classList.toggle("solo-polin", k==="polin"); hp.classList.toggle("solo-plagas", k==="plagas"); const o = $("#hj-polin-otra"); if(o){ o.dataset.hoja = k==="polin" ? "plagas" : "polin"; o.textContent = k==="polin" ? "Plagas de este lote ›" : "Polinización de este lote ›"; o.hidden = k==="plagas" && !poCfg(LOTES[lotIdx]); } } }          // v68.6: cada cuadro abre lo suyo; lo otro, con un toque
+  if(k==="plagas") k = "polin";
   HOJAS_IDS.forEach(h=>{ const el = $("#hj-"+h); if(el) el.hidden = h!==k; });
   const f = $("#hoja"); f.hidden = false; f.querySelector(".hoja").scrollTop = 0; document.body.classList.add("noscroll");
 }
@@ -3784,7 +3835,8 @@ function sparkline(serie){
   return `<line x1="4" y1="${y(0.2).toFixed(1)}" x2="${W-4}" y2="${y(0.2).toFixed(1)}"/><line x1="4" y1="${y(0.6).toFixed(1)}" x2="${W-4}" y2="${y(0.6).toFixed(1)}"/><path d="${d}"/>${huecas}${ult ? `<circle cx="${x(ult.i).toFixed(1)}" cy="${y(ult.p.m).toFixed(1)}" r="3.2"/>` : ""}`;
 }
 function renderVerdor(){
-  const card = $("#hoy-verdor"); if(!card) return; const l = LOTES[lotIdx]; const v = l && l.verdor;
+  const card = $("#hoy-verdor"); if(!card) return; const l = LOTES[lotIdx]; const techo = bajoTecho(l) && !l.sin, v = l && !techo && l.verdor; { const ly = card.querySelector(".leyenda-ndvi"); if(ly) ly.hidden = techo; }
+  if(techo){ card.hidden = false; $("#verdor-fecha").textContent = ""; $("#verdor-main").hidden = true; $("#verdor-cambio").textContent = ""; $("#verdor-parc").innerHTML = ""; $("#verdor-mapa").hidden = true; $("#verdor-nota").textContent = "El verdor es para campo abierto. En invernadero o malla no se usa: el satélite ve el techo, no las plantas."; return; }
   if(!v){ card.hidden = true; return; }
   card.hidden = false;
   if(!v.ultimo){ $("#verdor-fecha").textContent = ""; $("#verdor-main").hidden = true; $("#verdor-cambio").textContent = ""; $("#verdor-parc").innerHTML = ""; $("#verdor-nota").textContent = v.nota || "Sin escena despejada todavía."; $("#verdor-mapa").hidden = true; return; }
@@ -3938,6 +3990,17 @@ function onChip(chip){
 // v67: «Vi algo» con el nombre que usan en la empresa (lo que no está en el catálogo), nave y surco. Todo opcional; se guarda en los datos del registro.
 function campoCorto(v, n){ return String(v == null ? "" : v).replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }
 function viTipo(){ return ($$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true") || {}).textContent || ""; }
+// v68.6 · «+ otra»: lo que no está en la lista se escribe una vez y queda como opción en este teléfono (sin repetir lo que ya existe)
+const VIOTRA_KEY = "engram-campo-vi-otras-v1", viLlano = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+function viOtras(){ try{ const a = JSON.parse(localStorage.getItem(VIOTRA_KEY)); return Array.isArray(a) ? a.filter(x=>typeof x==="string" && x).slice(0,12) : []; }catch(e){ return []; } }
+function viOtrasPintar(elegir){ const caja = $("#vi-tipo"), mas = $("#vi-mas"); if(!caja || !mas) return; const antes = viTipo(); $$("[data-vi-otra]", caja).forEach(b=>b.remove());
+  viOtras().forEach(t=>{ const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.dataset.viOtra = "1"; b.textContent = t; b.setAttribute("aria-pressed", "false"); caja.insertBefore(b, mas); });
+  const ir = elegir || antes, cual = $$(".chip", caja).find(b=>b.textContent===ir) || $$(".chip", caja)[0]; $$(".chip", caja).forEach(b=>b.setAttribute("aria-pressed", String(b===cual))); if(elegir) onChip(cual); viCampos();
+  $("#vi-otra-lista").innerHTML = viOtras().map(t=>`${esc(t)} <button class="inline-link" type="button" data-vi-borrar="${esc(t)}">quitar</button>`).join(" · "); }
+$("#vi-mas").addEventListener("click", ()=>{ const c = $("#vi-otra-caja"); c.hidden = !c.hidden; if(!c.hidden){ viOtrasPintar(); $("#vi-otra").focus(); } });
+$("#vi-otra-ok").addEventListener("click", ()=>{ const t = campoCorto($("#vi-otra").value, 40).toLowerCase(); if(!t){ toast("Escriba qué vio"); return; } const ya = $$("#vi-tipo .chip").find(b=>viLlano(b.textContent)===viLlano(t)); if(!ya) guardarLocal(VIOTRA_KEY, JSON.stringify([t].concat(viOtras()).slice(0,12))); $("#vi-otra").value = ""; $("#vi-otra-caja").hidden = true; viOtrasPintar(ya ? ya.textContent : t); });
+$("#vi-otra-lista").addEventListener("click", ev=>{ const b = ev.target.closest("[data-vi-borrar]"); if(!b) return; guardarLocal(VIOTRA_KEY, JSON.stringify(viOtras().filter(x=>x!==b.dataset.viBorrar))); viOtrasPintar(); });
+try{ viOtrasPintar(); }catch(e){}
 function viCampos(){ const t = viTipo(); const c = $("#vi-nombre-campo"); if(c) c.hidden = !/^(plaga|enfermedad)$/.test(t); }
 function viAbrir(btn){ ["vi-nombre","vi-nave","vi-surco"].forEach(id=>{ const e = $("#"+id); if(e) e.value = ""; });
   const pre = btn && btn.dataset ? btn.dataset.viPre : ""; if(pre){ const chip = $$("#vi-tipo .chip").find(c=>c.textContent===pre); if(chip){ $$("#vi-tipo .chip").forEach(c=>c.setAttribute("aria-pressed", String(c===chip))); onChip(chip); } }
@@ -3945,10 +4008,11 @@ function viAbrir(btn){ ["vi-nombre","vi-nave","vi-surco"].forEach(id=>{ const e 
 function viExtra(){ const t = viTipo(); const nom = /^(plaga|enfermedad)$/.test(t) ? campoCorto($("#vi-nombre").value, 60) : "", nave = campoCorto($("#vi-nave").value, 24), surco = campoCorto($("#vi-surco").value, 24);
   const d = {}; if(nom) d.nombre_local = nom; if(nave) d.nave = nave; if(surco) d.surco = surco;
   return {datos: d, txt: (nom ? ` · «${nom}»` : "") + (nave ? ` · ${/^(nave|sector|invernadero|bloque)/i.test(nave) ? nave : "nave " + nave}` : "") + (surco ? ` · surco ${surco}` : "")}; }
-function addLog(t, txt, f, src, datos, archivo){
+function recCid(id, i){ return /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(String(id)) ? String(id).slice(0,-2) + (i + 160).toString(16).slice(-2) : `receta-${id}-${i}`; }      // v68.6: la misma línea de la misma receta tiene siempre la misma marca: dos toques o dos teléfonos, una sola aplicación
+function addLog(t, txt, f, src, datos, archivo, marca){
   const l = LOTES[lotIdx]; if(l.sin){ toast("Primero cree un lote (botón + arriba)"); return; }
   if(subDe && subDe.ctx){ datos = Object.assign({}, datos||{}, {contexto: subDe.ctx}); if(t==="voz" || t==="video") txt = String(txt).replace(/^(Nota de voz|Video)/, "$1 (" + TEMA_TXT[subDe.ctx.tema].toLowerCase() + ")"); }   // v57
-  const cid = uuid(); const item = {lote: l.id, f: f || hoyISO, t, txt, cid}; if(src) item.src = src; if(subDe && subDe.ctx) item.tema = subDe.ctx.tema;
+  const cid = marca || uuid(); if(marca && log.some(x=>x.cid===marca)) return; const item = {lote: l.id, f: f || hoyISO, t, txt, cid}; if(src) item.src = src; if(subDe && subDe.ctx) item.tema = subDe.ctx.tema;
   if(MODO==="nube" && l.nube){ item.pendiente = true; encolarRegistro({cliente_id:cid, lote_id:l.uuid, usuario:sesion.user.id, fecha:item.f, tipo:t, texto:txt, datos:datos||{}, fuente:src||"app", archivo:null}, archivo||null); }
   log.push(item); save(); flashNew.push(item); renderLog(); return item;
 }
@@ -4365,6 +4429,8 @@ $("#voz-save").addEventListener("click", ()=>{ if(!recBlob) return; addLog("voz"
 // frente al nivel del motor (compuerta), y el mapa de presión hoy y a 7 días. Nunca productos ni dosis: dónde mirar, cuánto hay frente al umbral y hacia dónde se mueve.
 const PLAGAS = /*PLAGAS_JSON*/{"version":"1.1 · 3 nov 2026","niveles":{"0":"nada","1":"bajo","2":"medio","3":"alto"},"medidas":{"adultos_hoja":{"txt":"adultos por hoja","unidad":"por hoja","como":"revise hojas del tercio superior de 10 plantas por punto; cuente los adultos del envés al voltear la hoja despacio"},"ninfas_hoja":{"txt":"ninfas por hoja","unidad":"por hoja","como":"hojas del tercio medio; ninfas pegadas al envés (lupa de 10x ayuda)"},"huevos_hoja":{"txt":"huevos por hoja","unidad":"por hoja","como":"envés de hojas jóvenes; los huevos son informativos: anuncian ninfas en 5 a 10 días"},"larvas_planta":{"txt":"larvas por planta","unidad":"por planta","como":"revise 10 plantas por punto: cogollo, envés, brotes y frutos"},"minas_planta":{"txt":"minas (galerías) por planta","unidad":"por planta","como":"galerías frescas en hojas y daño en frutos; una larva en fruto cuenta como alto"},"adultos_flor":{"txt":"adultos por flor","unidad":"por flor","como":"golpee 5 flores por planta sobre una hoja blanca y cuente; 10 plantas por punto"},"pct_plantas":{"txt":"% de plantas con la plaga o con daño fresco","unidad":"%","como":"de 20 plantas seguidas en el punto, cuántas tienen la plaga o daño fresco"},"pct_hojas":{"txt":"% de hojas con la plaga","unidad":"%","como":"de 20 hojas tomadas del tercio indicado, cuántas tienen la plaga"},"trampa_semana":{"txt":"adultos por trampa por semana","unidad":"por trampa","como":"trampa amarilla (o azul para trips) revisada y cambiada cada semana"},"trampa_dia":{"txt":"adultos por trampa por día","unidad":"por trampa","como":"trampa de feromona: capturas desde la última revisión entre los días transcurridos"},"masas_planta":{"txt":"masas de huevos por planta","unidad":"por planta","como":"informativo: anuncian larvas en 2 a 4 días"},"pct_flores_marca":{"txt":"% de flores con marca de abejorro","unidad":"%","como":"flores abiertas de 2 a 3 días; la marca es el moretón café en el cono de anteras; 20 flores por punto"}},"cultivos":{"tomate":{"nombre":"tomate","plagas":{"mosquita_blanca":{"nombre":"mosquita blanca","cientifico":"Bemisia tabaci / Trialeurodes vaporariorum","tipo":"insecto","estadios":["huevo","ninfa","adulto"],"donde":"envés de hojas; adultos arriba, ninfas en el tercio medio","orillas":true,"viento":true,"medidas":{"adultos_hoja":{"umbrales":[1,3,6]},"ninfas_hoja":{"umbrales":[1,4,11]},"huevos_hoja":{"umbrales":[2,6,15],"informativa":true},"trampa_semana":{"umbrales":[5,20,50]}},"desarrollo":{"base_c":10.5,"gd_generacion":316,"tope_c":35,"r_generacion":6},"clima":{"lluvia_mm_baja":15,"lluvia_factor":0.8,"calor_c":36,"calor_factor":0.9},"agravantes":[{"cuando":"dias_desde_siembra<45","factor":1.3,"txt":"planta joven: el riesgo de virus (amarillamiento) pesa más que el daño directo"}],"en":"whitefly"},"trips":{"nombre":"trips","cientifico":"Frankliniella occidentalis","tipo":"insecto","estadios":["larva","adulto"],"donde":"flores y brotes; trampa azul","orillas":true,"viento":true,"medidas":{"adultos_flor":{"umbrales":[1,3,6]},"trampa_semana":{"umbrales":[10,30,80]},"pct_plantas":{"umbrales":[5,20,40]}},"desarrollo":{"base_c":9.4,"gd_generacion":260,"tope_c":35,"r_generacion":5},"clima":{"lluvia_mm_baja":20,"lluvia_factor":0.7,"calor_c":37,"calor_factor":0.9},"agravantes":[{"cuando":"etapa in floracion,cuajado","factor":1.3,"txt":"en floración el daño va al fruto y a la transmisión de virus (marchitez manchada)"}],"en":"western flower thrips"},"tuta":{"nombre":"Tuta absoluta (palomilla del tomate)","cientifico":"Phthorimaea absoluta","tipo":"insecto","estadios":["huevo","larva","pupa","adulto"],"donde":"galerías en hojas, brotes y frutos; trampa de feromona","orillas":false,"viento":false,"medidas":{"minas_planta":{"umbrales":[1,3,6]},"trampa_dia":{"umbrales":[1,3,10]},"pct_plantas":{"umbrales":[5,15,30]}},"desarrollo":{"base_c":8.0,"gd_generacion":460,"tope_c":34,"r_generacion":8},"clima":{"lluvia_mm_baja":999,"lluvia_factor":1.0,"calor_c":38,"calor_factor":0.9},"agravantes":[{"cuando":"etapa in cuajado,llenado,maduracion","factor":1.4,"txt":"con fruto, cualquier larva en fruto es pérdida directa"}],"en":"Tuta absoluta tomato leafminer moth"},"arana_roja":{"nombre":"araña roja","cientifico":"Tetranychus urticae","tipo":"ácaro","estadios":["huevo","ninfa","adulto"],"donde":"envés de hojas bajas y medias; telarañas finas; calor y sequía la disparan","orillas":true,"viento":false,"medidas":{"pct_hojas":{"umbrales":[5,15,30]},"pct_plantas":{"umbrales":[10,25,50]}},"desarrollo":{"base_c":11.0,"gd_generacion":150,"tope_c":38,"r_generacion":6},"clima":{"lluvia_mm_baja":10,"lluvia_factor":0.6,"calor_c":40,"calor_factor":1.0,"seco_factor":1.2},"en":"two-spotted spider mite"},"pulgon":{"nombre":"pulgón","cientifico":"Myzus persicae / Macrosiphum euphorbiae","tipo":"insecto","estadios":["ninfa","adulto"],"donde":"brotes y envés de hojas jóvenes; colonias","orillas":true,"viento":true,"medidas":{"pct_plantas":{"umbrales":[5,15,30]},"pct_hojas":{"umbrales":[5,15,30]}},"desarrollo":{"base_c":4.0,"gd_generacion":120,"tope_c":30,"r_generacion":8},"clima":{"lluvia_mm_baja":15,"lluvia_factor":0.8,"calor_c":32,"calor_factor":0.7},"en":"aphids"},"minador":{"nombre":"minador de la hoja","cientifico":"Liriomyza spp.","tipo":"insecto","estadios":["larva","adulto"],"donde":"galerías serpenteantes en hojas; adultos en trampa amarilla","orillas":true,"viento":false,"medidas":{"minas_planta":{"umbrales":[2,6,15]},"trampa_semana":{"umbrales":[10,30,80]}},"desarrollo":{"base_c":9.0,"gd_generacion":280,"tope_c":35,"r_generacion":5},"en":"Liriomyza leafminer fly"}},"polinizacion":{"nombre":"polinización con abejorros","medida":"pct_flores_marca","umbrales_ok":[60,80],"txt":"≥ 80 % de flores con marca: polinización buena; 60–80 %: revisar colmenas y temperatura; < 60 %: falta polinización","fuente":"práctica de invernadero (Koppert/Biobest guías de marca de abejorro); PRELIMINAR"}},"brocoli":{"nombre":"brócoli (y otras crucíferas)","plagas":{"palomilla_dorso_diamante":{"nombre":"palomilla dorso de diamante","cientifico":"Plutella xylostella","tipo":"insecto","estadios":["huevo","larva","pupa","adulto"],"donde":"larvas pequeñas en envés y corazón de la planta; trampa de feromona","orillas":true,"viento":true,"medidas":{"larvas_planta":{"umbrales":[0.3,1,3]},"pct_plantas":{"umbrales":[10,30,60]},"trampa_dia":{"umbrales":[2,8,20]}},"desarrollo":{"base_c":7.3,"gd_generacion":283,"tope_c":33,"r_generacion":6},"clima":{"lluvia_mm_baja":15,"lluvia_factor":0.7,"calor_c":35,"calor_factor":0.9},"agravantes":[{"cuando":"etapa in formacion_cabeza,cabeza","factor":1.5,"txt":"con cabeza formándose, el daño es directo a lo que se vende"}],"en":"diamondback moth"},"pulgon":{"nombre":"pulgón de la col","cientifico":"Brevicoryne brassicae / Myzus persicae","tipo":"insecto","estadios":["ninfa","adulto"],"donde":"colonias cerosas en hojas internas y cabeza","orillas":true,"viento":true,"medidas":{"pct_plantas":{"umbrales":[5,20,40]}},"desarrollo":{"base_c":4.0,"gd_generacion":130,"tope_c":30,"r_generacion":8},"clima":{"lluvia_mm_baja":15,"lluvia_factor":0.8,"calor_c":32,"calor_factor":0.7},"agravantes":[{"cuando":"etapa in formacion_cabeza,cabeza","factor":1.5,"txt":"pulgón dentro de la cabeza: rechazo en empaque"}],"en":"cabbage aphids"},"falso_medidor":{"nombre":"gusano falso medidor y gusano de la col","cientifico":"Trichoplusia ni / Pieris rapae","tipo":"insecto","estadios":["huevo","larva","adulto"],"donde":"larvas en hojas (agujeros grandes) y excremento en el corazón","orillas":true,"viento":true,"medidas":{"larvas_planta":{"umbrales":[0.3,1,3]},"pct_plantas":{"umbrales":[10,30,60]}},"desarrollo":{"base_c":10.0,"gd_generacion":400,"tope_c":35,"r_generacion":5},"en":"cabbage looper"},"mosquita_blanca":{"nombre":"mosquita blanca","cientifico":"Bemisia tabaci","tipo":"insecto","estadios":["huevo","ninfa","adulto"],"donde":"envés de hojas","orillas":true,"viento":true,"medidas":{"adultos_hoja":{"umbrales":[1,4,11]},"trampa_semana":{"umbrales":[5,20,50]}},"desarrollo":{"base_c":10.5,"gd_generacion":316,"tope_c":35,"r_generacion":6},"en":"whitefly"}}},"maiz":{"nombre":"maíz","plagas":{"gusano_cogollero":{"nombre":"gusano cogollero","cientifico":"Spodoptera frugiperda","tipo":"insecto","estadios":["huevo","larva","pupa","adulto"],"donde":"cogollo (daño fresco: raspado y excremento húmedo); masas de huevos en hojas; trampa de feromona","orillas":true,"viento":true,"medidas":{"pct_plantas":{"umbrales":[10,20,40]},"masas_planta":{"umbrales":[0.05,0.15,0.4],"informativa":true},"trampa_dia":{"umbrales":[2,6,15]}},"desarrollo":{"base_c":10.9,"gd_generacion":560,"tope_c":35,"r_generacion":5},"clima":{"lluvia_mm_baja":25,"lluvia_factor":0.8,"calor_c":38,"calor_factor":0.9},"agravantes":[{"cuando":"dias_desde_siembra<35","factor":1.3,"txt":"en V1–V6 el daño al cogollo frena la planta; el umbral común es 20 % de plantas con daño fresco"},{"cuando":"dias_desde_siembra>=35","factor":0.8,"txt":"de V7 en adelante la planta tolera más (umbral 40 %), salvo en espiga/elote"}],"en":"fall armyworm"},"arana_roja":{"nombre":"araña roja","cientifico":"Oligonychus / Tetranychus","tipo":"ácaro","estadios":["huevo","ninfa","adulto"],"donde":"envés de hojas bajas; sube con calor y sequía","orillas":true,"viento":false,"medidas":{"pct_hojas":{"umbrales":[10,20,35]}},"desarrollo":{"base_c":11.0,"gd_generacion":150,"tope_c":38,"r_generacion":6},"clima":{"lluvia_mm_baja":10,"lluvia_factor":0.6,"calor_c":40,"calor_factor":1.0,"seco_factor":1.2},"en":"spider mites"},"pulgon":{"nombre":"pulgón del cogollo","cientifico":"Rhopalosiphum maidis","tipo":"insecto","estadios":["ninfa","adulto"],"donde":"cogollo, espiga y hojas superiores; colonias","orillas":true,"viento":true,"medidas":{"pct_plantas":{"umbrales":[10,25,50]}},"desarrollo":{"base_c":5.0,"gd_generacion":140,"tope_c":32,"r_generacion":8},"agravantes":[{"cuando":"etapa in espigamiento,floracion","factor":1.3,"txt":"colonias en la espiga reducen la polinización"}],"en":"corn leaf aphids"},"gusano_elotero":{"nombre":"gusano elotero","cientifico":"Helicoverpa zea","tipo":"insecto","estadios":["huevo","larva","adulto"],"donde":"huevos en estigmas (pelos del elote) frescos; larvas en la punta del elote","orillas":false,"viento":true,"medidas":{"pct_plantas":{"umbrales":[5,15,30]},"trampa_dia":{"umbrales":[2,5,12]}},"desarrollo":{"base_c":12.5,"gd_generacion":450,"tope_c":35,"r_generacion":4},"en":"corn earworm"}}},"papa":{"nombre":"papa","plagas":{"paratrioza":{"nombre":"paratrioza (psílido de la papa)","cientifico":"Bactericera cockerelli","tipo":"insecto","estadios":["huevo","ninfa","adulto"],"donde":"ninfas en envés de hojas del tercio medio e inferior; adultos en trampa amarilla; orillas y malezas (hierba mora, chile silvestre)","orillas":true,"viento":true,"medidas":{"ninfas_hoja":{"umbrales":[0.1,0.5,2]},"adultos_hoja":{"umbrales":[0.1,0.3,1]},"trampa_semana":{"umbrales":[1,6,16]}},"desarrollo":{"base_c":7.0,"gd_generacion":360,"tope_c":32,"r_generacion":6},"clima":{"lluvia_mm_baja":20,"lluvia_factor":0.8,"calor_c":33,"calor_factor":0.7},"agravantes":[{"cuando":"dias_desde_siembra<60","factor":1.4,"txt":"transmite la bacteria del zebra chip y del permanente del tomate: en planta joven cualquier ninfa pesa"}],"en":"potato psyllid"},"pulgon":{"nombre":"pulgón","cientifico":"Myzus persicae","tipo":"insecto","estadios":["ninfa","adulto"],"donde":"envés de hojas del tercio inferior y brotes; vector de virus (PVY, PLRV)","orillas":true,"viento":true,"medidas":{"pct_hojas":{"umbrales":[5,10,30]},"pct_plantas":{"umbrales":[5,15,30]}},"desarrollo":{"base_c":4.0,"gd_generacion":120,"tope_c":30,"r_generacion":8},"agravantes":[{"cuando":"semilla","factor":1.5,"txt":"en papa para semilla la tolerancia es casi cero (virus)"}],"en":"green peach aphids"},"tizon_tardio":{"nombre":"tizón tardío","cientifico":"Phytophthora infestans","tipo":"enfermedad","estadios":["lesión","esporulación"],"donde":"manchas café con borde pálido y moho blanco en el envés con humedad; focos en bajos y orillas sombreadas","orillas":true,"viento":true,"medidas":{"pct_plantas":{"umbrales":[1,5,25]}},"desarrollo":{"base_c":10.0,"gd_generacion":70,"tope_c":27,"r_generacion":10},"clima":{"humedo_factor":1.5,"seco_factor":0.6},"agravantes":[{"cuando":"hutton","factor":1.5,"txt":"con periodos Hutton recientes el foco se multiplica en días"}],"en":"late blight"},"palomilla_papa":{"nombre":"palomilla de la papa (gusano alfiler)","cientifico":"Phthorimaea operculella","tipo":"insecto","estadios":["huevo","larva","pupa","adulto"],"donde":"minas en hojas y tallos; galerías en tubérculos expuestos; trampa de feromona","orillas":true,"viento":false,"medidas":{"minas_planta":{"umbrales":[1,3,6]},"trampa_semana":{"umbrales":[10,30,80]}},"desarrollo":{"base_c":10.0,"gd_generacion":390,"tope_c":35,"r_generacion":6},"agravantes":[{"cuando":"etapa in tuberizacion,madurez","factor":1.4,"txt":"con tubérculos cerca de la superficie el daño va al producto"}],"en":"potato tuber moth"}}},"soja":{"nombre":"soja","plagas":{"chinche_verde":{"nombre":"chinches","cientifico":"Nezara viridula / Piezodorus guildinii","tipo":"insecto","estadios":["huevo","ninfa","adulto"],"donde":"vainas; paño vertical de 1 m","orillas":true,"viento":true,"medidas":{"larvas_planta":{"umbrales":[0.3,1,2],"txt":"chinches por metro de surco (paño)"}},"desarrollo":{"base_c":12.0,"gd_generacion":450,"tope_c":35,"r_generacion":4},"en":"stink bugs"},"oruga_defoliadora":{"nombre":"orugas defoliadoras","cientifico":"Anticarsia gemmatalis / Rachiplusia nu","tipo":"insecto","estadios":["huevo","larva","adulto"],"donde":"hojas (defoliación); paño","orillas":true,"viento":true,"medidas":{"larvas_planta":{"umbrales":[5,10,20],"txt":"orugas grandes por metro (paño)"},"pct_plantas":{"umbrales":[10,20,30],"txt":"% de defoliación"}},"desarrollo":{"base_c":10.0,"gd_generacion":420,"tope_c":35,"r_generacion":5},"en":"velvetbean caterpillar"}}}},"clases_generales":{"hoja_sana":"a healthy green leaf with no insects or damage","trampa":"a yellow or blue sticky trap covered with small insects","suelo":"bare soil or ground","fruto":"a fruit or vegetable with no visible pest","otro":"a person, tool, vehicle or object, not a plant"}}/*FIN_PLAGAS_JSON*/;
 const NIVEL_TXT = ["nada", "bajo", "medio", "alto"], NIVEL_CLS = ["sin", "bajo", "medio", "alto"];
+const nivTxt = n => n==null ? "sin medir" : NIVEL_TXT[n] || String(n), nivCls = n => n==null ? "sin" : NIVEL_CLS[n] || "sin";          // v68.6
+const plNivelM = m => m.nivel_final!=null ? +m.nivel_final : m.nivel_motor!=null ? +m.nivel_motor : null, plMaxNivel = ms => { const v = (ms||[]).map(plNivelM).filter(x=>x!=null); return v.length ? Math.max(...v) : null; };
 function plMedTxt(k){ return ((PLAGAS.medidas||{})[k]||{}).txt || ({hojas_o_plantas:"hojas o plantas revisadas", estadio:"estadio", recorrido:"recorrido"})[k] || k; }
 function plCultivoClave(l){ const c = String(l && l.cultivo || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); return (PLAGAS.cultivos || {})[c] ? c : null; }
 function plLista(l){ const c = plCultivoClave(l); return c ? Object.entries(PLAGAS.cultivos[c].plagas).map(([k,v])=>({clave:k, ...v})) : []; }
@@ -4428,7 +4494,8 @@ function plMapa(poly, obs, clima, cfg, hoy, dias, vientoDir){
   const dHoy = new Date(hoy+"T12:00:00"); const porF = {}; (clima||[]).forEach(d=>{ porF[String(d.fecha||"").slice(0,10)] = d; }); const ult = (clima||[]).filter(d=>String(d.fecha||"").slice(0,10) <= hoy).slice(-7);
   const medio = ult.length ? {tmin: ult.reduce((a,d)=>a+(+(d.tmin??15)),0)/ult.length, tmax: ult.reduce((a,d)=>a+(+(d.tmax??25)),0)/ult.length, lluvia:0, hr: ult.reduce((a,d)=>a+(+(d.hr??60)),0)/ult.length} : {tmin:15, tmax:25, lluvia:0, hr:60};
   const climaDe = f => porF[localISO(f)] || medio; const addDias = (f, k) => new Date(f.getTime() + k*86400000);
-  let P = ad.map(r=>r.map(()=>0)); const o = (obs||[]).filter(x=>x.nivel!=null && x.lat!=null && x.lon!=null); const s0 = 30;
+  let P = ad.map(r=>r.map(()=>0)); const dF = x => String(x.fecha||hoy).slice(0,10); const o = (obs||[]).filter(x=>x.nivel!=null && x.lat!=null && x.lon!=null).slice().sort((a,b)=>dF(a).localeCompare(dF(b)) || ((+a.nivel > 0) - (+b.nivel > 0)) || (+a.nivel - +b.nivel)); const s0 = 30;          // v68.6: por fecha; el mismo día, primero los ceros: un cero no borra lo que otro vio, y un cero posterior sí baja la presión
+  const opuestas = (()=>{ const g = {}; o.forEach(x=>{ const k = dF(x) + "|" + (+x.lat).toFixed(4) + "|" + (+x.lon).toFixed(4); const q = g[k] = g[k] || {c:0, p:0}; if(+x.nivel > 0) q.p++; else q.c++; }); return Object.values(g).filter(q=>q.c && q.p).length; })();
   o.forEach(ob=>{ let f = new Date(String(ob.fecha||hoy).slice(0,10)+"T12:00:00"); if(isNaN(f)) f = dHoy; let g = 1; for(let d = f; d < dHoy; d = addDias(d,1)){ g = Math.min(4, g*plFactorDia(climaDe(d), cfg)); } const ox = (ob.lon-lon0)*mx, oy = (ob.lat-lat0)*my; const v = +ob.nivel > 0 ? Math.min(1, (+ob.nivel/3)*g) : 0; const ant = Math.max(0, Math.round((dHoy-f)/86400000)), peso = Math.exp(-ant/21);
     for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ if(!ad[j][i]) continue; const dx = cen[j][i][0]-ox, dy = cen[j][i][1]-oy; const kk = Math.exp(-(dx*dx+dy*dy)/(2*s0*s0*(1+.1*ant))); if(v>0) P[j][i] = Math.max(P[j][i], v*kk*Math.max(peso,.35)); else P[j][i] *= (1-.6*kk*peso); } });
   const disp = (G, alpha)=>{ let sx = 0, sy = 0; if(vientoDir!=null && cfg.viento!==false){ const ang = (vientoDir+180)%360*Math.PI/180; sx = .7*Math.sin(ang); sy = .7*Math.cos(ang); } return G.map((row,j)=>row.map((v,i)=>{ if(!ad[j][i]) return 0; let tot = 0, w = 0; for(let dj=-1;dj<=1;dj++) for(let di=-1;di<=1;di++){ const jj = j+dj, ii = i+di; if(jj>=0&&jj<ny&&ii>=0&&ii<nx&&ad[jj][ii]){ const ww = Math.max(.1, 1 + (sx*(-di) + sy*(-dj))); tot += G[jj][ii]*ww; w += ww; } } return (1-alpha)*v + alpha*(w ? tot/w : 0); })); };
@@ -4440,12 +4507,12 @@ function plMapa(poly, obs, clima, cfg, hoy, dias, vientoDir){
   cand.slice().sort((a,b)=>b.dmin-a.dmin).slice(0,2).forEach(c=>{ if(c.dmin > 40){ const [la,lo] = ll(c.i,c.j); prox.push({lat:la, lon:lo, motivo:`sin revisar (a ${Math.round(c.dmin)} m de la observación más cercana)`, presion:+c.p.toFixed(2)}); } });
   const nAd = ad.flat().filter(Boolean).length || 1; const frac = G => G.flat().filter((v,k)=>ad.flat()[k] && v >= .34).length/nAd; const fH = frac(H), fF = frac(F);
   const dev = cfg.desarrollo||{}; let gd7 = 0; for(let k=1;k<=dias;k++){ const d = climaDe(addDias(dHoy,k)); gd7 += plGradosDia(+(d.tmin??15), +(d.tmax??25), +(dev.base_c??10), dev.tope_c); } const gen = gd7/+(dev.gd_generacion||300);
-  const T = ["nada","baja","media","alta"]; const resumen = `Presión ${T[nH]} hoy (${Math.round(fH*100)} % del lote con presión media o más) y ${T[nF]} en ${dias} días (${Math.round(fF*100)} %); el clima de la semana suma ${Math.round(gd7)} grados-día, ${gen.toFixed(2)} generaciones de la plaga.${o.length ? "" : " Sin observaciones todavía: el mapa parte de cero."} PRELIMINAR.`;
+  const T = ["nada","baja","media","alta"]; const resumen = `Presión ${T[nH]} hoy (${Math.round(fH*100)} % del lote con presión media o más) y ${T[nF]} en ${dias} días (${Math.round(fF*100)} %); el clima de la semana suma ${Math.round(gd7)} grados-día, ${gen.toFixed(2)} generaciones de la plaga.${o.length ? "" : " Sin observaciones todavía: el mapa parte de cero."}${opuestas ? ` En ${opuestas} punto${opuestas===1?"":"s"} hay lecturas opuestas el mismo día: conviene volver a mirar.` : ""} PRELIMINAR.`;
   const r2 = G => G.map((r,j)=>r.map((v,i)=>ad[j][i] ? +v.toFixed(2) : null));
   return {bbox:{s: lat0+y0/my, n: lat0+y1/my, w: lon0+x0/mx, e: lon0+x1/mx}, nx, ny, celda_m:+Math.max(cx,cy).toFixed(1), hoy:r2(H), proyeccion:r2(F), dias, nivel_hoy:nH, nivel_proy:nF, maximo_hoy:+mH.toFixed(2), maximo_proy:+mF.toFixed(2), frac_hoy:+fH.toFixed(2), frac_proy:+fF.toFixed(2), gd_semana:+gd7.toFixed(1), generaciones_semana:+gen.toFixed(2), puntos_proximos:prox, n_observaciones:o.length, resumen, preliminar:true};
 }
-// --- clima para el mapa: los días del pronóstico de la app (tm = máxima; la mínima se estima) y, si no hay, un clima medio
-function plClima(l){ const out = []; const hoy = new Date(hoyISO+"T12:00:00"); (l.dias||[]).forEach((d,i)=>{ const tmax = d.tm!=null ? +d.tm : 26; out.push({fecha: localISO(new Date(hoy.getTime()+(i+1)*86400000)), tmin: Math.max(0, tmax-12), tmax, lluvia: (d.ll||0) >= 50 ? 10 : 0, hr: 60}); }); return out; }
+// --- clima para el mapa: los días del pronóstico de la app (tm = mínima mediana; tx = máxima, si viene) y, si no hay, un clima medio
+function plClima(l){ const out = []; const hoy = new Date(hoyISO+"T12:00:00"); (l.dias||[]).forEach((d,i)=>{ const hay = d.tx!=null; if(d.tm==null && !hay) return; const tmin = d.tm!=null ? +d.tm : +d.tx - 12, tmax = hay ? +d.tx : tmin + 12; out.push({fecha: localISO(new Date(hoy.getTime()+(i+1)*86400000)), tmin, tmax, lluvia: d.mm!=null ? +d.mm : (d.ll||0) >= 50 ? 10 : 0, hr: d.hr!=null ? +d.hr : 60}); }); return out; }          // v68.6: «tm» es la mínima de la noche (antes se tomaba como máxima); la máxima, si el motor no la manda, se estima
 function plPoly(l){ const g = (typeof G==="function" && LOTES[lotIdx]===l) ? G() : (geo && geo[l.id]); if(g && g.poly && g.poly.length >= 3) return g.poly; const lat = g && g.pin ? g.pin.lat : l.lat, lon = g && g.pin ? g.pin.lon : l.lon; if(lat==null || lon==null) return null; const d = 0.0012; return [[lat-d, lon-d],[lat-d, lon+d],[lat+d, lon+d],[lat+d, lon-d]]; }
 function plDiasSiembra(l){ if(!l.siembra) return null; return Math.round((new Date(hoyISO+"T12:00:00") - new Date(l.siembra+"T12:00:00"))/86400000); }
 const ETAPA_ES = {prefloracion:"prefloración", floracion:"floración", tuberizacion:"tuberización", brotacion:"brotación", fructificacion:"fructificación", encanado:"encañado", espigado_antesis:"espigado y antesis", llenado_grano:"llenado de grano", formacion_vainas:"formación de vainas", boton_floral:"botón floral", floracion_cuaje:"floración y cuaje", llenado_fruto:"llenado de fruto", crecimiento_fruto:"crecimiento del fruto"};
@@ -4454,14 +4521,14 @@ function plEtapa(l){ const m = String(l.etapaTxt||"").match(/etapa:\s*([a-záé�
 function plMonitoreosLote(l, plaga){ return (MONITOREOS||[]).filter(m=>m.lote_id===(l.uuid||l.id) && (!plaga || m.plaga===plaga)); }
 function plEstadoLote(l, plaga){ const lid = l.uuid||l.id; return (PLAGAS_ESTADO||[]).filter(e=>e.lote_id===lid && e.plaga===plaga).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)))[0] || null; }
 function plEstadoLocal(l, plaga){ const cfg = plCfg(l, plaga); const poly = plPoly(l); if(!cfg || !poly) return null; const mons = plMonitoreosLote(l, plaga); const obs = mons.map(m=>({lat:m.lat, lon:m.lon, nivel: m.nivel_final!=null ? m.nivel_final : m.nivel_motor, fecha:m.fecha})); const mapa = plMapa(poly, obs, plClima(l), cfg, hoyISO, 7); if(!mapa) return null;
-  const ult = mons.length ? mons.reduce((a,m)=>String(m.fecha) > a ? String(m.fecha) : a, "") : null; const ultM = mons.filter(m=>m.fecha===ult); const niv = ultM.length ? Math.max(...ultM.map(m=>m.nivel_final!=null ? m.nivel_final : (m.nivel_motor||0))) : 0;
-  return {local:true, lote_id:l.uuid||l.id, plaga, fecha:hoyISO, nivel:niv, nivel_proy:mapa.nivel_proy, ultimo_recorrido:ult, puntos_revisados:ultM.length, resumen:(ult ? `Último recorrido ${fmtD(ult)}: ${ultM.length} punto${ultM.length===1?"":"s"}, nivel ${NIVEL_TXT[niv]}. ` : "") + mapa.resumen, mapa, puntos_proximos:mapa.puntos_proximos, puntos_muestreo: plPuntos(poly, {plaga:cfg, detecciones: mons.filter(m=>(m.nivel_final||m.nivel_motor||0) >= 2).slice(0,6).map(m=>({lat:m.lat, lon:m.lon, nivel:m.nivel_final||m.nivel_motor, fecha:m.fecha}))})}; }
+  const ult = mons.length ? mons.reduce((a,m)=>String(m.fecha) > a ? String(m.fecha) : a, "") : null; const ultM = mons.filter(m=>m.fecha===ult); const niv = plMaxNivel(ultM);
+  return {local:true, lote_id:l.uuid||l.id, plaga, fecha:hoyISO, nivel:niv, nivel_proy: mapa.n_observaciones ? mapa.nivel_proy : null, ultimo_recorrido:ult, puntos_revisados:ultM.length, resumen:(ult ? `Último recorrido ${fmtD(ult)}: ${ultM.length} punto${ultM.length===1?"":"s"}, nivel ${nivTxt(niv)}. ` : "") + mapa.resumen, mapa, puntos_proximos:mapa.puntos_proximos, puntos_muestreo: plPuntos(poly, {plaga:cfg, detecciones: mons.filter(m=>(m.nivel_final||m.nivel_motor||0) >= 2).slice(0,6).map(m=>({lat:m.lat, lon:m.lon, nivel:m.nivel_final||m.nivel_motor, fecha:m.fecha}))})}; }
 function plEstado(l, plaga){ const nube = plEstadoLote(l, plaga); const mons = plMonitoreosLote(l, plaga); const ultLocal = mons.length ? mons.reduce((a,m)=>String(m.fecha) > a ? String(m.fecha) : a, "") : ""; if(nube && (!ultLocal || String(nube.fecha) >= ultLocal)) return nube; return plEstadoLocal(l, plaga) || nube; }
 // --- Hoy: tarjeta de plagas del lote
 function renderPlagasHoy(){
   const card = $("#hoy-plagas"); if(!card) return; const l = LOTES[lotIdx]; const lista = plLista(l); card.hidden = !lista.length || !!l.sin; if(card.hidden) return;
   const conEstado = lista.map(p=>({p, e: plEstado(l, p.clave)})).filter(x=>x.e && (x.e.puntos_revisados || x.e.n_observaciones));
-  $("#hoy-plagas-list").innerHTML = conEstado.length ? conEstado.map(({p,e})=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${esc(p.nombre)}</b><span>${esc((e.resumen||"").split(". ")[0])}${e.ultimo_recorrido ? ` · ${e.puntos_revisados||0} punto${(e.puntos_revisados||0)===1?"":"s"}` : ""}${e.local ? " · calculado en el teléfono" : ""}</span></div><div style="display:grid;gap:4px;justify-items:end"><span class="lvl ${NIVEL_CLS[e.nivel||0]}">${NIVEL_TXT[e.nivel||0]}</span><span class="small muted">7 días: ${NIVEL_TXT[e.nivel_proy||0]}</span></div></div>`).join("")
+  $("#hoy-plagas-list").innerHTML = conEstado.length ? conEstado.map(({p,e})=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${esc(p.nombre)}</b><span>${esc((e.resumen||"").split(". ")[0])}${e.ultimo_recorrido ? ` · ${e.puntos_revisados||0} punto${(e.puntos_revisados||0)===1?"":"s"}` : ""}${e.local ? " · calculado en el teléfono" : ""}</span></div><div style="display:grid;gap:4px;justify-items:end"><span class="lvl ${nivCls(e.nivel)}">${nivTxt(e.nivel)}</span><span class="small muted">7 días: ${nivTxt(e.nivel_proy)}</span></div></div>`).join("")
     : `<p class="note">Sin recorridos todavía. ${lista.length} plaga${lista.length===1?"":"s"} en el catálogo de ${esc(nombreCultivo(l.cultivo))}: ${esc(lista.map(x=>x.nombre).join(", "))}.</p>`;
 }
 // --- Más -> Plagas: mapa de presión, puntos y recorridos
@@ -4474,12 +4541,12 @@ function renderPlagasMas(){
   const cfg = plCfg(l, mpPlaga); const e = plEstado(l, mpPlaga); const poly = plPoly(l);
   $("#mp-donde").textContent = cfg ? `${cfg.cientifico} · dónde mirar: ${cfg.donde}` : "";
   $("#mp-resumen").textContent = e ? e.resumen : "Sin recorridos de esta plaga todavía: haga el primero desde Registrar → Monitoreo de plagas.";
-  const mapa = e && e.mapa; $("#mp-kv").innerHTML = mapa ? kv([["Nivel hoy", NIVEL_TXT[e.nivel||0]], ["Nivel en 7 días", NIVEL_TXT[e.nivel_proy||mapa.nivel_proy||0]], ["Lote con presión media o más", `${Math.round((mapa.frac_hoy||0)*100)} % → ${Math.round((mapa.frac_proy||0)*100)} %`], ["Grados-día de la semana", `${mapa.gd_semana} (${mapa.generaciones_semana} generaciones)`], ["Calculado", e.local ? "en el teléfono (el motor lo afina con señal)" : `por el motor el ${fmtD(e.fecha)}`]]) : "";
+  const mapa = e && e.mapa; $("#mp-kv").innerHTML = mapa ? kv([["Nivel hoy", nivTxt(e.nivel)], ["Nivel en 7 días", e.local && !mapa.n_observaciones ? "sin medir" : NIVEL_TXT[e.nivel_proy||mapa.nivel_proy||0]], ["Lote con presión media o más", `${Math.round((mapa.frac_hoy||0)*100)} % → ${Math.round((mapa.frac_proy||0)*100)} %`], ["Grados-día de la semana", `${mapa.gd_semana} (${mapa.generaciones_semana} generaciones)`], ["Calculado", e.local ? "en el teléfono (el motor lo afina con señal)" : `por el motor el ${fmtD(e.fecha)}`]]) : "";
   $$("#mp-vista button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.vista===mpVista)));
   if(!poly){ $("#mp-map").hidden = true; $("#mp-map-nota").textContent = "Marque el lote en el mapa (Lote) para ver los puntos y la presión."; }
   else { $("#mp-map").hidden = false; $("#mp-map-nota").textContent = ""; try{ mpDibujar(poly, e, mapa); }catch(err){ $("#mp-map-nota").textContent = "No se pudo dibujar el mapa: " + errTxt(err).slice(0,80); } }
   const mons = plMonitoreosLote(l, mpPlaga); const porFecha = {}; mons.forEach(m=>{ (porFecha[m.fecha] = porFecha[m.fecha] || []).push(m); });
-  $("#mp-lista").innerHTML = Object.keys(porFecha).sort().reverse().slice(0,10).map(f=>{ const ms = porFecha[f]; const mx = Math.max(...ms.map(m=>m.nivel_final!=null ? m.nivel_final : (m.nivel_motor||0))); const des = ms.filter(m=>m.acuerdo===false).length; return `<div class="log-item"><span class="d">${fmtD(f)}</span><span>${ms.length} punto${ms.length===1?"":"s"} · nivel ${NIVEL_TXT[mx]}${des ? ` · ${des} con desacuerdo productor/motor` : ""}${ms.some(m=>m.nivel_agronomo!=null) ? " · revisado por el agrónomo" : ""} <span class="lvl ${NIVEL_CLS[mx]}" style="margin-left:6px">${NIVEL_TXT[mx]}</span></span></div>`; }).join("") || `<p class="note">Sin recorridos guardados.</p>`;
+  $("#mp-lista").innerHTML = Object.keys(porFecha).sort().reverse().slice(0,10).map(f=>{ const ms = porFecha[f]; const mx = plMaxNivel(ms); const des = ms.filter(m=>m.acuerdo===false).length; return `<div class="log-item"><span class="d">${fmtD(f)}</span><span>${ms.length} punto${ms.length===1?"":"s"} · nivel ${nivTxt(mx)}${des ? ` · ${des} con desacuerdo productor/motor` : ""}${ms.some(m=>m.nivel_agronomo!=null) ? " · revisado por el agrónomo" : ""} <span class="lvl ${nivCls(mx)}" style="margin-left:6px">${nivTxt(mx)}</span></span></div>`; }).join("") || `<p class="note">Sin recorridos guardados.</p>`;
 }
 function mpDibujar(poly, e, mapa){
   if(!mpMap){ mpMap = L.map("mp-map", {zoomControl:true, attributionControl:true}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19, attribution:"Imagen: Esri, Maxar"}).addTo(mpMap); }
@@ -4491,7 +4558,7 @@ function mpDibujar(poly, e, mapa){
   pts.forEach(p=>{ const m = L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div class="plpt" title="${esc(p.motivo)}">${p.orden}</div>`, iconSize:[22,22], iconAnchor:[11,11]})}).addTo(mpMap); m.bindPopup(`<b>${p.id}</b> · ${esc(p.motivo)}`); mpCapas.push(m); });
   ((e && e.puntos_proximos) || []).forEach(p=>{ const c = L.circleMarker([p.lat, p.lon], {radius:9, color:"#2563EB", weight:3, fill:false}).addTo(mpMap); c.bindPopup(`Próxima revisión: ${esc(p.motivo)}`); mpCapas.push(c); });
   (((e && e.mapa && e.mapa.reconocimientos) || {}).puntos || []).forEach(p=>{ const c = L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div style="width:16px;height:16px;border-radius:4px;border:2px solid ${p.fuente==="agronomo" ? "#119A5E" : "#A78BFA"};background:${["#9AA5B1","#8BD17C","#F2B04E","#D63B2F"][p.nivel||0]};box-shadow:0 1px 3px rgba(0,0,0,.4)"></div>`, iconSize:[16,16], iconAnchor:[8,8]})}).addTo(mpMap); c.bindPopup(`Foto/video ${p.fuente==="agronomo" ? "confirmado por el agrónomo" : "reconocido por el motor"} · ${esc(p.fecha||"")} · nivel ${NIVEL_TXT[p.nivel||0]}`); mpCapas.push(c); });   // v36: fotos y videos reconocidos en el mapa
-  (plMonitoreosLote(LOTES[lotIdx], mpPlaga)||[]).slice(0,40).forEach(m=>{ if(m.lat==null) return; const n = m.nivel_final!=null ? m.nivel_final : (m.nivel_motor||0); const c = L.circleMarker([m.lat, m.lon], {radius:5, color:"#fff", weight:1.5, fillColor: ["#9AA5B1","#8BD17C","#F2B04E","#D63B2F"][n], fillOpacity:.95}).addTo(mpMap); c.bindPopup(`${fmtD(m.fecha)} · ${m.punto_id||""} · ${NIVEL_TXT[n]}${m.acuerdo===false ? " (desacuerdo)" : ""}`); mpCapas.push(c); });
+  (plMonitoreosLote(LOTES[lotIdx], mpPlaga)||[]).slice(0,40).forEach(m=>{ if(m.lat==null) return; const nm = plNivelM(m), n = nm||0; const c = L.circleMarker([m.lat, m.lon], {radius:5, color:"#fff", weight:1.5, fillColor: ["#9AA5B1","#8BD17C","#F2B04E","#D63B2F"][n], fillOpacity:.95}).addTo(mpMap); c.bindPopup(`${fmtD(m.fecha)} · ${m.punto_id||""} · ${nivTxt(nm)}${m.acuerdo===false ? " (desacuerdo)" : ""}`); mpCapas.push(c); });
   mpMap.fitBounds(pg.getBounds(), {padding:[12,12]}); setTimeout(()=>{ mpMap.invalidateSize(); mpMap.fitBounds(pg.getBounds(), {padding:[12,12]}); }, 250);
 }
 $("#mp-plagas").addEventListener("click", e=>{ const b = e.target.closest("[data-mpl]"); if(!b) return; mpPlaga = b.dataset.mpl; renderPlagasMas(); });
@@ -4542,7 +4609,7 @@ function plDibujar(poly){
   plCapas.forEach(c=>plMap.removeLayer(c)); plCapas = []; const hechos = {}; pl.hechos.forEach(h=>{ hechos[h.punto_id] = h; });
   const pg = L.polygon(poly, {color:"#F0B848", weight:2, fill:false}).addTo(plMap); plCapas.push(pg);
   const cercaM = gpsCercano(plPendientes());
-  pl.puntos.forEach(p=>{ const h = hechos[p.id]; const cls = h ? ` plpt-n${h.nivel_final}` : ""; const m = L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div class="plpt${cls}${pl.actual && pl.actual.id===p.id ? " plpt-sel" : ""}${cercaM && cercaM.id===p.id ? " plpt-gps" : ""}">${p.orden}</div>`, iconSize:[22,22], iconAnchor:[11,11]})}).addTo(plMap); m.on("click", ()=>{ pl.actual = p; plPaso("punto"); }); plCapas.push(m); });
+  pl.puntos.forEach(p=>{ const h = hechos[p.id]; const cls = h ? ` plpt-n${h.nivel_final==null ? 0 : h.nivel_final}` : ""; const m = L.marker([p.lat, p.lon], {icon: L.divIcon({className:"", html:`<div class="plpt${cls}${pl.actual && pl.actual.id===p.id ? " plpt-sel" : ""}${cercaM && cercaM.id===p.id ? " plpt-gps" : ""}">${p.orden}</div>`, iconSize:[22,22], iconAnchor:[11,11]})}).addTo(plMap); m.on("click", ()=>{ pl.actual = p; plPaso("punto"); }); plCapas.push(m); });
   if(plPos){ const me = L.circleMarker([plPos.lat, plPos.lon], {radius:7, color:"#fff", weight:2, fillColor:"#2563EB", fillOpacity:1}).addTo(plMap); plCapas.push(me); }
   plMap.fitBounds(pg.getBounds(), {padding:[14,14]}); setTimeout(()=>{ plMap.invalidateSize(); plMap.fitBounds(pg.getBounds(), {padding:[14,14]}); }, 380);
 }
@@ -4575,7 +4642,7 @@ $("#pl-volver").addEventListener("click", ()=>plPaso("ruta"));
 $("#pl-terminar").addEventListener("click", ()=>plPaso("fin"));
 async function plFinRazon(hs, sect, mapa, cfg, mx){       // v31: el modelo chico del teléfono redacta el resumen (con compuerta de números; sin productos)
   const el = $("#pl-fin-razon"); if(!el) return; el.hidden = true; if(typeof razlDisponible!=="function" || !razlDisponible()) return;
-  const hechos = {plaga: cfg ? cfg.nombre : pl.plaga, nivel_lote: NIVEL_TXT[mx], puntos: hs.map(h=>({punto: h.punto_id, nivel: NIVEL_TXT[h.nivel_final], conteos: h.conteos, desacuerdo: h.acuerdo===false})), por_parcela: Object.fromEntries(Object.entries(sect).map(([k,v])=>[k, NIVEL_TXT[v]])), presion: mapa ? mapa.resumen : null, revisar_proxima_vez: mapa ? (mapa.puntos_proximos||[]).map(p=>p.motivo) : []};
+  const hechos = {plaga: cfg ? cfg.nombre : pl.plaga, nivel_lote: nivTxt(mx), puntos: hs.map(h=>({punto: h.punto_id, nivel: nivTxt(h.nivel_final), conteos: h.conteos, desacuerdo: h.acuerdo===false})), por_parcela: Object.fromEntries(Object.entries(sect).map(([k,v])=>[k, NIVEL_TXT[v]])), presion: mapa ? mapa.resumen : null, revisar_proxima_vez: mapa ? (mapa.puntos_proximos||[]).map(p=>p.motivo) : []};
   el.hidden = false; el.textContent = "Resumen del recorrido (modelo del teléfono): pensando…";
   try{ const t = await razlResumenRecorrido(hechos, m=>{ el.textContent = "Resumen del recorrido (modelo del teléfono): " + m; }); el.textContent = t ? `Resumen (${razlNombre()} en el teléfono · PRELIMINAR): ${t}` : "Resumen del modelo del teléfono omitido: traía números sin respaldo."; }
   catch(e){ el.hidden = true; }
@@ -4611,17 +4678,17 @@ function plGuardarPunto(){
   const p = pl.actual; const c = plConteos(); const conteos = Object.fromEntries(Object.entries(c).filter(([k])=>!k.startsWith("_"))); const np = plNivelProductor();
   const nota = npTomar("pl");
   if(!Object.keys(conteos).length && np==null && !nota){ toast("Anote al menos un conteo, marque el nivel o deje una nota"); return; }
-  plMotorRender(); const idx = pl.idx, g = pl.gate; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
-  pl.hechos = pl.hechos.filter(h=>h.punto_id!==p.id); pl.hechos.push({punto_id:p.id, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, conteos:{...conteos, hojas_o_plantas: +c._n || null, estadio: c._estadio || null, ...(plReco ? {reconocimiento_telefono: plReco} : {}), ...(plTelTrampa ? {trampa_telefono: plTelTrampa} : {}), ...(nota && nota.texto ? {nota: nota.texto} : {})}, nivel_productor: np, nivel_motor: idx.nivel, nivel_final: g.nivel_final, acuerdo: g.acuerdo, motivo_motor: (idx.razones.concat(idx.agravantes.map(a=>"agravante: "+a)).join(" · ")).slice(0,400), foto: pl.foto, motivo: p.motivo, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false});
-  toast(`${p.id} guardado: ${NIVEL_TXT[g.nivel_final]}`); pl.actual = null; plPaso("ruta");
+  plMotorRender(); const medido = Object.keys(conteos).length > 0 || np!=null; const idx = medido ? pl.idx : {nivel:null, razones:["sin medir: el punto quedó solo con una nota"], agravantes:[]}, g = medido ? pl.gate : {nivel_final:null, acuerdo:null}; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;          // v68.6: una nota sin conteo no es «nada»
+  pl.hechos = pl.hechos.filter(h=>h.punto_id!==p.id); pl.hechos.push({punto_id:p.id, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, conteos:{...conteos, hojas_o_plantas: Object.keys(conteos).length ? +c._n || null : null, estadio: medido ? c._estadio || null : null, ...(plReco ? {reconocimiento_telefono: plReco} : {}), ...(plTelTrampa ? {trampa_telefono: plTelTrampa} : {}), ...(nota && nota.texto ? {nota: nota.texto} : {})}, nivel_productor: np, nivel_motor: idx.nivel, nivel_final: g.nivel_final, acuerdo: g.acuerdo, motivo_motor: (idx.razones.concat(idx.agravantes.map(a=>"agravante: "+a)).join(" · ").slice(0,340) + (pos ? "" : " · posición propuesta (sin GPS a menos de 30 m)")).replace(/^ · /, ""), foto: pl.foto, motivo: p.motivo, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false});
+  toast(`${p.id} guardado: ${nivTxt(g.nivel_final)}`); pl.actual = null; plPaso("ruta");
 }
 function plFinRender(){
-  const l = LOTES[lotIdx]; const cfg = plCfg(l, pl.plaga); const poly = plPoly(l); const hs = pl.hechos; const mx = hs.length ? Math.max(...hs.map(h=>h.nivel_final)) : 0;
-  const sect = {}; const g = (typeof G==="function") ? G() : null; (g && g.parcelas || []).forEach(pc=>{ if(!pc.poly || pc.poly.length < 3) return; const {pts, lat0, lon0, mx: MX, my} = plMetros(pc.poly); const dentroP = hs.filter(h=>plDentro(pts, (h.lon-lon0)*MX, (h.lat-lat0)*my)); if(dentroP.length) sect[pc.nombre||"parcela"] = Math.max(...dentroP.map(h=>h.nivel_final)); });
+  const l = LOTES[lotIdx]; const cfg = plCfg(l, pl.plaga); const poly = plPoly(l); const hs = pl.hechos; const mx = plMaxNivel(hs);
+  const sect = {}; const g = (typeof G==="function") ? G() : null; (g && g.parcelas || []).forEach(pc=>{ if(!pc.poly || pc.poly.length < 3) return; const {pts, lat0, lon0, mx: MX, my} = plMetros(pc.poly); const dentroP = hs.filter(h=>plDentro(pts, (h.lon-lon0)*MX, (h.lat-lat0)*my)); if(plMaxNivel(dentroP)!=null) sect[pc.nombre||"parcela"] = plMaxNivel(dentroP); });
   const obs = plMonitoreosLote(l, pl.plaga).map(m=>({lat:m.lat, lon:m.lon, nivel: m.nivel_final!=null ? m.nivel_final : m.nivel_motor, fecha:m.fecha})).concat(hs.map(h=>({lat:h.lat, lon:h.lon, nivel:h.nivel_final, fecha:hoyISO})));
   const mapa = (poly && cfg) ? plMapa(poly, obs, plClima(l), cfg, hoyISO, 7) : null; pl.mapa = mapa;
-  $("#pl-fin-h").innerHTML = `${esc(cfg ? cfg.nombre : pl.plaga)} · nivel del lote <span class="lvl ${NIVEL_CLS[mx]}">${NIVEL_TXT[mx]}</span>`;
-  $("#pl-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.motivo||"")}</b><span>${esc(Object.entries(h.conteos).filter(([k,v])=>v!=null && v!=="" && !["hojas_o_plantas","estadio"].includes(k)).map(([k,v])=>`${plMedTxt(k)}: ${v}`).join(" · ") || "sin conteos")}${h.acuerdo===false ? " · usted: " + NIVEL_TXT[h.nivel_productor] + " / motor: " + NIVEL_TXT[h.nivel_motor] : ""}${h.foto ? " · con foto" : ""}</span></div><span class="lvl ${NIVEL_CLS[h.nivel_final]}">${NIVEL_TXT[h.nivel_final]}</span></div>`).join("");
+  $("#pl-fin-h").innerHTML = `${esc(cfg ? cfg.nombre : pl.plaga)} · nivel del lote <span class="lvl ${nivCls(mx)}">${nivTxt(mx)}</span>`;
+  $("#pl-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.motivo||"")}</b><span>${esc(Object.entries(h.conteos).filter(([k,v])=>v!=null && v!=="" && typeof v!=="object" && !["hojas_o_plantas","estadio"].includes(k)).map(([k,v])=>`${plMedTxt(k)}: ${v}`).join(" · ") || "sin conteos")}${h.acuerdo===false ? " · usted: " + NIVEL_TXT[h.nivel_productor] + " / motor: " + NIVEL_TXT[h.nivel_motor] : ""}${h.foto ? " · con foto" : ""}</span></div><span class="lvl ${nivCls(h.nivel_final)}">${nivTxt(h.nivel_final)}</span></div>`).join("");
   $("#pl-fin-sect").innerHTML = Object.keys(sect).length ? `<span class="eyebrow">Por parcela</span><div class="chips">${Object.entries(sect).map(([n,v])=>`<span class="chip" style="background:var(--${["surface-2","ok-bg","warn-bg","bad-bg"][v]});border-color:transparent;color:var(--${["muted","ok","warn","bad"][v]})">${esc(n)}: ${NIVEL_TXT[v]}</span>`).join("")}</div>` : "";
   $("#pl-fin-mapa").textContent = mapa ? mapa.resumen : "Sin polígono: marque el lote para el mapa de presión.";
   $("#pl-fin-prox").innerHTML = mapa && mapa.puntos_proximos.length ? `<span class="eyebrow">La próxima vez, mire primero</span>` + mapa.puntos_proximos.map(p=>`<div class="small">· ${esc(p.motivo)} (${p.lat.toFixed(5)}, ${p.lon.toFixed(5)})</div>`).join("") : "";
@@ -4629,14 +4696,14 @@ function plFinRender(){
   const des = hs.filter(h=>h.acuerdo===false).length; $("#pl-fin-nota").textContent = `${des ? `${des} punto${des===1?"":"s"} con desacuerdo entre su nivel y el del motor: quedan para su agrónomo y sirven para ajustar los umbrales de este lote. ` : ""}Nada de esto recomienda productos ni dosis; qué hacer lo decide usted con su agrónomo. PRELIMINAR: umbrales de guías públicas, sin calibrar en su zona.`;
 }
 function plGuardarRecorrido(){
-  const l = LOTES[lotIdx]; if(!pl.hechos.length) return; const cfg = plCfg(l, pl.plaga); const mx = Math.max(...pl.hechos.map(h=>h.nivel_final)); const des = pl.hechos.filter(h=>h.acuerdo===false).length;
+  const l = LOTES[lotIdx]; if(!pl.hechos.length) return; const cfg = plCfg(l, pl.plaga); const mx = plMaxNivel(pl.hechos); const des = pl.hechos.filter(h=>h.acuerdo===false).length;
   const uid = sesion && sesion.user ? sesion.user.id : null; const lid = l.uuid || l.id; const grupo = uuid();
   pl.hechos.forEach(h=>{ const cid = uuid(); const fila = {_tabla:"monitoreos", cliente_id: cid, lote_id: lid, usuario: uid, fecha: hoyISO, plaga: pl.plaga, punto_id: h.punto_id, lat: h.lat, lon: h.lon, conteos: {...h.conteos, recorrido: grupo}, nivel_productor: h.nivel_productor, nivel_motor: h.nivel_motor, nivel_final: h.nivel_final, acuerdo: h.acuerdo, motivo_motor: h.motivo_motor, fuente: "app"};
     const local = {...fila, id: "local-" + cid}; delete local._tabla; monsLocal.push(local); MONITOREOS.unshift(local);
     if(MODO==="nube" && l.nube){ const arch = h.foto ? {bucket:"fotos", ext: extDe(h.foto), blob: h.foto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); } });
   pl.hechos.forEach(h=>npRegistrar(h, "monitoreos", (cfg ? cfg.nombre : pl.plaga), {tabla:"monitoreos", recorrido: grupo, punto_id: h.punto_id, plaga: pl.plaga, lat: h.lat, lon: h.lon, fecha: hoyISO}));
-  addLog("monitoreo", `Monitoreo de ${cfg ? cfg.nombre : pl.plaga} · ${pl.hechos.length} punto${pl.hechos.length===1?"":"s"} · nivel ${NIVEL_TXT[mx]}${des ? ` · ${des} con desacuerdo` : ""}`, hoyISO, undefined, {plaga: pl.plaga, puntos: pl.hechos.length, nivel: mx, desacuerdos: des, recorrido: grupo, resumen_mapa: pl.mapa ? pl.mapa.resumen : null});
-  cacheGuardar(); renderPlagasHoy(); plGeoParar(); afterSave(`Recorrido guardado: ${pl.hechos.length} punto${pl.hechos.length===1?"":"s"}, nivel ${NIVEL_TXT[mx]}${des ? "; " + des + " para el agrónomo" : ""}`);
+  addLog("monitoreo", `Monitoreo de ${cfg ? cfg.nombre : pl.plaga} · ${pl.hechos.length} punto${pl.hechos.length===1?"":"s"} · nivel ${nivTxt(mx)}${des ? ` · ${des} con desacuerdo` : ""}`, hoyISO, undefined, {plaga: pl.plaga, puntos: pl.hechos.length, nivel: mx, desacuerdos: des, recorrido: grupo, resumen_mapa: pl.mapa ? pl.mapa.resumen : null});
+  cacheGuardar(); renderPlagasHoy(); plGeoParar(); afterSave(`Recorrido guardado: ${pl.hechos.length} punto${pl.hechos.length===1?"":"s"}, nivel ${nivTxt(mx)}${des ? "; " + des + " para el agrónomo" : ""}`);
 }
 $("#pl-save").addEventListener("click", ()=>{ if(!pl) return; if(pl.paso==="ruta"){ const pend = plPendientes(); if(pend.length){ pl.actual = pend[0]; plPaso("punto"); } else if(pl.hechos.length) plPaso("fin"); } else if(pl.paso==="punto") plGuardarPunto(); else plGuardarRecorrido(); });
 
@@ -4746,11 +4813,18 @@ function poCfg(l){ const c = plCultivoClave(l); return c ? (PLAGAS.cultivos[c].p
 function poNivel(pct, cfg){ const u = (cfg && cfg.umbrales_ok) || [60, 80]; if(pct==null) return null; return pct >= u[1] ? "bueno" : pct >= u[0] ? "regular" : "bajo"; }
 const PO_CLS = {bueno:"bajo", regular:"medio", bajo:"alto"};
 function poDe(l){ const lid = l.uuid||l.id; return (POLINIZACION||[]).filter(p=>p.lote_id===lid); }
+// v68.6: el mismo cálculo del motor. 0 de 2 y 18 de 18 son 18 de 20 flores (90 %), no 50 %. Se muestran los dos números y se avisa si la muestra es chica o despareja
+function poSuma(ps){ const con = (ps||[]).filter(p=>p.pct_marca!=null || p.pct!=null); if(!con.length) return {pct:null, flores:0, marca:0, puntos:0, disparejo:false};
+  const fl = p => +(p.flores_revisadas ?? p.flores ?? 0) || 0, ma = p => Math.min(fl(p), +(p.flores_con_marca ?? p.marca ?? 0) || 0), pc = p => +(p.pct_marca ?? p.pct);
+  const porFlor = con.every(p=>fl(p) > 0 && (p.flores_con_marca ?? p.marca)!=null), F = con.reduce((a,p)=>a+fl(p),0), M = con.reduce((a,p)=>a+ma(p),0), ps_ = con.map(pc);
+  const pct = porFlor ? 100*M/F : ps_.reduce((a,b)=>a+b,0)/ps_.length; return {pct: Math.round(10*pct)/10, flores: porFlor ? F : 0, marca: porFlor ? M : 0, puntos: con.length, disparejo: con.length > 1 && Math.max(...ps_) - Math.min(...ps_) >= 40}; }
+function poCuenta(u){ return u && u.flores ? `${u.marca} de ${u.flores} flores` : ""; }
+function poAviso(u){ return !u || u.pct==null ? "" : u.disparejo ? "Los puntos dan muy distinto entre sí: conviene mirar más flores antes de sacar conclusiones." : u.flores && u.flores < 20 ? "Muestra chica: con 20 flores o más el número es más firme." : ""; }
 function poUltimo(l){ const ps = poDe(l); if(!ps.length) return null; const f = ps.reduce((a,p)=>String(p.fecha) > a ? String(p.fecha) : a, ""); const ult = ps.filter(p=>p.fecha===f && p.pct_marca!=null); if(!ult.length) return {fecha:f, puntos:0, pct:null, nivel:null, sectores:{}};
-  const pct = ult.reduce((a,p)=>a+(+p.pct_marca),0)/ult.length; const sect = {}; ult.forEach(p=>{ const k = p.sector || p.punto_id || "lote"; (sect[k] = sect[k] || []).push(+p.pct_marca); }); const sectores = {}; Object.entries(sect).forEach(([k,v])=>{ sectores[k] = +(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1); });
-  return {fecha:f, puntos:ult.length, pct:+pct.toFixed(1), nivel:poNivel(pct, poCfg(l)), sectores}; }
+  const t = poSuma(ult); const sect = {}; ult.forEach(p=>{ const k = p.sector || p.punto_id || "lote"; (sect[k] = sect[k] || []).push(p); }); const sectores = {}; Object.entries(sect).forEach(([k,v])=>{ sectores[k] = poSuma(v).pct; });
+  return {fecha:f, puntos:ult.length, pct:t.pct, flores:t.flores, marca:t.marca, disparejo:t.disparejo, nivel:poNivel(t.pct, poCfg(l)), sectores}; }
 function renderPolinHoy(){ const card = $("#hoy-polin"); if(!card) return; const l = LOTES[lotIdx]; const cfg = poCfg(l); card.hidden = !cfg || !!l.sin; if(card.hidden) return; const u = poUltimo(l);
-  $("#hoy-polin-txt").innerHTML = u && u.pct!=null ? `<div class="row between"><span><b>${u.pct} %</b> de flores con marca · ${fmtD(u.fecha)} · ${u.puntos} punto${u.puntos===1?"":"s"}</span><span class="lvl ${PO_CLS[u.nivel]}">${u.nivel}</span></div>${Object.keys(u.sectores).length > 1 ? `<div class="chips mini" style="margin-top:6px">${Object.entries(u.sectores).map(([k,v])=>`<span class="chip" style="background:var(--${["bad-bg","warn-bg","ok-bg"][["bajo","regular","bueno"].indexOf(poNivel(v, cfg))]});border-color:transparent">${esc(k)}: ${v} %</span>`).join("")}</div>` : ""}` : `<p class="note">Sin recorrido de polinización todavía. ${esc(cfg.txt)}</p>`; }
+  $("#hoy-polin-txt").innerHTML = u && u.pct!=null ? `<div class="row between"><span><b>${u.pct} %</b> con marca${poCuenta(u) ? ` (${poCuenta(u)})` : ""} · ${fmtD(u.fecha)} · ${u.puntos} punto${u.puntos===1?"":"s"}</span><span class="lvl ${PO_CLS[u.nivel]}">${u.nivel}</span></div>${poAviso(u) ? `<p class="note">${esc(poAviso(u))}</p>` : ""}${Object.keys(u.sectores).length > 1 ? `<div class="chips mini" style="margin-top:6px">${Object.entries(u.sectores).map(([k,v])=>`<span class="chip" style="background:var(--${["bad-bg","warn-bg","ok-bg"][["bajo","regular","bueno"].indexOf(poNivel(v, cfg))]});border-color:transparent">${esc(k)}: ${v} %</span>`).join("")}</div>` : ""}` : `<p class="note">Sin recorrido de polinización todavía. ${esc(cfg.txt)}</p>`; }
 let po = null, poMap = null, poCapas = [], poFoto = null, poSectorMap = null, poSectorCapas = [];
 function poIniciar(){ const l = LOTES[lotIdx]; const poly = plPoly(l); const g = (typeof G==="function") ? G() : null; const parc = (g && g.parcelas || []).filter(p=>p.poly && p.poly.length >= 3);
   let puntos = [];
@@ -4940,25 +5014,25 @@ $("#po-medidas").addEventListener("click", e=>{ const b = e.target.closest("[dat
 $("#po-puntos").addEventListener("click", e=>{ const b = e.target.closest("[data-popt]"); if(!b) return; po.actual = po.puntos.find(p=>p.id===b.dataset.popt); poPaso("punto"); });
 $("#po-foto-input").addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; if(!f) return; poFoto = f; const u = URL.createObjectURL(f); $("#po-foto-prev").hidden = false; $("#po-foto-prev").innerHTML = `<img src="${u}" style="max-width:100%;border-radius:10px">`; if(typeof poAnalizar==="function") poAnalizar(f); });
 $("#po-volver").addEventListener("click", ()=>poPaso("ruta")); $("#po-terminar").addEventListener("click", ()=>poPaso("fin")); $("#po-otro").addEventListener("click", ()=>poPaso("ruta"));
-function poGuardarPunto(){ const p = po.actual; const fl = +$("#po-flores").value || 0; const cmTxt = $("#po-marca").value; const nota = npTomar("po"); if(cmTxt==="" && !poFoto && !nota && !cc.taps.length){ toast("Cuente las flores con marca, tome la foto o deje una nota"); return; } const cm = cmTxt==="" ? null : Math.min(+cmTxt, fl); const pct = cm==null ? null : Math.round(1000*cm/fl)/10; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
+function poGuardarPunto(){ const p = po.actual; const fl = +$("#po-flores").value || 0; const cmTxt = $("#po-marca").value; const nota = npTomar("po"); if(cmTxt==="" && !poFoto && !nota && !cc.taps.length){ toast("Cuente las flores con marca, tome la foto o deje una nota"); return; } if(cmTxt!=="" && !(fl > 0)){ toast("Anote cuántas flores miró"); return; } const cm = cmTxt==="" ? null : Math.min(+cmTxt || 0, fl); const pct = cm==null ? null : Math.round(1000*cm/fl)/10; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
   po.hechos = po.hechos.filter(h=>h.punto_id!==p.id); po.hechos.push({camara: ccTomar(), punto_id:p.id, sector:p.sector, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, flores: cm==null ? null : fl, marca: cm, pct, nivel: poNivel(pct, poCfg(LOTES[lotIdx])), foto: poFoto, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false, telefono: poTel ? {flores: poTel.flores, con_marca: poTel.con_marca, pct: poTel.pct, confianza: poTel.confianza, modelo: poTel.modelo, usado: cm!=null && poTel.con_marca===cm && poTel.flores===fl} : null}); toast(`${p.id} guardado${pct!=null ? `: ${pct} %` : poFoto ? " (foto para el motor)" : " (con nota)"}`); po.actual = null; poPaso("ruta"); }
-function poFinRender(){ const hs = po.hechos; const con = hs.filter(h=>h.pct!=null); const pct = con.length ? Math.round(10*con.reduce((a,h)=>a+h.pct,0)/con.length)/10 : null; const cfg = poCfg(LOTES[lotIdx]); const n = poNivel(pct, cfg);
-  $("#po-fin-h").innerHTML = pct!=null ? `Polinización · <b>${pct} %</b> de flores con marca <span class="lvl ${PO_CLS[n]}">${n}</span>` : "Polinización · fotos para que el motor cuente";
+function poFinRender(){ const hs = po.hechos; const tot = poSuma(hs), pct = tot.pct; const cfg = poCfg(LOTES[lotIdx]); const n = poNivel(pct, cfg);
+  $("#po-fin-h").innerHTML = pct!=null ? `Polinización · <b>${pct} %</b> con marca (${poCuenta(tot)}) <span class="lvl ${PO_CLS[n]}">${n}</span>` : "Polinización · fotos para que el motor cuente";
   $("#po-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.sector)}</b><span>${h.pct!=null ? `${h.marca} de ${h.flores} flores con marca` : "foto: el motor cuenta con señal"}${h.foto ? " · con foto" : ""}${h.camara ? ` · cámara: ${ccResumen(h.camara.taps)}` : ""}</span></div>${h.nivel ? `<span class="lvl ${PO_CLS[h.nivel]}">${h.nivel}</span>` : ""}</div>`).join("");
-  $("#po-fin-nota").textContent = `${cfg ? cfg.txt + " " : ""}Trazabilidad: fecha, puntos, conteos y fotos quedan guardados por recorrido. PRELIMINAR: umbrales de práctica de invernadero; el agrónomo los ajusta.`; }
-function poGuardarRecorrido(){ const l = LOTES[lotIdx]; if(!po.hechos.length) return; const uid = sesion && sesion.user ? sesion.user.id : null; const lid = l.uuid||l.id; const grupo = uuid(); const con = po.hechos.filter(h=>h.pct!=null); const pct = con.length ? Math.round(10*con.reduce((a,h)=>a+h.pct,0)/con.length)/10 : null; const n = poNivel(pct, poCfg(l));
+  $("#po-fin-nota").textContent = `${poAviso(tot) ? poAviso(tot) + " " : ""}${cfg ? cfg.txt + " " : ""}Trazabilidad: fecha, puntos, conteos y fotos quedan guardados por recorrido. PRELIMINAR: umbrales de práctica de invernadero; el agrónomo los ajusta.`; }
+function poGuardarRecorrido(){ const l = LOTES[lotIdx]; if(!po.hechos.length) return; const uid = sesion && sesion.user ? sesion.user.id : null; const lid = l.uuid||l.id; const grupo = uuid(); const tot = poSuma(po.hechos), pct = tot.pct; const n = poNivel(pct, poCfg(l));
   po.hechos.forEach(h=>{ const cid = uuid(); const fila = {_tabla:"polinizacion", cliente_id:cid, lote_id:lid, usuario:uid, fecha:hoyISO, sector:h.sector, punto_id:h.punto_id, lat:h.lat, lon:h.lon, flores_revisadas:h.flores, flores_con_marca:h.marca, pct_marca:h.pct, nivel:h.nivel, recorrido:grupo}; const local = {...fila, id:"local-"+cid}; delete local._tabla; POLINIZACION.unshift(local);
     if(MODO==="nube" && l.nube){ const arch = h.foto ? {bucket:"fotos", ext:extDe(h.foto), blob:h.foto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); } });
   po.hechos.forEach(h=>npRegistrar(h, "polinizacion", h.sector && h.sector!==h.punto_id ? `${h.sector} · polinización` : "polinización", {tabla:"polinizacion", recorrido: grupo, punto_id: h.punto_id, sector: h.sector, lat: h.lat, lon: h.lon, fecha: hoyISO}));
-  addLog("polinizacion", `Polinización · ${po.hechos.length} punto${po.hechos.length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca · ${n}` : " · fotos para el motor"}`, hoyISO, undefined, {puntos:po.hechos.length, pct, nivel:n, recorrido:grupo, telefono: po.hechos.filter(h=>h.telefono).map(h=>({punto_id:h.punto_id, ...h.telefono}))});
+  addLog("polinizacion", `Polinización · ${po.hechos.length} punto${po.hechos.length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca (${poCuenta(tot)}) · ${n}` : " · fotos para el motor"}`, hoyISO, undefined, {puntos:po.hechos.length, pct, flores:tot.flores, con_marca:tot.marca, nivel:n, recorrido:grupo, telefono: po.hechos.filter(h=>h.telefono).map(h=>({punto_id:h.punto_id, ...h.telefono}))});
   const nfl = floresDelRecorrido(l, lid, uid, grupo);                    // v64: las fotos de las flores contadas con cámara, a su cola
   cacheGuardar(); renderPolinHoy(); plGeoParar(); afterSave((pct!=null ? `Recorrido guardado: ${pct} % de flores con marca (${n})` : "Recorrido guardado: el motor cuenta las flores con señal") + (nfl ? ` · ${nfl} foto${nfl===1?"":"s"} de flores suben con Wi-Fi` : "")); }
 $("#po-save").addEventListener("click", ()=>{ if(!po) return; if(po.paso==="colmena"){ coBoton(); return; } if(po.paso==="ruta"){ const pend = poPendientes(); if(pend.length){ po.actual = pend[0]; poPaso("punto"); } else if(po.hechos.length) poPaso("fin"); } else if(po.paso==="punto") poGuardarPunto(); else poGuardarRecorrido(); });
 function renderPolinMas(){ const card = $("#mas-polin"); if(!card || card.hidden) return; const l = LOTES[lotIdx]; const cfg = poCfg(l); if(!cfg){ $("#po-mas-txt").textContent = `La polinización con abejorros está configurada para tomate; este lote es de ${nombreCultivo(l.cultivo)}.`; $("#po-mas-kv").innerHTML = ""; $("#po-mas-lista").innerHTML = ""; $("#po-mas-map").hidden = true; return; }
-  const u = poUltimo(l); $("#po-mas-txt").textContent = u && u.pct!=null ? `Último recorrido ${fmtD(u.fecha)}: ${u.pct} % de flores con marca en ${u.puntos} punto${u.puntos===1?"":"s"} → ${u.nivel}. ${cfg.txt}` : `Sin recorridos todavía. ${cfg.txt}`;
+  const u = poUltimo(l); $("#po-mas-txt").textContent = u && u.pct!=null ? `Último recorrido ${fmtD(u.fecha)}: ${u.pct} % con marca${poCuenta(u) ? ` (${poCuenta(u)})` : ""} en ${u.puntos} punto${u.puntos===1?"":"s"} → ${u.nivel}. ${poAviso(u) ? poAviso(u) + " " : ""}${cfg.txt}` : `Sin recorridos todavía. ${cfg.txt}`;
   const ps = poDe(l); const porF = {}; ps.forEach(p=>{ (porF[p.fecha] = porF[p.fecha] || []).push(p); }); const fechas = Object.keys(porF).sort().reverse();
   $("#po-mas-kv").innerHTML = u && u.sectores && Object.keys(u.sectores).length ? kv(Object.entries(u.sectores).map(([k,v])=>[k, `${v} % · ${poNivel(v, cfg)}`])) : "";
-  $("#po-mas-lista").innerHTML = fechas.slice(0,10).map(f=>{ const con = porF[f].filter(p=>p.pct_marca!=null); const pct = con.length ? Math.round(10*con.reduce((a,p)=>a+(+p.pct_marca),0)/con.length)/10 : null; const nv = poNivel(pct, cfg); const fotos = porF[f].filter(p=>p.foto).length; const motor = porF[f].filter(p=>p.lectura_motor && !p.lectura_motor.error).length; return `<div class="log-item"><span class="d">${fmtD(f)}</span><span>${porF[f].length} punto${porF[f].length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca` : ""}${fotos ? ` · ${fotos} foto${fotos===1?"":"s"}${motor ? ` (${motor} contada${motor===1?"":"s"} por el motor)` : ""}` : ""}${nv ? ` <span class="lvl ${PO_CLS[nv]}" style="margin-left:6px">${nv}</span>` : ""}</span></div>`; }).join("") || `<p class="note">Sin recorridos guardados.</p>`;
+  $("#po-mas-lista").innerHTML = fechas.slice(0,10).map(f=>{ const pct = poSuma(porF[f]).pct; const nv = poNivel(pct, cfg); const fotos = porF[f].filter(p=>p.foto).length; const motor = porF[f].filter(p=>p.lectura_motor && !p.lectura_motor.error).length; return `<div class="log-item"><span class="d">${fmtD(f)}</span><span>${porF[f].length} punto${porF[f].length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca` : ""}${fotos ? ` · ${fotos} foto${fotos===1?"":"s"}${motor ? ` (${motor} contada${motor===1?"":"s"} por el motor)` : ""}` : ""}${nv ? ` <span class="lvl ${PO_CLS[nv]}" style="margin-left:6px">${nv}</span>` : ""}</span></div>`; }).join("") || `<p class="note">Sin recorridos guardados.</p>`;
   const poly = plPoly(l); if(poly && ps.some(p=>p.lat!=null)){ $("#po-mas-map").hidden = false; try{ poSectorDibujar(poly, u, ps); }catch(e){} } else $("#po-mas-map").hidden = true; }
 function poSectorDibujar(poly, u, ps){ if(!poSectorMap){ poSectorMap = L.map("po-mas-map", {zoomControl:true, attributionControl:false}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19}).addTo(poSectorMap); } poSectorCapas.forEach(c=>poSectorMap.removeLayer(c)); poSectorCapas = []; const cfg = poCfg(LOTES[lotIdx]);
   const pg = L.polygon(poly, {color:"#F0B848", weight:2, fill:false}).addTo(poSectorMap); poSectorCapas.push(pg); const g = (typeof G==="function") ? G() : null;
@@ -4973,7 +5047,8 @@ $("#po-recorrer").addEventListener("click", ()=>openFlow("polin", null));
 // equipo lo ve; el agrónomo lo edita y FIRMA; el productor ve la receta firmada y marca cuándo la aplicó (entra a la bitácora como aplicación).
 let VENTANAS = [], RECETAS = [], PRODUCTOS = [];
 const VENT_CLS = {apto:"bajo", regular:"medio", no:"alto", sin_dato:"sin"}, VENT_TXT = {apto:"apto", regular:"regular", no:"no", sin_dato:"sin dato"};
-function ventanaDe(l){ const lid = l.uuid||l.id; return (VENTANAS||[]).filter(v=>v.lote_id===lid).sort((a,b)=>String(b.emitida).localeCompare(String(a.emitida)))[0] || null; }
+function ventanaDe(l){ const lid = l.uuid||l.id; const v = (VENTANAS||[]).filter(v=>v.lote_id===lid).sort((a,b)=>String(b.emitida).localeCompare(String(a.emitida)))[0]; if(!v) return null;
+  const dias = (v.dias||[]).filter(d=>d && String(d.fecha) >= hoyISO).map(d=>d.nivel!=="sin_dato" && (("viento_kmh" in d && d.viento_kmh==null) || ("tmax" in d && d.tmax==null)) ? {...d, nivel:"sin_dato", mejor_hora:null, motivos:["al pronóstico de ese día le falta el viento o la temperatura: no se puede decir si es apto"]} : d); return dias.length ? {...v, dias} : null; }          // v68.6: los días que ya pasaron no se ofrecen, y un día sin mediciones no es «apto»
 function renderVentana(){
   const card = $("#sem-ventana"); if(!card) return; const l = LOTES[lotIdx]; const v = ventanaDe(l); card.hidden = !!l.sin;
   if(!v){ $("#sem-ventana-dias").innerHTML = ""; $("#sem-ventana-txt").textContent = "El motor calcula la ventana cada noche con el pronóstico del ensamble; aparece aquí a partir de la siguiente corrida."; return; }
@@ -4986,21 +5061,35 @@ function ventanaDetalle(i){ const l = LOTES[lotIdx]; const v = ventanaDe(l); con
   $("#sem-ventana-txt").innerHTML = `<b>${esc(fmtD(d.fecha))}: ${esc(VENT_TXT[d.nivel]||d.nivel)}${d.mejor_hora ? ` · mejor ${esc(d.mejor_hora)}` : ""}</b><br>${esc((d.motivos||[]).join(" · "))}${datos ? `<br><span class="small muted">${esc(datos)} · ensamble ${esc(String(v.emitida||""))}</span>` : ""}`; }
 $("#sem-ventana-dias").addEventListener("click", e=>{ const b = e.target.closest("[data-vent]"); if(b) ventanaDetalle(+b.dataset.vent); });
 // --- receta firmada (productor) y marcar aplicada
+// v68.6 · «aplicada» sin señal: el cambio de estado queda pendiente y sube solo
+const PENDR_KEY = "engram-campo-pend-recetas-v1"; var pendRec = {};
+function pendRCargar(){ try{ pendRec = JSON.parse(localStorage.getItem(PENDR_KEY)) || {}; }catch(e){ pendRec = {}; } }
+function pendRGuardar(){ guardarO(PENDR_KEY, "recetas", pendRec); }
+function recPendientes(){ (RECETAS||[]).forEach(r=>{ const p = pendRec[r.id]; if(!p){ delete r._pend; return; } if(r.estado==="firmada"){ r.estado = "aplicada"; r.aplicada_en = p.aplicada_en; } r._pend = true; }); }
+async function vaciarPendRec(){
+  if(MODO!=="nube" || !sesion || !navigator.onLine) return; if(pendOcupado.recetas) return; pendOcupado.recetas = "si"; let cambio = false;
+  try{ for(const id of Object.keys(pendRec)){ const c = pendRec[id];
+      try{ const f = await db("PATCH","recetas",{id:"eq."+id, estado:"eq.firmada"},{estado:"aplicada", aplicada_en:c.aplicada_en, actualizado_en:c.aplicada_en},"return=representation");
+        if(Array.isArray(f) && !f.length){ const q = await db("GET","recetas",{select:"id,estado", id:"eq."+id}), est = q && q[0] ? q[0].estado : null; if(est!=="aplicada") rechAnotar("Marcar aplicada una receta", est ? `la receta figura «${est}» en la nube` : "la receta ya no está en la nube"); }      // otro teléfono ya la había marcado: es lo mismo
+        delete pendRec[id]; cambio = true; }
+      catch(e){ if(rechazoFirme(e)){ rechAnotar("Marcar aplicada una receta", e); delete pendRec[id]; cambio = true; } } }
+  } finally { pendOcupado.recetas = null; }
+  if(cambio){ pendRGuardar(); recPendientes(); cacheGuardar(); try{ renderRecetasHoy(); }catch(e){} } renderSync(); }
 function recetasDe(l){ const lid = l.uuid||l.id; return (RECETAS||[]).filter(r=>r.lote_id===lid).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))); }
 function recetaHTML(r, l, conAcciones){
   const lineas = (r.lineas||[]).map(x=>`<div class="sem-item" style="grid-template-columns:1fr"><div><b>${esc(x.nombre||"producto")}</b>${x.ingrediente ? ` <span class="small muted">(${esc(x.ingrediente)})</span>` : ""}<span>${x.dosis!=null ? `${esc(x.dosis)} ${esc(x.unidad||"")}` : "dosis por definir"}${x.agua_l_ha ? ` en ${esc(x.agua_l_ha)} L/ha de agua` : ""}${x.intervalo_seguridad_d!=null ? ` · ${esc(x.intervalo_seguridad_d)} d a cosecha` : ""}${x.reentrada_h!=null ? ` · reentrada ${esc(x.reentrada_h)} h` : ""}${x.observaciones ? `<br>${esc(x.observaciones)}` : ""}</span></div></div>`).join("");
-  const vent = r.ventana && r.ventana.fecha ? `Ventana: ${fmtD(r.ventana.fecha)} (${VENT_TXT[r.ventana.nivel]||r.ventana.nivel}${r.ventana.mejor_hora ? `, ${r.ventana.mejor_hora}` : ""})` : r.ventana ? "Ventana: ninguno de los próximos días es apto; esperar" : "";
+  const vent = r.ventana && r.ventana.fecha && r.estado!=="aplicada" && String(r.ventana.fecha) < hoyISO ? `La ventana calculada (${fmtD(r.ventana.fecha)}) ya pasó: mire la de esta semana antes de aplicar` : r.ventana && r.ventana.fecha ? `Ventana: ${fmtD(r.ventana.fecha)} (${VENT_TXT[r.ventana.nivel]||r.ventana.nivel||"sin dato"}${r.ventana.mejor_hora ? `, ${r.ventana.mejor_hora}` : ""})` : r.ventana ? "Ventana: ninguno de los próximos días es apto; esperar" : "";
   return `<div class="row between"><span class="eyebrow">${r.estado==="aplicada" ? "Receta aplicada" : "Receta firmada"}</span><span class="small muted">${esc(fmtD(r.fecha))}${r.plaga ? ` · ${esc(plNombre(l, r.plaga))}` : ""}${r.nivel!=null ? ` · nivel ${NIVEL_TXT[r.nivel]}` : ""}</span></div>
     ${r.motivo ? `<p class="small muted">${esc(r.motivo)}</p>` : ""}<div class="sem">${lineas || `<p class="note">Sin líneas.</p>`}</div>${vent ? `<p class="small">${esc(vent)}</p>` : ""}${r.condiciones ? `<p class="note">${esc(r.condiciones)}</p>` : ""}
-    <p class="small"><b>Firmada por ${esc(r.firma||"el agrónomo")}</b>${r.firmada_en ? ` · ${esc(fmtDT(r.firmada_en))}` : ""}${r.aplicada_en ? ` · aplicada el ${esc(fmtDT(r.aplicada_en))}` : ""}</p>
+    <p class="small"><b>Firmada por ${esc(r.firma||"el agrónomo")}</b>${r.firmada_en ? ` · ${esc(fmtDT(r.firmada_en))}` : ""}${r.aplicada_en ? ` · aplicada el ${esc(fmtDT(r.aplicada_en))}${r._pend ? " · pendiente de subir" : ""}` : ""}</p>
     ${conAcciones && r.estado==="firmada" ? `<div class="row" style="gap:8px"><button class="btn acc" data-rapl="${esc(r.id)}">La apliqué hoy</button></div>` : ""}`;
 }
 function renderRecetasHoy(){ const card = $("#hoy-receta"); if(!card) return; const l = LOTES[lotIdx]; const rs = recetasDe(l).filter(r=>r.estado==="firmada" || (r.estado==="aplicada" && String(r.aplicada_en||"").slice(0,10) >= localISO(new Date(Date.now()-7*86400000)))); card.hidden = !rs.length; if(card.hidden) return;
   $("#hoy-receta-body").innerHTML = rs.slice(0,2).map(r=>`<div class="card" style="box-shadow:none;border:1px solid var(--line);padding:12px">${recetaHTML(r, l, true)}</div>`).join(""); }
-document.addEventListener("click", e=>{ const b = e.target.closest("[data-rapl]"); if(!b) return; const r = (RECETAS||[]).find(x=>x.id===b.dataset.rapl); if(!r) return; const l = LOTES[lotIdx];
-  (r.lineas||[]).forEach(x=>{ addLog("aplique", `${x.clase||"aplicación"}: ${x.nombre||"producto"}${x.dosis!=null ? ` · ${x.dosis} ${x.unidad||""}` : ""} · según receta firmada por ${r.firma||"el agrónomo"}`, hoyISO, undefined, {producto:x.nombre||"", dosis:x.dosis!=null ? String(x.dosis) : "", unidad:x.unidad||"", clase:x.clase||"otro", receta:r.id}); });
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-rapl]"); if(!b) return; const r = (RECETAS||[]).find(x=>x.id===b.dataset.rapl); if(!r || r.estado!=="firmada") return; const l = LOTES[lotIdx];
+  (r.lineas||[]).forEach((x, i)=>{ addLog("aplique", `${x.clase||"aplicación"}: ${x.nombre||"producto"}${x.dosis!=null ? ` · ${x.dosis} ${x.unidad||""}` : ""} · según receta firmada por ${r.firma||"el agrónomo"}`, hoyISO, undefined, {producto:x.nombre||"", dosis:x.dosis!=null ? String(x.dosis) : "", unidad:x.unidad||"", clase:x.clase||"otro", receta:r.id}, null, recCid(r.id, i)); });
   r.estado = "aplicada"; r.aplicada_en = new Date().toISOString();
-  if(MODO==="nube" && sesion) db("PATCH","recetas",{id:"eq."+r.id},{estado:"aplicada", aplicada_en:r.aplicada_en, actualizado_en:r.aplicada_en},"return=minimal").catch(err=>toast("No se pudo marcar en la nube: " + errTxt(err).slice(0,60)));
+  if(MODO==="nube" && sesion){ pendRec[r.id] = {aplicada_en: r.aplicada_en}; r._pend = true; pendRGuardar(); vaciarPendRec(); }
   cacheGuardar(); renderRecetasHoy(); renderLog(); toast("Aplicación registrada en la bitácora con la receta"); });
 // --- panel del agrónomo: borradores, firma y lista de productos
 let recTab = "borradores", recForm = null;
@@ -5034,18 +5123,36 @@ function renderRecetasPanel(body){
       <div class="field"><label>Firma (nombre y cédula / matrícula)</label><input data-rk="firma" value="${esc(r.firma || (perfil && perfil.nombre) || "")}"></div>
       <div class="acts" style="margin-top:8px"><button class="btn acc" data-rfirma="${esc(r.id)}">Firmar</button><button class="btn sec" data-rguardar="${esc(r.id)}">Guardar sin firmar</button><button class="btn sec" data-ranular="${esc(r.id)}">Anular</button></div></div>`; }).join("") : `<p class="note">Sin borradores. El motor crea uno cuando una plaga llega a nivel medio o alto en un lote y hay productos curados; también puede crearlo aquí.</p>`);
 }
-function recLeer(card, r){ const lineas = $$("[data-rl]", card).map((c,i)=>{ const x = {...((r.lineas||[])[i] || {})}; $$("[data-rk]", c).forEach(i2=>{ const k = i2.dataset.rk; x[k] = i2.value; }); const p = (PRODUCTOS||[]).find(q=>q.id===x.producto_id); if(p){ x.nombre = x.nombre || p.nombre_comercial; x.ingrediente = p.ingrediente_activo; x.clase = p.clase; x.dosis_min = p.dosis_min; x.dosis_max = p.dosis_max; x.unidad = x.unidad || p.unidad; x.intervalo_seguridad_d = p.intervalo_seguridad_d; x.reentrada_h = p.reentrada_h; } x.dosis = x.dosis==="" ? null : +String(x.dosis).replace(",","."); x.agua_l_ha = x.agua_l_ha==="" ? null : +x.agua_l_ha; return x; });
+const recNum = v => { if(v==="" || v==null) return null; const n = +String(v).replace(",","."); return isNaN(n) ? null : n; };
+function recProducto(id){ return id ? (PRODUCTOS||[]).find(q=>q.id===id && q.activo!==false) || null : null; }
+function recLinea(x, antes){          // v68.6: nombre, unidad e intervalos salen de la lista curada; al cambiar de producto no queda nada del anterior y la dosis se fija de nuevo
+  const p = recProducto(x.producto_id), cambio = String(x.producto_id||"") !== String(antes.producto_id||""); x.dosis = recNum(x.dosis); x.agua_l_ha = recNum(x.agua_l_ha);
+  if(p){ x.nombre = p.nombre_comercial; x.ingrediente = p.ingrediente_activo; x.clase = p.clase; x.dosis_min = p.dosis_min; x.dosis_max = p.dosis_max; x.unidad = p.unidad; x.intervalo_seguridad_d = p.intervalo_seguridad_d; x.reentrada_h = p.reentrada_h; }
+  else if(!x.producto_id){ if(cambio && x.nombre===antes.nombre) x.nombre = ""; ["ingrediente","clase","dosis_min","dosis_max","intervalo_seguridad_d","reentrada_h"].forEach(k=>{ if(cambio) x[k] = null; }); }
+  if(cambio && antes.producto_id!==undefined) x.dosis = null; return x; }
+function recMal(lineas){ for(let i = 0; i < lineas.length; i++){ const x = lineas[i]; if(!String(x.nombre||"").trim()) return `Escriba o elija el producto de la línea ${i+1}`; if(!x.producto_id) continue; const p = recProducto(x.producto_id); if(!p) return `El producto de la línea ${i+1} ya no está en la lista curada: elíjalo de nuevo`; if(x.nombre!==p.nombre_comercial || String(x.unidad||"")!==String(p.unidad||"") || String(x.ingrediente||"")!==String(p.ingrediente_activo||"")) return `La línea ${i+1} no coincide con la lista curada: revísela`; } return ""; }
+function recVentana(r, fecha, hora){ if(!fecha) return r.ventana && r.ventana.fecha ? null : (r.ventana||null); const v = r.ventana || {}; if(v.fecha===fecha) return {...v, mejor_hora: hora||null};          // otra fecha: el nivel es el de ESE día, no el de la anterior
+  const d = ((ventanaDe({uuid:r.lote_id}) || {}).dias || []).find(q=>q.fecha===fecha); return {fecha, nivel: d ? d.nivel : "sin_dato", motivos: d ? d.motivos || [] : ["fecha elegida por el agrónomo; el motor no la calculó"], mejor_hora: hora||null}; }
+document.addEventListener("change", e=>{ const sel = e.target.closest && e.target.closest('[data-rec] select[data-rk="producto_id"]'); if(!sel) return; const card = sel.closest("[data-rec]"), r = (RECETAS||[]).find(x=>x.id===card.dataset.rec); if(!r) return; Object.assign(r, recLeer(card, r)); renderPanel(); });
+function recLeer(card, r){ const lineas = $$("[data-rl]", card).map((c,i)=>{ const x = {...((r.lineas||[])[i] || {})}; $$("[data-rk]", c).forEach(i2=>{ const k = i2.dataset.rk; x[k] = i2.value; }); return recLinea(x, (r.lineas||[])[i] || {}); });
   const g = k => { const el = card.querySelector(`[data-rk="${k}"]:not([data-rl] [data-rk])`); return el ? el.value : ""; }; const fecha = card.querySelector('[data-rk="ventana_fecha"]').value, hora = card.querySelector('[data-rk="ventana_hora"]').value;
-  return {lineas, ventana: fecha ? {...(r.ventana||{}), fecha, mejor_hora: hora||null} : (r.ventana||null), condiciones: card.querySelector('[data-rk="condiciones"]').value, firma: card.querySelector('[data-rk="firma"]').value.trim()}; }
-async function recPatch(r, campos){ Object.assign(r, campos); if(MODO==="nube" && sesion){ try{ await db("PATCH","recetas",{id:"eq."+r.id}, {...campos, actualizado_en:new Date().toISOString()}, "return=minimal"); }catch(e){ toast("No se pudo guardar: " + errTxt(e).slice(0,80)); return false; } } cacheGuardar(); return true; }
+  return {lineas, ventana: recVentana(r, fecha, hora), condiciones: card.querySelector('[data-rk="condiciones"]').value, firma: card.querySelector('[data-rk="firma"]').value.trim()}; }
+async function recPatch(r, campos){          // v68.6: primero la nube; en el teléfono cambia solo si la nube lo confirmó
+  if(MODO==="nube" && sesion){ let f = null;
+    try{ f = await db("PATCH","recetas",{id:"eq."+r.id}, {...campos, actualizado_en:new Date().toISOString()}, "return=representation"); }
+    catch(e){ toast(e && e.status ? "La nube no la aceptó: " + errTxt(e).slice(0,70) : "Sin señal: la receta sigue como estaba. Vuelva a intentar."); return false; }
+    if(Array.isArray(f) && !f.length){ toast("La nube no cambió la receta: actualice la pantalla y vuelva a intentar."); return false; } }
+  Object.assign(r, campos); cacheGuardar(); return true; }
 document.addEventListener("click", async e=>{
   const t = e.target.closest("[data-rtab]"); if(t){ recTab = t.dataset.rtab; renderPanel(); return; }
   const f = e.target.closest("[data-rfirma]"); if(f){ const card = f.closest("[data-rec]"); const r = (RECETAS||[]).find(x=>x.id===f.dataset.rfirma); if(!r) return; const d = recLeer(card, r);
     if(!d.lineas.length){ toast("La receta necesita al menos una línea"); return; } if(!d.firma){ toast("Escriba su nombre y cédula en la firma"); return; }
     const fuera = d.lineas.filter(x=>x.dosis!=null && x.dosis_max!=null && (x.dosis > x.dosis_max || (x.dosis_min!=null && x.dosis < x.dosis_min))); if(fuera.length){ toast(`Dosis fuera de etiqueta en: ${fuera.map(x=>x.nombre).join(", ")}`); return; }
     if(d.lineas.some(x=>x.dosis==null)){ toast("Fije la dosis de cada línea"); return; }
-    if(await recPatch(r, {...d, estado:"firmada", firmada_en:new Date().toISOString(), agronomo: sesion && sesion.user ? sesion.user.id : null})){ toast("Receta firmada: el productor ya la ve en Hoy"); renderPanel(); renderRecetasHoy(); } return; }
-  const g = e.target.closest("[data-rguardar]"); if(g){ const card = g.closest("[data-rec]"); const r = (RECETAS||[]).find(x=>x.id===g.dataset.rguardar); if(!r) return; if(await recPatch(r, recLeer(card, r))) toast("Borrador guardado"); renderPanel(); return; }
+    { const mal = recMal(d.lineas); if(mal){ toast(mal); return; } } if(d.ventana && d.ventana.fecha && String(d.ventana.fecha) < hoyISO){ toast(`La ventana (${fmtD(d.ventana.fecha)}) ya pasó: elija otra fecha o déjela vacía`); return; }
+    if(f.disabled) return; f.disabled = true; setTimeout(()=>{ f.disabled = false; }, 8000);
+    if(await recPatch(r, {...d, estado:"firmada", firmada_en:new Date().toISOString(), agronomo: sesion && sesion.user ? sesion.user.id : null})){ toast("Receta firmada: el productor ya la ve en Hoy"); renderPanel(); renderRecetasHoy(); } f.disabled = false; return; }
+  const g = e.target.closest("[data-rguardar]"); if(g){ const card = g.closest("[data-rec]"); const r = (RECETAS||[]).find(x=>x.id===g.dataset.rguardar); if(!r) return; if(await recPatch(r, recLeer(card, r))){ toast("Borrador guardado"); renderPanel(); } return; }
   const an = e.target.closest("[data-ranular]"); if(an){ const r = (RECETAS||[]).find(x=>x.id===an.dataset.ranular); if(!r) return; if(await recPatch(r, {estado:"anulada"})) toast("Borrador anulado"); renderPanel(); return; }
   const add = e.target.closest("[data-rladd]"); if(add){ const r = (RECETAS||[]).find(x=>x.id===add.dataset.rladd); if(!r) return; const card = add.closest("[data-rec]"); Object.assign(r, recLeer(card, r)); r.lineas = (r.lineas||[]).concat([{nombre:"", dosis:null, unidad:"L/ha"}]); renderPanel(); return; }
   const rm = e.target.closest("[data-rlrm]"); if(rm){ const card = rm.closest("[data-rec]"); const r = (RECETAS||[]).find(x=>x.id===card.dataset.rec); if(!r) return; const d = recLeer(card, r); d.lineas.splice(+rm.dataset.rlrm, 1); Object.assign(r, d); renderPanel(); return; }
@@ -5516,8 +5623,8 @@ function vozlGuardarNota(){            // al "Guardar" de la revisión: los regi
 function renderSinSenal(){
   try{ prepPintarSuave(); }catch(e){}                            // v66: la tarjeta de Inicio y el bloque simple siguen cada avance, aunque esta pantalla esté cerrada
   const card = $("#mas-sinsenal"); if(!card || card.hidden) return;
-  const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length : 0;
-  floresPintar(); $("#ss-pend").textContent = n; $("#ss-red").textContent = navigator.onLine ? "con señal" : "sin señal"; $("#ss-red").style.color = navigator.onLine ? "var(--ok)" : "var(--warn)";
+  const n = MODO==="nube" ? colaCargar().length + Object.keys(pendLotes).length + Object.keys(pendAlertas).length + Object.keys(pendTrans).length + Object.keys(pendRec).length : 0;
+  floresPintar(); $("#ss-pend").textContent = n - (MODO==="nube" ? colaCargar().filter(q=>q._rechazo).length : 0); $("#ss-red").textContent = navigator.onLine ? "con señal" : "sin señal"; $("#ss-red").style.color = navigator.onLine ? "var(--ok)" : "var(--warn)";
   const c = vozlConf(); const filas = [];
   const est = vozl.estado==="listo" ? `listo (${VOZL_MODELOS[vozl.modelo||"base"].txt}, ${vozl.motor})` : vozl.estado==="cargando" ? `descargando… ${vozl.progreso} %${vozl.archivo ? " · " + vozl.archivo : ""}` : vozl.estado==="error" ? "error" : c.listo ? `descargado (${VOZL_MODELOS[c.modelo||"base"].txt}); se carga al usarlo` : "no descargado";
   filas.push(["Modelo de voz", est]); if(c.fecha) filas.push(["Descargado el", fmtD(c.fecha.slice(0,10))]); filas.push(["Motor del teléfono", vozlMotor()==="webgpu" ? "gráfico (WebGPU)" : "procesador (WASM)" + (motorCaido("webgpu") ? " · el gráfico tumbó la app: apagado" : navigator.gpu && esIPhone() && !gpuIOSActivo() ? " · el gráfico del iPhone está apagado (experimental)" : "")]); if(vozl.lib) filas.push(["Biblioteca", vozl.lib==="local" ? "en la app (sin señal)" : vozl.lib==="cdn" ? "del CDN (necesita señal la primera vez)" : "en la raíz del sitio (sin señal)"]);
@@ -5889,10 +5996,10 @@ function razlHechos(){
   try{ if(l.condicion) h.condicion = l.condicion; if(l.etapaTxt) h.etapa = l.etapaTxt; if(l.nivel && l.nivel!=="sin") h.riesgo_hoy = l.nivel; }catch(e){}
   try{ h.semaforo = (l.sem||[]).map(s=>({peligro: s.k, nivel: s.v, detalle: s.t})); }catch(e){}
   try{ h.alertas_vigentes = (ALERTAS||[]).filter(a=>a.lote_id===(l.uuid||l.id) && a.vigente).map(a=>({peligro: a.peligro, titulo: a.titulo, desde: a.inicio, hasta: a.fin})); }catch(e){}
-  try{ const v = l.verdor; if(v){ const o = {mediana: v.mediana ?? v.ndvi_mediana, etiqueta: v.etiqueta, cambio: v.cambio, tendencia: v.tendencia, fecha: v.fecha}; Object.keys(o).forEach(k=>{ if(o[k]===undefined || o[k]===null) delete o[k]; }); if(Object.keys(o).length) h.verdor = o; } }catch(e){}
-  try{ h.plagas = plLista(l).map(p=>({plaga: p.nombre, estado: plEstado(l, p.clave)})).filter(x=>x.estado && (x.estado.puntos_revisados || x.estado.n_observaciones)).map(x=>({plaga: x.plaga, nivel: NIVEL_TXT[x.estado.nivel||0], nivel_7_dias: NIVEL_TXT[x.estado.nivel_proy||0], puntos_revisados: x.estado.puntos_revisados, ultimo_recorrido: x.estado.ultimo_recorrido})); }catch(e){}
+  try{ const v = !bajoTecho(l) && l.verdor; if(v){ const o = {mediana: v.mediana ?? v.ndvi_mediana, etiqueta: v.etiqueta, cambio: v.cambio, tendencia: v.tendencia, fecha: v.fecha}; Object.keys(o).forEach(k=>{ if(o[k]===undefined || o[k]===null) delete o[k]; }); if(Object.keys(o).length) h.verdor = o; } }catch(e){}
+  try{ h.plagas = plLista(l).map(p=>({plaga: p.nombre, estado: plEstado(l, p.clave)})).filter(x=>x.estado && (x.estado.puntos_revisados || x.estado.n_observaciones)).map(x=>({plaga: x.plaga, nivel: nivTxt(x.estado.nivel), nivel_7_dias: nivTxt(x.estado.nivel_proy), puntos_revisados: x.estado.puntos_revisados, ultimo_recorrido: x.estado.ultimo_recorrido})); }catch(e){}
   try{ h.sensores = sensoresDe(l).slice(0,8).map(s=>{ const x = ultimaLectura(s); return {sensor: s.nombre, tipo: s.tipo, valor: x ? x.valor : null, unidad: s.unidad, fecha: x ? x.fecha : null, semaforo: x && s.tipo==="tensiometro" ? tensioNivel(x.valor, l).t : undefined}; }); }catch(e){}
-  try{ const u = poUltimo(l); if(u && u.pct!=null) h.polinizacion = {fecha: u.fecha, pct_flores_con_marca: Math.round(u.pct), nivel: u.nivel, sectores: u.sectores}; }catch(e){}
+  try{ const u = poUltimo(l); if(u && u.pct!=null) h.polinizacion = {fecha: u.fecha, pct_flores_con_marca: Math.round(u.pct), ...(u.flores ? {flores_miradas: u.flores, flores_con_marca: u.marca} : {}), nivel: u.nivel, sectores: u.sectores}; }catch(e){}
   try{ const v = ventanaDe(l); if(v && v.dias) h.ventana_aplicacion = v.dias.slice(0,7).map(d=>({fecha: d.fecha, nivel: d.nivel, motivos: d.motivos, mejor_hora: d.mejor_hora})); }catch(e){}
   try{ h.recetas_firmadas = recetasDe(l).filter(r=>r.estado==="firmada").map(r=>({plaga: r.plaga, fecha: r.fecha, firmada_por: (r.firma||"").split("·")[0].trim(), nota: "los productos y dosis están en la receta firmada; no se repiten aquí"})); }catch(e){}
   try{ h.ultimos_registros = log.filter(x=>x.lote===l.id).slice(-10).reverse().map(x=>({fecha: x.f, tipo: x.t, texto: x.txt})); }catch(e){}
