@@ -518,6 +518,26 @@ details.grupo-det summary::-webkit-details-marker{display:none} details.grupo-de
 .cc-mini img{width:100%;height:100%;object-fit:cover;display:block}
 .cc-mini i{position:absolute;right:2px;bottom:2px;background:var(--accent);color:#fff;border-radius:6px;font-style:normal;font-size:11px;font-weight:700;padding:0 5px;line-height:16px}
 .cc-mini.nc i{background:#777}
+/* v68.7 · una foto con todas las flores, medir la planta, fotos de antes, cómo se usa */
+.fg-vista canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.fg-inicio{position:absolute;inset:0;overflow:auto;padding:18px 20px;display:grid;align-content:center;gap:14px;color:#fff} .fg-inicio[hidden]{display:none}
+.fg-inicio h3{margin:0;font-size:21px;color:#fff} .fg-inicio ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:fg} .fg-inicio li{counter-increment:fg;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px;line-height:1.4}
+.fg-inicio li::before{content:counter(fg);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:700;font-size:14px}
+.fg-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px} .fg-dos .btn{text-align:center;cursor:pointer;position:relative}
+.fg-tira{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none;position:relative} .fg-tira::-webkit-scrollbar{display:none} .fg-tira .cc-mini{width:48px;height:48px;border:2px solid transparent;padding:0;opacity:.75} .fg-tira .cc-mini.es{border-color:var(--accent);opacity:1}
+.fg-vista[hidden],.fg-dos[hidden],.fg-tira[hidden],#fg .cc-niveles[hidden],#fg .cc-fila[hidden],#fg .cc-estadio[hidden]{display:none}
+#fg-cuenta{min-height:0} .po-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px} .po-dos .btn{padding:13px 8px;font-size:14px}
+.reg-mas{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin:12px 0 2px} .reg-mas button{padding:8px 4px;font-size:14px}
+body.op-visitador .reg-mas,body.op-visitador [data-flow="antes"],body.app-oper [data-guia]{display:none !important}
+.pm-tabla{display:grid;gap:6px;margin-top:8px} .pm-fila{display:grid;grid-template-columns:38px repeat(4,minmax(0,1fr));gap:6px;align-items:center} .pm-fila b{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.pm-fila.cab span{font-size:12px;font-weight:600;text-align:center;line-height:1.2} .pm-fila.cab small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.pm-fila input{font:inherit;font-size:16px;width:100%;min-width:0;min-height:46px;text-align:center;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-variant-numeric:tabular-nums} .pm-fila input::placeholder{color:var(--muted);opacity:.7} .pm-fila input.mal{border-color:var(--bad);background:var(--bad-bg)}
+.pm-h{display:grid;grid-template-columns:52px 1fr auto;gap:2px 10px;align-items:center;font-size:14px;padding:8px 0;border-top:1px solid var(--line)} .pm-h:first-of-type{border-top:0} .pm-h small{grid-column:2/-1;color:var(--muted);font-size:12px} .pm-b{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden} .pm-b i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.an-foto{display:grid;grid-template-columns:64px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)} .an-foto:first-child{border-top:0} .an-foto img{width:64px;height:64px;border-radius:10px;object-fit:cover;display:block} .an-foto small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.an-foto input{font:inherit;font-size:16px;width:100%;min-width:0;padding:8px 10px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);-webkit-appearance:none;appearance:none} .an-foto.sin input{border-color:var(--warn)} .an-foto.sin small{color:var(--warn);font-weight:600} .an-x{border:0;background:none;color:var(--muted);font-size:16px;width:40px;height:44px}
+.guia{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px 16px;background:rgba(6,12,20,.62)} .guia[hidden]{display:none}
+.guia-caja{width:min(400px,100%);max-height:100%;overflow:auto;background:var(--bg);color:var(--fg);border-radius:24px;padding:22px 20px 18px;display:grid;gap:12px;justify-items:center;text-align:center} .guia-ic{width:76px;height:76px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center} .guia-ic svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.guia-caja h3{margin:0;font-size:20px} .guia-caja p{margin:0;font-size:16px;line-height:1.45;min-height:92px} .guia-p{display:flex;gap:6px} .guia-p i{width:8px;height:8px;border-radius:50%;background:var(--line)} .guia-p i.es{background:var(--accent);width:20px;border-radius:4px} .guia-b{display:grid;grid-template-columns:auto 1fr;gap:10px;width:100%}
 @media (max-height:700px){ .cc-def{display:none} .cc-niveles button{min-height:52px} .cc-mini{width:36px;height:36px} .cc-pie{min-height:36px} .cc-top{padding-bottom:6px} }
 @media (orientation:landscape) and (max-height:520px){ .cc{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(300px,46%)} .cc-top{grid-column:1 / -1} .cc-panel{border-radius:16px 0 0 0;overflow:auto;align-content:start} }
 #po-cam{width:100%} #po-cam-campo{margin-bottom:10px}
@@ -870,8 +890,10 @@ body.app-oper .brand>.row{flex:0 0 auto}
       <button class="tile" data-flow="aplique"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8v4l3 3v11H5V10l3-3z"/><path d="M9 14h6"/></svg></span><b>Aplicación</b><small>foto de la etiqueta</small></button>
       <button class="tile ocre" data-flow="lectura"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="1.8"/><path d="M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M5.8 3.8a8.8 8.8 0 0 0 0 12.4M18.2 3.8a8.8 8.8 0 0 1 0 12.4M12 11.8V21"/></svg></span><b>Sensores</b><small>tensiómetro · sonda · báscula</small></button>
       <button class="tile" data-flow="vi"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C7 12 4 9 4 4c5 0 8 3 8 8zM12 12c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg></span><b>Cultivo</b><small>enfermedad · plaga · daño</small></button>
-      <button class="tile ancha" data-flow="feno" id="opt-feno"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5zM12 14c0-2.5-1.8-4-4.5-4 0 2.5 1.8 4 4.5 4z"/><path d="M5 21h14"/></svg></span><b>Fenología</b><small>qué etapa empezó · fecha · nave y surco</small></button>
+      <button class="tile" data-flow="feno" id="opt-feno"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5zM12 14c0-2.5-1.8-4-4.5-4 0 2.5 1.8 4 4.5 4z"/><path d="M5 21h14"/></svg></span><b>Fenología</b><small>qué etapa empezó</small></button>
+      <button class="tile" data-flow="planta" id="opt-planta"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 5h3M6 9h2M6 13h3M6 17h2"/><path d="M15 21V9M15 13c0-2.500 1.800-4 4.500-4 0 2.500-1.800 4-4.500 4zM15 9c0-2.500-1.500-4-3.500-4 0 2.500 1.200 4 3.500 4z"/></svg></span><b>Medir la planta</b><small>crecimiento · entrenudo · tallo</small></button>
     </div>
+    <div class="reg-mas"><button class="inline-link" type="button" data-flow="antes">Subir fotos de antes</button><button class="inline-link" type="button" data-guia>Cómo se usa</button></div>
     <div class="lastreg" id="lastreg" style="margin-top:4px"></div>
   </div>
 
@@ -999,6 +1021,7 @@ body.app-oper .brand>.row{flex:0 0 auto}
       <button data-go="mas-pdf"><span class="li">📄</span>Reporte en PDF <span id="btn-pdf-sub">el reporte del lote, para guardar o compartir</span></button>
       <button data-go="mas-alertas"><span class="li">🔔</span>Alertas <span id="mas-alertas-sub">cuando algo cruza el umbral en su etapa</span></button>
       <button data-hoja="web" class="web"><span class="li">🌐</span>EG Agro Web <span>archivos, historiales, tendencias, mapas grandes, panel del agrónomo</span></button>
+      <button data-guia><span class="li">📖</span>Cómo se usa <span>cinco pasos, un minuto</span></button>
       <button data-go="mas-acerca"><span class="li">👤</span>Cuenta y versión <span>sesión, lotes, versión privada de socios</span></button>
       <button data-go="mas-problema"><span class="li">🛟</span>Tengo un problema <span>cuéntenos qué pasó: llega al equipo de EG Agro</span></button>
     </div>
@@ -1442,10 +1465,12 @@ body.app-oper .brand>.row{flex:0 0 auto}
         </div>
         <label class="photo sin-caja" for="vi-input" style="padding:12px"><b>Foto (opcional)</b><span class="small muted">Con fecha y lugar. Alimenta la detección de daño y la lectura del satélite.</span><input class="hiddeninput" id="vi-input" type="file" accept="image/*" capture="environment"></label>
         <label class="inline-link sin-caja" for="vi-gal" style="justify-self:center;cursor:pointer;text-align:center;display:block">o elegir una foto de la galería<input class="hiddeninput" id="vi-gal" type="file" accept="image/*"></label>
+        <button class="inline-link" type="button" data-flow="antes" style="justify-self:center">Tengo varias fotos de antes</button>
         <div id="vi-preview" hidden></div>
         <p class="small" id="vi-reco" hidden style="color:var(--blue)"></p>
         <p class="note ay" id="vi-nota">Queda como sospecha: un agrónomo la confirma. La app no diagnostica.</p>
         <button class="optrow" data-flow="enf" id="opt-enf"><span class="oi"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="12" r="2.2"/></svg></span><span><b>Enfermedades por surco</b><span class="s">Nave y surco, plantas afectadas. Virus y cáncer bacteriano, con su aviso</span></span><span class="chev">›</span></button>
+        <button class="optrow" data-flow="planta" id="opt-planta-2"><span class="oi"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 5h3M6 9h2M6 13h3M6 17h2"/><path d="M15 21V9M15 13c0-2.500 1.800-4 4.500-4 0 2.500-1.800 4-4.500 4z"/></svg></span><span><b>Medir la planta</b><span class="s">Crecimiento de la semana, entrenudo, tallo y racimo</span></span><span class="chev">›</span></button>
         <button class="optrow" data-flow="visita" id="opt-visita"><span class="oi"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Visita técnica</b><span class="s">El formulario completo del cultivo (visitador o agrónomo)</span></span><span class="chev">›</span></button>
       </div>
 
@@ -1458,7 +1483,44 @@ body.app-oper .brand>.row{flex:0 0 auto}
           <div class="chips" id="fe-lugar"></div>
           <div class="field" style="margin-top:12px"><label for="fe-nota">Nota (opcional)</label><input id="fe-nota" maxlength="120" autocomplete="off" placeholder="variedad, racimo, lo que vio"></div>
         </div>
-        <p class="note ay">La fecha en que el cultivo cambia de etapa calibra el calendario de su lote: vale oro para el motor. La medición semanal de plantas marcadas (altura, entrenudos, racimos) llega en una próxima versión, con la definición de su agrónomo.</p>
+        <p class="note ay">La fecha en que el cultivo cambia de etapa calibra el calendario de su lote: vale oro para el motor.</p>
+        <button class="optrow" data-flow="planta"><span class="oi"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 5h3M6 9h2M6 13h3M6 17h2"/><path d="M15 21V9M15 13c0-2.500 1.800-4 4.500-4 0 2.500-1.800 4-4.500 4z"/></svg></span><span><b>Medir la planta</b><span class="s">Crecimiento de la semana, entrenudo, tallo y racimo</span></span><span class="chev">›</span></button>
+      </div>
+
+      <div class="flow" id="flow-planta" hidden>
+        <div class="card">
+          <span class="eyebrow">¿Dónde?</span>
+          <div class="chips" id="pm-lugar"></div>
+          <div class="grid2" style="margin-top:12px"><div class="field"><label for="pm-surco">Surco o cama (opcional)</label><input id="pm-surco" maxlength="24" autocomplete="off" placeholder="14"></div><div class="field"><label for="pm-fecha">Fecha</label><input id="pm-fecha" type="date"></div></div>
+        </div>
+        <div class="card">
+          <div class="row between"><span class="eyebrow">Plantas marcadas</span><button class="inline-link" type="button" id="pm-mas">+ planta</button></div>
+          <p class="small muted" id="pm-antes" style="margin:4px 0 0"></p>
+          <div class="pm-tabla" id="pm-tabla"></div>
+          <p class="note ay" id="pm-como" style="margin-top:10px"><b>Creció:</b> de la marca que dejó la semana pasada hasta la punta de hoy; después marque la punta de hoy. <b>Entrenudo:</b> el largo entre dos hojas seguidas, siempre a la misma altura. <b>Tallo:</b> el grosor a la altura de la marca de la semana pasada. <b>Racimo:</b> el número del que está abriendo flores. Deje vacío lo que no midió. PRELIMINAR: su agrónomo ajusta qué se mide y dónde.</p>
+        </div>
+        <div class="card" id="pm-res" hidden></div>
+        <div class="card" id="pm-hist" hidden></div>
+        <p class="note ay">Mida siempre las mismas plantas, el mismo día de la semana. La app compara contra la vez anterior de ese lugar; no dice qué hacer.</p>
+      </div>
+
+      <div class="flow" id="flow-antes" hidden>
+        <div class="card">
+          <span class="eyebrow">Las fotos</span>
+          <p class="small muted" style="margin:4px 0 10px">Elija varias de la galería, hasta 30. Cada una queda en la bitácora con el día en que se sacó.</p>
+          <label class="btn sec" for="an-input" style="display:block;text-align:center;cursor:pointer;position:relative"><span id="an-mas-txt">Elegir fotos</span><input class="hiddeninput" id="an-input" type="file" accept="image/*" multiple></label>
+          <p class="small" id="an-estado" hidden style="margin:10px 0 0;color:var(--warn);font-weight:600"></p>
+          <button class="inline-link" type="button" id="an-misma" hidden>Poner la misma fecha a las que faltan</button>
+          <div id="an-lista" style="margin-top:8px"></div>
+        </div>
+        <div class="card" id="an-datos" hidden>
+          <span class="eyebrow">¿Qué muestran?</span>
+          <div class="chips" id="an-que"></div>
+          <span class="eyebrow" style="display:block;margin-top:14px">¿Dónde? (opcional)</span>
+          <div class="chips" id="an-lugar"></div>
+          <div class="grid2" style="margin-top:12px"><div class="field"><label for="an-surco">Surco o cama</label><input id="an-surco" maxlength="24" autocomplete="off" placeholder="14"></div><div class="field"><label for="an-nota">Nota</label><input id="an-nota" maxlength="160" autocomplete="off" placeholder="lo que quiera recordar"></div></div>
+        </div>
+        <p class="note ay">Todas llevan el mismo tema y lugar. Si son de temas distintos, súbalas en dos tandas. Las de plaga o enfermedad de las últimas dos semanas las lee también el motor, y un agrónomo las confirma.</p>
       </div>
 
       <div class="flow" id="flow-enf" hidden>
@@ -1611,7 +1673,7 @@ body.app-oper .brand>.row{flex:0 0 auto}
         <div class="card">
           <div class="field"><label for="se-nombre">Nombre</label><input id="se-nombre" placeholder="p. ej. Tensiómetro 30 cm surco 12"></div>
           <div class="grid2">
-            <div class="field"><label for="se-tipo">Tipo</label><select id="se-tipo"><option value="tensiometro">tensiómetro</option><option value="sonda_humedad">sonda de humedad</option><option value="estacion">estación meteorológica</option><option value="termometro">termómetro de suelo</option><option value="pluviometro">pluviómetro</option><option value="trampa">trampa (amarilla / feromona)</option><option value="bascula">báscula</option><option value="lisimetro">lisímetro (drenaje)</option><option value="otro">otro</option></select></div>
+            <div class="field"><label for="se-tipo">Tipo</label><select id="se-tipo"><option value="tensiometro">tensiómetro</option><option value="sonda_humedad">sonda de humedad</option><option value="estacion">estación meteorológica</option><option value="termometro_aire">termómetro de aire (adentro del invernadero)</option><option value="termometro">termómetro de suelo</option><option value="pluviometro">pluviómetro</option><option value="trampa">trampa (amarilla / feromona)</option><option value="bascula">báscula</option><option value="lisimetro">lisímetro (drenaje)</option><option value="otro">otro</option></select></div>
             <div class="field"><label for="se-unidad">Unidad</label><input id="se-unidad" value="cb"></div>
           </div>
           <div class="grid2">
@@ -1667,8 +1729,8 @@ body.app-oper .brand>.row{flex:0 0 auto}
           <div class="card">
             <div class="row between"><h2 id="po-punto-h" style="font-size:18px"></h2><button class="inline-link" id="po-volver">‹ Ruta</button></div>
             <div id="po-medidas">
-              <div class="field" id="po-cam-campo"><button class="btn sec" id="po-cam" type="button">📷 Contar con cámara</button><p class="small muted" style="margin:0">Cada toque guarda la foto de esa flor. Con esas fotos el modelo de EG Agro aprende a contar, en nuestra propia computadora; no se comparten.</p><p class="note ay">Ponga una flor en el cuadro y toque su nivel de marca: la app lleva la cuenta. Si prefiere, cuente a mano con los dos campos de abajo.</p><p class="small" id="po-cam-info" hidden style="margin:0"></p></div>
-              <div class="field"><label for="po-flores">¿Cuántas flores abiertas miró?</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="flores" data-d="-5" aria-label="cinco flores menos">−5</button><input id="po-flores" inputmode="numeric" value="20" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="flores" data-d="5" aria-label="cinco flores más">+5</button></div><span class="small muted">−5 y +5 cambian la cantidad de a cinco flores.</span></div>
+              <div class="field" id="po-cam-campo"><div class="po-dos"><button class="btn sec" id="po-cam" type="button">📷 Contar con cámara</button><button class="btn sec" id="po-grupo" type="button">🌼 Una foto con todas</button></div><p class="small muted" style="margin:0">Cada toque guarda la foto de esa flor. Con esas fotos el modelo de EG Agro aprende a contar, en nuestra propia computadora; no se comparten.</p><p class="note ay">«Contar con cámara» va flor por flor. «Una foto con todas» es para juntar unas 20 flores y sacar una sola foto: la app las recorta y usted toca el nivel de cada una. Si prefiere, cuente a mano con los dos campos que siguen.</p><p class="small" id="po-cam-info" hidden style="margin:0"></p></div>
+              <div class="field"><label for="po-flores">¿Cuántas flores miró?</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="flores" data-d="-5" aria-label="cinco flores menos">−5</button><input id="po-flores" inputmode="numeric" value="20" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="flores" data-d="5" aria-label="cinco flores más">+5</button></div><span class="small muted">−5 y +5 cambian la cantidad de a cinco flores.</span></div>
               <div class="field"><label for="po-marca">¿Cuántas tienen marca de abejorro?</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-pom="marca" data-d="-1">−</button><input id="po-marca" inputmode="numeric" placeholder="0" style="text-align:center;font-weight:700;font-size:18px"><button class="btn sec sm" data-pom="marca" data-d="1">+</button></div></div>
             </div>
             <div id="po-calc"></div>
@@ -1724,6 +1786,7 @@ body.app-oper .brand>.row{flex:0 0 auto}
           <div class="card">
             <h2 id="po-fin-h" style="font-size:18px"></h2>
             <div class="sem" id="po-fin-tabla"></div>
+            <div class="field" style="margin-top:12px"><label for="po-fecha">Día del recorrido</label><input id="po-fecha" type="date"></div>
             <p class="note" id="po-fin-nota"></p>
             <div class="row"><button class="btn sec" id="po-otro">‹ Seguir con otro punto</button></div>
           </div>
@@ -1773,6 +1836,8 @@ body.app-oper .brand>.row{flex:0 0 auto}
       <button class="btn acc" id="vi-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="fe-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="enf-save" hidden disabled>Elija qué encontró</button>
+      <button class="btn acc" id="pm-save" hidden disabled>Guardar las medidas</button>
+      <button class="btn acc" id="an-save" hidden disabled>Elija las fotos</button>
       <button class="btn acc" id="vis-save" hidden>Guardar la visita</button>
       <button class="btn acc" id="lib-interp" hidden>Interpretar las líneas</button>
       <button class="btn acc" id="lib-save" hidden>Guardar en la bitácora</button>
@@ -1812,6 +1877,26 @@ body.app-oper .brand>.row{flex:0 0 auto}
     <p class="cc-ayuda cc-def">0 = sin marca · 1, 2 y 3 = cada vez más marca. PRELIMINAR: qué distingue cada nivel lo define el agrónomo. «No cuenta»: botón o flor recién abierta.</p>
   </div>
 </div>
+
+<div class="cc fg" id="fg" hidden>
+  <div class="cc-top"><b id="fg-h">Una foto con todas</b><button class="cc-x" id="fg-cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="cc-vista fg-vista" id="fg-vista"><canvas id="fg-lienzo" hidden></canvas>
+    <div class="fg-inicio" id="fg-inicio"><h3>Una sola foto, todas las flores</h3><ol><li><span>Junte unas 20 flores que acaban de cerrar. Tire solo de la parte amarilla: el frutito se queda en la planta.</span></li><li><span>Póngalas sobre una hoja o una tela lisa, sin que se toquen y con el cono del centro a la vista.</span></li><li><span>Saque la foto desde arriba, con buena luz, que entren todas.</span></li></ol></div>
+    <p class="cc-aviso" id="fg-aviso" hidden></p></div>
+  <div class="cc-panel">
+    <div class="cc-estadio" id="fg-estadio" role="group" aria-label="Qué flores juntó"><button class="chip" type="button" data-fge="por_cerrar" aria-pressed="false">Abierta, por cerrar</button><button class="chip" type="button" data-fge="recien_cerrada" aria-pressed="false">Recién cerrada</button></div>
+    <p class="cc-ayuda" id="fg-ayuda" aria-live="polite"></p>
+    <div class="fg-dos" id="fg-p-foto"><label class="btn" for="fg-cam">Sacar la foto<input class="hiddeninput" id="fg-cam" type="file" accept="image/*" capture="environment"></label><label class="btn sec" for="fg-gal">Elegir una foto<input class="hiddeninput" id="fg-gal" type="file" accept="image/*"></label></div>
+    <div class="fg-dos" id="fg-p-hallar" hidden><button class="btn sec" type="button" id="fg-otra">Otra foto</button><button class="btn" type="button" id="fg-seguir">Seguir</button></div>
+    <div class="cc-niveles" id="fg-niveles" role="group" aria-label="Nivel de marca de esta flor" hidden><button type="button" data-fgn="0" data-ccn="0" aria-label="Nivel 0, sin marca"><b>0</b><span>sin marca</span></button><button type="button" data-fgn="1" aria-label="Nivel 1 de marca"><b>1</b></button><button type="button" data-fgn="2" aria-label="Nivel 2 de marca"><b>2</b></button><button type="button" data-fgn="3" aria-label="Nivel 3 de marca"><b>3</b></button></div>
+    <div class="cc-fila" id="fg-p-mirar" hidden><button class="btn sec sm" type="button" id="fg-nocuenta">No cuenta</button><button class="btn sec sm" type="button" id="fg-atras">‹ Anterior</button><button class="btn sm" type="button" id="fg-listo">Listo</button></div>
+    <div class="fg-tira" id="fg-tira" hidden></div>
+    <div class="cc-cuenta" id="fg-cuenta" aria-live="polite" hidden></div>
+    <p class="cc-ayuda cc-def" id="fg-def" hidden>0 = sin marca · 1, 2 y 3 = cada vez más. PRELIMINAR: qué distingue cada nivel lo define el agrónomo.</p>
+  </div>
+</div>
+
+<div class="guia" id="guia" role="dialog" aria-modal="true" aria-labelledby="guia-t" hidden><div class="guia-caja"><div class="guia-ic" id="guia-ic"></div><h3 id="guia-t"></h3><p id="guia-x"></p><div class="guia-p" id="guia-p" role="img"></div><div class="guia-b"><button class="btn sec" type="button" id="guia-ant">Atrás</button><button class="btn acc" type="button" id="guia-sig">Seguir</button></div><button class="inline-link" type="button" id="guia-salta">Saltar la guía</button></div></div>
 
 <div class="login" id="login" hidden>
   <div class="box">
@@ -2631,7 +2716,7 @@ async function matAbrir(modo, id){
   const clave = (dia, uid)=>`${dia}|${uid||""}`, hayMon = new Set((mons||[]).map(m=>clave(m.fecha, m.usuario))), hayLec = new Set((lecs||[]).filter(x=>antes(x.fecha)).map(x=>clave(matDiaDe(x.fecha), x.usuario)));
   const hayPol = new Set((pols||[]).map(q=>clave(q.fecha, q.usuario)).concat((cons||[]).filter(c=>antes(c.hora)).map(c=>clave(matDiaDe(c.hora), c.usuario))));
   (regs||[]).forEach(r=>{ const k = clave(r.fecha, r.usuario); if((r.tipo==="monitoreo" && hayMon.has(k)) || (r.tipo==="polinizacion" && hayPol.has(k)) || (r.tipo==="sensor" && hayLec.has(k))) return;     // v62.3: es el resumen de lo que ya sale punto por punto
-    const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, r.datos && r.datos.rec==="enf" ? "Enfermedades" : MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
+    const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, r.datos && r.datos.rec==="enf" ? "Enfermedades" : r.datos && r.datos.rec==="planta" ? "Planta medida" : r.datos && r.datos.rec==="foto_antes" ? "Foto de antes" : MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
   (mons||[]).forEach(m=>{ const n = m.nivel_final ?? m.nivel_productor ?? m.nivel_motor, c = Object.entries(m.conteos||{}).filter(([k,x])=>x!=null && x!=="" && k!=="recorrido").map(([k,x])=>`${plMedTxt(k)}: ${x}`).join(" · ");
     pon(m.fecha, "Plagas", [l ? plNombre(l, m.plaga) : m.plaga, m.punto_id, c, n!=null ? "nivel " + (NIVEL_TXT[n] || n) : "", m.acuerdo===false && m.nivel_productor!=null && m.nivel_motor!=null ? `la persona marcó ${NIVEL_TXT[m.nivel_productor] || m.nivel_productor}; por los conteos da ${NIVEL_TXT[m.nivel_motor] || m.nivel_motor}` : ""].filter(Boolean).join(" · "), m.usuario, m.foto); });
   (pols||[]).forEach(q=>pon(q.fecha, "Polinización", [q.sector, q.flores_revisadas!=null ? `${q.flores_con_marca ?? 0} de ${q.flores_revisadas} flores con marca` : "", q.nivel].filter(Boolean).join(" · "), q.usuario, q.foto));
@@ -2783,8 +2868,8 @@ async function cargarRegistros(){
   const filas = await db("GET","registros",{select:"id,lote_id,usuario,fecha,tipo,texto,fuente,archivo,cliente_id,datos", order:"fecha.desc,creado_en.desc", limit:"500"});
   const nube = (filas||[]).map(r=>({id:r.id, lote:r.lote_id, u:r.usuario, f:r.fecha, t:r.tipo, txt:r.texto, src: r.fuente && r.fuente!=="app" ? r.fuente : undefined, cid:r.cliente_id, d:r.datos||{}, arch:r.archivo||null, tema: (r.datos && r.datos.contexto && r.datos.contexto.tema) || undefined}));
   const cids = new Set(nube.map(x=>x.cid).filter(Boolean));
-  const pend = colaCargar().filter(q=>(!q._tabla || q._tabla==="registros") && !cids.has(q.cliente_id)).map(q=>({lote:q.lote_id, f:q.fecha, t:q.tipo, txt:q.texto, src: q.fuente && q.fuente!=="app" ? q.fuente : undefined, cid:q.cliente_id, pendiente:true, tema: (q.datos && q.datos.contexto && q.datos.contexto.tema) || undefined}));
-  log = nube.concat(pend); save();
+  const pend = colaCargar().filter(q=>(!q._tabla || q._tabla==="registros") && !cids.has(q.cliente_id)).map(q=>({lote:q.lote_id, f:q.fecha, t:q.tipo, txt:q.texto, src: q.fuente && q.fuente!=="app" ? q.fuente : undefined, cid:q.cliente_id, d:q.datos||{}, pendiente:true, tema: (q.datos && q.datos.contexto && q.datos.contexto.tema) || undefined}));
+  log = nube.concat(pend); save(); nubeLeida = Date.now(); setTimeout(()=>{ try{ guiaPrimeraVez(); }catch(e){} }, 900);
 }
 async function crearLote(d){
   const fila = {propietario: sesion.user.id, nombre:d.nombre, cultivo:d.cultivo, variedad:d.variedad||null, riego:d.riego||null, condicion:d.condicion||"campo abierto", superficie_ha:d.ha||null, fecha_siembra:d.siembra||null};
@@ -2885,7 +2970,7 @@ async function vaciarCola(forzar){
           if(item.archivo_pendiente){ const a = await archLeer(item.cliente_id); if(a){ const b = a.bucket==="fotos" ? await fotoParaNube(a.blob, fotoTope(item)) : a.blob; item[item._campo_archivo || "archivo"] = await subirArchivo(a.bucket, `${item.lote_id}/${item.cliente_id}.${b!==a.blob ? "jpg" : a.ext}`, b); await archQuitar(item.cliente_id); } else if(item.datos && typeof item.datos==="object"){ item.datos.archivo_perdido = true; } delete item.archivo_pendiente; colaGuardar(colaCargar().map(q=>q.cliente_id===item.cliente_id ? item : q)); }
           const fila = {...item}; delete fila.archivo_pendiente; const tabla = fila._tabla || "registros"; delete fila._tabla; delete fila._campo_archivo; delete fila._rechazo;
           try{ await db("POST",tabla,null,fila,"return=minimal"); }
-          catch(e){ if(!yaEstaba(e)) throw e; }                   // el mismo registro ya había subido en un intento anterior; otro conflicto NO se da por subido (v68.6)
+          catch(e0){ let e = e0; const col = ["PGRST204","42703"].includes(e.codigo) ? (String(e.detalle||"").match(/\b(origen_conteo|medio)\b/)||[])[1] : null; if(col && col in fila){ delete fila[col]; try{ await db("POST",tabla,null,fila,"return=minimal"); e = null; }catch(e1){ e = e1; } } if(e && !yaEstaba(e)) throw e; }                   // el mismo registro ya había subido en un intento anterior; otro conflicto NO se da por subido (v68.6)
           colaGuardar(colaCargar().filter(q=>q.cliente_id!==item.cliente_id));
           const le = log.find(x=>x.cid===item.cliente_id); if(le) delete le.pendiente;
         }catch(e){ fallidos.add(item.cliente_id); if(rechazoFirme(e)) colaGuardar(colaCargar().map(q=>q.cliente_id===item.cliente_id ? {...q, _rechazo:{t: Date.now(), por: rechazoTxt(e)}} : q)); if(String(e.message).includes("sesión") || !navigator.onLine) { pasada = 99; break; } }
@@ -2967,9 +3052,12 @@ function ccDeshacer(){ if(!cc.taps.length) return; cc.taps.pop(); cc.borrar = 0;
 function ccBorrarTodo(){ if(!cc.taps.length) return; if(!cc.borrar){ cc.borrar = 1; ccPintar(); return; } cc.taps = []; cc.borrar = 0; ccPintar(); }
 function ccListo(){
   const o = $("#cc"); if(!o || o.hidden) return; ccParar(); o.hidden = true;
-  const c = ccCuenta(cc.taps), i = $("#po-cam-info"), k = cc.taps.length;
+  ccVolcar();
+}
+function ccVolcar(){                                        // lo contado con la cámara o en una foto pasa a los dos campos del punto
+  const c = ccCuenta(cc.taps), i = $("#po-cam-info"), k = cc.taps.length, fo = cc.taps.filter(t=>t.origen && t.origen.modo==="foto").length, como = !fo ? "Contado con cámara" : fo===k ? "Contado en la foto" : "Contado con cámara y en la foto";
   if(c.n){ $("#po-flores").value = String(c.n); $("#po-marca").value = String(c.marca); if(typeof poCalc==="function") poCalc(); }
-  if(i){ i.hidden = !k; i.textContent = k ? `Contado con cámara: ${c.n} flor${c.n===1?"":"es"} (${ccResumen(cc.taps)}) · ${k} foto${k===1?"":"s"}${MODO==="nube" ? " para subir con Wi-Fi" : ": en demostración no se guardan"}.` : ""; }
+  if(i){ i.hidden = !k; i.textContent = k ? `${como}: ${c.n} flor${c.n===1?"":"es"} (${ccResumen(cc.taps)}) · ${k} foto${k===1?"":"s"}${MODO==="nube" ? " para subir con Wi-Fi" : ": en demostración no se guardan"}.` : ""; }
 }
 function ccTomar(){ if(!cc || !cc.taps.length) return null; const taps = cc.taps; cc.taps = []; cc.borrar = 0; return {taps}; }
 
@@ -2982,7 +3070,7 @@ function floresEdadH(c){ return c.length ? (Date.now() - Math.min(...c.map(x=>+x
 function floresDelRecorrido(l, lid, uid, grupo){             // al guardar el recorrido: los toques de cada punto pasan a la cola de fotos de flores
   const filas = [];
   po.hechos.forEach(h=>{ if(!h.camara || !h.camara.taps) return;
-    h.camara.taps.forEach(t=>{ if(!t.cid) return; filas.push({tap:t, fila:{cliente_id:t.cid, lote_id:lid, usuario:uid, tomada:t.t, fecha:hoyISO, recorrido:grupo, punto_id:String(h.punto_id).slice(0,32), sector: h.sector ? String(h.sector).slice(0,120) : null, lat:h.lat, lon:h.lon, estadio:t.estadio, nivel:t.nivel, no_cuenta:t.no_cuenta, foto:`fotos/${lid}/flores/${t.cid}.jpg`, ancho:t.ancho, alto:t.alto, nitidez:t.nitidez, origen:t.origen}}); });
+    h.camara.taps.forEach(t=>{ if(!t.cid) return; filas.push({tap:t, fila:{cliente_id:t.cid, lote_id:lid, usuario:uid, tomada:t.t, fecha:poFecha(), recorrido:grupo, punto_id:String(h.punto_id).slice(0,32), sector: h.sector ? String(h.sector).slice(0,120) : null, lat:h.lat, lon:h.lon, estadio:t.estadio, nivel:t.nivel, no_cuenta:t.no_cuenta, foto:`fotos/${lid}/flores/${t.cid}.jpg`, ancho:t.ancho, alto:t.alto, nitidez:t.nitidez, origen:t.origen}}); });
     h.camara = {taps: h.camara.taps.map(t=>({nivel:t.nivel, no_cuenta:t.no_cuenta}))}; });
   if(!filas.length || MODO!=="nube" || !l || !l.nube || !uid || opSoloVe(l)) return 0;          // en demostración no se guarda nada
   floresEncolar(filas); return filas.length;
@@ -3050,6 +3138,125 @@ $("#cc-nocuenta").addEventListener("click", ()=>ccToque(null)); $("#cc-deshacer"
 $("#cc-listo").addEventListener("click", ccListo); $("#cc-cerrar").addEventListener("click", ccListo);
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") floresVaciar(); if(!ccAbierta()) return; if(document.visibilityState==="hidden") ccParar(); else ccCamara(); });
 try{ const cx = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if(cx && cx.addEventListener) cx.addEventListener("change", ()=>floresVaciar()); }catch(e){}
+
+// ---------------------------------------------------------------- v68.7 · UNA FOTO CON TODAS LAS FLORES
+// Se juntan unas 20 flores sobre algo liso y se saca una sola foto. La app encuentra y recorta cada flor; la persona las mira de a una, en grande, y toca su nivel de marca.
+// La app nunca dice si una flor tiene marca. Cada recorte sigue el mismo camino que los de «Contar con cámara», y la foto entera va con el punto: con señal, el motor la cuenta aparte y se compara.
+// Amarillez = (rojo + verde)/2 − azul, solo en tonos de naranja a amarillo verdoso. El corte entre flor y fondo se busca en cada foto (Otsu), así sirve igual sobre papel, cartón o una tela.
+// Las que se tocan se separan por tamaño. Lo que sobre o falte lo corrige la persona con un toque.
+function fgUmbral(hist, tot){ let sum = 0; for(let i = 0; i < 256; i++) sum += i*hist[i]; let sb = 0, wb = 0, mejor = -1, u = 90; for(let i = 0; i < 256; i++){ wb += hist[i]; if(!wb) continue; const wf = tot - wb; if(!wf) break; sb += i*hist[i]; const mb = sb/wb, mf = (sum - sb)/wf, v = wb*wf*(mb - mf)*(mb - mf); if(v > mejor){ mejor = v; u = i; } } return u; }
+function fgMediana(a){ if(!a.length) return 0; const b = a.slice().sort((x,y)=>x-y); return b[b.length>>1]; }
+function fgPartes(pix, w, k, lado){                        // una mancha de k flores que se tocan: se reparte en k grupos por cercanía
+  const paso = Math.max(1, Math.floor(pix.length/1500)), P = []; for(let i = 0; i < pix.length; i += paso) P.push([pix[i] % w, Math.floor(pix[i]/w)]);
+  const C = [P[0]]; let cx = 0, cy = 0; P.forEach(p=>{ cx += p[0]; cy += p[1]; }); cx /= P.length; cy /= P.length; let d0 = -1; P.forEach(p=>{ const d = (p[0]-cx)**2 + (p[1]-cy)**2; if(d > d0){ d0 = d; C[0] = p; } });
+  while(C.length < k){ let m = -1, q = null; P.forEach(p=>{ const d = Math.min(...C.map(c=>(p[0]-c[0])**2 + (p[1]-c[1])**2)); if(d > m){ m = d; q = p; } }); C.push(q); }
+  let cs = C.map(c=>c.slice()); for(let it = 0; it < 12; it++){ const S = cs.map(()=>[0,0,0]); P.forEach(p=>{ let b = 0, bd = Infinity; cs.forEach((c,j)=>{ const d = (p[0]-c[0])**2 + (p[1]-c[1])**2; if(d < bd){ bd = d; b = j; } }); S[b][0] += p[0]; S[b][1] += p[1]; S[b][2]++; }); cs = S.map((s,j)=>s[2] ? [s[0]/s[2], s[1]/s[2]] : cs[j]); }
+  return cs.map(c=>({cx: c[0], cy: c[1], lado}));
+}
+function fgEncontrar(data, w, h){                          // -> [{cx, cy, lado}] en píxeles de la imagen que se le da
+  const n = w*h, Y = new Uint8Array(n), hist = new Float64Array(256);
+  for(let i = 0; i < n; i++){ const r = data[4*i], g = data[4*i+1], b = data[4*i+2], mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b); let y = 0;
+    if(mx > 70 && mx > mn && b === mn){ const d = mx - mn, tono = mx === r ? 60*(g - b)/d : 120 - 60*(r - b)/d; if(tono >= 20 && tono <= 74) y = (r + g)/2 - b; }      // de naranja a amarillo verdoso
+    y = y < 0 ? 0 : y > 255 ? 255 : Math.round(y); Y[i] = y; hist[y]++; }
+  let u = Math.max(48, Math.min(135, fgUmbral(hist, n))), comps = null;
+  for(let v = 0; v < 6; v++){                              // si el fondo entero pasa el corte (madera, cartón), se sube hasta que las flores queden sueltas
+    comps = fgManchas(Y, w, h, u); if(!comps.length) break; if(comps[0].pix.length < 0.30*n || u >= 170) break; u += 14; }
+  comps = comps.filter(c=>c.pix.length >= Math.max(24, 0.0003*n) && c.pix.length < 0.30*n); if(!comps.length) return [];
+  const areas = comps.map(c=>c.pix.length), grande = areas[0], serias = areas.filter(a=>a >= 0.18*grande), a0 = fgMediana(serias);
+  const lados = comps.filter(c=>c.pix.length >= 0.6*a0 && c.pix.length <= 1.5*a0).map(c=>Math.max(c.maxx - c.minx, c.maxy - c.miny) + 1), l0 = fgMediana(lados) || Math.sqrt(a0)*1.5; let out = [];
+  comps.forEach(c=>{ const a = c.pix.length, bw = c.maxx - c.minx + 1, bh = c.maxy - c.miny + 1, l = Math.max(bw, bh); if(a < 0.22*a0) return;
+    const k = Math.min(8, Math.round(a/a0)); if(k >= 2 && l >= 1.35*l0) out.push(...fgPartes(c.pix, w, k, l0).map(x=>({...x, a: a/k}))); else out.push({cx: (c.minx + c.maxx)/2, cy: (c.miny + c.maxy)/2, lado: Math.min(l, 1.7*l0), a}); });
+  out.sort((x,y)=>y.a - x.a); const q = []; out.forEach(x=>{ if(!q.some(z=>Math.hypot(z.cx - x.cx, z.cy - x.cy) < 0.5*Math.max(z.lado, l0) && x.a < 0.55*z.a)) q.push(x); });      // un pétalo suelto al lado de su flor no es otra flor
+  q.forEach(x=>{ x.lado = Math.max(x.lado, 0.8*l0)*1.25; }); const fila = 0.7*l0; q.sort((x,y)=>x.cy - y.cy); const F = []; q.forEach(x=>{ const f = F[F.length-1]; if(f && x.cy - f[0].cy < fila) f.push(x); else F.push([x]); });
+  return F.map(f=>f.sort((x,y)=>x.cx - y.cx)).flat().map(({cx, cy, lado})=>({cx, cy, lado}));
+}
+function fgManchas(Y, w, h, u){                            // manchas por encima del corte, sin motas; de mayor a menor
+  const n = w*h, m = new Uint8Array(n), e = new Uint8Array(n); for(let i = 0; i < n; i++) m[i] = Y[i] >= u ? 1 : 0;
+  for(let y = 1; y < h-1; y++) for(let x = 1; x < w-1; x++){ const i = y*w + x; if(m[i] && m[i-1] + m[i+1] + m[i-w] + m[i+w] >= 3) e[i] = 1; }      // quita hilos y puntos
+  const d = new Uint8Array(n); for(let y = 1; y < h-1; y++) for(let x = 1; x < w-1; x++){ const i = y*w + x; if(e[i] || (e[i-1] + e[i+1] + e[i-w] + e[i+w] >= 1 && m[i])) d[i] = 1; }
+  const vis = new Uint8Array(n), pila = new Int32Array(n), out = [];
+  for(let i = 0; i < n; i++){ if(!d[i] || vis[i]) continue; let top = 0; pila[top++] = i; vis[i] = 1; const pix = []; let minx = w, miny = h, maxx = 0, maxy = 0;
+    while(top){ const p = pila[--top], x = p % w, y = (p - x)/w; pix.push(p); if(x < minx) minx = x; if(x > maxx) maxx = x; if(y < miny) miny = y; if(y > maxy) maxy = y;
+      for(let dy = -2; dy <= 2; dy++) for(let dx = -2; dx <= 2; dx++){ const a = x + dx, b = y + dy; if(a < 0 || b < 0 || a >= w || b >= h) continue; const q = b*w + a; if(d[q] && !vis[q]){ vis[q] = 1; pila[top++] = q; } } }      // salta huecos de un píxel: la magulladura no parte la flor
+    if(pix.length >= 12) out.push({pix, minx, miny, maxx, maxy}); }
+  return out.sort((a,b)=>b.pix.length - a.pix.length);
+}
+var FG_MAX = 60, FG_GRANDE = 3200, FG_CHICA = 800, fg = null;
+function fgAbierta(){ const o = $("#fg"); return !!o && !o.hidden; }
+function fgSoltar(){ if(fg && fg.hi){ try{ fg.hi.width = fg.hi.height = 1; }catch(e){} } fg = null; }
+function fgCerrar(){ const o = $("#fg"); if(o) o.hidden = true; fgSoltar(); }
+function fgSalir(){ if(fg && fg.paso==="mirar" && fg.cajas.some(fgLista)) fgListo(); else fgCerrar(); }      // salir no tira lo que ya miró, igual que en la cámara
+function fgAbrir(){
+  if(typeof po==="undefined" || !po || !po.actual) return; fgSoltar();
+  if(!cc.estadio){ try{ const e = localStorage.getItem("eg-oper-cc-estadio"); if(CC_ESTADIOS[e]) cc.estadio = e; }catch(e){} }
+  fg = {paso:"foto", file:null, hi:null, W:0, H:0, cajas:[], i:0, zoom:null, vez:0, ult:0, cuando:null}; $("#fg").hidden = false; $("#fg-aviso").hidden = true; $("#fg-h").textContent = `${po.actual.id} · una foto con todas`; fgPintar();
+}
+function fgLista(c){ return c.nc || c.nivel!==null; }
+function fgLado(){ return fg.cajas.length ? fgMediana(fg.cajas.map(c=>c.lado)) : Math.min(fg.W, fg.H)/6; }
+async function fgFoto(file){
+  if(!file || !fg) return; const vez = ++fg.vez, av = $("#fg-aviso"); if(fg.hi){ try{ fg.hi.width = fg.hi.height = 1; }catch(e){} fg.hi = null; } fg.cajas = []; fg.paso = "foto"; av.hidden = false; av.textContent = "Buscando las flores en la foto…"; fgPintar();
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((si, no)=>{ const i = new Image(); i.onload = ()=>si(i); i.onerror = ()=>no(new Error("ilegible")); i.src = url; }); if(!fg || fg.vez!==vez) return;
+    const lienzo = (tope, lee)=>{ const k = Math.min(1, tope/Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth*k)); c.height = Math.max(1, Math.round(img.naturalHeight*k)); c.getContext("2d", lee ? {willReadFrequently:true} : undefined).drawImage(img, 0, 0, c.width, c.height); return c; };
+    const hi = lienzo(FG_GRANDE), lo = lienzo(FG_CHICA, true), k = hi.width/lo.width; const hall = fgEncontrar(lo.getContext("2d").getImageData(0, 0, lo.width, lo.height).data, lo.width, lo.height); lo.width = lo.height = 1;
+    fg.hi = hi; fg.W = hi.width; fg.H = hi.height; fg.file = file; fg.cajas = hall.slice(0, FG_MAX).map(c=>({cx:c.cx*k, cy:c.cy*k, lado:c.lado*k, nivel:null, nc:false, app:true})); fg.paso = "hallar"; av.hidden = true; fgPintar();
+    fotoFecha(file).then(f=>{ if(!fg || fg.vez!==vez || !f) return; fg.cuando = f; if(f.de!=="foto" || f.fecha >= hoyISO || !po || po.fecha===f.fecha) return; if(!po.fecha && !po.hechos.length && !cc.taps.length){ po.fecha = f.fecha; toast(`La foto es del ${fmtD(f.fecha)}: el recorrido queda con esa fecha`); } else toast(`Esa foto es del ${fmtD(f.fecha)}: revise el día del recorrido antes de guardarlo`); });
+  }catch(e){ if(fg && fg.vez===vez){ av.hidden = false; av.textContent = "No se pudo abrir esa foto. Pruebe con otra."; fgPintar(); } }
+  finally{ URL.revokeObjectURL(url); }
+}
+function fgPintar(){
+  if(!fg) return; const p = fg.paso, n = fg.cajas.length, hechas = fg.cajas.filter(fgLista).length, falta = n - hechas, llevaba = cc.taps.length;
+  $("#fg-inicio").hidden = p!=="foto"; $("#fg-lienzo").hidden = p==="foto"; $("#fg-p-foto").hidden = p!=="foto"; $("#fg-p-hallar").hidden = p!=="hallar"; $("#fg-estadio").hidden = p==="mirar"; ["#fg-niveles", "#fg-p-mirar", "#fg-tira", "#fg-def"].forEach(s=>{ $(s).hidden = p!=="mirar"; });
+  $$("#fg-estadio .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.fge===cc.estadio)));
+  const ay = $("#fg-ayuda"); ay.classList.toggle("falta", p!=="mirar" && !cc.estadio);
+  ay.textContent = p==="mirar" ? (falta ? `Flor ${fg.i + 1} de ${n}. ¿Cuánta mancha café tiene el cono del centro? Toque la flor para verla más de cerca.` : `Miró las ${n}. Toque una miniatura para corregirla, o Listo.`)
+    : !cc.estadio ? "Primero elija qué flores juntó."
+    : p==="foto" ? (llevaba ? `Este punto ya lleva ${llevaba} flor${llevaba===1?"":"es"}: las de esta foto se suman.` : "Unas 20 flores dan un número firme.")
+    : n ? `Encontré ${n} flor${n===1?"":"es"}. Si falta una, tóquela. Si un número sobra, tóquelo y se quita.${fgLado() < 180 ? " Salieron chicas: si puede, acérquese o haga dos fotos." : ""}` : "No encontré las flores. Toque cada una en la foto y la app la recorta.";
+  const sg = $("#fg-seguir"); sg.textContent = n ? `Seguir con ${n}` : "Seguir"; sg.disabled = !n || !cc.estadio;
+  $("#fg-atras").disabled = fg.i <= 0; const li = $("#fg-listo"); li.disabled = !hechas; li.textContent = falta && hechas ? `Dejar así (faltan ${falta})` : "Listo"; li.classList.toggle("sec", !!falta);
+  const c = ccCuenta(fg.cajas.filter(fgLista).map(x=>({nivel:x.nivel, no_cuenta:x.nc}))), cu = $("#fg-cuenta"); cu.hidden = p!=="mirar"; cu.innerHTML = c.n ? `<b>${c.n}</b> mirada${c.n===1?"":"s"} · <b>${c.marca}</b> con marca · <b>${c.pct} %</b>` : "";
+  if(p==="mirar") $("#fg-tira").innerHTML = fg.cajas.map((x, j)=>`<button type="button" class="cc-mini${x.nc ? " nc" : ""}${j===fg.i ? " es" : ""}" data-fgi="${j}" aria-label="Flor ${j + 1}${x.nc ? ", no cuenta" : x.nivel!==null ? `, nivel ${x.nivel}` : ", sin mirar"}">${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.mini||"") ? `<img src="${x.mini}" alt="">` : ""}${fgLista(x) ? `<i>${x.nc ? "–" : x.nivel}</i>` : ""}</button>`).join("");
+  fgDibujar(); if(p==="mirar"){ const e = $("#fg-tira .es"), t = $("#fg-tira"); if(e) t.scrollLeft = e.offsetLeft - t.clientWidth/2 + e.clientWidth/2; }
+}
+function fgZona(c){ let l = c.lado, x = c.cx - l/2, y = c.cy - l/2; if(fg.zoom){ const z = l/2.2; x += Math.max(0, Math.min(1, fg.zoom[0]))*l - z/2; y += Math.max(0, Math.min(1, fg.zoom[1]))*l - z/2; l = z; } l = Math.min(l, fg.W, fg.H); return {x: Math.max(0, Math.min(x, fg.W - l)), y: Math.max(0, Math.min(y, fg.H - l)), l}; }
+function fgDibujar(){
+  if(!fg || !fg.hi || fg.paso==="foto") return; const v = $("#fg-vista"), cv = $("#fg-lienzo"), r = Math.min(2, window.devicePixelRatio || 1), W = Math.round(v.clientWidth*r), H = Math.round(v.clientHeight*r); if(!W || !H) return; cv.width = W; cv.height = H; const g = cv.getContext("2d");
+  if(fg.paso==="hallar"){ const k = Math.min(W/fg.W, H/fg.H), ox = (W - fg.W*k)/2, oy = (H - fg.H*k)/2; fg.vista = {k, ox, oy, r}; g.drawImage(fg.hi, ox, oy, fg.W*k, fg.H*k); const t = Math.round(13*r);
+    fg.cajas.forEach((c, j)=>{ const l = c.lado*k, x = ox + c.cx*k - l/2, y = oy + c.cy*k - l/2; g.lineWidth = 3.5*r; g.strokeStyle = "rgba(0,0,0,.55)"; g.strokeRect(x, y, l, l); g.lineWidth = 2*r; g.strokeStyle = "#FFFFFF"; g.strokeRect(x, y, l, l); g.font = `700 ${t}px system-ui, sans-serif`; const s = String(j + 1), an = g.measureText(s).width + 8*r; g.fillStyle = "#0B1220"; g.fillRect(x, y, an, t + 6*r); g.fillStyle = "#FFFFFF"; g.textBaseline = "top"; g.fillText(s, x + 4*r, y + 3*r); }); return; }
+  const c = fg.cajas[fg.i]; if(!c) return; const d = Math.min(W, H), z = fgZona(c), x = (W - d)/2, y = (H - d)/2; fg.vista = {x, y, d, r}; g.imageSmoothingQuality = "high"; g.drawImage(fg.hi, z.x, z.y, z.l, z.l, x, y, d, d);
+}
+function fgTocar(ev){
+  if(!fg || !fg.vista) return; const b = $("#fg-lienzo").getBoundingClientRect(), px = (ev.clientX - b.left)*fg.vista.r, py = (ev.clientY - b.top)*fg.vista.r;
+  if(fg.paso==="mirar"){ if(fg.zoom) fg.zoom = null; else fg.zoom = [(px - fg.vista.x)/fg.vista.d, (py - fg.vista.y)/fg.vista.d]; fgDibujar(); return; }
+  const x = (px - fg.vista.ox)/fg.vista.k, y = (py - fg.vista.oy)/fg.vista.k; if(x < 0 || y < 0 || x > fg.W || y > fg.H) return;
+  let j = -1, m = Infinity; fg.cajas.forEach((c, q)=>{ if(Math.abs(c.cx - x) <= c.lado/2 && Math.abs(c.cy - y) <= c.lado/2){ const d = Math.hypot(c.cx - x, c.cy - y); if(d < m){ m = d; j = q; } } });
+  if(j >= 0) fg.cajas.splice(j, 1); else if(fg.cajas.length >= FG_MAX){ toast(`Hasta ${FG_MAX} flores por foto`); return; } else fg.cajas.push({cx:x, cy:y, lado:fgLado(), nivel:null, nc:false, app:false}); fgPintar();
+}
+function fgRecorte(c, lado){ const o = Math.round(Math.min(lado, c.lado)), l = Math.min(c.lado, fg.W, fg.H), x = Math.max(0, Math.min(c.cx - l/2, fg.W - l)), y = Math.max(0, Math.min(c.cy - l/2, fg.H - l)), cv = document.createElement("canvas"); cv.width = cv.height = Math.max(8, o); cv.getContext("2d", {willReadFrequently:true}).drawImage(fg.hi, x, y, l, l, 0, 0, cv.width, cv.height); return cv; }
+function fgSeguir(){ if(!fg || !fg.cajas.length || !cc.estadio) return; fg.cajas.forEach(c=>{ if(!c.mini){ try{ c.mini = fgRecorte(c, 88).toDataURL("image/jpeg", 0.7); }catch(e){ c.mini = ""; } } }); fg.paso = "mirar"; const p = fg.cajas.findIndex(c=>!fgLista(c)); fg.i = p < 0 ? 0 : p; fg.zoom = null; fgPintar(); }
+function fgToque(nivel){                                    // 0 a 3, o null = «No cuenta»: queda anotado y pasa sola a la siguiente sin mirar
+  if(!fg || fg.paso!=="mirar" || (nivel!==null && ![0,1,2,3].includes(nivel))) return; const t = Date.now(); if(t - fg.ult < CC_PAUSA_MS) return; fg.ult = t; const c = fg.cajas[fg.i]; if(!c) return;
+  c.nivel = nivel; c.nc = nivel===null; fg.zoom = null; try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  let j = fg.cajas.findIndex((x, q)=>q > fg.i && !fgLista(x)); if(j < 0) j = fg.cajas.findIndex(x=>!fgLista(x)); if(j >= 0) fg.i = j; fgPintar();
+}
+function fgListo(){
+  if(!fg || !fg.cajas.some(fgLista) || !cc.estadio) return; const ahora = new Date().toISOString(), cu = fg.cuando, t = cu && cu.de==="foto" && cu.hora ? new Date(`${cu.fecha}T${cu.hora}:00`).toISOString() : ahora, n = fg.cajas.length;
+  let salen = fg.cajas.filter(fgLista); const lugar = CC_MAX - cc.taps.length; if(salen.length > lugar){ salen = salen.slice(0, Math.max(0, lugar)); toast(`Tope de ${CC_MAX} flores por punto: entraron ${salen.length}`); }
+  salen.forEach(c=>{ const cv = fgRecorte(c, CC_LADO), q = Math.min(96, cv.width), cf = document.createElement("canvas"); cf.width = cf.height = q; const x = cf.getContext("2d", {willReadFrequently:true}); x.drawImage(cv, (cv.width - q)/2, (cv.height - q)/2, q, q, 0, 0, q, q);
+    const tap = {cid: uuid(), t, estadio: cc.estadio, nivel: c.nc ? null : c.nivel, no_cuenta: c.nc, ancho: cv.width, alto: cv.height, nitidez: ccNitidez(x, q), mini: c.mini||"", origen:{app: String(APP_VERSION).split(" ")[0], modo:"foto", camara:`${fg.W}x${fg.H}`, lado: Math.round(c.lado), flor: fg.cajas.indexOf(c) + 1, de: n, recorte: c.app ? "app" : "persona"}, blob:null};
+    tap.listo = new Promise(si=>{ try{ cv.toBlob(b=>{ tap.blob = b; cv.width = cv.height = 1; si(); }, "image/jpeg", 0.85); }catch(e){ si(); } }); cc.taps.push(tap); });
+  if(!poFoto && fg.file){ poFoto = fg.file; poTel = null; const u = URL.createObjectURL(fg.file), pv = $("#po-foto-prev"), re = $("#po-foto-reco"); pv.hidden = false; pv.innerHTML = `<img src="${u}" alt="La foto con todas las flores" style="max-width:100%;border-radius:10px">`; if(re){ re.hidden = true; re.innerHTML = ""; } }
+  fgCerrar(); ccVolcar();
+}
+$("#po-grupo").addEventListener("click", fgAbrir);
+$("#fg-estadio").addEventListener("click", e=>{ const b = e.target.closest("[data-fge]"); if(!b || !CC_ESTADIOS[b.dataset.fge]) return; cc.estadio = b.dataset.fge; try{ localStorage.setItem("eg-oper-cc-estadio", cc.estadio); }catch(e2){} fgPintar(); });
+["#fg-cam", "#fg-gal"].forEach(s=>$(s).addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; e.target.value = ""; if(f) fgFoto(f); }));
+$("#fg-lienzo").addEventListener("click", fgTocar); $("#fg-otra").addEventListener("click", ()=>{ if(fg){ fg.paso = "foto"; fgPintar(); } }); $("#fg-seguir").addEventListener("click", fgSeguir);
+$("#fg-niveles").addEventListener("click", e=>{ const b = e.target.closest("[data-fgn]"); if(b) fgToque(+b.dataset.fgn); }); $("#fg-nocuenta").addEventListener("click", ()=>fgToque(null));
+$("#fg-atras").addEventListener("click", ()=>{ if(fg && fg.i > 0){ fg.i--; fg.zoom = null; fgPintar(); } }); $("#fg-tira").addEventListener("click", e=>{ const b = e.target.closest("[data-fgi]"); if(b && fg){ fg.i = +b.dataset.fgi; fg.zoom = null; fgPintar(); } });
+$("#fg-listo").addEventListener("click", fgListo); $("#fg-cerrar").addEventListener("click", fgSalir); window.addEventListener("resize", ()=>{ if(fgAbierta()) fgDibujar(); });
 
 // --- v65 · piel: automática (sigue al teléfono), día o noche
 var PIEL_KEY = "eg-oper-piel-v1";
@@ -3151,6 +3358,19 @@ async function entrarModoNube(){
   vaciarCola();
   setTimeout(()=>{ try{ prepRevisar("entrar"); }catch(e){} }, 2500);   // v66: con la app ya quieta, el teléfono se prepara solo
 }
+// v68.7: la app que queda abierta de un día para otro seguía creyendo que era ayer: anotaba con la fecha vieja y mostraba el pronóstico de ayer hasta que alguien la cerraba del todo.
+// Al volver a la pantalla (y cada minuto, a la vista) mira el día. Si cambió, o si la nube se leyó hace más de dos horas, vuelve a leerla. Con algo a medio anotar no toca la pantalla: solo pone el día.
+let nubeLeida = 0, alDiaVa = false; const AL_DIA_MS = 2*3600000;
+async function alDia(){
+  if(MODO!=="nube" || !sesion || alDiaVa || document.visibilityState==="hidden") return; const h = localISO(), otro = h!==hoyISO; if(otro){ hoyISO = h; nubeLeida = 0; }
+  if(Date.now() - nubeLeida < AL_DIA_MS) return; if(sheetOpen || ccAbierta() || fgAbierta() || guiaAbierta() || $$(".hoja-fondo").some(o=>!o.hidden) || !$("#listo").hidden || !$("#login").hidden) return;
+  alDiaVa = true; const viejo = LOTES;
+  try{ if(navigator.onLine){ await cargarLotes(); await cargarRegistros(); const id = (viejo[lotIdx]||{}).id, i = LOTES.findIndex(l=>l.id===id); lotIdx = i >= 0 ? i : Math.max(0, Math.min(lotIdx, LOTES.length - 1)); } }
+  catch(e){ nubeLeida = Date.now() - AL_DIA_MS + 300000; }      // sin respuesta: prueba de nuevo en cinco minutos
+  finally{ alDiaVa = false; }
+  if(!sheetOpen && (otro || nubeLeida)){ renderAll(); renderSync(); if(opEsVisitador()) opVisRender(); else if(!$("#s-mas").hidden && !$("#mas-empresa").hidden) renderEmpresa(); }
+}
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") setTimeout(alDia, 400); }); window.addEventListener("pageshow", ()=>setTimeout(alDia, 600)); window.addEventListener("online", ()=>setTimeout(alDia, 1500)); setInterval(alDia, 60000);
 async function nubeInit(){
   const conf = NUBE.url && NUBE.anon;
   if(!conf){ MODO = "demo"; renderSesion(); return; }
@@ -3607,7 +3827,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "Op 2.2 (base 68.6) · 25 dic 2026";
+const APP_VERSION = "Op 2.3 (base 68.7) · 30 dic 2026";
 const PENDA_KEY = "eg-oper-pend-alertas-v1", AVIS_KEY = "eg-oper-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -3908,8 +4128,8 @@ $("#verdor-btn").addEventListener("click", ()=>toggleVerdor());
 
 // ---------------------------------------------------------------- registrar: flujos
 const ULTIMOS = [{p:"Fungicida preventivo", d:"2", u:"kg/ha", t:"fungicida"},{p:"Fertilizante foliar", d:"3", u:"L/ha", t:"fertilizante"},{p:"Insecticida (paratrioza)", d:"0.5", u:"L/ha", t:"insecticida"}];
-const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización", enf:"Enfermedades", feno:"Fenología"};
-const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save", enf:"enf-save", feno:"fe-save"};
+const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización", enf:"Enfermedades", feno:"Fenología", planta:"Medir la planta", antes:"Fotos de antes"};
+const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save", enf:"enf-save", feno:"fe-save", planta:"pm-save", antes:"an-save"};
 const FLOWS = Object.keys(TITULOS);
 let sheetOpen = null, ignorePop = false, sheetTimer = null;
 // ---------------------------------------------------------------- v57: voz, libreta y video dentro de cada registro (ya no hay botón «Contar»)
@@ -3929,12 +4149,12 @@ function cuentaFoto(galeria){ const f = subDe ? null : sheetOpen; const pt = cue
   return pt ? `#${pt}-foto-input` : f==="aplique" ? "#etq-input" : f==="lectura" ? "#le-foto-input" : f==="vi" ? "#vi-input" : f==="enf" ? "#enf-input" : null; }
 function cuentaHayFoto(){ const f = subDe ? null : sheetOpen; const pt = cuentaPunto(); const id = pt ? `#${pt}-foto-prev` : f==="aplique" ? "#etq-preview" : f==="lectura" ? "#le-foto-prev" : f==="vi" ? "#vi-preview" : f==="enf" ? "#enf-preview" : null; const el = id && $(id); return !!el && !el.hidden; }
 function cuentaDecir(msg){ cuentaMsg = msg || null; clearTimeout(cuentaT); if(cuentaMsg) cuentaT = setTimeout(()=>{ cuentaMsg = null; cuentaRender(); }, 6000); cuentaRender(); }
-function cuentaRender(){ const el = $("#sheet-cuenta"); if(!el) return; const base = subDe ? subDe.flow : sheetOpen; const ver = !!(base && TEMA_TXT[base]);
-  el.hidden = !ver; clearInterval(cuentaTic); if(!ver) return; const c = subDe ? subDe.ctx : null; const lbl = $("#cuenta-lbl");
+function cuentaRender(){ const el = $("#sheet-cuenta"); if(!el) return; const base = subDe ? subDe.flow : sheetOpen; const tema = !!(base && TEMA_TXT[base]), ver = tema || ["feno","planta","antes"].includes(base);
+  el.hidden = !ver; clearInterval(cuentaTic); if(!ver) return; $("#cuenta-ley").hidden = !tema; const c = subDe ? subDe.ctx : null; const lbl = $("#cuenta-lbl");
   const txt = subDe ? `Queda anotado en <b>${esc(TEMA_TXT[base])}</b>${c && c.punto_id!=null ? ` · punto ${esc(c.punto_id)}` : ""}` : cuentaMsg ? `<b>✓</b> ${esc(cuentaMsg)}` : "";
   lbl.hidden = !txt; lbl.innerHTML = txt; el.classList.toggle("sub", !!subDe);
   const pt = cuentaPunto(); const rb = pt ? $(`#${pt}-nota-rec`) : null; const grabando = !!(rb && rb.classList.contains("on")); const np = pt ? notaPunto[pt] : null;
-  $$(".ci", el).forEach(b=>{ const k = b.dataset.ci || b.dataset.flow; let fuera = !!subDe || (grabando && k!=="voz");       // mientras graba la nota del punto queda solo el botón de detener
+  $$(".ci", el).forEach(b=>{ const k = b.dataset.ci || b.dataset.flow; let fuera = !!subDe || (grabando && k!=="voz") || (!tema && k!=="ayuda");       // mientras graba la nota del punto queda solo el botón de detener
     if(k==="foto") fuera = fuera || !cuentaFoto(false); if(k==="galeria") fuera = fuera || !cuentaFoto(true); b.hidden = fuera;
     if(k==="voz"){ b.classList.toggle("on", grabando); b.classList.toggle("con", !grabando && !!(np && np.blob)); b.setAttribute("aria-label", grabando ? "Detener la grabación" : pt ? "Nota de voz de este punto" : "Nota de voz"); }
     if(k==="foto") b.classList.toggle("con", cuentaHayFoto());
@@ -3976,6 +4196,8 @@ function openFlow(name, btn){
   if(name==="lectura"){ if(btn && btn.dataset && btn.dataset.lesPre) lePre = btn.dataset.lesPre; leIniciar(); }
   if(name==="vi" && btn){ viAbrir(btn); }
   if(name==="feno"){ feIniciar(); }
+  if(name==="planta"){ pmIniciar(); }
+  if(name==="antes"){ anIniciar(); }
   if(name==="polin"){ poIniciar(); }
   if(name==="voz"){ const nn = $("#voz-local-nota"); if(nn) nn.textContent = vozlDisponible() ? "Con el modelo de voz en el teléfono, la nota se entiende aquí mismo, sin señal; el motor la vuelve a oír cuando haya señal. Revise lo que oyó antes de guardar." : (navigator.onLine ? "La nota se transcribe en el motor en minutos y vuelve aquí para que la revise. Para entenderla sin señal: Ajustes → Sin señal → descargar el modelo de voz." : "Sin señal: la nota se guarda en el teléfono y el motor la transcribe cuando vuelva la señal. Para entenderla aquí mismo otra vez: Ajustes → Sin señal → descargar el modelo de voz (con wifi)."); }
   const sh = $("#sheet"); clearTimeout(sheetTimer); sh.hidden = false; $("#sheet-body").scrollTop = 0;
@@ -3992,6 +4214,8 @@ function closeSheet(fromPop){
   if(!fromPop){ try{ if(history.state && history.state.sheet){ ignorePop = true; history.back(); } else { history.replaceState(null,"","#registrar"); } }catch(e){} }
 }
 window.addEventListener("popstate", ()=>{
+  if(guiaAbierta()){ guiaCerrar(); return; }
+  if(fgAbierta()){ const b68 = sheetOpen; fgSalir(); if(b68){ try{ history.pushState({sheet:b68}, "", "#registrar/"+b68); }catch(e){} } return; }      // v68.7: «atrás» con la foto abierta vuelve al punto
   if(ccAbierta()){ const b64 = sheetOpen; ccListo(); if(b64){ try{ history.pushState({sheet:b64}, "", "#registrar/"+b64); }catch(e){} } return; }      // v64: «atrás» con la cámara abierta cierra la cámara, no el recorrido
   if(sheetOpen && subDe){ const b57 = subDe.flow; volverDeSub(null); try{ history.pushState({sheet:b57}, "", "#registrar/"+b57); }catch(e){} return; }   // v57: «atrás» dentro de voz / libreta / video vuelve al registro de base
   if(sheetOpen){ closeSheet(true); return; }
@@ -3999,7 +4223,7 @@ window.addEventListener("popstate", ()=>{
   const h = (location.hash||"").replace("#","").split("/")[0]; if(SCREENS.includes(h)) go(h);
 });
 function resetFlows(){
-  plGeoParar(); coParar(); pl = null; po = null; if(ccAbierta()){ ccParar(); $("#cc").hidden = true; } ccReiniciar();
+  plGeoParar(); coParar(); pl = null; po = null; pm = null; an = null; if(ccAbierta()){ ccParar(); $("#cc").hidden = true; } if(fgAbierta()) fgCerrar(); ccReiniciar();
   $("#etq-preview").hidden = true; $("#etq-preview").innerHTML=""; $("#vi-preview").hidden = true; $("#vi-preview").innerHTML=""; try{ viReco = null; const br = $("#vi-reco"); if(br){ br.hidden = true; br.textContent = ""; } }catch(e){} $("#ap-prod").value=""; $("#ap-dosis").value="";
   libReset(); vozReset(); vidReset(); enfReset();
 }
@@ -4013,6 +4237,7 @@ function showNewEntry(delay){      // lleva la vista a la bitácora y resalta el
 function afterSave(msg){ if(subDe){ volverDeSub(msg); return; } closeSheet(false); mostrarListo(msg); }
 function onChip(chip){
   if(chip.closest("#flow-enf")){ enfChip(chip); return; }     // v63
+  if(chip.parentElement.id==="pm-lugar"){ if(pm){ pmPlantas(); pmTabla(); pmBorrador(); } return; } if(chip.closest("#flow-antes")){ anPintar(); return; }     // v68.7
   if(chip.dataset.ptipo){ const c = chip.closest(".prop"); if(c){ const p = libProps[+c.dataset.i]; p.tipo = chip.dataset.ptipo; p.dudas = []; delete p.nota; withDefaults(p); renderLibRows(); } return; }
   if(chip.dataset.ult!==undefined){ const u = ULTIMOS[parseInt(chip.dataset.ult,10)]; $("#ap-prod").value = u.p; $("#ap-dosis").value = u.d; $("#ap-unidad").value = u.u; $("#ap-tipo").value = u.t; }
   if(chip.parentElement.id==="vi-tipo"){ const t = chip.textContent; $("#vi-nota").textContent = t==="enfermedad"||t==="plaga" ? "Queda como sospecha: un agrónomo la confirma. La app no diagnostica." : t==="fenología" ? "Las fechas de emergencia, floración o senescencia calibran la etapa de su lote: valen oro." : "Con la fecha y el lugar, el evento se cruza con el pronóstico que se emitió: así se mide si avisamos a tiempo."; viCampos(); }
@@ -4061,6 +4286,114 @@ $("#fe-save").addEventListener("click", ()=>{ const ev = ($$("#fe-evento .chip")
   const donde = [nave && nave !== FE_TODO ? nave : "", surco ? "surco " + surco : ""].filter(Boolean).join(", ");
   addLog("vi", `Fenología: ${ev}${donde ? " · " + donde : ""}${nota ? " · " + nota : ""}`, fecha, undefined, {que:"fenología", evento: ev, donde:"toda la parcela", sev:"0", ...(nave && nave !== FE_TODO ? {nave} : {}), ...(surco ? {surco} : {}), ...(nota ? {nota} : {})});
   afterSave("Fenología guardada: " + ev); });
+// ---------------------------------------------------------------- v68.7 · MEDIR LA PLANTA (semana a semana, siempre las mismas plantas)
+// Lo que se mide en invernadero: cuánto creció desde la marca de la semana pasada, el largo del entrenudo, el grosor del tallo y el racimo en flor. Se guarda como una observación
+// («medición», rec «planta»), así entra a la bitácora y al motor sin cambiar la nube. La app solo compara contra la vez anterior: no dice qué hacer. PRELIMINAR: qué se mide y dónde lo ajusta el agrónomo.
+const PM_CAMPOS = [["crecio","Creció","cm",150], ["entrenudo","Entrenudo","cm",40], ["tallo","Tallo","mm",60], ["racimo","Racimo","n.º",80]], PM_KEY = "eg-oper-planta-v1", PM_TOPE = 30;
+let pm = null;
+function pmNum(v){ const t = String(v==null ? "" : v).trim().replace(",", "."); if(!t) return null; const x = Number(t); return isFinite(x) ? x : NaN; }
+function pmTxt(x){ return x==null || !isFinite(x) ? "–" : String(+(+x).toFixed(1)); }
+function pmHist(l){                                         // las mediciones de este lote, de la más nueva a la más vieja: las de la nube y las que esperan en el teléfono
+  const vistos = new Set(), out = [], pon = (cid, f, d)=>{ if(!d || d.rec!=="planta" || !Array.isArray(d.plantas) || !d.plantas.every(p=>p && typeof p==="object") || !/^\d{4}-\d{2}-\d{2}/.test(String(f||"")) || (cid && vistos.has(cid))) return; if(cid) vistos.add(cid); out.push({f: String(f).slice(0,10), d}); };
+  log.forEach(x=>{ if(x.lote===l.id || (l.uuid && x.lote===l.uuid)) pon(x.cid, x.f, x.d); }); colaCargar().forEach(q=>{ if((!q._tabla || q._tabla==="registros") && q.lote_id===(l.uuid||l.id)) pon(q.cliente_id, q.fecha, q.datos); });
+  return out.sort((a,b)=>b.f.localeCompare(a.f)); }
+function pmLugar(){ const c = $$("#pm-lugar .chip").find(b=>b.getAttribute("aria-pressed")==="true"), nave = c && c.textContent!==FE_TODO ? c.textContent : "", surco = campoCorto($("#pm-surco").value, 24); return {nave, surco, k: viLlano(nave) + "|" + viLlano(surco)}; }
+function pmDe(d){ return viLlano(d.nave||"") + "|" + viLlano(d.surco||""); }
+function pmMedia(plantas, k){ const v = plantas.map(p=>p[k]).filter(x=>typeof x==="number" && isFinite(x)); return v.length ? {m: v.reduce((a,b)=>a+b,0)/v.length, n: v.length} : null; }
+function pmDias(a, b){ return Math.round((Date.parse(b) - Date.parse(a))/86400000); }
+function pmLeer(){                                          // lo escrito en la tabla -> plantas con números; mal = la primera casilla que no se entiende
+  const plantas = []; let mal = null; pm.filas.forEach(n=>{ const o = {p:n}; let hay = false; PM_CAMPOS.forEach(([k,,,max])=>{ const v = pmNum((pm.v[n]||{})[k]); if(v==null) return; if(isNaN(v) || v < 0 || v > max){ mal = mal || [n, k]; return; } o[k] = v; hay = true; }); if(hay) plantas.push(o); }); return {plantas, mal}; }
+function pmAntes(){ const lu = pmLugar(), f = $("#pm-fecha").value || hoyISO; return pmHist(LOTES[lotIdx]).find(x=>pmDe(x.d)===lu.k && x.f < f) || null; }
+function pmIniciar(){ const l = LOTES[lotIdx]; let g = null; try{ g = G(); }catch(e){} const lugares = [...new Set(((g && g.parcelas) || []).map(pc=>String(pc.nombre||"").trim()).filter(Boolean).concat([FE_TODO]))];
+  let b = null; try{ b = JSON.parse(localStorage.getItem(PM_KEY)); }catch(e){} if(!b || b.lote!==l.id || b.dia!==hoyISO) b = null;      // lo que dejó a medio llenar hoy en este lote sigue ahí
+  const ult = pmHist(l)[0], nave = b ? b.nave : ult && ult.d.nave && lugares.includes(ult.d.nave) ? ult.d.nave : ""; $("#pm-fecha").value = b ? b.fecha : hoyISO; $("#pm-fecha").max = hoyISO; $("#pm-surco").value = b ? b.surco : ult ? ult.d.surco||"" : "";
+  $("#pm-lugar").innerHTML = lugares.map(n=>`<button class="chip" aria-pressed="${nave ? n===nave : n===FE_TODO}">${esc(n)}</button>`).join(""); pm = {filas: b ? b.filas : [], v: b ? b.v : {}}; delete $("#pm-tabla").dataset.firma; pmPlantas(); pmTabla(); }
+function pmPlantas(){ if(pm.filas.length && Object.keys(pm.v).some(n=>PM_CAMPOS.some(([k])=>String((pm.v[n]||{})[k]||"").trim()))) return; const a = pmAntes(); pm.filas = a ? a.d.plantas.map(p=>String(p.p).slice(0,12)).slice(0, PM_TOPE) : ["P1","P2","P3","P4","P5"]; pm.v = {}; }      // si ya escribió algo, no se toca
+function pmTabla(){ const a = pmAntes(), de = {}; if(a) a.d.plantas.forEach(p=>{ de[p.p] = p; });
+  $("#pm-antes").textContent = a ? `En gris, lo que midió el ${fmtD(a.f)}, hace ${pmDias(a.f, $("#pm-fecha").value||hoyISO)} días.` : "Es la primera vez en este lugar: marque el hilo a la altura de la punta de cada planta y la semana que viene se mide desde ahí.";
+  $("#pm-como").classList.toggle("ay", !!a);            // la primera vez, cómo se mide queda a la vista; después, detrás del «?»
+  const t = $("#pm-tabla"), firma = pm.filas.join("\n"); if(t.dataset.firma===firma && t.children.length) $$("input", t).forEach(i=>{ const q = de[i.dataset.pmp] && de[i.dataset.pmp][i.dataset.pmk]; i.placeholder = q!=null ? pmTxt(q) : ""; });      // mismas plantas: solo cambia lo gris; si se rehiciera, el toque en la casilla siguiente se perdería
+  else { t.dataset.firma = firma; t.innerHTML = `<div class="pm-fila cab"><span></span>${PM_CAMPOS.map(([k,t,u])=>`<span>${t}<small>${u}</small></span>`).join("")}</div>` + pm.filas.map(n=>`<div class="pm-fila"><b>${esc(n)}</b>${PM_CAMPOS.map(([k,t])=>{ const v = (pm.v[n]||{})[k], q = de[n] && de[n][k]; return `<input inputmode="decimal" autocomplete="off" maxlength="7" data-pmp="${esc(n)}" data-pmk="${k}" aria-label="${esc(n)}, ${t}" value="${esc(v||"")}" placeholder="${q!=null ? esc(pmTxt(q)) : ""}">`; }).join("")}</div>`).join(""); }
+  $("#pm-mas").hidden = pm.filas.length >= PM_TOPE; pmPintar(); }
+function pmResumen(plantas, fecha, a){                      // medias y comparación contra la vez anterior del mismo lugar
+  const m = {}; PM_CAMPOS.forEach(([k])=>{ const x = pmMedia(plantas, k); if(x) m[k] = Math.round(x.m*10)/10; }); const dias = a ? pmDias(a.f, fecha) : null, pd = m.crecio!=null && dias > 0 ? Math.round(m.crecio/dias*10)/10 : null, am = a ? a.d.media||{} : {}, r = [];
+  if(m.crecio!=null) r.push(pd!=null ? `Creció ${pmTxt(m.crecio)} cm en ${dias} día${dias===1?"":"s"}: ${pmTxt(pd)} cm por día${a.d.por_dia!=null ? ` (la vez anterior, ${pmTxt(a.d.por_dia)})` : ""}.` : `Creció ${pmTxt(m.crecio)} cm desde la última marca.`);
+  if(m.entrenudo!=null) r.push(`Entrenudo: ${pmTxt(m.entrenudo)} cm${am.entrenudo!=null ? ` (antes ${pmTxt(am.entrenudo)})` : ""}.`); if(m.tallo!=null) r.push(`Tallo: ${pmTxt(m.tallo)} mm${am.tallo!=null ? ` (antes ${pmTxt(am.tallo)})` : ""}.`); if(m.racimo!=null) r.push(`Racimo en flor: ${pmTxt(m.racimo)}${am.racimo!=null ? ` (antes ${pmTxt(am.racimo)})` : ""}.`);
+  return {media:m, dias, por_dia:pd, txt:r}; }
+function pmPintar(){ if(!pm) return; const {plantas, mal} = pmLeer(), f = $("#pm-fecha").value || hoyISO, a = pmAntes(), r = pmResumen(plantas, f, a), el = $("#pm-res"); el.hidden = !plantas.length && !mal;
+  $$("#pm-tabla input").forEach(i=>{ const v = pmNum(i.value), mx = (PM_CAMPOS.find(c=>c[0]===i.dataset.pmk)||[])[3]; i.classList.toggle("mal", v!=null && (isNaN(v) || v < 0 || v > mx)); });
+  el.innerHTML = `<span class="eyebrow">Promedio de ${plantas.length} planta${plantas.length===1?"":"s"}</span>${r.txt.map(t=>`<p style="margin:4px 0 0">${esc(t)}</p>`).join("")}${mal ? `<p class="small" style="color:var(--bad);margin:6px 0 0">Revise ${esc(mal[0])}: ese número no puede ser.</p>` : plantas.length < 5 ? `<p class="small muted" style="margin:6px 0 0">Con 5 plantas o más el promedio es más firme; 10 es mejor.</p>` : ""}`;
+  $("#pm-save").disabled = !plantas.length || !!mal; const lu = pmLugar(), h = pmHist(LOTES[lotIdx]).filter(x=>pmDe(x.d)===lu.k).slice(0, 6), top = Math.max(1, ...h.map(x=>x.d.por_dia||0)); $("#pm-hist").hidden = !h.length;
+  $("#pm-hist").innerHTML = h.length ? `<span class="eyebrow">Semana a semana</span>` + h.map(x=>{ const m = x.d.media||{}, p = x.d.por_dia; return `<div class="pm-h"><span>${esc(fmtD(x.f))}</span><span class="pm-b"><i style="width:${p!=null ? Math.max(4, Math.round(100*p/top)) : 0}%"></i></span><b>${p!=null ? `${esc(pmTxt(p))} cm/día` : m.crecio!=null ? `${esc(pmTxt(m.crecio))} cm` : "–"}</b><small>${[m.entrenudo!=null ? `entrenudo ${pmTxt(m.entrenudo)}` : "", m.tallo!=null ? `tallo ${pmTxt(m.tallo)}` : "", m.racimo!=null ? `racimo ${pmTxt(m.racimo)}` : ""].filter(Boolean).map(esc).join(" · ")}</small></div>`; }).join("") : "";
+}
+function pmBorrador(){ if(!pm) return; const lu = pmLugar(); try{ localStorage.setItem(PM_KEY, JSON.stringify({lote: LOTES[lotIdx].id, dia: hoyISO, fecha: $("#pm-fecha").value||hoyISO, nave: lu.nave, surco: lu.surco, filas: pm.filas, v: pm.v})); }catch(e){} }
+function pmGuardar(){ const f = $("#pm-fecha").value || hoyISO; if(!/^\d{4}-\d{2}-\d{2}$/.test(f) || f > hoyISO){ toast("La fecha no puede ser futura"); return; } const {plantas, mal} = pmLeer(); if(mal){ toast(`Revise ${mal[0]}: ese número no puede ser`); return; } if(!plantas.length){ toast("Anote al menos una planta"); return; }
+  const lu = pmLugar(), a = pmAntes(), r = pmResumen(plantas, f, a), donde = [lu.nave, lu.surco ? "surco " + lu.surco : ""].filter(Boolean).join(", "), m = r.media, partes = [m.crecio!=null ? `creció ${pmTxt(m.crecio)} cm${r.dias > 0 ? ` en ${r.dias} días` : ""}` : "", m.entrenudo!=null ? `entrenudo ${pmTxt(m.entrenudo)} cm` : "", m.tallo!=null ? `tallo ${pmTxt(m.tallo)} mm` : "", m.racimo!=null ? `racimo en flor ${pmTxt(m.racimo)}` : ""].filter(Boolean);
+  const d = {que:"medición", rec:"planta", donde: donde||"toda la parcela", ...(lu.nave ? {nave:lu.nave} : {}), ...(lu.surco ? {surco:lu.surco} : {}), plantas, media:m, n:plantas.length, unidades:{crecio:"cm", entrenudo:"cm", tallo:"mm"}, ...(r.dias > 0 ? {dias:r.dias, desde:a.f} : {}), ...(r.por_dia!=null ? {por_dia:r.por_dia} : {})};
+  const it = addLog("vi", `Planta medida${donde ? ` · ${donde}` : ""} · ${plantas.length} planta${plantas.length===1?"":"s"} · ${partes.join(" · ")}`, f, undefined, d); if(!it) return; it.d = d; save(); try{ localStorage.removeItem(PM_KEY); }catch(e){} pm = null; afterSave(`Medidas guardadas${r.txt[0] ? `. ${r.txt[0]}` : ""}`); }
+$("#pm-tabla").addEventListener("input", e=>{ const i = e.target; if(!pm || !i.dataset || !i.dataset.pmk) return; (pm.v[i.dataset.pmp] = pm.v[i.dataset.pmp] || {})[i.dataset.pmk] = i.value; pmPintar(); pmBorrador(); });
+$("#pm-mas").addEventListener("click", ()=>{ if(!pm || pm.filas.length >= PM_TOPE) return; let k = pm.filas.length + 1; while(pm.filas.includes("P" + k)) k++; pm.filas.push("P" + k); pmTabla(); pmBorrador(); });
+$("#pm-surco").addEventListener("change", ()=>{ if(!pm) return; pmPlantas(); pmTabla(); pmBorrador(); }); $("#pm-fecha").addEventListener("change", ()=>{ if(!pm) return; pmTabla(); pmBorrador(); }); $("#pm-save").addEventListener("click", pmGuardar);
+// ---------------------------------------------------------------- v68.7 · FOTOS DE ANTES: varias a la vez, cada una con la fecha en que se sacó
+// La fecha sale de la propia foto (EXIF); si no la trae, del nombre del archivo; si tampoco, la pone la persona. Nunca se inventa: sin fecha no se guarda.
+function exifFecha(v){                                      // v = DataView del comienzo de la foto -> {fecha, hora} o null
+  if(v.byteLength < 24) return null;
+  if(v.getUint16(0)!==0xFFD8){ for(let o = 0; o + 24 < v.byteLength; o++) if(v.getUint32(o)===0x45786966 && v.getUint16(o+4)===0 && [0x49492A00, 0x4D4D002A].includes(v.getUint32(o+6))) return exifTiff(v, o + 6); return null; }      // HEIC, WebP: el bloque Exif está suelto en el archivo
+  let o = 2;
+  while(o + 12 < v.byteLength){ if(v.getUint8(o)!==0xFF) return null; const mk = v.getUint8(o+1), largo = v.getUint16(o+2);
+    if(mk===0xE1 && v.getUint32(o+4)===0x45786966) return exifTiff(v, o + 10);
+    if(mk===0xDA || largo < 2) return null; o += 2 + largo; }
+  return null; }
+function exifTiff(v, t){ const le = v.getUint16(t)===0x4949, u16 = p=>v.getUint16(t+p, le), u32 = p=>v.getUint32(t+p, le);
+      const busca = (p, tag)=>{ const n = u16(p); for(let i = 0; i < n && i < 200; i++){ if(u16(p + 2 + 12*i)===tag) return p + 2 + 12*i; } return null; }, texto = q=>{ if(q==null) return ""; const d = u32(q + 8); let s = ""; for(let i = 0; i < 19; i++) s += String.fromCharCode(v.getUint8(t + d + i)); return s; };
+      const i0 = u32(4), ex = busca(i0, 0x8769); let s = ""; if(ex!=null){ const e = u32(ex + 8); s = texto(busca(e, 0x9003)) || texto(busca(e, 0x9004)); } if(!s) s = texto(busca(i0, 0x0132));
+      const m = /^(20\d{2}):(0[1-9]|1[0-2]):(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):([0-5]\d)/.exec(s); return m ? {fecha:`${m[1]}-${m[2]}-${m[3]}`, hora:`${m[4]}:${m[5]}`} : null; }
+function nombreFecha(n){ const m = /(?:^|[^0-9])(20\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?:[^0-9]|$)/.exec(String(n||"")); return m ? `${m[1]}-${m[2]}-${m[3]}` : null; }
+function hoyReal(){ return MODO==="nube" ? hoyISO : localISO(); }      // en la demostración «hoy» es una fecha fija de ejemplo; las fotos son de verdad
+async function fotoFecha(file){ let x = null; try{ x = exifFecha(new DataView(await file.slice(0, /jpe?g/i.test(file.type||"") ? 262144 : 6291456).arrayBuffer())); }catch(e){} if(x && x.fecha <= hoyReal()) return {...x, de:"foto"}; const n = nombreFecha(file && file.name); return n && n <= hoyReal() ? {fecha:n, hora:null, de:"nombre"} : null; }
+const AN_MAX = 30, AN_QUE = [["planta","la planta"], ["flores","flores"], ["fruto","fruto"], ["plaga","plaga"], ["enfermedad","enfermedad"], ["daño","daño"], ["otra","otra cosa"]], AN_DE = {foto:"fecha de la foto", nombre:"según el nombre del archivo", persona:"la puso usted"};
+let an = null;
+function anIniciar(){ let g = null; try{ g = G(); }catch(e){} const lugares = [...new Set(((g && g.parcelas) || []).map(pc=>String(pc.nombre||"").trim()).filter(Boolean).concat([FE_TODO]))]; an = {fotos:[], claves:[], leyendo:0, guardando:false}; $("#an-lista").innerHTML = "";
+  $("#an-lugar").innerHTML = lugares.map(n=>`<button class="chip" aria-pressed="${n===FE_TODO}">${esc(n)}</button>`).join(""); $("#an-que").innerHTML = AN_QUE.map(([k,t])=>`<button class="chip" aria-pressed="false" data-anq="${k}">${t}</button>`).join(""); $("#an-surco").value = ""; $("#an-nota").value = ""; $("#an-input").value = ""; anPintar(); }
+async function anMini(file){ const url = URL.createObjectURL(file); try{ const i = await new Promise((si, no)=>{ const x = new Image(); x.onload = ()=>si(x); x.onerror = ()=>no(new Error("ilegible")); x.src = url; }), l = Math.min(i.naturalWidth, i.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 128; c.getContext("2d").drawImage(i, (i.naturalWidth - l)/2, (i.naturalHeight - l)/2, l, l, 0, 0, 128, 128); return c.toDataURL("image/jpeg", 0.7); } finally{ URL.revokeObjectURL(url); } }
+async function anElegir(files){ if(!an) return; const yo = an, ya = new Set(yo.claves); let nuevas = files.map(f=>({f, k:`${f.name}|${f.size}`})).filter(x=>{ if(ya.has(x.k)) return false; ya.add(x.k); return true; });
+  const cabe = AN_MAX - yo.fotos.length - yo.leyendo; if(nuevas.length > cabe){ toast(`Hasta ${AN_MAX} fotos por vez: entran las primeras ${Math.max(0, cabe)}`); nuevas = nuevas.slice(0, Math.max(0, cabe)); } let malas = 0; nuevas.forEach(x=>yo.claves.push(x.k)); yo.leyendo += nuevas.length; anPintar();
+  for(const {f, k} of nuevas){ if(an!==yo) return; try{ const mini = await anMini(f), q = await fotoFecha(f); if(an!==yo) return; yo.fotos.push({f, k, mini, fecha: q ? q.fecha : "", hora: q ? q.hora : null, de: q ? q.de : null}); }catch(e){ malas++; yo.claves = yo.claves.filter(z=>z!==k); } yo.leyendo--; anPintar(); }      // de a una: treinta fotos abiertas a la vez no entran en un teléfono
+  if(an!==yo) return; yo.fotos.sort((a,b)=>(a.fecha||"9999").localeCompare(b.fecha||"9999") || String(a.hora||"").localeCompare(String(b.hora||""))); if(malas) toast(`${malas} archivo${malas===1?"":"s"} no se pudo${malas===1?"":"ieron"} abrir`); anLista(); anPintar(); }
+function anPie(x){ return x.fecha ? (AN_DE[x.de]||"") + (x.hora ? ` · ${x.hora}` : "") : "no trae fecha: póngala usted"; }
+function anLista(){ if(!an) return; $("#an-lista").innerHTML = an.fotos.map((x, i)=>`<div class="an-foto${x.fecha ? "" : " sin"}">${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.mini||"") ? `<img src="${x.mini}" alt="Foto ${i + 1}">` : `<span></span>`}<div><input type="date" data-anf="${i}" value="${esc(x.fecha)}" max="${hoyReal()}" aria-label="Fecha de la foto ${i + 1}"><small>${esc(anPie(x))}</small></div><button type="button" class="an-x" data-anx="${i}" aria-label="Quitar la foto ${i + 1}">✕</button></div>`).join(""); }
+function anPintar(){ if(!an) return; const n = an.fotos.length, sin = an.fotos.filter(x=>!x.fecha).length, que = $$("#an-que .chip").find(c=>c.getAttribute("aria-pressed")==="true"); if($("#an-lista").children.length!==n) anLista();
+  const e = $("#an-estado"); e.hidden = !an.leyendo && !sin; e.textContent = an.leyendo ? `Leyendo las fotos… faltan ${an.leyendo}` : `${sin} foto${sin===1?"":"s"} sin fecha.`; $("#an-misma").hidden = !!an.leyendo || sin < 2; $("#an-datos").hidden = !n; $("#an-mas-txt").textContent = n ? "Elegir más fotos" : "Elegir fotos";
+  const b = $("#an-save"); b.disabled = !n || !!sin || !!an.leyendo || !que || !!an.guardando; b.textContent = an.guardando ? `Guardando… faltan ${an.guardando}` : an.leyendo ? "Leyendo las fotos…" : !n ? "Elija las fotos" : sin ? `Falta la fecha de ${sin}` : !que ? "Diga qué muestran" : `Guardar ${n} foto${n===1?"":"s"}`; }
+async function anGuardar(){ if(!an || an.guardando) return; const yo = an, q = $$("#an-que .chip").find(c=>c.getAttribute("aria-pressed")==="true"), l = LOTES[lotIdx]; if(!q || !yo.fotos.length || yo.fotos.some(x=>!x.fecha || x.fecha > hoyReal())) return; if(l.sin){ toast("Primero cree un lote (botón + arriba)"); return; } if(opSoloVe(l)){ toast("Este lote es de otro productor de su empresa: usted lo ve, no lo cambia."); return; }
+  const lg = $$("#an-lugar .chip").find(c=>c.getAttribute("aria-pressed")==="true"), nave = lg && lg.textContent!==FE_TODO ? lg.textContent : "", surco = campoCorto($("#an-surco").value, 24), nota = campoCorto($("#an-nota").value, 160), donde = [nave, surco ? "surco " + surco : ""].filter(Boolean).join(", "), que = q.dataset.anq, tope = /^(plaga|enfermedad|flores)$/.test(que) ? 3072 : 2048, n = yo.fotos.length;
+  let bien = 0;
+  for(let i = 0; i < n; i++){ const x = yo.fotos[i]; yo.guardando = n - i; anPintar(); const b = await fotoParaNube(x.f, tope), aca = LOTES.findIndex(z=>z.id===l.id), estaba = lotIdx; if(aca < 0) break;
+    lotIdx = aca; try{ if(addLog("vi", `Foto de antes · ${q.textContent}${donde ? ` · ${donde}` : ""}${nota ? ` · ${nota}` : ""}`, x.fecha, undefined, {que: que==="otra" ? "otra cosa" : que, rec:"foto_antes", donde: donde||"toda la parcela", ...(nave ? {nave} : {}), ...(surco ? {surco} : {}), ...(nota ? {nota} : {}), fecha_de: x.de||"persona", ...(x.hora ? {hora:x.hora} : {}), subida: hoyReal()}, {bucket:"fotos", ext: b===x.f ? extDe(x.f) : "jpg", blob:b})) bien++; } finally{ lotIdx = estaba; }      // si mientras guarda cambió de lote, las fotos siguen yendo al suyo
+    await new Promise(r=>setTimeout(r, 30)); }
+  yo.guardando = false; const msg = `${bien} foto${bien===1?"":"s"} ${MODO==="nube" ? `guardada${bien===1?"":"s"}, cada una con su fecha` : `anotada${bien===1?"":"s"} con su fecha; en demostración la imagen no se guarda`}`; renderLog(); if(an===yo && sheetOpen==="antes"){ an = null; afterSave(msg); } else toast(msg); }
+$("#an-input").addEventListener("change", e=>{ const fs = [...(e.target.files||[])]; e.target.value = ""; if(fs.length) anElegir(fs); });
+$("#an-lista").addEventListener("change", e=>{ const i = e.target.dataset && e.target.dataset.anf; if(i===undefined || !an) return; const x = an.fotos[+i], v = e.target.value; if(!x) return; if(v && v > hoyReal()){ toast("La fecha no puede ser futura"); e.target.value = x.fecha; return; }
+  if(v!==x.fecha){ x.fecha = v; x.de = v ? "persona" : null; x.hora = null; } const f = e.target.closest(".an-foto"); f.classList.toggle("sin", !x.fecha); f.querySelector("small").textContent = anPie(x); anPintar(); });      // sin rehacer la lista: el calendario del teléfono se cerraría a medio elegir
+$("#an-lista").addEventListener("click", e=>{ const b = e.target.closest("[data-anx]"); if(!b || !an || an.guardando || an.leyendo) return; const [fu] = an.fotos.splice(+b.dataset.anx, 1); if(fu) an.claves = an.claves.filter(z=>z!==fu.k); anLista(); anPintar(); });
+$("#an-misma").addEventListener("click", ()=>{ if(!an) return; const con = an.fotos.find(x=>x.fecha && x.de==="persona") || an.fotos.find(x=>x.fecha); if(!con){ toast("Ponga la fecha en una y toque de nuevo"); return; } an.fotos.forEach(x=>{ if(!x.fecha){ x.fecha = con.fecha; x.de = "persona"; } }); anLista(); anPintar(); }); $("#an-save").addEventListener("click", anGuardar);
+// ---------------------------------------------------------------- v68.7 · CÓMO SE USA: cinco pasos, la primera vez que entra alguien sin registros; después queda en Ajustes
+const GU_KEY = "eg-oper-guia-v1", GU_PASOS = [
+  ["Su lote, de un vistazo", "En <b>Inicio</b> ve el riesgo de la semana y cómo está su lote. Toque un cuadro para ver el detalle.", '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>'],
+  ["Anote lo que ve", "Toque el botón verde <b>+</b> y elija el tema: plagas, polinización, riego, aplicación, cultivo. Se guarda con un toque, un número o una foto.", '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>'],
+  ["O dígalo", "Dentro de cada tema, toque el micrófono y cuente qué hizo: «ayer regué tres horas en la nave 2». La app le muestra lo que entendió y usted lo confirma.", '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>'],
+  ["Sin señal también", "Todo queda en el teléfono y sube solo cuando vuelve la señal. El aviso de arriba dice cuántas cosas faltan subir.", '<path d="M7 18h10a4 4 0 0 0 .6-7.950A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18z"/><path d="M12 15V9m0 0-2.500 2.500M12 9l2.500 2.500"/>'],
+  ["Si tiene dudas", "Al anotar, el botón <b>?</b> muestra las explicaciones. Esta guía queda en <b>Ajustes → Cómo se usa</b>.", '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.300a2.600 2.600 0 1 1 3.700 2.400c-.8.4-1.200 1-1.200 1.900M12 16.800v.1"/>']];
+let guI = 0, guHecha = false;
+function guiaAbierta(){ const o = $("#guia"); return !!o && !o.hidden; }
+function guiaAbrir(){ guI = 0; $("#guia").hidden = false; document.body.classList.add("noscroll"); guiaPintar(); }
+function guiaCerrar(){ $("#guia").hidden = true; document.body.classList.remove("noscroll"); guHecha = true; try{ localStorage.setItem(GU_KEY, "1"); }catch(e){} }
+function guiaPintar(){ const sinLote = !guI && !LOTES.some(l=>!l.sin), [t, x, d] = sinLote ? ["Empiece por su lote", "Toque <b>+ Nuevo</b>, en la fila de arriba, y diga qué cultiva y dónde. Con eso la app prepara el riesgo de su lote.", GU_PASOS[0][2]] : GU_PASOS[guI], u = guI===GU_PASOS.length - 1; $("#guia-ic").innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; $("#guia-t").textContent = t; $("#guia-x").innerHTML = x; $("#guia-p").innerHTML = GU_PASOS.map((_, i)=>`<i class="${i===guI ? "es" : ""}"></i>`).join(""); $("#guia-p").setAttribute("aria-label", `Paso ${guI + 1} de ${GU_PASOS.length}`); $("#guia-sig").textContent = u ? "Empezar" : "Seguir"; $("#guia-ant").disabled = !guI; $("#guia-salta").style.visibility = u ? "hidden" : ""; }
+function guiaPrimeraVez(vez){                               // solo para quien entra con su cuenta y todavía no registró nada; nunca encima de otra pantalla: si hay algo abierto, espera
+  if(guHecha || MODO!=="nube" || !sesion || opEsVisitador() || esEquipo() || document.body.classList.contains("app-oper")) return; let ya = null; try{ ya = localStorage.getItem(GU_KEY); }catch(e){ return; } if(ya || log.length || colaCargar().length){ guHecha = true; return; }
+  const ocupado = sheetOpen || !$("#login").hidden || !$("#s-mas").hidden || $$(".hoja-fondo").some(h=>!h.hidden) || fgAbierta() || ccAbierta(); if(ocupado){ if((vez||0) < 40) setTimeout(()=>guiaPrimeraVez((vez||0) + 1), 1500); return; } guHecha = true; guiaAbrir(); }
+$("#guia-sig").addEventListener("click", ()=>{ if(guI < GU_PASOS.length - 1){ guI++; guiaPintar(); } else guiaCerrar(); }); $("#guia-ant").addEventListener("click", ()=>{ if(guI){ guI--; guiaPintar(); } }); $("#guia-salta").addEventListener("click", guiaCerrar);
+document.addEventListener("click", e=>{ if(e.target.closest && e.target.closest("[data-guia]")) guiaAbrir(); });
 $("#vi-save").addEventListener("click", ()=>{ const t = $$("#vi-tipo .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const d = $$("#vi-donde .chip").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const s = $$("#vi-sev button").find(c=>c.getAttribute("aria-pressed")==="true").textContent; const ex = viExtra(); addLog("vi", `${t[0].toUpperCase()+t.slice(1)} · ${d} · severidad ${s}${ex.txt}${$("#vi-preview").hidden?"":" · con foto"}${verResumen(viReco, LOTES[lotIdx])}`, hoyISO, undefined, {que:t, donde:d, sev:s, ...ex.datos, ...(viReco ? {telefono:{reconocimiento:viReco}} : {})}, archivoDe($("#vi-input"), "fotos")); viReco = null; afterSave(t==="enfermedad"||t==="plaga" ? "Guardado como sospecha; su agrónomo lo verá" : "Observación guardada en la bitácora"); });
 function previewPhoto(input, target, afterTxt){
   const f = input.files && input.files[0]; if(!f) return;
@@ -4741,9 +5074,9 @@ $("#pl-save").addEventListener("click", ()=>{ if(!pl) return; if(pl.paso==="ruta
 // Tensiómetros, sondas, estaciones y trampas ubicados con el GPS del teléfono; lecturas a mano, por foto del instrumento (el motor la lee con
 // señal) o por CSV del datalogger. Semáforo del tensiómetro por rangos PRELIMINARES (el agrónomo los ajusta por suelo y cultivo). Nunca productos ni dosis.
 let SENSORES = [], LECTURAS = [], POLINIZACION = [], sensLocal = [];
-const SENSOR_TIPOS = {tensiometro:{txt:"tensiómetro", unidad:"cb"}, sonda_humedad:{txt:"sonda de humedad", unidad:"%"}, estacion:{txt:"estación meteorológica", unidad:"°C"}, termometro:{txt:"termómetro de suelo", unidad:"°C"}, pluviometro:{txt:"pluviómetro", unidad:"mm"}, trampa:{txt:"trampa (amarilla / feromona)", unidad:"adultos"}, bascula:{txt:"báscula", unidad:"kg", nube:"otro", marca:"[báscula]"}, lisimetro:{txt:"lisímetro (drenaje)", unidad:"L", nube:"otro", marca:"[lisímetro]"}, otro:{txt:"otro", unidad:""}};
+const SENSOR_TIPOS = {tensiometro:{txt:"tensiómetro", unidad:"cb"}, sonda_humedad:{txt:"sonda de humedad", unidad:"%"}, estacion:{txt:"estación meteorológica", unidad:"°C"}, termometro_aire:{txt:"termómetro de aire", unidad:"°C", nube:"termometro", medio:"aire"}, termometro:{txt:"termómetro de suelo", unidad:"°C", medio:"suelo"}, pluviometro:{txt:"pluviómetro", unidad:"mm"}, trampa:{txt:"trampa (amarilla / feromona)", unidad:"adultos"}, bascula:{txt:"báscula", unidad:"kg", nube:"otro", marca:"[báscula]"}, lisimetro:{txt:"lisímetro (drenaje)", unidad:"L", nube:"otro", marca:"[lisímetro]"}, otro:{txt:"otro", unidad:""}};
 // v67: báscula y lisímetro. La nube todavía no los tiene como tipo (llegan con el esquema v32): viajan como «otro» con una marca al principio de las notas.
-function seClase(s){ if(!s) return "otro"; if(s.tipo !== "otro") return s.tipo; const n = String(s.notas || ""); return n.startsWith("[báscula]") ? "bascula" : n.startsWith("[lisímetro]") ? "lisimetro" : "otro"; }
+function seClase(s){ if(!s) return "otro"; if(s.tipo === "termometro" && s.medio === "aire") return "termometro_aire"; if(s.tipo !== "otro") return s.tipo; const n = String(s.notas || ""); return n.startsWith("[báscula]") ? "bascula" : n.startsWith("[lisímetro]") ? "lisimetro" : "otro"; }
 const TENSIO_UMBRAL = {default:[10, 30, 60], tomate:[8, 25, 50], papa:[8, 25, 45], maiz:[10, 35, 70], brocoli:[8, 25, 50]};   // cb: saturado · bien · regar pronto · seco (PRELIMINAR)
 function tensioNivel(v, l){ const u = TENSIO_UMBRAL[plCultivoClave(l)||""] || TENSIO_UMBRAL.default; if(v==null || isNaN(+v)) return {k:"sin", t:"sin lectura"}; v = +v; if(v < u[0]) return {k:"medio", t:"saturado"}; if(v < u[1]) return {k:"bajo", t:"bien"}; if(v < u[2]) return {k:"medio", t:"regar pronto"}; return {k:"alto", t:"seco"}; }
 function sensoresDe(l){ const lid = l.uuid||l.id; return (SENSORES||[]).filter(s=>s.lote_id===lid && s.activo!==false); }
@@ -4781,7 +5114,7 @@ function seGuardar(){
   const l = LOTES[lotIdx]; const nombre = $("#se-nombre").value.trim(); if(!nombre){ toast("Póngale nombre al sensor"); $("#se-nombre").focus(); return; }
   let lat = seGeo ? seGeo.lat : null, lon = seGeo ? seGeo.lon : null; const man = $("#se-coord").value.trim(); if(man){ const m = man.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/); if(m){ lat = +m[1]; lon = +m[2]; } }
   if(lat==null){ const poly = plPoly(l); if(poly){ lat = poly.reduce((a,p)=>a+p[0],0)/poly.length; lon = poly.reduce((a,p)=>a+p[1],0)/poly.length; toast("Sin GPS: queda en el centro del lote; corríjalo luego"); } }
-  const cid = uuid(); const fila = {_tabla:"sensores", cliente_id:cid, lote_id:l.uuid||l.id, usuario: sesion && sesion.user ? sesion.user.id : null, nombre, tipo:(SENSOR_TIPOS[$("#se-tipo").value]||{}).nube || $("#se-tipo").value, marca:$("#se-marca").value.trim()||null, profundidad_cm: $("#se-prof").value ? +$("#se-prof").value : null, unidad:$("#se-unidad").value.trim()||null, lat, lon, precision_m: seGeo ? Math.round(seGeo.acc) : null, digital: $("#se-digital").checked, activo:true, notas: (((SENSOR_TIPOS[$("#se-tipo").value]||{}).marca || "") + ((SENSOR_TIPOS[$("#se-tipo").value]||{}).marca && $("#se-notas").value.trim() ? " " : "") + $("#se-notas").value.trim()) || null};
+  const cid = uuid(); const fila = {_tabla:"sensores", cliente_id:cid, lote_id:l.uuid||l.id, usuario: sesion && sesion.user ? sesion.user.id : null, nombre, tipo:(SENSOR_TIPOS[$("#se-tipo").value]||{}).nube || $("#se-tipo").value, marca:$("#se-marca").value.trim()||null, profundidad_cm: $("#se-prof").value ? +$("#se-prof").value : null, unidad:$("#se-unidad").value.trim()||null, lat, lon, precision_m: seGeo ? Math.round(seGeo.acc) : null, digital: $("#se-digital").checked, activo:true, ...((SENSOR_TIPOS[$("#se-tipo").value]||{}).medio ? {medio: SENSOR_TIPOS[$("#se-tipo").value].medio} : {}), notas: (((SENSOR_TIPOS[$("#se-tipo").value]||{}).marca || "") + ((SENSOR_TIPOS[$("#se-tipo").value]||{}).marca && $("#se-notas").value.trim() ? " " : "") + $("#se-notas").value.trim()) || null};
   const local = {...fila, id:"local-"+cid}; delete local._tabla; SENSORES.push(local); sensLocal.push(local);
   if(MODO==="nube" && l.nube){ const arch = seFoto ? {bucket:"fotos", ext:extDe(seFoto), blob:seFoto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); }
   addLog("sensor", `Sensor nuevo: ${nombre} (${(SENSOR_TIPOS[seClase(fila)]||{}).txt||fila.tipo}${fila.profundidad_cm ? `, ${fila.profundidad_cm} cm` : ""})${lat!=null ? ` · ubicado` : ""}`, hoyISO, undefined, {sensor_cid:cid, tipo:fila.tipo});
@@ -4848,11 +5181,12 @@ function poSuma(ps){ const con = (ps||[]).filter(p=>p.pct_marca!=null || p.pct!=
   const fl = p => +(p.flores_revisadas ?? p.flores ?? 0) || 0, ma = p => Math.min(fl(p), +(p.flores_con_marca ?? p.marca ?? 0) || 0), pc = p => +(p.pct_marca ?? p.pct);
   const porFlor = con.every(p=>fl(p) > 0 && (p.flores_con_marca ?? p.marca)!=null), F = con.reduce((a,p)=>a+fl(p),0), M = con.reduce((a,p)=>a+ma(p),0), ps_ = con.map(pc);
   const pct = porFlor ? 100*M/F : ps_.reduce((a,b)=>a+b,0)/ps_.length; return {pct: Math.round(10*pct)/10, flores: porFlor ? F : 0, marca: porFlor ? M : 0, puntos: con.length, disparejo: con.length > 1 && Math.max(...ps_) - Math.min(...ps_) >= 40}; }
+function poQuien(ps){ const g = ps.filter(p=>p.origen_conteo!=="motor"); return {ult: g.length ? g : ps, motor: !g.length && ps.length > 0}; }      // v68.7
 function poCuenta(u){ return u && u.flores ? `${u.marca} de ${u.flores} flores` : ""; }
-function poAviso(u){ return !u || u.pct==null ? "" : u.disparejo ? "Los puntos dan muy distinto entre sí: conviene mirar más flores antes de sacar conclusiones." : u.flores && u.flores < 20 ? "Muestra chica: con 20 flores o más el número es más firme." : ""; }
-function poUltimo(l){ const ps = poDe(l); if(!ps.length) return null; const f = ps.reduce((a,p)=>String(p.fecha) > a ? String(p.fecha) : a, ""); const ult = ps.filter(p=>p.fecha===f && p.pct_marca!=null); if(!ult.length) return {fecha:f, puntos:0, pct:null, nivel:null, sectores:{}};
+function poAviso(u){ return !u || u.pct==null ? "" : u.motor ? "Lo contó el modelo en las fotos: es una estimación, conviene confirmarla mirando flores." : u.disparejo ? "Los puntos dan muy distinto entre sí: conviene mirar más flores antes de sacar conclusiones." : u.flores && u.flores < 20 ? "Muestra chica: con 20 flores o más el número es más firme." : ""; }
+function poUltimo(l){ const ps = poDe(l); if(!ps.length) return null; const f = ps.reduce((a,p)=>String(p.fecha) > a ? String(p.fecha) : a, ""); const todas = ps.filter(p=>p.fecha===f && p.pct_marca!=null), {ult, motor} = poQuien(todas); if(!ult.length) return {fecha:f, puntos:0, pct:null, nivel:null, sectores:{}};
   const t = poSuma(ult); const sect = {}; ult.forEach(p=>{ const k = p.sector || p.punto_id || "lote"; (sect[k] = sect[k] || []).push(p); }); const sectores = {}; Object.entries(sect).forEach(([k,v])=>{ sectores[k] = poSuma(v).pct; });
-  return {fecha:f, puntos:ult.length, pct:t.pct, flores:t.flores, marca:t.marca, disparejo:t.disparejo, nivel:poNivel(t.pct, poCfg(l)), sectores}; }
+  return {fecha:f, puntos:ult.length, pct:t.pct, flores:t.flores, marca:t.marca, disparejo:t.disparejo, motor, nivel:poNivel(t.pct, poCfg(l)), sectores}; }
 function renderPolinHoy(){ const card = $("#hoy-polin"); if(!card) return; const l = LOTES[lotIdx]; const cfg = poCfg(l); card.hidden = !cfg || !!l.sin; if(card.hidden) return; const u = poUltimo(l);
   $("#hoy-polin-txt").innerHTML = u && u.pct!=null ? `<div class="row between"><span><b>${u.pct} %</b> con marca${poCuenta(u) ? ` (${poCuenta(u)})` : ""} · ${fmtD(u.fecha)} · ${u.puntos} punto${u.puntos===1?"":"s"}</span><span class="lvl ${PO_CLS[u.nivel]}">${u.nivel}</span></div>${poAviso(u) ? `<p class="note">${esc(poAviso(u))}</p>` : ""}${Object.keys(u.sectores).length > 1 ? `<div class="chips mini" style="margin-top:6px">${Object.entries(u.sectores).map(([k,v])=>`<span class="chip" style="background:var(--${["bad-bg","warn-bg","ok-bg"][["bajo","regular","bueno"].indexOf(poNivel(v, cfg))]});border-color:transparent">${esc(k)}: ${v} %</span>`).join("")}</div>` : ""}` : `<p class="note">Sin recorrido de polinización todavía. ${esc(cfg.txt)}</p>`; }
 let po = null, poMap = null, poCapas = [], poFoto = null, poSectorMap = null, poSectorCapas = [];
@@ -4860,7 +5194,7 @@ function poIniciar(){ const l = LOTES[lotIdx]; const poly = plPoly(l); const g =
   let puntos = [];
   if(parc.length){ parc.forEach((pc,i)=>{ const c = pc.poly.reduce((a,p)=>[a[0]+p[0]/pc.poly.length, a[1]+p[1]/pc.poly.length],[0,0]); puntos.push({id:`S${i+1}`, orden:i+1, lat:+c[0].toFixed(6), lon:+c[1].toFixed(6), motivo:`sector ${pc.nombre||i+1}`, sector:pc.nombre||`sector ${i+1}`}); }); }
   else if(poly){ const {pts} = plMetros(poly); const ha = plArea(pts)/1e4; puntos = plPuntos(poly, {n: Math.max(4, Math.min(12, Math.round(ha*2))), plaga:{orillas:false}}).map(p=>({...p, sector:p.id})); }
-  po = {puntos, hechos:[], actual:null, paso:"ruta"}; poFoto = null; poPaso("ruta"); plGeoIniciar(); }
+  po = {puntos, hechos:[], actual:null, paso:"ruta", fecha:null}; poFoto = null; poPaso("ruta"); plGeoIniciar(); }
 // ---------------------------------------------------------------- v58: colmenas (polinización con abejorros bajo cubierta). PRELIMINAR.
 // Cada colmena es una fila (tabla colmenas; el id lo pone el teléfono, así se carga sin señal). Lo que le pasa se anota como evento (colmena_eventos) y la base pone
 // al día su estado; los conteos de actividad van a colmena_conteos. Aquí todo se guarda primero en el teléfono y sube por la cola de siempre.
@@ -5043,18 +5377,21 @@ $("#po-flores").addEventListener("input", poCalc); $("#po-marca").addEventListen
 $("#po-medidas").addEventListener("click", e=>{ const b = e.target.closest("[data-pom]"); if(!b) return; const inp = $("#po-"+b.dataset.pom); inp.value = Math.max(0, (+inp.value||0) + (+b.dataset.d)); poCalc(); });
 $("#po-puntos").addEventListener("click", e=>{ const b = e.target.closest("[data-popt]"); if(!b) return; po.actual = po.puntos.find(p=>p.id===b.dataset.popt); poPaso("punto"); });
 $("#po-foto-input").addEventListener("change", e=>{ const f = e.target.files && e.target.files[0]; if(!f) return; poFoto = f; const u = URL.createObjectURL(f); $("#po-foto-prev").hidden = false; $("#po-foto-prev").innerHTML = `<img src="${u}" style="max-width:100%;border-radius:10px">`; if(typeof poAnalizar==="function") poAnalizar(f); });
-$("#po-volver").addEventListener("click", ()=>poPaso("ruta")); $("#po-terminar").addEventListener("click", ()=>poPaso("fin")); $("#po-otro").addEventListener("click", ()=>poPaso("ruta"));
+$("#po-volver").addEventListener("click", ()=>poPaso("ruta")); $("#po-terminar").addEventListener("click", ()=>poPaso("fin")); $("#po-otro").addEventListener("click", ()=>poPaso("ruta")); $("#po-fecha").addEventListener("change", e=>{ if(!po) return; const v = e.target.value; if(v && v > hoyISO){ toast("La fecha no puede ser futura"); e.target.value = poFecha(); return; } po.fecha = v || null; });
 function poGuardarPunto(){ const p = po.actual; const fl = +$("#po-flores").value || 0; const cmTxt = $("#po-marca").value; const nota = npTomar("po"); if(cmTxt==="" && !poFoto && !nota && !cc.taps.length){ toast("Cuente las flores con marca, tome la foto o deje una nota"); return; } if(cmTxt!=="" && !(fl > 0)){ toast("Anote cuántas flores miró"); return; } const cm = cmTxt==="" ? null : Math.min(+cmTxt || 0, fl); const pct = cm==null ? null : Math.round(1000*cm/fl)/10; const pos = plPos && plDist(plPos, p) <= 30 ? plPos : null;
-  po.hechos = po.hechos.filter(h=>h.punto_id!==p.id); po.hechos.push({camara: ccTomar(), punto_id:p.id, sector:p.sector, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, flores: cm==null ? null : fl, marca: cm, pct, nivel: poNivel(pct, poCfg(LOTES[lotIdx])), foto: poFoto, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false, telefono: poTel ? {flores: poTel.flores, con_marca: poTel.con_marca, pct: poTel.pct, confianza: poTel.confianza, modelo: poTel.modelo, usado: cm!=null && poTel.con_marca===cm && poTel.flores===fl} : null}); toast(`${p.id} guardado${pct!=null ? `: ${pct} %` : poFoto ? " (foto para el motor)" : " (con nota)"}`); po.actual = null; poPaso("ruta"); }
+  const conCam = cc.taps.length > 0, delTel = !conCam && cm!=null && !!poTel && poTel.con_marca===cm && poTel.flores===fl;      // v68.7: quién contó: la persona, o el teléfono si se tomó su propuesta tal cual
+  po.hechos = po.hechos.filter(h=>h.punto_id!==p.id); po.hechos.push({camara: ccTomar(), quien: cm==null ? null : delTel ? "telefono" : "persona", punto_id:p.id, sector:p.sector, lat: pos ? pos.lat : p.lat, lon: pos ? pos.lon : p.lon, flores: cm==null ? null : fl, marca: cm, pct, nivel: poNivel(pct, poCfg(LOTES[lotIdx])), foto: poFoto, nota: nota ? nota.texto : null, audio: nota ? nota.audio : null, audio_s: nota ? nota.dur : 0, nota_transcrita: nota ? nota.transcrito : false, telefono: poTel ? {flores: poTel.flores, con_marca: poTel.con_marca, pct: poTel.pct, confianza: poTel.confianza, modelo: poTel.modelo, usado: cm!=null && poTel.con_marca===cm && poTel.flores===fl} : null}); toast(`${p.id} guardado${pct!=null ? `: ${pct} %` : poFoto ? " (foto para el motor)" : " (con nota)"}`); po.actual = null; poPaso("ruta"); }
 function poFinRender(){ const hs = po.hechos; const tot = poSuma(hs), pct = tot.pct; const cfg = poCfg(LOTES[lotIdx]); const n = poNivel(pct, cfg);
+  $("#po-fecha").max = hoyISO; $("#po-fecha").value = poFecha();
   $("#po-fin-h").innerHTML = pct!=null ? `Polinización · <b>${pct} %</b> con marca (${poCuenta(tot)}) <span class="lvl ${PO_CLS[n]}">${n}</span>` : "Polinización · fotos para que el motor cuente";
-  $("#po-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.sector)}</b><span>${h.pct!=null ? `${h.marca} de ${h.flores} flores con marca` : "foto: el motor cuenta con señal"}${h.foto ? " · con foto" : ""}${h.camara ? ` · cámara: ${ccResumen(h.camara.taps)}` : ""}</span></div>${h.nivel ? `<span class="lvl ${PO_CLS[h.nivel]}">${h.nivel}</span>` : ""}</div>`).join("");
-  $("#po-fin-nota").textContent = `${poAviso(tot) ? poAviso(tot) + " " : ""}${cfg ? cfg.txt + " " : ""}Trazabilidad: fecha, puntos, conteos y fotos quedan guardados por recorrido. PRELIMINAR: umbrales de práctica de invernadero; el agrónomo los ajusta.`; }
-function poGuardarRecorrido(){ const l = LOTES[lotIdx]; if(!po.hechos.length) return; const uid = sesion && sesion.user ? sesion.user.id : null; const lid = l.uuid||l.id; const grupo = uuid(); const tot = poSuma(po.hechos), pct = tot.pct; const n = poNivel(pct, poCfg(l));
-  po.hechos.forEach(h=>{ const cid = uuid(); const fila = {_tabla:"polinizacion", cliente_id:cid, lote_id:lid, usuario:uid, fecha:hoyISO, sector:h.sector, punto_id:h.punto_id, lat:h.lat, lon:h.lon, flores_revisadas:h.flores, flores_con_marca:h.marca, pct_marca:h.pct, nivel:h.nivel, recorrido:grupo}; const local = {...fila, id:"local-"+cid}; delete local._tabla; POLINIZACION.unshift(local);
+  $("#po-fin-tabla").innerHTML = hs.map(h=>`<div class="sem-item" style="grid-template-columns:1fr auto"><div><b>${h.punto_id} · ${esc(h.sector)}</b><span>${h.pct!=null ? `${h.marca} de ${h.flores} flores con marca` : "foto: el motor cuenta con señal"}${h.foto ? " · con foto" : ""}${h.camara ? ` · ${h.camara.taps.some(t=>t.origen && t.origen.modo==="foto") ? "una foto" : "cámara"}: ${ccResumen(h.camara.taps)}` : ""}</span></div>${h.nivel ? `<span class="lvl ${PO_CLS[h.nivel]}">${h.nivel}</span>` : ""}</div>`).join("");
+  $("#po-fin-nota").textContent = `${poAviso(tot) ? poAviso(tot) + " " : ""}${cfg ? String(cfg.txt).replace(/\.?\s*$/, ". ") : ""}Trazabilidad: fecha, puntos, conteos y fotos quedan guardados por recorrido. PRELIMINAR: umbrales de práctica de invernadero; el agrónomo los ajusta.`; }
+function poFecha(){ return po && /^\d{4}-\d{2}-\d{2}$/.test(po.fecha||"") && po.fecha <= hoyISO ? po.fecha : hoyISO; }      // v68.7: el día en que se hizo el recorrido; si no se dice otra cosa, hoy
+function poGuardarRecorrido(){ const l = LOTES[lotIdx]; if(!po.hechos.length) return; const uid = sesion && sesion.user ? sesion.user.id : null; const lid = l.uuid||l.id; const grupo = uuid(); const tot = poSuma(po.hechos), pct = tot.pct; const n = poNivel(pct, poCfg(l)), fe = poFecha();
+  po.hechos.forEach(h=>{ const cid = uuid(); const fila = {_tabla:"polinizacion", cliente_id:cid, lote_id:lid, usuario:uid, fecha:fe, sector:h.sector, punto_id:h.punto_id, lat:h.lat, lon:h.lon, flores_revisadas:h.flores, flores_con_marca:h.marca, pct_marca:h.pct, nivel:h.nivel, recorrido:grupo, ...(h.quien ? {origen_conteo:h.quien} : {})}; const local = {...fila, id:"local-"+cid}; delete local._tabla; POLINIZACION.unshift(local);
     if(MODO==="nube" && l.nube){ const arch = h.foto ? {bucket:"fotos", ext:extDe(h.foto), blob:h.foto} : null; if(arch) fila._campo_archivo = "foto"; encolarRegistro(fila, arch); } });
-  po.hechos.forEach(h=>npRegistrar(h, "polinizacion", h.sector && h.sector!==h.punto_id ? `${h.sector} · polinización` : "polinización", {tabla:"polinizacion", recorrido: grupo, punto_id: h.punto_id, sector: h.sector, lat: h.lat, lon: h.lon, fecha: hoyISO}));
-  addLog("polinizacion", `Polinización · ${po.hechos.length} punto${po.hechos.length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca (${poCuenta(tot)}) · ${n}` : " · fotos para el motor"}`, hoyISO, undefined, {puntos:po.hechos.length, pct, flores:tot.flores, con_marca:tot.marca, nivel:n, recorrido:grupo, telefono: po.hechos.filter(h=>h.telefono).map(h=>({punto_id:h.punto_id, ...h.telefono}))});
+  po.hechos.forEach(h=>npRegistrar(h, "polinizacion", h.sector && h.sector!==h.punto_id ? `${h.sector} · polinización` : "polinización", {tabla:"polinizacion", recorrido: grupo, punto_id: h.punto_id, sector: h.sector, lat: h.lat, lon: h.lon, fecha: fe}));
+  addLog("polinizacion", `Polinización · ${po.hechos.length} punto${po.hechos.length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca (${poCuenta(tot)}) · ${n}` : " · fotos para el motor"}`, fe, undefined, {puntos:po.hechos.length, pct, flores:tot.flores, con_marca:tot.marca, nivel:n, recorrido:grupo, telefono: po.hechos.filter(h=>h.telefono).map(h=>({punto_id:h.punto_id, ...h.telefono}))});
   const nfl = floresDelRecorrido(l, lid, uid, grupo);                    // v64: las fotos de las flores contadas con cámara, a su cola
   cacheGuardar(); renderPolinHoy(); plGeoParar(); afterSave((pct!=null ? `Recorrido guardado: ${pct} % de flores con marca (${n})` : "Recorrido guardado: el motor cuenta las flores con señal") + (nfl ? ` · ${nfl} foto${nfl===1?"":"s"} de flores suben con Wi-Fi` : "")); }
 $("#po-save").addEventListener("click", ()=>{ if(!po) return; if(po.paso==="colmena"){ coBoton(); return; } if(po.paso==="ruta"){ const pend = poPendientes(); if(pend.length){ po.actual = pend[0]; poPaso("punto"); } else if(po.hechos.length) poPaso("fin"); } else if(po.paso==="punto") poGuardarPunto(); else poGuardarRecorrido(); });
@@ -5062,7 +5399,7 @@ function renderPolinMas(){ const card = $("#mas-polin"); if(!card || card.hidden
   const u = poUltimo(l); $("#po-mas-txt").textContent = u && u.pct!=null ? `Último recorrido ${fmtD(u.fecha)}: ${u.pct} % con marca${poCuenta(u) ? ` (${poCuenta(u)})` : ""} en ${u.puntos} punto${u.puntos===1?"":"s"} → ${u.nivel}. ${poAviso(u) ? poAviso(u) + " " : ""}${cfg.txt}` : `Sin recorridos todavía. ${cfg.txt}`;
   const ps = poDe(l); const porF = {}; ps.forEach(p=>{ (porF[p.fecha] = porF[p.fecha] || []).push(p); }); const fechas = Object.keys(porF).sort().reverse();
   $("#po-mas-kv").innerHTML = u && u.sectores && Object.keys(u.sectores).length ? kv(Object.entries(u.sectores).map(([k,v])=>[k, `${v} % · ${poNivel(v, cfg)}`])) : "";
-  $("#po-mas-lista").innerHTML = fechas.slice(0,10).map(f=>{ const pct = poSuma(porF[f]).pct; const nv = poNivel(pct, cfg); const fotos = porF[f].filter(p=>p.foto).length; const motor = porF[f].filter(p=>p.lectura_motor && !p.lectura_motor.error).length; return `<div class="log-item"><span class="d">${fmtD(f)}</span><span>${porF[f].length} punto${porF[f].length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca` : ""}${fotos ? ` · ${fotos} foto${fotos===1?"":"s"}${motor ? ` (${motor} contada${motor===1?"":"s"} por el motor)` : ""}` : ""}${nv ? ` <span class="lvl ${PO_CLS[nv]}" style="margin-left:6px">${nv}</span>` : ""}</span></div>`; }).join("") || `<p class="note">Sin recorridos guardados.</p>`;
+  $("#po-mas-lista").innerHTML = fechas.slice(0,10).map(f=>{ const qn = poQuien(porF[f].filter(p=>p.pct_marca!=null)), pct = poSuma(qn.ult).pct; const nv = poNivel(pct, cfg); const fotos = porF[f].filter(p=>p.foto).length; const motor = porF[f].filter(p=>p.lectura_motor && !p.lectura_motor.error).length; return `<div class="log-item"><span class="d">${fmtD(f)}</span><span>${porF[f].length} punto${porF[f].length===1?"":"s"}${pct!=null ? ` · ${pct} % con marca${qn.motor ? " (estimado por el modelo)" : ""}` : ""}${fotos ? ` · ${fotos} foto${fotos===1?"":"s"}${motor ? ` (${motor} contada${motor===1?"":"s"} por el motor)` : ""}` : ""}${nv ? ` <span class="lvl ${PO_CLS[nv]}" style="margin-left:6px">${nv}</span>` : ""}</span></div>`; }).join("") || `<p class="note">Sin recorridos guardados.</p>`;
   const poly = plPoly(l); if(poly && ps.some(p=>p.lat!=null)){ $("#po-mas-map").hidden = false; try{ poSectorDibujar(poly, u, ps); }catch(e){} } else $("#po-mas-map").hidden = true; }
 function poSectorDibujar(poly, u, ps){ if(!poSectorMap){ poSectorMap = L.map("po-mas-map", {zoomControl:true, attributionControl:false}); L.tileLayer(TILE.sat, {maxZoom:20, maxNativeZoom:19}).addTo(poSectorMap); } poSectorCapas.forEach(c=>poSectorMap.removeLayer(c)); poSectorCapas = []; const cfg = poCfg(LOTES[lotIdx]);
   const pg = L.polygon(poly, {color:"#F0B848", weight:2, fill:false}).addTo(poSectorMap); poSectorCapas.push(pg); const g = (typeof G==="function") ? G() : null;
@@ -5092,14 +5429,15 @@ function ventanaDetalle(i){ const l = LOTES[lotIdx]; const v = ventanaDe(l); con
 $("#sem-ventana-dias").addEventListener("click", e=>{ const b = e.target.closest("[data-vent]"); if(b) ventanaDetalle(+b.dataset.vent); });
 // --- receta firmada (productor) y marcar aplicada
 // v68.6 · «aplicada» sin señal: el cambio de estado queda pendiente y sube solo
-const PENDR_KEY = "eg-oper-pend-recetas-v1"; var pendRec = {};
+const PENDR_KEY = "eg-oper-pend-recetas-v1"; var pendRec = {}, recUnPaso = null;      // v68.7: null = todavía no se sabe si la nube tiene «receta_aplicada» (esquema v34)
 function pendRCargar(){ try{ pendRec = JSON.parse(localStorage.getItem(PENDR_KEY)) || {}; }catch(e){ pendRec = {}; } }
 function pendRGuardar(){ guardarO(PENDR_KEY, "recetas", pendRec); }
 function recPendientes(){ (RECETAS||[]).forEach(r=>{ const p = pendRec[r.id]; if(!p){ delete r._pend; return; } if(r.estado==="firmada"){ r.estado = "aplicada"; r.aplicada_en = p.aplicada_en; } r._pend = true; }); }
 async function vaciarPendRec(){
   if(MODO!=="nube" || !sesion || !navigator.onLine) return; if(pendOcupado.recetas) return; pendOcupado.recetas = "si"; let cambio = false;
   try{ for(const id of Object.keys(pendRec)){ const c = pendRec[id];
-      try{ const f = await db("PATCH","recetas",{id:"eq."+id, estado:"eq.firmada"},{estado:"aplicada", aplicada_en:c.aplicada_en, actualizado_en:c.aplicada_en},"return=representation");
+      try{ if(recUnPaso!==false){ try{ await db("POST","rpc/receta_aplicada",null,{p_receta:id, p_cuando:c.aplicada_en, p_registros:Array.isArray(c.registros) ? c.registros.slice(0,20) : []}); recUnPaso = true; delete pendRec[id]; cambio = true; continue; }catch(e){ if(e.status===404 || e.codigo==="PGRST202") recUnPaso = false; else if(e.codigo!=="42501") throw e; } }      // 42501: no está firmada o no es suya; abajo se mira en qué estado quedó y se dice
+        const f = await db("PATCH","recetas",{id:"eq."+id, estado:"eq.firmada"},{estado:"aplicada", aplicada_en:c.aplicada_en, actualizado_en:c.aplicada_en},"return=representation");
         if(Array.isArray(f) && !f.length){ const q = await db("GET","recetas",{select:"id,estado", id:"eq."+id}), est = q && q[0] ? q[0].estado : null; if(est!=="aplicada") rechAnotar("Marcar aplicada una receta", est ? `la receta figura «${est}» en la nube` : "la receta ya no está en la nube"); }      // otro teléfono ya la había marcado: es lo mismo
         delete pendRec[id]; cambio = true; }
       catch(e){ if(rechazoFirme(e)){ rechAnotar("Marcar aplicada una receta", e); delete pendRec[id]; cambio = true; } } }
@@ -5117,9 +5455,9 @@ function recetaHTML(r, l, conAcciones){
 function renderRecetasHoy(){ const card = $("#hoy-receta"); if(!card) return; const l = LOTES[lotIdx]; const rs = recetasDe(l).filter(r=>r.estado==="firmada" || (r.estado==="aplicada" && String(r.aplicada_en||"").slice(0,10) >= localISO(new Date(Date.now()-7*86400000)))); card.hidden = !rs.length; if(card.hidden) return;
   $("#hoy-receta-body").innerHTML = rs.slice(0,2).map(r=>`<div class="card" style="box-shadow:none;border:1px solid var(--line);padding:12px">${recetaHTML(r, l, true)}</div>`).join(""); }
 document.addEventListener("click", e=>{ const b = e.target.closest("[data-rapl]"); if(!b) return; const r = (RECETAS||[]).find(x=>x.id===b.dataset.rapl); if(!r || r.estado!=="firmada") return; const l = LOTES[lotIdx];
-  (r.lineas||[]).forEach((x, i)=>{ addLog("aplique", `${x.clase||"aplicación"}: ${x.nombre||"producto"}${x.dosis!=null ? ` · ${x.dosis} ${x.unidad||""}` : ""} · según receta firmada por ${r.firma||"el agrónomo"}`, hoyISO, undefined, {producto:x.nombre||"", dosis:x.dosis!=null ? String(x.dosis) : "", unidad:x.unidad||"", clase:x.clase||"otro", receta:r.id}, null, recCid(r.id, i)); });
+  const ren = []; (r.lineas||[]).forEach((x, i)=>{ const it = addLog("aplique", `${x.clase||"aplicación"}: ${x.nombre||"producto"}${x.dosis!=null ? ` · ${x.dosis} ${x.unidad||""}` : ""} · según receta firmada por ${r.firma||"el agrónomo"}`, hoyISO, undefined, {producto:x.nombre||"", dosis:x.dosis!=null ? String(x.dosis) : "", unidad:x.unidad||"", clase:x.clase||"otro", receta:r.id}, null, recCid(r.id, i)); if(it) ren.push({cliente_id:it.cid, fecha:it.f, texto:it.txt, datos:{producto:x.nombre||"", dosis:x.dosis!=null ? String(x.dosis) : "", unidad:x.unidad||"", clase:x.clase||"otro", receta:r.id}}); });
   r.estado = "aplicada"; r.aplicada_en = new Date().toISOString();
-  if(MODO==="nube" && sesion){ pendRec[r.id] = {aplicada_en: r.aplicada_en}; r._pend = true; pendRGuardar(); vaciarPendRec(); }
+  if(MODO==="nube" && sesion){ pendRec[r.id] = {aplicada_en: r.aplicada_en, registros: ren}; r._pend = true; pendRGuardar(); vaciarPendRec(); }
   cacheGuardar(); renderRecetasHoy(); renderLog(); toast("Aplicación registrada en la bitácora con la receta"); });
 // --- panel del agrónomo: borradores, firma y lista de productos
 let recTab = "borradores", recForm = null;
