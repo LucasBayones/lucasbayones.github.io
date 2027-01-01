@@ -538,6 +538,21 @@ body.op-visitador .reg-mas,body.op-visitador [data-flow="antes"],body.app-oper [
 .guia{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px 16px;background:rgba(6,12,20,.62)} .guia[hidden]{display:none}
 .guia-caja{width:min(400px,100%);max-height:100%;overflow:auto;background:var(--bg);color:var(--fg);border-radius:24px;padding:22px 20px 18px;display:grid;gap:12px;justify-items:center;text-align:center} .guia-ic{width:76px;height:76px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center} .guia-ic svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
 .guia-caja h3{margin:0;font-size:20px} .guia-caja p{margin:0;font-size:16px;line-height:1.45;min-height:92px} .guia-p{display:flex;gap:6px} .guia-p i{width:8px;height:8px;border-radius:50%;background:var(--line)} .guia-p i.es{background:var(--accent);width:20px;border-radius:4px} .guia-b{display:grid;grid-template-columns:auto 1fr;gap:10px;width:100%}
+/* v68.8 · contar racimos: la planta dibujada, el más nuevo arriba */
+.rc-tira{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch} .rc-tira::-webkit-scrollbar{display:none}
+.rc-tira button{flex:0 0 auto;min-width:50px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:15px;font-weight:600}
+.rc-tira button.ya{background:var(--ok-bg);border-color:var(--ok)} .rc-tira button.on{outline:2px solid var(--accent);outline-offset:1px}
+.rc-planta{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:264px;margin-top:8px;padding:2px 0}
+.rc-planta::before{content:"";position:absolute;left:45px;top:4px;bottom:0;width:4px;border-radius:2px;background:var(--accent);opacity:.35}
+.rc-r{position:relative;flex:0 1 44px;min-height:29px;display:grid;grid-template-columns:32px 18px 1fr auto 74px;align-items:center;gap:4px;width:100%;padding:0 6px 0 4px;border:0;border-radius:10px;background:none;color:var(--fg);font:inherit;text-align:left}
+.rc-r .rc-n{font-size:13px;color:var(--muted);text-align:right} .rc-r .rc-t{height:2px;background:var(--accent);opacity:.45;margin-left:12px} .rc-r b{font-size:19px;min-width:26px;text-align:right;font-variant-numeric:tabular-nums} .rc-r small{font-size:12px;color:var(--muted);text-align:right}
+.rc-bolas{display:flex;flex-wrap:wrap;gap:3px;max-height:26px;overflow:hidden;padding-left:4px} .rc-bolas i{width:11px;height:11px;border-radius:50%;background:var(--rc,#8DB04B)}
+.rc-r.on{background:var(--accent-bg);box-shadow:inset 0 0 0 2px var(--accent)} .rc-r.cor{opacity:.55} .rc-r.cor b{font-size:14px;font-weight:500}
+.rc-r.nue{border:0;box-shadow:inset 0 0 0 1px var(--line)} .rc-r.nue.on{box-shadow:inset 0 0 0 2px var(--accent)} .rc-r.nue span.rc-que{grid-column:3/-1;font-size:14px;padding-left:4px}
+.rc-teclas{display:grid;grid-template-columns:repeat(15,1fr);gap:7px;margin-top:10px;touch-action:manipulation} .rc-teclas button{grid-column:span 3;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.rc-teclas button.tx{grid-column:span 5;font-size:14px;min-height:46px} .rc-teclas button:active{background:var(--accent-bg)} .rc-teclas button[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent)} .rc-teclas button:disabled{opacity:.4}
+.rc-o{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;font-size:14px;padding:3px 0} .rc-o span:first-child{color:var(--muted);font-size:13px} .rc-o b{text-align:right;font-variant-numeric:tabular-nums} .rc-o .pm-b{height:10px}
+.rc-o.menos .pm-b i{background:var(--warn)}
 @media (max-height:700px){ .cc-def{display:none} .cc-niveles button{min-height:52px} .cc-mini{width:36px;height:36px} .cc-pie{min-height:36px} .cc-top{padding-bottom:6px} }
 @media (orientation:landscape) and (max-height:520px){ .cc{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(300px,46%)} .cc-top{grid-column:1 / -1} .cc-panel{border-radius:16px 0 0 0;overflow:auto;align-content:start} }
 #po-cam{width:100%} #po-cam-campo{margin-bottom:10px}
@@ -870,6 +885,7 @@ a.opv-btn{line-height:32px}
       <button class="tile" data-flow="vi"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C7 12 4 9 4 4c5 0 8 3 8 8zM12 12c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg></span><b>Cultivo</b><small>enfermedad · plaga · daño</small></button>
       <button class="tile" data-flow="feno" id="opt-feno"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5zM12 14c0-2.5-1.8-4-4.5-4 0 2.5 1.8 4 4.5 4z"/><path d="M5 21h14"/></svg></span><b>Fenología</b><small>qué etapa empezó</small></button>
       <button class="tile" data-flow="planta" id="opt-planta"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 5h3M6 9h2M6 13h3M6 17h2"/><path d="M15 21V9M15 13c0-2.500 1.800-4 4.500-4 0 2.500-1.800 4-4.500 4zM15 9c0-2.500-1.500-4-3.500-4 0 2.500 1.200 4 3.500 4z"/></svg></span><b>Medir la planta</b><small>crecimiento · entrenudo · tallo</small></button>
+      <button class="tile ancha" data-flow="racimos" id="opt-racimos"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M12 6.500c-2.500 0-4 .800-5 2.300M12 6.500c2.500 0 4 .800 5 2.300M12 14c-2.500 0-4 .800-5 2.300M12 14c2.500 0 4 .800 5 2.300"/><circle cx="6.500" cy="11" r="2.200"/><circle cx="17.500" cy="11" r="2.200"/><circle cx="6.500" cy="18.500" r="2.200"/><circle cx="17.500" cy="18.500" r="2.200"/></svg></span><b>Contar racimos</b><small>frutos puestos · kilos cortados</small></button>
     </div>
     <div class="reg-mas"><button class="inline-link" type="button" data-flow="antes">Subir fotos de antes</button><button class="inline-link" type="button" data-guia>Cómo se usa</button></div>
     <div class="lastreg" id="lastreg" style="margin-top:4px"></div>
@@ -1449,6 +1465,7 @@ a.opv-btn{line-height:32px}
         <p class="note ay" id="vi-nota">Queda como sospecha: un agrónomo la confirma. La app no diagnostica.</p>
         <button class="optrow" data-flow="enf" id="opt-enf"><span class="oi"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="12" r="2.2"/></svg></span><span><b>Enfermedades por surco</b><span class="s">Nave y surco, plantas afectadas. Virus y cáncer bacteriano, con su aviso</span></span><span class="chev">›</span></button>
         <button class="optrow" data-flow="planta" id="opt-planta-2"><span class="oi"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 5h3M6 9h2M6 13h3M6 17h2"/><path d="M15 21V9M15 13c0-2.500 1.800-4 4.500-4 0 2.500-1.800 4-4.500 4z"/></svg></span><span><b>Medir la planta</b><span class="s">Crecimiento de la semana, entrenudo, tallo y racimo</span></span><span class="chev">›</span></button>
+        <button class="optrow" data-flow="racimos" id="opt-racimos-2"><span class="oi"><svg viewBox="0 0 24 24"><path d="M12 2v20M12 6.500c-2.500 0-4 .800-5 2.300M12 6.500c2.500 0 4 .800 5 2.300M12 14c-2.500 0-4 .800-5 2.300M12 14c2.500 0 4 .800 5 2.300"/><circle cx="6.500" cy="11" r="2.200"/><circle cx="17.500" cy="11" r="2.200"/><circle cx="6.500" cy="18.500" r="2.200"/><circle cx="17.500" cy="18.500" r="2.200"/></svg></span><span><b>Contar racimos</b><span class="s">Lo que ya está puesto y los kilos de la semana</span></span><span class="chev">›</span></button>
         <button class="optrow" data-flow="visita" id="opt-visita"><span class="oi"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Visita técnica</b><span class="s">El formulario completo del cultivo (visitador o agrónomo)</span></span><span class="chev">›</span></button>
       </div>
 
@@ -1463,6 +1480,7 @@ a.opv-btn{line-height:32px}
         </div>
         <p class="note ay">La fecha en que el cultivo cambia de etapa calibra el calendario de su lote: vale oro para el motor.</p>
         <button class="optrow" data-flow="planta"><span class="oi"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 5h3M6 9h2M6 13h3M6 17h2"/><path d="M15 21V9M15 13c0-2.500 1.800-4 4.500-4 0 2.500-1.800 4-4.500 4z"/></svg></span><span><b>Medir la planta</b><span class="s">Crecimiento de la semana, entrenudo, tallo y racimo</span></span><span class="chev">›</span></button>
+        <button class="optrow" data-flow="racimos"><span class="oi"><svg viewBox="0 0 24 24"><path d="M12 2v20M12 6.500c-2.500 0-4 .800-5 2.300M12 6.500c2.500 0 4 .800 5 2.300M12 14c-2.500 0-4 .800-5 2.300M12 14c2.500 0 4 .800 5 2.300"/><circle cx="6.500" cy="11" r="2.200"/><circle cx="17.500" cy="11" r="2.200"/><circle cx="6.500" cy="18.500" r="2.200"/><circle cx="17.500" cy="18.500" r="2.200"/></svg></span><span><b>Contar racimos</b><span class="s">Lo que ya está puesto y los kilos de la semana</span></span><span class="chev">›</span></button>
       </div>
 
       <div class="flow" id="flow-planta" hidden>
@@ -1480,6 +1498,35 @@ a.opv-btn{line-height:32px}
         <div class="card" id="pm-res" hidden></div>
         <div class="card" id="pm-hist" hidden></div>
         <p class="note ay">Mida siempre las mismas plantas, el mismo día de la semana. La app compara contra la vez anterior de ese lugar; no dice qué hacer.</p>
+      </div>
+
+      <div class="flow" id="flow-racimos" hidden>
+        <div class="card">
+          <span class="eyebrow">¿Dónde?</span>
+          <div class="chips" id="rc-lugar"></div>
+          <div class="grid2" style="margin-top:12px"><div class="field"><label for="rc-surco">Surco o cama (opcional)</label><input id="rc-surco" maxlength="24" autocomplete="off" placeholder="14"></div><div class="field"><label for="rc-fecha">Fecha</label><input id="rc-fecha" type="date"></div></div>
+        </div>
+        <div class="card">
+          <div class="row between"><span class="eyebrow">Plantas marcadas</span><button class="inline-link" type="button" id="rc-mas">+ planta</button></div>
+          <div class="rc-tira" id="rc-tira"></div>
+          <p class="small muted" id="rc-dice" style="margin:8px 0 0"></p>
+          <div class="rc-planta" id="rc-planta"></div>
+          <div class="rc-teclas" id="rc-teclas" role="group" aria-label="Frutos del racimo">
+            <button type="button" data-rct="1">1</button><button type="button" data-rct="2">2</button><button type="button" data-rct="3">3</button><button type="button" data-rct="4">4</button><button type="button" data-rct="5">5</button>
+            <button type="button" data-rct="6">6</button><button type="button" data-rct="7">7</button><button type="button" data-rct="8">8</button><button type="button" data-rct="9">9</button><button type="button" data-rct="0">0</button>
+            <button type="button" class="tx" data-rct="dos" aria-pressed="false">10 o más</button><button type="button" class="tx" data-rct="corte">Se cosechó</button><button type="button" class="tx" data-rct="borra">Borrar</button>
+          </div>
+          <button class="btn sec" type="button" id="rc-listo" style="margin-top:10px">Listo, siguiente planta ›</button>
+          <p class="note ay" id="rc-como" style="margin-top:10px"><b>La primera vez</b> se cuentan todos los racimos con fruto, del más bajo al más alto: toque cuántos frutos tiene cada uno. <b>Después</b>, una vez por semana y en las mismas plantas, solo el racimo nuevo y el que se cosechó. Un fruto cuenta cuando ya se ve del tamaño de un chícharo. Si un número cambió, toque ese racimo y corríjalo. PRELIMINAR: su agrónomo ajusta cómo se cuenta.</p>
+        </div>
+        <div class="card" id="rc-res" hidden></div>
+        <div class="card">
+          <span class="eyebrow">Kilos cortados en la nave</span>
+          <div class="grid2" style="margin-top:8px"><div class="field"><label for="rc-kg" id="rc-kg-t">Kilos de la semana</label><input id="rc-kg" inputmode="decimal" autocomplete="off" maxlength="12"></div><div class="field"><label for="rc-pl">Plantas en la nave</label><input id="rc-pl" inputmode="numeric" autocomplete="off" maxlength="10"></div></div>
+          <p class="small muted" id="rc-kg-dice" style="margin:6px 0 0"></p>
+        </div>
+        <div class="card" id="rc-hist" hidden></div>
+        <p class="note ay">Con lo que ya está puesto y los kilos de cada semana se pone a prueba el pronóstico de cosecha. La app cuenta y compara; no dice qué hacer.</p>
       </div>
 
       <div class="flow" id="flow-antes" hidden>
@@ -1815,6 +1862,7 @@ a.opv-btn{line-height:32px}
       <button class="btn acc" id="fe-save" hidden>Guardar en la bitácora</button>
       <button class="btn acc" id="enf-save" hidden disabled>Elija qué encontró</button>
       <button class="btn acc" id="pm-save" hidden disabled>Guardar las medidas</button>
+      <button class="btn acc" id="rc-save" hidden disabled>Cuente una planta</button>
       <button class="btn acc" id="an-save" hidden disabled>Elija las fotos</button>
       <button class="btn acc" id="vis-save" hidden>Guardar la visita</button>
       <button class="btn acc" id="lib-interp" hidden>Interpretar las líneas</button>
@@ -2694,7 +2742,7 @@ async function matAbrir(modo, id){
   const clave = (dia, uid)=>`${dia}|${uid||""}`, hayMon = new Set((mons||[]).map(m=>clave(m.fecha, m.usuario))), hayLec = new Set((lecs||[]).filter(x=>antes(x.fecha)).map(x=>clave(matDiaDe(x.fecha), x.usuario)));
   const hayPol = new Set((pols||[]).map(q=>clave(q.fecha, q.usuario)).concat((cons||[]).filter(c=>antes(c.hora)).map(c=>clave(matDiaDe(c.hora), c.usuario))));
   (regs||[]).forEach(r=>{ const k = clave(r.fecha, r.usuario); if((r.tipo==="monitoreo" && hayMon.has(k)) || (r.tipo==="polinizacion" && hayPol.has(k)) || (r.tipo==="sensor" && hayLec.has(k))) return;     // v62.3: es el resumen de lo que ya sale punto por punto
-    const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, r.datos && r.datos.rec==="enf" ? "Enfermedades" : r.datos && r.datos.rec==="planta" ? "Planta medida" : r.datos && r.datos.rec==="foto_antes" ? "Foto de antes" : MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
+    const tr = trans.find(t=>t.registro_id===r.id && t.texto); pon(r.fecha, r.datos && r.datos.rec==="enf" ? "Enfermedades" : r.datos && r.datos.rec==="planta" ? "Planta medida" : r.datos && r.datos.rec==="racimos" ? "Racimos contados" : r.datos && r.datos.rec==="corte" ? "Kilos cortados" : r.datos && r.datos.rec==="foto_antes" ? "Foto de antes" : MAT_TIPO[r.tipo] || String(r.tipo||"registro"), [r.texto, tr ? `«${String(tr.texto).slice(0,600)}»` : ""].filter(Boolean).join(" "), r.usuario, r.archivo); });
   (mons||[]).forEach(m=>{ const n = m.nivel_final ?? m.nivel_productor ?? m.nivel_motor, c = Object.entries(m.conteos||{}).filter(([k,x])=>x!=null && x!=="" && k!=="recorrido").map(([k,x])=>`${plMedTxt(k)}: ${x}`).join(" · ");
     pon(m.fecha, "Plagas", [l ? plNombre(l, m.plaga) : m.plaga, m.punto_id, c, n!=null ? "nivel " + (NIVEL_TXT[n] || n) : "", m.acuerdo===false && m.nivel_productor!=null && m.nivel_motor!=null ? `la persona marcó ${NIVEL_TXT[m.nivel_productor] || m.nivel_productor}; por los conteos da ${NIVEL_TXT[m.nivel_motor] || m.nivel_motor}` : ""].filter(Boolean).join(" · "), m.usuario, m.foto); });
   (pols||[]).forEach(q=>pon(q.fecha, "Polinización", [q.sector, q.flores_revisadas!=null ? `${q.flores_con_marca ?? 0} de ${q.flores_revisadas} flores con marca` : "", q.nivel].filter(Boolean).join(" · "), q.usuario, q.foto));
@@ -3805,7 +3853,7 @@ function perfilHTML(pf, l){
   out.push(`<p class="note">Memoria pública de la zona, no pronóstico del lote: ${ar ? "MAGyP, Estimaciones Agrícolas (campañas por departamento; año = el de cosecha; perdido = sembrado − cosechado)" : "SIAP (cierres municipales por estado o distrito)"} y NASA POWER (clima diario desde 2001).${notaCul} ${pf.generado ? `Perfil del ${fmtD(pf.generado)}.` : ""}</p>`);
   return out.join("");
 }
-const APP_VERSION = "68.7 · 30 dic 2026";
+const APP_VERSION = "68.8 · 31 dic 2026";
 const PENDA_KEY = "engram-campo-pend-alertas-v1", AVIS_KEY = "engram-campo-alertas-avisadas-v1";
 const RESP_TXT = {visto:"Visto", no_aplica:"Marcada: no aplica a este lote"};
 const PELIGRO_TXT = {helada:"Helada", calor_tuberizacion:"Calor en tuberización", noche_calida:"Noches cálidas", tizon_tardio:"Tizón tardío", exceso_lluvia:"Exceso de lluvia", deficit_hidrico:"Falta de agua", calor_floracion:"Calor en floración", viento_fuerte:"Viento fuerte", enfermedad_foliar:"Enfermedad foliar (preliminar)", roya_condiciones:"Condiciones de roya (preliminar)", humedad_enfermedad:"Humedad para enfermedad (preliminar)", helada_antesis:"Helada en antesis", helada_vegetativa:"Helada (vegetativo)", helada_flor:"Helada en floración", calor_llenado:"Calor en llenado", calor_seco:"Calor seco"};
@@ -4098,8 +4146,8 @@ $("#verdor-btn").addEventListener("click", ()=>toggleVerdor());
 
 // ---------------------------------------------------------------- registrar: flujos
 const ULTIMOS = [{p:"Fungicida preventivo", d:"2", u:"kg/ha", t:"fungicida"},{p:"Fertilizante foliar", d:"3", u:"L/ha", t:"fertilizante"},{p:"Insecticida (paratrioza)", d:"0.5", u:"L/ha", t:"insecticida"}];
-const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización", enf:"Enfermedades", feno:"Fenología", planta:"Medir la planta", antes:"Fotos de antes"};
-const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save", enf:"enf-save", feno:"fe-save", planta:"pm-save", antes:"an-save"};
+const TITULOS = {aplique:"Apliqué algo", regue:"Regué", vi:"Vi algo", libreta:"Escanear la libreta", voz:"Nota de voz", video:"Video", visita:"Visita técnica", nuevolote:"Nuevo lote", plagas:"Monitoreo de plagas", sensor:"Nuevo sensor", lectura:"Lectura de sensor", polin:"Polinización", enf:"Enfermedades", feno:"Fenología", planta:"Medir la planta", racimos:"Contar racimos", antes:"Fotos de antes"};
+const SAVE_IDS = {aplique:"ap-save", regue:"rg-save", vi:"vi-save", libreta:"lib-save", voz:"voz-save", video:"vid-save", visita:"vis-save", nuevolote:"nl-save", plagas:"pl-save", sensor:"se-save", lectura:"le-save", polin:"po-save", enf:"enf-save", feno:"fe-save", planta:"pm-save", racimos:"rc-save", antes:"an-save"};
 const FLOWS = Object.keys(TITULOS);
 let sheetOpen = null, ignorePop = false, sheetTimer = null;
 // ---------------------------------------------------------------- v57: voz, libreta y video dentro de cada registro (ya no hay botón «Contar»)
@@ -4119,7 +4167,7 @@ function cuentaFoto(galeria){ const f = subDe ? null : sheetOpen; const pt = cue
   return pt ? `#${pt}-foto-input` : f==="aplique" ? "#etq-input" : f==="lectura" ? "#le-foto-input" : f==="vi" ? "#vi-input" : f==="enf" ? "#enf-input" : null; }
 function cuentaHayFoto(){ const f = subDe ? null : sheetOpen; const pt = cuentaPunto(); const id = pt ? `#${pt}-foto-prev` : f==="aplique" ? "#etq-preview" : f==="lectura" ? "#le-foto-prev" : f==="vi" ? "#vi-preview" : f==="enf" ? "#enf-preview" : null; const el = id && $(id); return !!el && !el.hidden; }
 function cuentaDecir(msg){ cuentaMsg = msg || null; clearTimeout(cuentaT); if(cuentaMsg) cuentaT = setTimeout(()=>{ cuentaMsg = null; cuentaRender(); }, 6000); cuentaRender(); }
-function cuentaRender(){ const el = $("#sheet-cuenta"); if(!el) return; const base = subDe ? subDe.flow : sheetOpen; const tema = !!(base && TEMA_TXT[base]), ver = tema || ["feno","planta","antes"].includes(base);
+function cuentaRender(){ const el = $("#sheet-cuenta"); if(!el) return; const base = subDe ? subDe.flow : sheetOpen; const tema = !!(base && TEMA_TXT[base]), ver = tema || ["feno","planta","racimos","antes"].includes(base);
   el.hidden = !ver; clearInterval(cuentaTic); if(!ver) return; $("#cuenta-ley").hidden = !tema; const c = subDe ? subDe.ctx : null; const lbl = $("#cuenta-lbl");
   const txt = subDe ? `Queda anotado en <b>${esc(TEMA_TXT[base])}</b>${c && c.punto_id!=null ? ` · punto ${esc(c.punto_id)}` : ""}` : cuentaMsg ? `<b>✓</b> ${esc(cuentaMsg)}` : "";
   lbl.hidden = !txt; lbl.innerHTML = txt; el.classList.toggle("sub", !!subDe);
@@ -4167,6 +4215,7 @@ function openFlow(name, btn){
   if(name==="vi" && btn){ viAbrir(btn); }
   if(name==="feno"){ feIniciar(); }
   if(name==="planta"){ pmIniciar(); }
+  if(name==="racimos"){ rcIniciar(); }
   if(name==="antes"){ anIniciar(); }
   if(name==="polin"){ poIniciar(); }
   if(name==="voz"){ const nn = $("#voz-local-nota"); if(nn) nn.textContent = vozlDisponible() ? "Con el modelo de voz en el teléfono, la nota se entiende aquí mismo, sin señal; el motor la vuelve a oír cuando haya señal. Revise lo que oyó antes de guardar." : (navigator.onLine ? "La nota se transcribe en el motor en minutos y vuelve aquí para que la revise. Para entenderla sin señal: Ajustes → Sin señal → descargar el modelo de voz." : "Sin señal: la nota se guarda en el teléfono y el motor la transcribe cuando vuelva la señal. Para entenderla aquí mismo otra vez: Ajustes → Sin señal → descargar el modelo de voz (con wifi)."); }
@@ -4193,7 +4242,7 @@ window.addEventListener("popstate", ()=>{
   const h = (location.hash||"").replace("#","").split("/")[0]; if(SCREENS.includes(h)) go(h);
 });
 function resetFlows(){
-  plGeoParar(); coParar(); pl = null; po = null; pm = null; an = null; if(ccAbierta()){ ccParar(); $("#cc").hidden = true; } if(fgAbierta()) fgCerrar(); ccReiniciar();
+  plGeoParar(); coParar(); pl = null; po = null; pm = null; rc = null; an = null; if(ccAbierta()){ ccParar(); $("#cc").hidden = true; } if(fgAbierta()) fgCerrar(); ccReiniciar();
   $("#etq-preview").hidden = true; $("#etq-preview").innerHTML=""; $("#vi-preview").hidden = true; $("#vi-preview").innerHTML=""; try{ viReco = null; const br = $("#vi-reco"); if(br){ br.hidden = true; br.textContent = ""; } }catch(e){} $("#ap-prod").value=""; $("#ap-dosis").value="";
   libReset(); vozReset(); vidReset(); enfReset();
 }
@@ -4207,6 +4256,7 @@ function showNewEntry(delay){      // lleva la vista a la bitácora y resalta el
 function afterSave(msg){ if(subDe){ volverDeSub(msg); return; } closeSheet(false); mostrarListo(msg); }
 function onChip(chip){
   if(chip.closest("#flow-enf")){ enfChip(chip); return; }     // v63
+  if(chip.parentElement.id==="rc-lugar"){ rcCambio(); return; }     // v68.8
   if(chip.parentElement.id==="pm-lugar"){ if(pm){ pmPlantas(); pmTabla(); pmBorrador(); } return; } if(chip.closest("#flow-antes")){ anPintar(); return; }     // v68.7
   if(chip.dataset.ptipo){ const c = chip.closest(".prop"); if(c){ const p = libProps[+c.dataset.i]; p.tipo = chip.dataset.ptipo; p.dudas = []; delete p.nota; withDefaults(p); renderLibRows(); } return; }
   if(chip.dataset.ult!==undefined){ const u = ULTIMOS[parseInt(chip.dataset.ult,10)]; $("#ap-prod").value = u.p; $("#ap-dosis").value = u.d; $("#ap-unidad").value = u.u; $("#ap-tipo").value = u.t; }
@@ -4304,6 +4354,98 @@ function pmGuardar(){ const f = $("#pm-fecha").value || hoyISO; if(!/^\d{4}-\d{2
 $("#pm-tabla").addEventListener("input", e=>{ const i = e.target; if(!pm || !i.dataset || !i.dataset.pmk) return; (pm.v[i.dataset.pmp] = pm.v[i.dataset.pmp] || {})[i.dataset.pmk] = i.value; pmPintar(); pmBorrador(); });
 $("#pm-mas").addEventListener("click", ()=>{ if(!pm || pm.filas.length >= PM_TOPE) return; let k = pm.filas.length + 1; while(pm.filas.includes("P" + k)) k++; pm.filas.push("P" + k); pmTabla(); pmBorrador(); });
 $("#pm-surco").addEventListener("change", ()=>{ if(!pm) return; pmPlantas(); pmTabla(); pmBorrador(); }); $("#pm-fecha").addEventListener("change", ()=>{ if(!pm) return; pmTabla(); pmBorrador(); }); $("#pm-save").addEventListener("click", pmGuardar);
+// ---------------------------------------------------------------- v68.8 · CONTAR RACIMOS (una vez por semana, en las mismas plantas) y los KILOS que se cortan
+// Idea del agrónomo: para pronosticar la cosecha sirve más lo que ya está puesto que seguir flor por flor. De cada planta marcada se cuentan los racimos con fruto, del más bajo al más alto, y los frutos de
+// cada uno; la semana siguiente solo se agrega el nuevo y se marca el que se cosechó. Los kilos de la nave van en su propio registro. Los dos se guardan como observación («medición», rec «racimos» y «corte»):
+// no cambian la nube ni cierran la temporada (eso lo hace el registro «cosecha»). La app muestra lo contado en orden de cosecha: no promete kilos ni dice qué hacer. PRELIMINAR.
+const RC_KEY = "engram-campo-racimos-v1", RC_TOPE = 30, RC_MAXR = 24, RC_COL = ["#8DB04B","#A9AE42","#C9A33C","#D98C38","#D66F3A","#C9533B"];
+let rc = null;
+const rcMed = v => v.length ? v.reduce((a,b)=>a+b,0)/v.length : null, rc1 = x => Math.round(x*10)/10, rcMil = x => Number(x).toLocaleString("es-MX", {maximumFractionDigits:1});
+function rcCant(v){ const t = String(v==null ? "" : v).replace(/\s+/g, ""); if(!t) return null; if(/^\d{1,3}([.,]\d{3})+$/.test(t)) return Number(t.replace(/[.,]/g, "")); return /^\d+([.,]\d{1,2})?$/.test(t) ? Number(t.replace(",", ".")) : NaN; }      // «3,200» y «3.200» son tres mil doscientos; «3200.5» es tres mil doscientos y medio
+function rcHist(l, rec){                                    // las cuentas (o los kilos) de este lote, de la más nueva a la más vieja: las de la nube y las que esperan en el teléfono
+  const vistos = new Set(), out = [], pon = (cid, f, d)=>{ if(!d || d.rec!==rec || !/^\d{4}-\d{2}-\d{2}/.test(String(f||"")) || (cid && vistos.has(cid))) return;
+    if(rec==="racimos" ? !(Array.isArray(d.plantas) && d.plantas.every(p=>p && typeof p==="object" && Array.isArray(p.r) && p.r.every(t=>Array.isArray(t) && isFinite(t[0]) && isFinite(t[1])))) : !(d.kg > 0)) return; if(cid) vistos.add(cid); out.push({f:String(f).slice(0,10), d}); };
+  log.forEach(x=>{ if(x.lote===l.id || (l.uuid && x.lote===l.uuid)) pon(x.cid, x.f, x.d); }); colaCargar().forEach(q=>{ if((!q._tabla || q._tabla==="registros") && q.lote_id===(l.uuid||l.id)) pon(q.cliente_id, q.fecha, q.datos); });
+  return out.sort((a,b)=>b.f.localeCompare(a.f) || String(b.d.hecho||"").localeCompare(String(a.d.hecho||""))); }
+function rcLugar(){ const c = $$("#rc-lugar .chip").find(b=>b.getAttribute("aria-pressed")==="true"), nave = c && c.textContent!==FE_TODO ? c.textContent : "", surco = campoCorto($("#rc-surco").value, 24); return {nave, surco, k: viLlano(nave) + "|" + viLlano(surco)}; }
+function rcFecha(){ return $("#rc-fecha").value || hoyISO; }
+function rcEstado(k, f){                                    // cómo quedó cada planta la última vez antes de esa fecha: cada una con su propia cuenta (dos personas pueden contar plantas distintas el mismo día)
+  const est = {}, hoy = new Set(), orden = []; rcHist(LOTES[lotIdx], "racimos").forEach(x=>{ if(pmDe(x.d)!==k) return; x.d.plantas.forEach(p=>{ const n = String(p.p||"").slice(0,12); if(!n) return; if(!orden.includes(n)) orden.push(n);
+    if(x.f===f) hoy.add(n); else if(x.f < f && !est[n]) est[n] = {f:x.f, r:p.r.map(t=>[Number(t[0]), Number(t[1])]).filter(t=>t[1] > 0), u:Math.max(0, Number(p.u)||0, ...p.r.map(t=>Number(t[0])))}; }); }); return {est, hoy, orden}; }
+function rcHecha(n){ const p = rc.v[n]; return !!(p && (p.ok || p.toc)); }
+function rcAlgo(){ return !!rc && rc.filas.some(rcHecha); }
+function rcArmar(){                                         // las plantas del lugar, cada una con lo que tenía la vez pasada
+  const {est, hoy, orden} = rcEstado(rcLugar().k, rcFecha()); let filas = orden.slice(); if(!Object.keys(est).length){ if(!filas.length){ const a = pmHist(LOTES[lotIdx]).find(x=>pmDe(x.d)===rcLugar().k); if(a) filas = a.d.plantas.map(p=>String(p.p).slice(0,12)); } for(let i=1; filas.length < 10; i++) if(!filas.includes("P" + i)) filas.push("P" + i); }      // el primer día se ofrecen diez; después, las que ya se cuentan ahí
+  const num = n => { const m = /(\d+)\s*$/.exec(n); return m ? +m[1] : 1e6; }; rc.filas = filas.sort((a,b)=>num(a) - num(b) || a.localeCompare(b)).slice(0, RC_TOPE); rc.v = {}; rc.hoy = [...hoy];
+  rc.filas.forEach(n=>{ const e = est[n]; rc.v[n] = {de:e ? e.f : null, u:e ? e.u : 0, r:e ? e.r.map(([m,x])=>({n:m, f:x, de:x})) : []}; }); rc.dos = Object.values(est).some(e=>e.r.some(t=>t[1] > 9)); rc.act = rc.filas.find(n=>!hoy.has(n)) || rc.filas[0]; rc.sel = null; rc.media = null; }
+function rcIniciar(){ const l = LOTES[lotIdx]; let g = null; try{ g = G(); }catch(e){} const lugares = [...new Set(((g && g.parcelas) || []).map(pc=>String(pc.nombre||"").trim()).filter(Boolean).concat([FE_TODO]))];
+  let b = null; try{ b = JSON.parse(localStorage.getItem(RC_KEY)); }catch(e){} if(!b || b.lote!==l.id || b.dia!==hoyISO || !Array.isArray(b.filas) || !b.v || !b.filas.every(n=>b.v[n] && Array.isArray(b.v[n].r))) b = null;      // lo que dejó a medio contar hoy en este lote sigue ahí
+  const ult = rcHist(l, "racimos")[0] || pmHist(l)[0], nave = b ? b.nave : ult && ult.d.nave && lugares.includes(ult.d.nave) ? ult.d.nave : ""; $("#rc-fecha").value = b ? b.fecha : hoyISO; $("#rc-fecha").max = hoyISO; $("#rc-surco").value = b ? b.surco : ult ? ult.d.surco||"" : "";
+  $("#rc-lugar").innerHTML = lugares.map(n=>`<button class="chip" aria-pressed="${nave ? n===nave : n===FE_TODO}">${esc(n)}</button>`).join("");
+  rc = {filas:[], v:{}, hoy:[], act:null, sel:null, dos:false, media:null}; if(b){ rc.filas = b.filas; rc.v = b.v; rc.hoy = b.hoy||[]; rc.act = b.filas.includes(b.act) ? b.act : b.filas[0]; rc.dos = !!b.dos; } else rcArmar();
+  rc.lugar = rcLugar(); rc.fecha = rcFecha(); $("#rc-kg").value = b ? b.kg||"" : ""; $("#rc-pl").value = b ? b.pl||"" : ""; rcPlNave(); rcPintar(); }
+function rcCorte(){ const nv = viLlano(rcLugar().nave), f = rcFecha(); return rcHist(LOTES[lotIdx], "corte").find(x=>viLlano(x.d.nave||"")===nv && x.f < f) || null; }      // los kilos son de la nave entera, no del surco
+function rcPlNave(){ const c = rcCorte(); if(!$("#rc-pl").value && c && c.d.plantas_nave > 0) $("#rc-pl").value = rcMil(c.d.plantas_nave); }
+function rcCambio(){                                        // otra nave, otro surco u otra fecha: con plantas ya contadas no se cambia de lugar, para que nada quede en la nave equivocada
+  if(!rc) return; const lu = rcLugar(), f = rcFecha();
+  if(rcAlgo()){ if(lu.k!==rc.lugar.k){ $$("#rc-lugar .chip").forEach(c=>c.setAttribute("aria-pressed", String(c.textContent===(rc.lugar.nave||FE_TODO)))); $("#rc-surco").value = rc.lugar.surco; toast(`Ya contó plantas en ${rc.lugar.nave||FE_TODO}: guárdelas antes de cambiar`); }
+    else if(f!==rc.fecha){ if(f > hoyISO || rc.filas.some(n=>rcHecha(n) && rc.v[n].de && rc.v[n].de >= f)){ $("#rc-fecha").value = rc.fecha; toast(f > hoyISO ? "La fecha no puede ser futura" : "Esa fecha es anterior a la última cuenta"); } else rc.fecha = f; } }
+  else { rc.lugar = lu; rc.fecha = f; rcArmar(); $("#rc-pl").value = ""; }
+  rcPlNave(); rcPintar(); rcBorrador(); }
+function rcTecla(t){ const p = rc.v[rc.act]; if(!p) return;
+  if(t==="dos"){ rc.dos = !rc.dos; rc.media = null; }
+  else if(t==="corte"){ const vivos = p.r.filter(x=>!x.c && x.de!=null), x = rc.sel!=null ? p.r.find(z=>z.n===rc.sel) : vivos[0]; if(!x || x.de==null){ toast(p.de ? "No queda ninguno de la vez pasada" : "La primera vez se cuentan solo los que siguen en la planta"); return; } x.c = !x.c; if(!x.c) x.f = x.de; rc.sel = null; p.toc = true; }
+  else if(t==="borra"){ if(rc.media!=null) rc.media = null; else { const x = rc.sel!=null ? p.r.find(z=>z.n===rc.sel) : p.r.filter(z=>z.de==null).pop(); if(x){ if(x.de==null) p.r = p.r.filter(z=>z!==x); else { x.f = x.de; x.c = false; } } rc.sel = null; p.toc = p.r.some(z=>z.de==null || z.c || z.f!==z.de); if(!p.toc) p.ok = false; } }
+  else { let d = Number(t); if(rc.dos){ if(rc.media==null){ rc.media = d; rcPintar(); return; } d = rc.media*10 + d; rc.media = null; }
+    if(rc.sel!=null){ const x = p.r.find(z=>z.n===rc.sel); if(x){ x.f = d; x.c = false; } rc.sel = null; }
+    else { if(p.r.length >= RC_MAXR){ toast("Son muchos racimos para una planta: revise"); return; } p.r.push({n:Math.max(p.u||0, 0, ...p.r.map(z=>z.n)) + 1, f:d, de:null}); } p.toc = true; }
+  rcPintar(); rcBorrador(); }
+function rcProx(){ const i = rc.filas.indexOf(rc.act), otras = rc.filas.slice(i+1).concat(rc.filas.slice(0, i)); return otras.find(n=>!rcHecha(n) && !rc.hoy.includes(n)) || otras.find(n=>!rcHecha(n)); }      // la que sigue: primero las que hoy nadie contó
+function rcSigue(){ const p = rc.v[rc.act]; if(!p) return; if(rc.media!=null){ toast("Falta la segunda cifra"); return; } p.ok = true; rc.sel = null; const sig = rcProx();
+  if(sig) rc.act = sig; rcPintar(); rcBorrador(); if(!sig) $("#rc-res").scrollIntoView({block:"nearest", behavior:"smooth"}); }
+function rcDatos(){                                         // lo contado -> renglones: r = los que siguen en la planta [número, frutos]; c = los que se cosecharon desde la vez pasada; nv = los nuevos
+  return rc.filas.filter(rcHecha).map(n=>{ const p = rc.v[n], r = p.r.filter(t=>!t.c).map(t=>[t.n, t.f]), c = p.r.filter(t=>t.c).map(t=>[t.n, t.de]), o = {p:n, r}; if(p.de){ o.de = p.de; if(c.length) o.c = c; o.nv = p.r.filter(t=>t.de==null).map(t=>t.n); } o.u = Math.max(p.u||0, 0, ...p.r.map(t=>t.n)); return o; }); }
+function rcMenos(pl){                                       // ¿algún racimo trae menos que los demás de su misma planta? Solo si la diferencia pasa el 15 % y unas tres veces su error (cuatro con cinco plantas); con naves parejas inventadas avisa de más en menos de 5 de cada 100. El recién puesto no cuenta: todavía puede cuajar
+  if(pl.length < 5) return null; let peor = null; const larg = Math.max(...pl.map(p=>p.r.length));
+  for(let s=1; s<larg; s++){ const d = [], a = [], b = [], pos = []; pl.forEach(p=>{ const v = p.r.map(t=>t[1]).reverse(); if(v.length < 4 || v.length <= s) return; const o = rcMed(v.filter((_,i)=>i!==s && i!==0)); d.push(v[s]-o); a.push(v[s]); b.push(o); pos.push(v.length - s); });
+    if(d.length < Math.max(5, 0.6*pl.length)) continue; const m = rcMed(d), se = Math.sqrt(d.reduce((q,x)=>q+(x-m)*(x-m),0)/(d.length-1)/d.length), o = rcMed(b); if(m <= -0.15*o && m <= -(2.6 + 6/(d.length-1))*Math.max(se, 0.15) && (!peor || m < peor.m)) peor = {s, m, v:rcMed(a), o, pos:Math.round(rcMed(pos))}; }
+  return peor; }
+function rcResumen(pl){ const larg = Math.max(0, ...pl.map(p=>p.r.length)), m = {racimos:rc1(rcMed(pl.map(p=>p.r.filter(t=>t[1] > 0).length))), frutos:rc1(rcMed(pl.map(p=>p.r.reduce((a,t)=>a+t[1],0))))}, pasos = []; for(let s=0; s<larg; s++) pasos.push(rc1(rcMed(pl.map(p=>p.r.length > s ? p.r[p.r.length-1-s][1] : 0))));
+  const con = pl.filter(p=>p.de), dias = con.length ? rcMed(con.map(p=>pmDias(p.de, rcFecha()))) : null; if(con.length){ m.nuevos = rc1(rcMed(con.map(p=>p.nv.length))); m.frutos_nuevos = rc1(rcMed(con.map(p=>p.r.filter(t=>p.nv.includes(t[0])).reduce((a,t)=>a+t[1],0)))); m.cosechados = rc1(rcMed(con.map(p=>(p.c||[]).reduce((a,t)=>a+t[1],0)))); }
+  return {media:m, pasos, dias:dias==null ? null : Math.round(dias), menos:rcMenos(pl)}; }
+function rcPintar(){ if(!rc) return; const p = rc.v[rc.act], f = rcFecha(), pl = rcDatos(), des = rc.filas.map(n=>rc.v[n].de).filter(Boolean).sort().pop();
+  const ti = $("#rc-tira"); ti.innerHTML = rc.filas.map(n=>`<button type="button" class="${rcHecha(n) || rc.hoy.includes(n) ? "ya" : ""}${n===rc.act ? " on" : ""}" data-rcp="${esc(n)}" aria-pressed="${n===rc.act}" aria-label="${esc(n)}${rcHecha(n) ? ", ya contada" : rc.hoy.includes(n) ? ", ya guardada hoy" : ""}">${esc(n)}${rcHecha(n) ? " ✓" : ""}</button>`).join(""); const on = $(".on", ti); if(on) ti.scrollLeft = Math.max(0, on.offsetLeft - ti.offsetLeft - ti.clientWidth/2 + on.offsetWidth/2);
+  $("#rc-mas").hidden = rc.filas.length >= RC_TOPE; $("#rc-como").classList.toggle("ay", !!des);
+  $("#rc-dice").textContent = !p ? "" : rc.hoy.includes(rc.act) && !rcHecha(rc.act) ? `${rc.act} ya se contó hoy. Si la vuelve a contar, vale la última.` : p.de ? `${rc.act}: la vez pasada fue el ${fmtD(p.de)}, hace ${pmDias(p.de, f)} días. Toque los frutos del racimo nuevo; si uno se cosechó, «Se cosechó».` : `${rc.act}, primera vez: empiece por el racimo más bajo que tenga fruto y suba.`;
+  const vivos = p ? p.r.filter(t=>!t.c) : [], sel = rc.sel, medio = rc.media!=null ? `${rc.media}_` : "";
+  $("#rc-planta").innerHTML = !p ? "" : `<button type="button" class="rc-r nue${sel==null ? " on" : ""}" data-rcn="nuevo"><span class="rc-n">+</span><span class="rc-t"></span><span class="rc-que">${sel==null && medio ? `<b>${medio}</b>` : `${esc(rc.act)} · ${p.r.length ? "racimo nuevo" : "el más bajo"}: ¿cuántos frutos?`}</span></button>`
+    + p.r.slice().reverse().map(t=>{ const i = vivos.length - 1 - vivos.indexOf(t), col = RC_COL[Math.min(RC_COL.length-1, i)]; return `<button type="button" class="rc-r${t.c ? " cor" : ""}${sel===t.n ? " on" : ""}" data-rcn="${t.n}" aria-label="Racimo ${t.n}: ${t.c ? "cosechado" : `${t.f} frutos`}"><span class="rc-n">${t.n}</span><span class="rc-t"></span><span class="rc-bolas" style="--rc:${col}">${t.c ? "" : "<i></i>".repeat(Math.min(t.f, 24))}</span><b>${sel===t.n && medio ? medio : t.c ? "–" : t.f}</b><small>${t.c ? "se cosechó" : t.de==null ? (p.de ? "nuevo" : "") : t.de!==t.f ? `antes ${t.de}` : ""}</small></button>`; }).join("");
+  $('#rc-teclas [data-rct="dos"]').setAttribute("aria-pressed", String(rc.dos)); $('#rc-teclas [data-rct="corte"]').disabled = !p || !p.de; const sig = p ? rcProx() : null;
+  $("#rc-listo").textContent = !p ? "Listo" : !p.r.length ? "No tiene racimos con fruto ›" : sig ? `Listo, sigue ${sig} ›` : "Listo, es la última";
+  const el = $("#rc-res"); el.hidden = !pl.length; if(pl.length){ const r = rcResumen(pl), m = r.media, top = Math.max(1, ...r.pasos), an = rcAntes(pl);
+    el.innerHTML = `<span class="eyebrow">Promedio de ${pl.length} planta${pl.length===1?"":"s"}</span><p style="margin:4px 0 0"><b>${m.frutos}</b> frutos en <b>${m.racimos}</b> racimos por planta${an!=null ? ` (la vez anterior, ${an})` : ""}.</p>${m.nuevos!=null ? `<p style="margin:4px 0 0">En ${r.dias} días: ${m.nuevos} racimo${m.nuevos===1?"":"s"} nuevo${m.nuevos===1?"":"s"} con ${m.frutos_nuevos} frutos; se cosecharon ${m.cosechados} frutos por planta.</p>` : ""}`
+      + (r.pasos.length > 1 ? `<p class="small muted" style="margin:10px 0 2px">En orden de cosecha, frutos por planta:</p>` + r.pasos.slice().reverse().map((v,i)=>{ const s = r.pasos.length-1-i; return `<div class="rc-o${r.menos && r.menos.s===s ? " menos" : ""}"><span>${s===0 ? "recién puesto" : i===0 ? "el más bajo" : `${i+1}.º`}</span><span class="pm-b"><i style="width:${Math.round(100*v/top)}%"></i></span><b>${v}</b></div>`; }).join("") : "")
+      + (r.menos ? `<p style="margin:8px 0 0">Uno trae menos: ${rc1(r.menos.v)} frutos contra ${rc1(r.menos.o)} de los demás racimos de las mismas plantas.</p>` : "") + (pl.length < 10 ? `<p class="small muted" style="margin:8px 0 0">Con 10 plantas el promedio es más firme.</p>` : ""); }
+  const c = rcCorte(), desde = c && pmDias(c.f, f) <= 45 ? c.f : null, kg = rcCant($("#rc-kg").value), np = rcCant($("#rc-pl").value), d = desde ? pmDias(desde, f) : 7; $("#rc-kg-t").textContent = desde ? `Kilos desde el ${fmtD(desde)}` : "Kilos de los últimos 7 días";
+  ["kg","pl"].forEach(k=>{ const v = k==="kg" ? kg : np; $("#rc-"+k).classList.toggle("mal", v!=null && (isNaN(v) || v <= 0 || v > 2e6)); });
+  $("#rc-kg-dice").textContent = kg > 0 ? `${rcMil(kg)} kg en ${d} días${np > 0 ? `: ${(kg/np).toFixed(2)} kg por planta` : ""}.` : "Si ya cosechan, anote lo que pesaron. Puede dejarlo vacío.";
+  const lu = rcLugar(), h = {}; rcHist(LOTES[lotIdx], "racimos").filter(x=>pmDe(x.d)===lu.k).forEach(x=>{ const q = h[x.f] = h[x.f] || {n:0, s:0, r:0, nv:0, con:0}, mm = x.d.media||{}, n = x.d.plantas.length; if(!n || mm.frutos==null) return; q.n += n; q.s += mm.frutos*n; q.r += (mm.racimos||0)*n; if(mm.nuevos!=null){ q.nv += mm.nuevos*n; q.con += n; } }); rcHist(LOTES[lotIdx], "corte").filter(x=>viLlano(x.d.nave||"")===viLlano(lu.nave)).forEach(x=>{ const q = h[x.f] = h[x.f] || {n:0, s:0, r:0, nv:0, con:0}; if(q.kg==null) q.kg = x.d.kg; });
+  const fs = Object.keys(h).sort().reverse().slice(0, 8), tope = Math.max(1, ...fs.map(k=>h[k].n ? h[k].s/h[k].n : 0)); $("#rc-hist").hidden = !fs.length; $("#rc-hist").innerHTML = fs.length ? `<span class="eyebrow">Semana a semana</span>` + fs.map(k=>{ const q = h[k], m = q.n ? q.s/q.n : null; return `<div class="pm-h"><span>${esc(fmtD(k))}</span><span class="pm-b"><i style="width:${m!=null ? Math.max(4, Math.round(100*m/tope)) : 0}%"></i></span><b>${m!=null ? `${rc1(m)} frutos` : "–"}</b><small>${[q.n ? `${rc1(q.r/q.n)} racimos` : "", q.con ? `${rc1(q.nv/q.con)} nuevos` : "", q.n ? `${q.n} plantas` : "", q.kg ? `${rcMil(q.kg)} kg` : ""].filter(Boolean).join(" · ")}</small></div>`; }).join("") : "";
+  const malK = kg!=null && !(kg > 0 && kg <= 2e6), malP = np!=null && !(np > 0 && np <= 2e6), b = $("#rc-save"); b.disabled = (!pl.length && !(kg > 0)) || malK || malP; b.textContent = malK || malP ? "Revise los kilos" : pl.length && kg > 0 ? `Guardar ${pl.length} planta${pl.length===1?"":"s"} y los kilos` : kg > 0 ? "Guardar los kilos" : pl.length ? `Guardar ${pl.length} planta${pl.length===1?"":"s"}` : "Cuente una planta"; }
+function rcAntes(pl){ const v = pl.map(p=>p.de ? rc.v[p.p].r.reduce((a,t)=>a+(t.de||0),0) : null).filter(x=>x!=null); return v.length===pl.length && v.length ? rc1(rcMed(v)) : null; }
+function rcBorrador(){ if(!rc) return; const lu = rcLugar(); try{ localStorage.setItem(RC_KEY, JSON.stringify({lote:LOTES[lotIdx].id, dia:hoyISO, fecha:rcFecha(), nave:lu.nave, surco:lu.surco, filas:rc.filas, v:rc.v, hoy:rc.hoy, act:rc.act, dos:rc.dos, kg:$("#rc-kg").value, pl:$("#rc-pl").value})); }catch(e){} }
+function rcGuardar(){ const f = rcFecha(); if(!/^\d{4}-\d{2}-\d{2}$/.test(f) || f > hoyISO){ toast("La fecha no puede ser futura"); return; } if(rc.media!=null){ toast("Falta la segunda cifra"); return; }
+  const lu = rcLugar(), pl = rcDatos(), kg = rcCant($("#rc-kg").value), np = rcCant($("#rc-pl").value), donde = [lu.nave, lu.surco ? "surco " + lu.surco : ""].filter(Boolean).join(", "), nv = lu.nave ? {nave:lu.nave} : {}, hecho = new Date().toISOString(); if(!pl.length && !(kg > 0)){ toast("Cuente al menos una planta o anote los kilos"); return; } let msg = "";
+  if(pl.length){ const r = rcResumen(pl), m = r.media, d = {que:"medición", rec:"racimos", donde:donde||"toda la parcela", ...nv, ...(lu.surco ? {surco:lu.surco} : {}), plantas:pl, media:m, pasos:r.pasos, n:pl.length, ...(r.dias!=null ? {dias:r.dias} : {}), hecho};
+    const it = addLog("vi", `Racimos contados${donde ? ` · ${donde}` : ""} · ${pl.length} planta${pl.length===1?"":"s"} · ${m.frutos} frutos en ${m.racimos} racimos por planta${m.nuevos!=null ? ` · ${m.nuevos} nuevos en ${r.dias} días` : ""}`, f, undefined, d); if(!it) return; it.d = d; msg = `Racimos guardados: ${m.frutos} frutos por planta`; }
+  if(kg > 0){ const c = rcCorte(), desde = c && pmDias(c.f, f) <= 45 ? c.f : new Date(Date.parse(f) - 7*864e5).toISOString().slice(0,10), d = {que:"medición", rec:"corte", donde:lu.nave||"toda la parcela", ...nv, kg, ...(np > 0 ? {plantas_nave:np, kg_planta:Math.round(1000*kg/np)/1000} : {}), desde, hasta:f, dias:pmDias(desde, f), hecho};
+    const it = addLog("vi", `Kilos cortados${lu.nave ? ` · ${lu.nave}` : ""} · ${rcMil(kg)} kg en ${d.dias} días${np > 0 ? ` · ${(kg/np).toFixed(2)} kg por planta` : ""}`, f, undefined, d); if(!it) return; it.d = d; msg = msg ? msg + ` y ${rcMil(kg)} kg` : `Kilos guardados: ${rcMil(kg)} kg`; }
+  save(); try{ localStorage.removeItem(RC_KEY); }catch(e){} rc = null; afterSave(msg); }
+$("#rc-teclas").addEventListener("click", e=>{ const b = e.target.closest("[data-rct]"); if(b && rc && !b.disabled) rcTecla(b.dataset.rct); });
+$("#rc-tira").addEventListener("click", e=>{ const b = e.target.closest("[data-rcp]"); if(!b || !rc) return; rc.act = b.dataset.rcp; rc.sel = null; rc.media = null; rcPintar(); rcBorrador(); });
+$("#rc-planta").addEventListener("click", e=>{ const b = e.target.closest("[data-rcn]"); if(!b || !rc) return; const n = b.dataset.rcn==="nuevo" ? null : Number(b.dataset.rcn); rc.sel = rc.sel===n ? null : n; rc.media = null; rcPintar(); });
+$("#rc-mas").addEventListener("click", ()=>{ if(!rc || rc.filas.length >= RC_TOPE) return; let k = rc.filas.length + 1; while(rc.filas.includes("P" + k)) k++; const n = "P" + k; rc.filas.push(n); rc.v[n] = {de:null, u:0, r:[]}; rc.act = n; rc.sel = null; rc.media = null; rcPintar(); rcBorrador(); });
+["#rc-kg","#rc-pl"].forEach(q=>$(q).addEventListener("input", ()=>{ if(rc){ rcPintar(); rcBorrador(); } })); ["#rc-surco","#rc-fecha"].forEach(q=>$(q).addEventListener("change", rcCambio)); $("#rc-listo").addEventListener("click", ()=>{ if(rc) rcSigue(); }); $("#rc-save").addEventListener("click", ()=>{ if(rc) rcGuardar(); });
 // ---------------------------------------------------------------- v68.7 · FOTOS DE ANTES: varias a la vez, cada una con la fecha en que se sacó
 // La fecha sale de la propia foto (EXIF); si no la trae, del nombre del archivo; si tampoco, la pone la persona. Nunca se inventa: sin fecha no se guarda.
 function exifFecha(v){                                      // v = DataView del comienzo de la foto -> {fecha, hora} o null
